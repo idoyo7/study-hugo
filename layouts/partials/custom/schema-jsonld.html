@@ -97,8 +97,8 @@
   {{- /* 날짜는 프런트매터·enableGitInfo 어느 쪽도 아직 값을 주지 않는다.
          zero time 을 그대로 내면 0001-01-01 이 실려 나가므로 IsZero 로 막는다.
          날짜 신호를 붙이는 건 별도 PR. 들어오면 여기 자동으로 실린다. */ -}}
-  {{- if not .PublishDate.IsZero }}{{ $article = merge $article (dict "datePublished" (.PublishDate.Format "2006-01-02T15:04:05-07:00")) }}{{ end -}}
-  {{- if not .Lastmod.IsZero }}{{ $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) }}{{ end -}}
+  {{- if not .PublishDate.IsZero }}{{ $article = merge $article (dict "datePublished" ((.PublishDate | time.In "Asia/Seoul").Format "2006-01-02T15:04:05-07:00")) }}{{ end -}}
+  {{- if not .Lastmod.IsZero }}{{ $article = merge $article (dict "dateModified" ((.Lastmod | time.In "Asia/Seoul").Format "2006-01-02T15:04:05-07:00")) }}{{ end -}}
   {{- $graph = $graph | append $article -}}
 {{- else if not .IsHome -}}
   {{- $coll := dict

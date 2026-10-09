@@ -59,10 +59,10 @@
   {{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
 <meta property="article:section" content="{{ .Section }}">
   {{- with .PublishDate }}
-<meta property="article:published_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
+<meta property="article:published_time" {{ (. | time.In "Asia/Seoul").Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
   {{- end }}
   {{- with .Lastmod }}
-<meta property="article:modified_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
+<meta property="article:modified_time" {{ (. | time.In "Asia/Seoul").Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
   {{- end }}
 {{- end }}
 
