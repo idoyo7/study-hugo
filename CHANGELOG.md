@@ -11,7 +11,6 @@
 - lastmod 핀: 본문이 크게 바뀐 뒤에도 옛 날짜에 묶여 있던 49편을 실제 본문 수정일로 올렸습니다. sitemap의 `2026-08-24`는 140 → 115건입니다.
 - 교차 링크: front matter `blog_posts`(title, url)가 있는 노트의 본문 첫 H1 바로 뒤에 "같은 주제를 다룬 makgol.com 게시글" 인용문을 냅니다(`layouts/partials/custom/blog-posts.html`, 문구는 `i18n/ko.yaml`의 `blogPostLead`). 7편에 게시글 8개를 연결했고, 308을 거치던 `/blog/istiod-cpu-throttling` 링크 2건은 `/blog/cpu-throttling`으로 바꿨습니다.
 - 모바일: `.content`에 `word-break: keep-all`을 걸어 한글이 어절 중간에서 끊기지 않게 하고, 768px 미만에서 브레드크럼이 줄바꿈되게 했습니다. 표본 6쪽에서 가로 스크롤은 없었습니다.
-- RUM: `hyperdx-rum.js`를 정적 `<script defer>` 대신 load 이후 idle 시점(최대 3초)에 삽입합니다. 번들(622KB)과 수집 항목은 그대로입니다. load 이전에 떠난 방문의 세션 리플레이는 수집되지 않으므로 배포 뒤 HyperDX에서 `service=study-hugo` 데이터가 계속 들어오는지 확인해야 합니다.
 - 메타·robots: `robots.txt`의 `*` 그룹에 `Content-Signal: search=yes, ai-input=yes, ai-train=yes`를 추가했습니다(기존 AI 봇 허용과 같은 정책이며 값만 바꾸면 좁힐 수 있습니다). 구 호스트 설명은 301 상태로 고쳤고, JSON-LD Person에 `url`(makgol.com/about)과 `sameAs`를 `[params.schema]`로 넣었습니다.
 - 발견성: markdown 출력이 있는 쪽에 `rel="alternate" type="text/markdown"` 링크를 추가했고, `llms.txt`의 항목 요약이 같은 메타 설명을 쓰도록 `layouts/llms.txt`를 테마 사본에서 고쳤습니다. 테마를 올릴 때 원본과 대조해야 합니다. 엔티티 잔재 33 → 0이고 항목 수는 196개로 같습니다.
 - nginx: `/monitoring/victoriametrics/ours/*`를 `/monitoring/victoriametrics-operations/*`로 301합니다. front matter `aliases`는 그대로입니다.
