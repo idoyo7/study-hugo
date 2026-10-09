@@ -40,7 +40,18 @@
             {{ if and .Title (not $bodyStartsWithH1) }}<h1 class="hx:mb-0">{{ .Title }}</h1>{{ end }}
             {{ partial "components/page-context-menu" . }}
           </div>
-          {{ partial "custom/grade-badges.html" . }}
+          {{- /* 대응 블로그 글 안내는 본문 첫 H1 바로 뒤에 붙인다(istio 09 의 인용문과 같은
+                 자리). 본문에 H1 이 없으면(테마 H1 을 쓰는 문서) 본문 맨 앞이다. */ -}}
+          {{- $body := printf "%s" (partial "custom/grade-badges.html" .) -}}
+          {{- $note := printf "%s" (partial "custom/blog-posts.html" .) -}}
+          {{- if $note -}}
+            {{- if strings.Contains $body "</h1>" -}}
+              {{- $body = strings.Replace $body "</h1>" (print "</h1>" $note) 1 -}}
+            {{- else -}}
+              {{- $body = print $note $body -}}
+            {{- end -}}
+          {{- end -}}
+          {{ $body | safeHTML }}
         </div>
         {{ partial "components/last-updated.html" . }}
         {{- if (site.Params.page.displayPagination | default true) -}}

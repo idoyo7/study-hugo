@@ -5,6 +5,11 @@ lastmod: 2026-08-24
 linkTitle: "13 consolidation 처리 흐름"
 weight: 13
 url: "/karpenter/13-consolidation-models/"
+blog_posts:
+  - title: "Karpenter consolidation은 무엇을 하는가"
+    url: "https://makgol.com/blog/karpenter-consolidation-part1"
+  - title: "좀 더 똑똑하게 consolidation하기 — Balanced 모드"
+    url: "https://makgol.com/blog/karpenter-consolidation-part2"
 ---
 
 {{< callout type="info" >}}

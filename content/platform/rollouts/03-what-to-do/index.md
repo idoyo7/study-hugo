@@ -4,6 +4,9 @@ date: 2026-08-28
 lastmod: 2026-08-28
 weight: 3
 url: "/rollouts/03-what-to-do/"
+blog_posts:
+  - title: "마지막 setWeight: 100을 왜 지워야 하는가"
+    url: "https://makgol.com/blog/argo-rollouts-fix"
 ---
 
 # 그래서 무엇을 할 것인가

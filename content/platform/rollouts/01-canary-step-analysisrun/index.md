@@ -4,6 +4,9 @@ date: 2026-08-28
 lastmod: 2026-08-28
 weight: 1
 url: "/rollouts/01-canary-step-analysisrun/"
+blog_posts:
+  - title: "정상 Canary는 왜 안전한가: step과 AnalysisRun"
+    url: "https://makgol.com/blog/argo-rollouts-canary-step"
 ---
 
 # 승격 이전 — step과 AnalysisRun

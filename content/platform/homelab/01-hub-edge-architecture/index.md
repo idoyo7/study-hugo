@@ -4,6 +4,9 @@ date: 2026-08-20
 lastmod: 2026-10-04
 weight: 1
 url: "/homelab/01-hub-edge-architecture/"
+blog_posts:
+  - title: "hub/edge 2-클러스터 구조"
+    url: "https://makgol.com/blog/homelab-hub-edge"
 ---
 
 # hub와 edge: 두 집의 클러스터를 역할로 나누기
