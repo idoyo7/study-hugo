@@ -131,6 +131,11 @@
 {{- with $feed }}
 <link rel="alternate" type="application/rss+xml" title="{{ $feedTitle }}" href="{{ . }}">
 {{- end }}
+{{- /* 페이지별 Markdown 출력([outputs] 의 markdown 포맷)을 찾을 수 있게 한다.
+       출력은 있었지만 가리키는 링크가 어디에도 없었다. 홈에는 markdown 출력이 없어 붙지 않는다. */ -}}
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end }}
 
 {{- /* HyperDX RUM 로더. 번들이 622KB(content-encoding 없음, 압축 전 그대로)라 정적
        <script defer> 로 싣으면 LCP 구간에서 본문 자원과 대역폭을 다툰다. 그래서 load

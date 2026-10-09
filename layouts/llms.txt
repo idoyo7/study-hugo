@@ -1,0 +1,41 @@
+{{- /* 테마 llms.txt 의 프로젝트 오버라이드. 다른 곳은 항목 요약 식 둘뿐이다.
+       테마는 `.Summary | plainify | truncate 100` 을 쓴다. 본문 H1 을 되풀이하고
+       `&ldquo;` 같은 엔티티가 18군데 남았다. meta description 과 같은 값을 쓰도록
+       utils/page-description.html 로 바꿨다(문장 단위 절단 포함). partial 결과는 HTML 이스케이프돼 나오므로 htmlUnescape 로
+       되돌린다(안 하면 `+` 가 `&#43;` 로 남는다).
+       항목 순서와 구조는 그대로다. 테마를 올릴 때 원본과 다시 대조할 것. */ -}}
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description | default "" }}
+
+{{ range where site.Sections "Params.llms" "ne" false }}
+{{- template "llms-section-tree" dict "context" . "level" 2 }}
+{{ end }}
+
+{{- $rootPages := where (where site.RegularPages "Section" "") "Params.llms" "ne" false }}
+{{- if $rootPages }}
+## Root Pages
+{{- range $rootPages }}
+- [{{ .Title }}]({{ .Permalink }}): {{ partial "utils/page-description.html" . | htmlUnescape }}{{ if .Date }} - Published {{ .Date.Format "2006-01-02" }}{{ end }}
+{{- end }}
+{{- end }}
+
+---
+Generated on {{ now.Format "2006-01-02 15:04:05 UTC" }}
+Site: {{ .Site.BaseURL }}
+
+{{- define "llms-section-tree" -}}
+{{- $context := .context -}}
+{{- $level := .level | default 2 -}}
+{{- $headerHashes := strings.Repeat $level "#" -}}
+{{- "\n" -}}
+{{ $headerHashes }} {{ $context.Title }}
+
+{{- range where $context.RegularPages "Params.llms" "ne" false }}
+- [{{ .Title }}]({{ .Permalink }}): {{ partial "utils/page-description.html" . | htmlUnescape }}{{ if .Date }} - Published {{ .Date.Format "2006-01-02" }}{{ end }}
+{{- end }}
+
+{{- range where $context.Sections "Params.llms" "ne" false }}
+{{ template "llms-section-tree" dict "context" . "level" (add $level 1) }}
+{{- end }}
+{{- end -}}
