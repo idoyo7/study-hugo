@@ -1,7 +1,7 @@
 ---
 title: "무신사 CDP — self-hosted ClickHouse에서 Cloud로"
 date: 2026-08-12
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 8
 url: "/clickhouse/08-musinsa-cdp/"
 ---

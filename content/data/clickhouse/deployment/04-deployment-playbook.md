@@ -1,7 +1,7 @@
 ---
 title: "operator 배포 플레이북 — 로컬 NVMe 실전 구성"
 date: 2026-07-15
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 4
 url: "/clickhouse/04-deployment-playbook/"
 ---

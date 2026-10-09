@@ -1,7 +1,7 @@
 ---
 title: "03 관측 스택 일원화 — Vector와 HyperDX 컬렉터로 모으기"
 date: 2026-10-04
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 weight: 3
 url: "/homelab/03-observability-consolidation/"
 ---

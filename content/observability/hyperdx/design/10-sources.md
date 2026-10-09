@@ -2,7 +2,7 @@
 title: "HyperDX 참고 자료"
 linkTitle: "출처"
 date: 2026-07-15
-lastmod: 2026-08-17
+lastmod: 2026-09-14
 weight: 10
 url: "/hyperdx/10-sources/"
 sidebar:

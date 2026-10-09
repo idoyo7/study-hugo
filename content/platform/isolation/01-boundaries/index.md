@@ -3,7 +3,7 @@ title: "경계와 위협 모델"
 linkTitle: "01 경계와 위협 모델"
 weight: 1
 date: 2026-09-14
-lastmod: 2026-09-14
+lastmod: 2026-09-15
 aliases: ["/isolation/01-kata-kubevirt/"]
 url: "/isolation/01-boundaries/"
 ---

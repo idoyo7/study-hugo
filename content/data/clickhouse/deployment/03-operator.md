@@ -1,7 +1,7 @@
 ---
 title: "clickhouse-operator 선택"
 date: 2026-07-13
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 3
 url: "/clickhouse/03-operator/"
 ---

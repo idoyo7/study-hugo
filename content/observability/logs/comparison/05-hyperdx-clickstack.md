@@ -1,7 +1,7 @@
 ---
 title: "HyperDX / ClickStack"
 date: 2026-07-12
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 5
 url: "/logging/05-hyperdx-clickstack/"
 ---

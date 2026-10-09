@@ -4,7 +4,7 @@ linkTitle: "02 VM 디스크 경로"
 description: "NVMe가 꽂힌 서버의 용량을 VM에 내줄 때 virtio-blk, vhost, vfio-user, 직접 할당, DPU 에뮬레이션이 어떤 경로를 타고 어디서 CPU와 시간을 쓰는지, 공개 논문과 벤치마크의 실측 조건과 함께 비교합니다."
 weight: 2
 date: 2026-10-04
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 url: "/storage/02-vm-disk-paths/"
 ---
 

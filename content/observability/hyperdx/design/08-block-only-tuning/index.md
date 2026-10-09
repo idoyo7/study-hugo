@@ -1,7 +1,7 @@
 ---
 title: "블록 스토리지 온리 — S3 없이 EBS 단일 티어 튜닝"
 date: 2026-08-01
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 8
 url: "/hyperdx/08-block-only-tuning/"
 ---

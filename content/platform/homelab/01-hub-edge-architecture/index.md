@@ -1,7 +1,7 @@
 ---
 title: "01 hub/edge 2-클러스터 구조"
 date: 2026-08-20
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 weight: 1
 url: "/homelab/01-hub-edge-architecture/"
 blog_posts:

@@ -2,7 +2,7 @@
 title: "vmagent AZ 분할로 AZ 간 scrape 전송 줄이기"
 description: "전체 네트워크 사용량을 약 13% 줄일 것으로 예상하는 vmagent AZ 분할 설계와, 먼저 적용한 클러스터의 경험입니다. AZ a/c 수집 설계, 라벨 변경에 따른 자동 확장 문제, 중복·누락과 전송량 검증 방법을 정리합니다."
 date: 2026-09-27
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 aliases: ["/monitoring/victoriametrics/ours/05-vmagent-az-split/"]
 weight: 5
 url: "/monitoring/victoriametrics-operations/05-vmagent-az-split/"

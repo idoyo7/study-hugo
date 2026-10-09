@@ -4,7 +4,7 @@ linkTitle: "Vector · ClickHouse 파이프라인"
 description: "Fluent Bit → Firehose → OpenSearch 파이프라인에서 앞의 두 단을 Vector로 바꾸는 네 가지 방법과, 저장소를 ClickHouse로 옮길 때 적재 경로에서 달라지는 점을 검토합니다."
 weight: 9
 date: 2026-10-04
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 url: "/logging/09-vector-clickhouse-pipeline/"
 ---
 

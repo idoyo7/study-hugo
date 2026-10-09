@@ -1,7 +1,7 @@
 ---
 title: "ClickHouse (self-hosted)"
 date: 2026-07-12
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 4
 url: "/logging/04-clickhouse/"
 ---
