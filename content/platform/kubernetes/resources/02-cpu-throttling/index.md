@@ -304,6 +304,6 @@ throttle을 완화하는 접근이 아닙니다. **발생 조건 자체를 없�
 - [Linux / CFS Bandwidth Control](https://docs.kernel.org/scheduler/sched-bwc.html) — quota·period·슬라이스와 `cpu.cfs_burst_us`의 1차 소스
 - [kubernetes#67577](https://github.com/kubernetes/kubernetes/issues/67577) — 저사용률 스로틀 보고. limit 제거로 p99가 12~20배 개선된 사례 · [#51135](https://github.com/kubernetes/kubernetes/issues/51135)
 - [Kubernetes / CPU Management Policies](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) — static policy의 조건과 정책 옵션
-- [CPU를 다 쓰지도 않았는데 스로틀링에 걸렸습니다](https://makgol.com/blog/istiod-cpu-throttling) — §2의 istiod 실측(0.207코어 / 31%)과 역산이 여기서 나왔습니다. 더 깊은 판은 [istio 09]({{< relref "/platform/istio/operations/09-istiod-scaling-connections/index.md" >}})
+- [CPU는 아직 한참 남았는데 스로틀링이 걸렸습니다](https://makgol.com/blog/cpu-throttling) — §2의 istiod 실측(0.207코어 / 31%)과 역산이 여기서 나왔습니다. 더 깊은 판은 [istio 09]({{< relref "/platform/istio/operations/09-istiod-scaling-connections/index.md" >}})
 - [Go 1.25 Release Notes](https://go.dev/doc/go1.25) — 컨테이너 인식 `GOMAXPROCS`, "does not consider the CPU requests option" · [uber-go/automaxprocs](https://github.com/uber-go/automaxprocs)
 - 동작 서술의 근거 코드: `kubernetes/kubernetes` master — `pkg/kubelet/kuberuntime/helpers_linux.go`(`milliCPUToQuota`, 하한 1ms), `kuberuntime_container_linux.go`(`cpuCFSQuota` 분기), `pkg/kubelet/cm/cpumanager/policy_static.go`(Guaranteed·정수 조건), `pkg/kubelet/cm/internal_container_lifecycle_linux.go`(cpuset만 설정하고 quota는 건드리지 않음)
