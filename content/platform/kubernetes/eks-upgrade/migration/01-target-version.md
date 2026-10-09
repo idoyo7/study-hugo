@@ -4,6 +4,7 @@ date: 2026-07-21
 lastmod: 2026-08-24
 weight: 2
 url: "/eks-upgrade/01-target-version/"
+description: "EKS 목표 버전을 1.35로 판정한 근거를 정리합니다. 1.36은 Argo CD, KEDA 등 애드온 6종이 아직 지원 릴리스를 내지 않아 막힙니다."
 ---
 
 # 목표 버전 — 1.35 판정과 1.36 차단 6종

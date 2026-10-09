@@ -4,6 +4,7 @@ date: 2026-08-01
 lastmod: 2026-08-24
 weight: 3
 url: "/karpenter/03-keyword-reference/"
+description: "Karpenter에서 NodePool requirements와 파드의 nodeSelector·affinity는 교집합으로 결합됩니다. 연산자 8종, preferred 완화 순서, topologySpread, capacity-type 동작을 키워드별로 정리합니다."
 ---
 
 # 03 · 키워드 레퍼런스 — NodePool 안에서 affinity를 쓴다는 것

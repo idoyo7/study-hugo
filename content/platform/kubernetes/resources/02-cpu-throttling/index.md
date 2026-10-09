@@ -4,6 +4,7 @@ date: 2026-08-01
 lastmod: 2026-08-24
 weight: 2
 url: "/k8s-features/02-cpu-throttling/"
+description: "CPU limit은 100ms period마다 quota를 나눠 주므로 평균 사용률 34%에서도 throttle 31%가 나올 수 있습니다. 원인, 확인 지표, limit 제거·CPU Manager static·CPU Burst 대응을 정리합니다."
 ---
 
 # 02 · CPU Throttling — limit을 다 쓰지도 않았는데 잘린다

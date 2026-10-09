@@ -5,6 +5,7 @@ lastmod: 2026-08-24
 weight: 2
 aliases: ["/monitoring/victoriametrics/07-operations-at-scale/"]
 url: "/monitoring/victoriametrics/practice/02-operations-at-scale/"
+description: "네이버 검색의 VictoriaMetrics 초대규모 운영기를 정리합니다. SingleNode에서 멀티버스로 간 과정과 180노드를 서비스 중단 없이 교체한 전환 설계를 다룹니다."
 ---
 
 # 02 · 초대규모 운영기 — 멀티버스와 무중단 장비 전환
