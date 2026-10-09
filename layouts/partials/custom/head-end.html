@@ -132,10 +132,17 @@
 <link rel="alternate" type="application/rss+xml" title="{{ $feedTitle }}" href="{{ . }}">
 {{- end }}
 
-{{- /* HyperDX RUM 로더. self-contained 스크립트라 여기서는 태그만 싣는다 —
-       document.currentScript(또는 script[data-service][src*="hyperdx-rum"] 폴백)의
-       dataset 에서 서비스명을 읽어가므로 별도 초기화 코드가 필요 없다. */ -}}
-<script defer src="https://cdn.makgol.com/rum/hyperdx-rum.js" data-service="study-hugo"></script>
+{{- /* HyperDX RUM 로더. 번들이 622KB(content-encoding 없음, 압축 전 그대로)라 정적
+       <script defer> 로 싣으면 LCP 구간에서 본문 자원과 대역폭을 다툰다. 그래서 load
+       이후 idle 시점(최대 3초 대기, requestIdleCallback 이 없으면 200ms 뒤)에 삽입한다.
+       수집 항목과 번들은 그대로다.
+
+       src 의 "hyperdx-rum" 과 data-service 속성은 로더의 폴백 셀렉터
+       `script[data-service][src*="hyperdx-rum"]` 와 한 쌍이다. 동적 삽입에서는
+       document.currentScript 가 없어 로더가 이 셀렉터로 자기 태그를 찾아 서비스명을
+       읽는다. 중복 초기화는 window.__hdxRumInit 가 막는다. 값을 바꿀 때는 둘을 같이 본다.
+       load 전에 떠난 방문과 페이지 초반 세션 리플레이는 수집되지 않는다. */ -}}
+<script>(function(){function load(){var s=document.createElement("script");s.src="https://cdn.makgol.com/rum/hyperdx-rum.js";s.async=true;s.setAttribute("data-service","study-hugo");document.head.appendChild(s);}function idle(){if("requestIdleCallback" in window){requestIdleCallback(load,{timeout:3000});}else{setTimeout(load,200);}}if(document.readyState==="complete"){idle();}else{window.addEventListener("load",idle,{once:true});}})();</script>
 
 {{- /* 사이드바 접기. 상태를 <html data-sb-off> 로 들고 있고, 첫 페인트 전에 붙여야 접힌 채로 연
        페이지가 "펼쳐졌다 접히는" 깜빡임이 없다. 그래서 이 한 줄만 인라인이고(저장소 접근이
