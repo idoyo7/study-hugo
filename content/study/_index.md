@@ -12,6 +12,7 @@ cascade:
 ## 이 분류에서 찾기 {#section-navigation}
 
 - [Istio · 한 요청의 여행]({{< relref "/study/istio-mesh/_index.md" >}})
+- [합의 · Raft와 QuePaxa]({{< relref "/study/consensus/_index.md" >}})
 
 한 가지 주제를 요청이나 데이터가 흘러가는 순서대로 따라가며 여러 편으로 풀어 가는 학습 시리즈를 모읍니다. 운영 기록이나 비교 글과 달리, 개념이 어디서 생기고 다음 단계로 어떻게 이어지는지를 처음부터 끝까지 한 줄기로 읽도록 엮었습니다.
 

@@ -1,0 +1,16 @@
+{
+  "caption": "Howard와 Abraham이 든 시나리오입니다. 리더와만 끊긴 서버가 올린 term이 다른 서버를 거쳐 리더에 닿으면, 과반과 통신하던 리더가 물러납니다.",
+  "participants": [
+    { "id": "S4", "label": "S4 (S2와만 연결)" },
+    { "id": "S2", "label": "S2" },
+    { "id": "S3", "label": "S3 (리더)" }
+  ],
+  "steps": [
+    { "msg": ["S3", "S2"], "label": "1. heartbeat(term 1)" },
+    { "note": ["S4"], "lines": ["리더의 heartbeat를 못 받음", "선거 타임아웃"] },
+    { "msg": ["S4", "S2"], "label": "2. RequestVote(term 2)" },
+    { "note": ["S2"], "lines": ["더 큰 term을 보고", "자기 term을 2로 올림"] },
+    { "msg": ["S2", "S3"], "label": "3. 응답에 term 2" , "dashed": true },
+    { "note": ["S3"], "lines": ["자기 term이 낡았다고 보고", "리더에서 물러남"] }
+  ]
+}

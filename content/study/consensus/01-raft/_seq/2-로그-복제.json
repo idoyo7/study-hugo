@@ -1,0 +1,20 @@
+{
+  "caption": "리더는 엔트리가 과반에 복제되면 커밋하고 클라이언트에 응답하며, 느린 팔로워의 응답은 기다리지 않습니다.",
+  "participants": [
+    { "id": "C", "label": "클라이언트" },
+    { "id": "L", "label": "리더" },
+    { "id": "A", "label": "팔로워 A" },
+    { "id": "B", "label": "팔로워 B" }
+  ],
+  "steps": [
+    { "msg": ["C", "L"], "label": "1. 명령" },
+    { "msg": ["L", "A"], "label": "2. AppendEntries" },
+    { "msg": ["L", "B"], "label": "2. AppendEntries" },
+    { "msg": ["A", "L"], "label": "3. 성공", "dashed": true },
+    { "note": ["L"], "lines": ["리더와 A, 과반에 복제", "커밋하고 적용"] },
+    { "msg": ["L", "C"], "label": "4. 결과", "dashed": true },
+    { "msg": ["B", "L"], "label": "5. 성공(늦게 도착)", "dashed": true },
+    { "msg": ["L", "A"], "label": "6. leaderCommit 전달" },
+    { "msg": ["L", "B"], "label": "6. leaderCommit 전달" }
+  ]
+}

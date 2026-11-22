@@ -1,0 +1,18 @@
+{
+  "caption": "Cloudflare 구현에서는 클라이언트가 hedging 지연만 기다린 뒤 다른 제안자에게도 요청을 보내고, 그 제안자가 리더의 장애 여부를 확인하지 않은 채 합의를 진행합니다.",
+  "participants": [
+    { "id": "C", "label": "클라이언트" },
+    { "id": "L", "label": "리더 (응답 없음)" },
+    { "id": "P", "label": "다른 제안자" },
+    { "id": "R", "label": "기록자 과반" }
+  ],
+  "steps": [
+    { "msg": ["C", "L"], "label": "1. 요청" },
+    { "note": ["C"], "lines": ["hedging 지연 경과", "장애 판정은 하지 않음"] },
+    { "msg": ["C", "P"], "label": "2. 같은 요청" },
+    { "msg": ["P", "R"], "label": "3. 제안(무작위 우선순위)" },
+    { "msg": ["R", "P"], "label": "4. 과반 응답", "dashed": true },
+    { "note": ["P", "R"], "lines": ["phase 1과 2를 거쳐 결정", "왕복 세 번"] },
+    { "msg": ["P", "C"], "label": "5. 결과", "dashed": true }
+  ]
+}

@@ -2,6 +2,14 @@
 
 문서 구조와 공통 동작이 바뀐 작업을 기록합니다. 개별 글의 수정 내역은 Git 이력을 확인합니다.
 
+## 2026-11-22 — 스터디에 합의 알고리즘 2부작(Raft, QuePaxa) 추가
+
+- `content/study/consensus/`를 새 시리즈로 만들고 스터디 색인에서 잇습니다. 1편 「Raft의 리더 중심 합의」(`/study/consensus/01-raft/`)는 term과 두 RPC, 리더 선출, 로그 복제, 안전성 속성, 그리고 리더에 기대는 대가(선거 동안의 중단, 타임아웃 설정, PreVote·CheckQuorum, 부분 네트워크 장애와 Cloudflare 2020-11-02 장애)를 다룹니다. 2편 「QuePaxa와 Raft의 차이」(`/study/consensus/02-quepaxa/`)는 선택적 리더와 우선순위 채택, 라운드의 네 phase, hedging, Raft와의 차이 표, 논문과 Cloudflare가 보고한 수치, 검증의 한계를 다룹니다.
+- 출발점은 GeekNews 토픽 37555가 소개한 Cloudflare 블로그 「Choosing QuePaxa, an unusual consensus algorithm」(2026-11-11)입니다. 저자 요청에 따라 "Cloudflare가 쓴다"보다 Raft와의 차이를 중심에 두었고, Cloudflare는 사례와 수치의 출처로만 썼습니다.
+- 근거는 2026-11-22에 Raft 논문 확장판과 Ongaro 박사논문, QuePaxa 논문(SOSP 2023, 저자 페이지 PDF), Paxos Made Simple, FLP, etcd v3.7.4·Consul v2.1.0 문서와 소스, Howard·Abraham의 글, Cloudflare의 2020년 사후 보고, Bronson 등의 metastable failure 논문을 1차 출처로 확인했습니다. 직접 실험한 결과는 없습니다. QuePaxa 논문이 비교한 Raft가 저자들의 연구용 구현이라는 점, Cloudflare가 쓴 "준안정 장애"가 원래 정의보다 넓다는 점, QuePaxa의 장애 뒤 복구 지원 여부를 논문에서 확인하지 못했다는 점을 본문에 적었습니다.
+- 도식은 seq 다섯 장(리더 선출, 로그 복제, 부분 분할의 선거 반복, 리더의 fast path, 리더 장애와 hedging)과 flow 한 장(라운드의 네 phase)입니다.
+- Claude 초안 → Astra(`gpt-6-astra`, xhigh, `--sandbox read-only`, 조사 보고서와 Cloudflare 원문 첨부) 전면 재작성 → frontmatter·수치·URL·relref·shortcode·표 행 기계 대조와 산문 대조 순으로 만들었습니다. 수치와 링크는 더해지거나 빠진 것이 없었습니다. 1편에서 Astra가 뺀 부분 분할 시나리오의 연결 조건(S4는 S2와만, S5는 S3과만 연결)과 반복되는 이유 두 문장은 초안대로 되살렸습니다. 실행 기록과 조사 보고서는 로컬 `_workspace/structure-2026-11-22-consensus-raft-quepaxa/`에 있습니다.
+
 ## 2026-11-21 — 로깅에 여섯 로그 스택 수집 벤치마크 요약 추가
 
 - promkr 뉴스레터 2026년 11월호(2026-11-21 발행)의 로그 스택 비교 항목만 골라 `content/observability/logs/11-log-ingestion-benchmark/`(공개 URL `/logging/11-log-ingestion-benchmark/`)에 정리하고 로깅 색인에서 잇습니다. 뉴스레터 11월호 전체의 호별 문서는 만들지 않았습니다.

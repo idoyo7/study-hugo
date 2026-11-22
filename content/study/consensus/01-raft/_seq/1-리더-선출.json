@@ -1,0 +1,18 @@
+{
+  "caption": "리더의 heartbeat가 끊기면 선거 타임아웃이 먼저 끝난 서버가 term을 올려 후보가 되고, 과반의 표를 받으면 새 리더가 됩니다.",
+  "participants": [
+    { "id": "S1", "label": "S1 (이전 리더)" },
+    { "id": "S2", "label": "S2 (후보)" },
+    { "id": "S3", "label": "S3 (팔로워)" }
+  ],
+  "steps": [
+    { "msg": ["S1", "S2"], "label": "1. heartbeat(term 1)" },
+    { "msg": ["S1", "S3"], "label": "1. heartbeat(term 1)" },
+    { "note": ["S1"], "lines": ["장애"] },
+    { "note": ["S2", "S3"], "lines": ["heartbeat 없이 선거 타임아웃 경과", "S2의 무작위 타임아웃이 먼저 만료"] },
+    { "msg": ["S2", "S3"], "label": "2. RequestVote(term 2)" },
+    { "msg": ["S3", "S2"], "label": "3. 투표", "dashed": true },
+    { "note": ["S2"], "lines": ["3대 중 2표", "리더 당선"] },
+    { "msg": ["S2", "S3"], "label": "4. heartbeat(term 2)" }
+  ]
+}
