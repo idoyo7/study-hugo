@@ -1,0 +1,23 @@
+{
+  "caption": "평상시 목표 규모와 failover 때의 임시 조정이 ServiceScale에 모이고, UDC와 SSC가 같은 워크로드를 각자 갱신합니다.",
+  "nodes": [
+    { "id": "up", "col": 0, "row": 0, "label": "Up", "sub": "배포 · 평상시 목표 규모", "kind": "src" },
+    { "id": "udc", "col": 1, "row": 0, "label": "UDC", "sub": "수명주기 관리 · 상태 보고", "kind": "proc" },
+    { "id": "workload", "col": 2, "row": 0, "label": "워크로드", "sub": "Deployment · CloneSet", "kind": "sink" },
+    { "id": "failover", "col": 0, "row": 1, "label": "failover 오케스트레이터", "sub": "장애 때 임시 조정", "kind": "src" },
+    { "id": "ss", "col": 1, "row": 1, "label": "ServiceScale", "sub": "스케일링 의도 CRD", "kind": "store" },
+    { "id": "ssc", "col": 2, "row": 1, "label": "SSC", "sub": "의도를 조정해 적용", "kind": "proc" }
+  ],
+  "edges": [
+    { "from": "up", "to": "udc", "label": "목표 상태" },
+    { "from": "udc", "to": "workload", "label": "배포" },
+    { "from": "udc", "to": "ss", "label": "평상시 규모" },
+    { "from": "failover", "to": "ss", "label": "임시 조정" },
+    { "from": "ss", "to": "ssc", "label": "의도" },
+    { "from": "ssc", "to": "workload", "label": "레플리카 수" }
+  ],
+  "groups": [
+    { "id": "deploy", "label": "배포 수명주기 경로", "members": ["up", "udc"] },
+    { "id": "scale", "label": "스케일링 전담 경로", "members": ["ss", "ssc"] }
+  ]
+}
