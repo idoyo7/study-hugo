@@ -1,0 +1,70 @@
+{
+  "caption": "Semi HA와 Shared Backend HA는 Meta DB를 공유하는 구성이며, 카카오가 선택한 Raft HA는 Manager와 Meta DB 모두의 HA를 제공합니다.",
+  "nodes": [
+    {
+      "id": "choice",
+      "col": 0,
+      "row": 1,
+      "label": "HA 구성 선택",
+      "kind": "query"
+    },
+    {
+      "id": "none",
+      "col": 1,
+      "row": 0,
+      "label": "No HA",
+      "sub": "Manager·DB 각 1대",
+      "kind": "proc"
+    },
+    {
+      "id": "semi",
+      "col": 1,
+      "row": 1,
+      "label": "Semi HA",
+      "sub": "공유 Meta DB · Source–Replica",
+      "kind": "proc"
+    },
+    {
+      "id": "shared",
+      "col": 1,
+      "row": 2,
+      "label": "Shared Backend HA",
+      "sub": "공유 Meta DB · InnoDB Cluster",
+      "kind": "proc"
+    },
+    {
+      "id": "raft",
+      "col": 1,
+      "row": 3,
+      "label": "Raft HA",
+      "sub": "Manager·Meta DB HA",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "choice",
+      "to": "none",
+      "label": "단일 구성",
+      "dashed": true
+    },
+    {
+      "from": "choice",
+      "to": "semi",
+      "label": "DB 공유",
+      "dashed": true
+    },
+    {
+      "from": "choice",
+      "to": "shared",
+      "label": "DB 군집",
+      "dashed": true
+    },
+    {
+      "from": "choice",
+      "to": "raft",
+      "label": "Raft",
+      "dashed": true
+    }
+  ]
+}

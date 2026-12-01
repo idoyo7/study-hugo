@@ -1,0 +1,63 @@
+{
+  "caption": "Spring Cloud Gateway에 공통 인증 로직을 모으면 각 서비스로 요청을 나누기 전에 한곳에서 인증을 처리할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "ingress",
+      "col": 0,
+      "row": 0,
+      "label": "Ingress",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 0,
+      "row": 1,
+      "label": "Spring Cloud Gateway",
+      "sub": "공통 인증 로직",
+      "kind": "proc"
+    },
+    {
+      "id": "that",
+      "col": 1,
+      "row": 0,
+      "label": "/that 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "those",
+      "col": 1,
+      "row": 1,
+      "label": "/those 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "this",
+      "col": 1,
+      "row": 2,
+      "label": "/this 서비스",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ingress",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "that",
+      "label": "/that"
+    },
+    {
+      "from": "gateway",
+      "to": "those",
+      "label": "/those"
+    },
+    {
+      "from": "gateway",
+      "to": "this",
+      "label": "/this"
+    }
+  ]
+}

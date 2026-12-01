@@ -1,0 +1,107 @@
+{
+  "caption": "ExternalTrafficPolicy가 Local이면 External-IP 요청은 같은 노드의 서비스 파드로만 전달되므로, 서비스 파드가 없는 Node B에서는 내부 클라이언트의 요청도 Drop됩니다.",
+  "groups": [
+    {
+      "id": "node-a",
+      "label": "Node A",
+      "members": [
+        "client-a",
+        "ipvs-a",
+        "service-a",
+        "service-b"
+      ]
+    },
+    {
+      "id": "node-b",
+      "label": "Node B",
+      "members": [
+        "client-b",
+        "ipvs-b",
+        "drop"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client-a",
+      "col": 0,
+      "row": 0,
+      "label": "Client Pod A",
+      "sub": "목적지 External-IP",
+      "kind": "src"
+    },
+    {
+      "id": "ipvs-a",
+      "col": 0,
+      "row": 2,
+      "label": "IPVS",
+      "sub": "External-IP 규칙",
+      "kind": "proc"
+    },
+    {
+      "id": "service-a",
+      "col": 1,
+      "row": 1,
+      "label": "Service Pod A",
+      "kind": "sink"
+    },
+    {
+      "id": "service-b",
+      "col": 1,
+      "row": 2,
+      "label": "Service Pod B",
+      "kind": "sink"
+    },
+    {
+      "id": "client-b",
+      "col": 2,
+      "row": 0,
+      "label": "Client Pod B",
+      "sub": "목적지 External-IP",
+      "kind": "src"
+    },
+    {
+      "id": "ipvs-b",
+      "col": 2,
+      "row": 2,
+      "label": "IPVS",
+      "sub": "External-IP 규칙",
+      "kind": "proc"
+    },
+    {
+      "id": "drop",
+      "col": 2,
+      "row": 3,
+      "label": "패킷 Drop",
+      "sub": "로컬 서비스 파드 없음",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client-a",
+      "to": "ipvs-a",
+      "label": "요청"
+    },
+    {
+      "from": "ipvs-a",
+      "to": "service-a",
+      "label": "분산"
+    },
+    {
+      "from": "ipvs-a",
+      "to": "service-b",
+      "label": "분산"
+    },
+    {
+      "from": "client-b",
+      "to": "ipvs-b",
+      "label": "요청"
+    },
+    {
+      "from": "ipvs-b",
+      "to": "drop",
+      "label": "차단"
+    }
+  ]
+}

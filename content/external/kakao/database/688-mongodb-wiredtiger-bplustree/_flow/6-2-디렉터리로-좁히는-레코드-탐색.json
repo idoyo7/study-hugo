@@ -1,0 +1,85 @@
+{
+  "caption": "InnoDB의 페이지 디렉터리는 레코드 묶음을 대표하는 포인터를 제공하므로, 이진 탐색으로 범위를 좁힌 뒤 단방향 연결을 따라 값을 찾을 수 있습니다.",
+  "nodes": [
+    {
+      "id": "directory",
+      "col": 0,
+      "row": 1,
+      "label": "페이지 디렉터리",
+      "sub": "이진 탐색",
+      "kind": "store"
+    },
+    {
+      "id": "key3",
+      "col": 1,
+      "row": 0,
+      "label": "키 3",
+      "sub": "오프셋 221 · 소유 4개",
+      "kind": "store"
+    },
+    {
+      "id": "key4",
+      "col": 2,
+      "row": 0,
+      "label": "키 4",
+      "sub": "오프셋 253",
+      "kind": "store"
+    },
+    {
+      "id": "key5",
+      "col": 2,
+      "row": 1,
+      "label": "키 5",
+      "sub": "오프셋 285",
+      "kind": "store"
+    },
+    {
+      "id": "key6",
+      "col": 2,
+      "row": 2,
+      "label": "키 6",
+      "sub": "오프셋 317",
+      "kind": "store"
+    },
+    {
+      "id": "key7",
+      "col": 1,
+      "row": 2,
+      "label": "키 7",
+      "sub": "오프셋 349 · 소유 4개",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "directory",
+      "to": "key3",
+      "label": "참조"
+    },
+    {
+      "from": "directory",
+      "to": "key7",
+      "label": "참조"
+    },
+    {
+      "from": "key3",
+      "to": "key4",
+      "label": "다음"
+    },
+    {
+      "from": "key4",
+      "to": "key5",
+      "label": "다음"
+    },
+    {
+      "from": "key5",
+      "to": "key6",
+      "label": "다음"
+    },
+    {
+      "from": "key6",
+      "to": "key7",
+      "label": "다음"
+    }
+  ]
+}

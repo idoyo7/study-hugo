@@ -1,0 +1,103 @@
+{
+  "caption": "InnoDB는 같은 레벨의 페이지를 다음·이전 포인터로 연결하여 부모를 거치지 않고 이웃 페이지로 이동할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "page6",
+      "col": 0,
+      "row": 1,
+      "label": "Page 6",
+      "sub": "리프 · 키 0, 1",
+      "kind": "store"
+    },
+    {
+      "id": "page7",
+      "col": 1,
+      "row": 1,
+      "label": "Page 7",
+      "sub": "리프 · 키 2, 3",
+      "kind": "store"
+    },
+    {
+      "id": "page8",
+      "col": 2,
+      "row": 1,
+      "label": "Page 8",
+      "sub": "리프 · 키 4, 5",
+      "kind": "store"
+    },
+    {
+      "id": "next6",
+      "col": 0,
+      "row": 0,
+      "label": "다음 포인터",
+      "sub": "Page 6의 필드",
+      "kind": "store"
+    },
+    {
+      "id": "next7",
+      "col": 1,
+      "row": 0,
+      "label": "다음 포인터",
+      "sub": "Page 7의 필드",
+      "kind": "store"
+    },
+    {
+      "id": "prev7",
+      "col": 1,
+      "row": 2,
+      "label": "이전 포인터",
+      "sub": "Page 7의 필드",
+      "kind": "store"
+    },
+    {
+      "id": "prev8",
+      "col": 2,
+      "row": 2,
+      "label": "이전 포인터",
+      "sub": "Page 8의 필드",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "page6",
+      "to": "next6",
+      "label": "next"
+    },
+    {
+      "from": "next6",
+      "to": "page7",
+      "label": "참조"
+    },
+    {
+      "from": "page7",
+      "to": "next7",
+      "label": "next"
+    },
+    {
+      "from": "next7",
+      "to": "page8",
+      "label": "참조"
+    },
+    {
+      "from": "page7",
+      "to": "prev7",
+      "label": "prev"
+    },
+    {
+      "from": "prev7",
+      "to": "page6",
+      "label": "참조"
+    },
+    {
+      "from": "page8",
+      "to": "prev8",
+      "label": "prev"
+    },
+    {
+      "from": "prev8",
+      "to": "page7",
+      "label": "참조"
+    }
+  ]
+}

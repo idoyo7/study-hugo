@@ -1,0 +1,66 @@
+{
+  "caption": "Singleflight 적용 전 4K 커넥션에서 75%를 넘었던 Redis CPU 사용량은 적용 후 10K 커넥션에서도 2% 미만으로 낮아졌습니다.",
+  "note": "적용 전후는 커넥션 수가 다른 테스트입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "적용 전",
+      "sub": "17:40경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "적용 전",
+      "sub": "17:44경 · 4K",
+      "segments": [
+        {
+          "start": 0,
+          "end": 83,
+          "label": "약 83%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "적용 후",
+      "sub": "21:50경 · 10K",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.8,
+          "label": "약 1.8%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "적용 후",
+      "sub": "21:52경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.25,
+          "label": "약 0.25%",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

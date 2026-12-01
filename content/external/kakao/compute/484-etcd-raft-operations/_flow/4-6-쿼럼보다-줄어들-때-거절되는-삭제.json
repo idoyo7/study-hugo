@@ -1,0 +1,54 @@
+{
+  "caption": "서버 5대 중 started가 4이고 쿼럼이 3인 원문 예에서는 두 번의 삭제까지 허용되지만 세 번째 삭제는 거절됩니다.",
+  "nodes": [
+    {
+      "id": "check",
+      "col": 0,
+      "row": 1,
+      "label": "삭제 후 쿼럼 검사",
+      "sub": "시작: 5대 · started 4",
+      "kind": "query"
+    },
+    {
+      "id": "first",
+      "col": 1,
+      "row": 0,
+      "label": "첫 삭제 허용",
+      "sub": "started 3 · 쿼럼 3",
+      "kind": "sink"
+    },
+    {
+      "id": "second",
+      "col": 1,
+      "row": 1,
+      "label": "둘째 삭제 허용",
+      "sub": "started ≥ 쿼럼",
+      "kind": "sink"
+    },
+    {
+      "id": "third",
+      "col": 1,
+      "row": 2,
+      "label": "셋째 삭제 거절",
+      "sub": "예상 started < 쿼럼",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "check",
+      "to": "first",
+      "label": "첫 요청"
+    },
+    {
+      "from": "check",
+      "to": "second",
+      "label": "둘째 요청"
+    },
+    {
+      "from": "check",
+      "to": "third",
+      "label": "셋째 요청"
+    }
+  ]
+}

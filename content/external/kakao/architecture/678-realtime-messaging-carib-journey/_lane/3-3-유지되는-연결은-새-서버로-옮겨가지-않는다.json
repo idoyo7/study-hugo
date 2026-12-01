@@ -1,0 +1,72 @@
+{
+  "caption": "기존 서버 네 대가 각각 2500개 연결을 유지하는 예시에서는 새 서버를 추가해도 기존 연결이 재분산되지 않습니다.",
+  "note": "실측이 아닌 서버 증설 상황의 가정값입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 3000,
+    "unit": "개",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "기존 서버 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2500,
+          "label": "2500개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기존 서버 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2500,
+          "label": "2500개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기존 서버 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2500,
+          "label": "2500개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기존 서버 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2500,
+          "label": "2500개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "신규 서버",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "caption": "In-Place는 준비 단계의 Exclusive 락을 낮출 때, DDL 중 쓰기 차단이 필요한 작업에만 MDL_SHARED_NO_WRITE를 사용합니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "prepared",
+      "col": 0,
+      "row": 1,
+      "label": "준비 완료",
+      "sub": "MDL_EXCLUSIVE",
+      "kind": "src"
+    },
+    {
+      "id": "condition",
+      "col": 1,
+      "row": 1,
+      "label": "쓰기 차단 필요성",
+      "kind": "query"
+    },
+    {
+      "id": "readwrite",
+      "col": 2,
+      "row": 0,
+      "label": "읽기·쓰기 허용",
+      "sub": "MDL_SHARED_UPGRADABLE",
+      "kind": "sink"
+    },
+    {
+      "id": "readonly",
+      "col": 2,
+      "row": 2,
+      "label": "읽기만 허용",
+      "sub": "MDL_SHARED_NO_WRITE",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prepared",
+      "to": "condition",
+      "label": "판정"
+    },
+    {
+      "from": "condition",
+      "to": "readwrite",
+      "label": "불필요"
+    },
+    {
+      "from": "condition",
+      "to": "readonly",
+      "label": "필요"
+    }
+  ]
+}

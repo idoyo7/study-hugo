@@ -1,0 +1,83 @@
+{
+  "caption": "각 쿠버네티스 클러스터의 Prometheus가 Redis Exporter 메트릭을 수집하고, A 클러스터의 Grafana가 두 클러스터의 메트릭을 한 화면에 표시합니다.",
+  "groups": [
+    {
+      "id": "cluster-a",
+      "label": "A 클러스터",
+      "members": [
+        "exporter-a",
+        "prometheus-a",
+        "grafana"
+      ]
+    },
+    {
+      "id": "cluster-b",
+      "label": "B 클러스터",
+      "members": [
+        "exporter-b",
+        "prometheus-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "exporter-a",
+      "col": 0,
+      "row": 0,
+      "label": "Redis Exporter",
+      "sub": "각 Redis 파드 내부",
+      "kind": "src"
+    },
+    {
+      "id": "prometheus-a",
+      "col": 0,
+      "row": 1,
+      "label": "Prometheus",
+      "kind": "store"
+    },
+    {
+      "id": "grafana",
+      "col": 0,
+      "row": 2,
+      "label": "Grafana",
+      "kind": "sink"
+    },
+    {
+      "id": "exporter-b",
+      "col": 2,
+      "row": 0,
+      "label": "Redis Exporter",
+      "sub": "각 Redis 파드 내부",
+      "kind": "src"
+    },
+    {
+      "id": "prometheus-b",
+      "col": 2,
+      "row": 1,
+      "label": "Prometheus",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "exporter-a",
+      "to": "prometheus-a",
+      "label": "scrape"
+    },
+    {
+      "from": "exporter-b",
+      "to": "prometheus-b",
+      "label": "scrape"
+    },
+    {
+      "from": "prometheus-a",
+      "to": "grafana",
+      "label": "조회 결과"
+    },
+    {
+      "from": "prometheus-b",
+      "to": "grafana",
+      "label": "조회 결과"
+    }
+  ]
+}

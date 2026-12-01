@@ -1,0 +1,113 @@
+{
+  "caption": "MongoDB는 스토리지 엔진 API로 WiredTiger에 접근하며, WiredTiger의 데이터와 로그는 파일 시스템·OS 인터페이스를 거쳐 각각의 파일에 저장됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "mongodb",
+      "label": "MongoDB",
+      "members": [
+        "api"
+      ]
+    },
+    {
+      "id": "wiredtiger",
+      "label": "WiredTiger",
+      "members": [
+        "capi",
+        "cache",
+        "logging",
+        "filesystem",
+        "database",
+        "logs"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 1,
+      "label": "스토리지 엔진 API",
+      "kind": "src"
+    },
+    {
+      "id": "capi",
+      "col": 1,
+      "row": 1,
+      "label": "C API",
+      "kind": "proc"
+    },
+    {
+      "id": "cache",
+      "col": 2,
+      "row": 0,
+      "label": "캐시",
+      "kind": "store"
+    },
+    {
+      "id": "logging",
+      "col": 2,
+      "row": 2,
+      "label": "로깅",
+      "kind": "proc"
+    },
+    {
+      "id": "filesystem",
+      "col": 3,
+      "row": 1,
+      "label": "파일 시스템·OS",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 4,
+      "row": 0,
+      "label": "데이터 파일",
+      "kind": "store"
+    },
+    {
+      "id": "logs",
+      "col": 4,
+      "row": 2,
+      "label": "로그 파일",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "capi",
+      "label": "호출"
+    },
+    {
+      "from": "capi",
+      "to": "cache",
+      "label": "데이터"
+    },
+    {
+      "from": "capi",
+      "to": "logging",
+      "label": "트랜잭션"
+    },
+    {
+      "from": "cache",
+      "to": "filesystem",
+      "label": "쓰기"
+    },
+    {
+      "from": "logging",
+      "to": "filesystem",
+      "label": "쓰기"
+    },
+    {
+      "from": "filesystem",
+      "to": "database",
+      "label": "저장"
+    },
+    {
+      "from": "filesystem",
+      "to": "logs",
+      "label": "저장"
+    }
+  ]
+}

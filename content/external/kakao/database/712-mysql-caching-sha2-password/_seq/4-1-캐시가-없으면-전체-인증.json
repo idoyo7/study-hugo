@@ -1,0 +1,92 @@
+{
+  "caption": "캐시에 인증 정보가 없으면 MySQL은 전달받은 비밀번호를 저장된 솔트와 반복 횟수로 검증하고, 성공 시 재인증 정보를 캐시합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL"
+    },
+    {
+      "id": "cache",
+      "label": "서버 메모리 캐시"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "mysql"
+      ],
+      "label": "1. 계정·지원 기능 전달"
+    },
+    {
+      "msg": [
+        "mysql",
+        "cache"
+      ],
+      "label": "2. 인증 정보 조회"
+    },
+    {
+      "msg": [
+        "cache",
+        "mysql"
+      ],
+      "label": "3. 캐시 없음",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "mysql",
+        "client"
+      ],
+      "label": "4. 인증 플러그인 안내",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "mysql"
+      ],
+      "lines": [
+        "SSL/TLS: 암호화 채널로 비밀번호 전달",
+        "RSA: 공개키로 암호화·개인키로 복호화"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "mysql"
+      ],
+      "label": "5. 비밀번호 전달"
+    },
+    {
+      "note": [
+        "mysql",
+        "cache"
+      ],
+      "lines": [
+        "서버: 저장된 솔트·반복 횟수로 해싱",
+        "저장된 최종 해시와 일치하면 인증 성공",
+        "캐시값: 비밀번호에 SHA-256 두 번 적용"
+      ]
+    },
+    {
+      "msg": [
+        "mysql",
+        "cache"
+      ],
+      "label": "6. 계정·이중 해시 저장"
+    },
+    {
+      "msg": [
+        "mysql",
+        "client"
+      ],
+      "label": "7. 로그인 성공",
+      "dashed": true
+    }
+  ]
+}

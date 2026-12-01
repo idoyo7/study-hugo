@@ -1,0 +1,130 @@
+{
+  "caption": "v1에서는 각 커넥션이 xrange로 채널 메시지를 반복해서 가져오므로 커넥션 증가가 Redis 부하로 이어집니다.",
+  "nodes": [
+    {
+      "id": "redis",
+      "col": 0,
+      "row": 1,
+      "label": "Redis",
+      "kind": "store"
+    },
+    {
+      "id": "conn1",
+      "col": 1,
+      "row": 0,
+      "label": "커넥션",
+      "sub": "foo.aaa",
+      "kind": "proc"
+    },
+    {
+      "id": "conn2",
+      "col": 1,
+      "row": 1,
+      "label": "커넥션",
+      "sub": "foo.bbb",
+      "kind": "proc"
+    },
+    {
+      "id": "conn3",
+      "col": 1,
+      "row": 2,
+      "label": "커넥션",
+      "sub": "bar.111",
+      "kind": "proc"
+    },
+    {
+      "id": "conn4",
+      "col": 1,
+      "row": 3,
+      "label": "커넥션",
+      "sub": "bar.222",
+      "kind": "proc"
+    },
+    {
+      "id": "client1",
+      "col": 2,
+      "row": 0,
+      "label": "구독자",
+      "sub": "foo.aaa",
+      "kind": "sink"
+    },
+    {
+      "id": "client2",
+      "col": 2,
+      "row": 1,
+      "label": "구독자",
+      "sub": "foo.bbb",
+      "kind": "sink"
+    },
+    {
+      "id": "client3",
+      "col": 2,
+      "row": 2,
+      "label": "구독자",
+      "sub": "bar.111",
+      "kind": "sink"
+    },
+    {
+      "id": "client4",
+      "col": 2,
+      "row": 3,
+      "label": "구독자",
+      "sub": "bar.222",
+      "kind": "sink"
+    }
+  ],
+  "groups": [
+    {
+      "id": "carib",
+      "label": "카리브 서버",
+      "members": [
+        "conn1",
+        "conn2",
+        "conn3",
+        "conn4"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "redis",
+      "to": "conn1",
+      "label": "xrange"
+    },
+    {
+      "from": "redis",
+      "to": "conn2",
+      "label": "xrange"
+    },
+    {
+      "from": "redis",
+      "to": "conn3",
+      "label": "xrange"
+    },
+    {
+      "from": "redis",
+      "to": "conn4",
+      "label": "xrange"
+    },
+    {
+      "from": "conn1",
+      "to": "client1",
+      "label": "전달"
+    },
+    {
+      "from": "conn2",
+      "to": "client2",
+      "label": "전달"
+    },
+    {
+      "from": "conn3",
+      "to": "client3",
+      "label": "전달"
+    },
+    {
+      "from": "conn4",
+      "to": "client4",
+      "label": "전달"
+    }
+  ]
+}

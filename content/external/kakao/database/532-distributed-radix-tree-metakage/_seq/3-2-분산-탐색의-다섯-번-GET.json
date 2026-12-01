@@ -1,0 +1,108 @@
+{
+  "caption": "SCAN(/12345)는 서로 다른 Datanode의 트리 노드를 GET 3번으로 탐색하고, 발견한 원본 두 개를 GET 2번으로 읽습니다.",
+  "participants": [
+    {
+      "id": "tree",
+      "label": "분산 Radix Tree"
+    },
+    {
+      "id": "a",
+      "label": "Datanode A"
+    },
+    {
+      "id": "b",
+      "label": "Datanode B"
+    },
+    {
+      "id": "c",
+      "label": "Datanode C"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "tree",
+        "c"
+      ],
+      "lines": [
+        "SCAN(/12345)",
+        "각 Key의 Hash Digest에 따른 분산 배치"
+      ]
+    },
+    {
+      "msg": [
+        "tree",
+        "a"
+      ],
+      "label": "1. GET $"
+    },
+    {
+      "msg": [
+        "a",
+        "tree"
+      ],
+      "label": "Child /1",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "b"
+      ],
+      "label": "2. GET $/1"
+    },
+    {
+      "msg": [
+        "b",
+        "tree"
+      ],
+      "label": "Child 2345",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "c"
+      ],
+      "label": "3. GET $/12345"
+    },
+    {
+      "msg": [
+        "c",
+        "tree"
+      ],
+      "label": "/89(D), 67(D)",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "b"
+      ],
+      "label": "4. GET /12345/89"
+    },
+    {
+      "msg": [
+        "b",
+        "tree"
+      ],
+      "label": "/12345/89 원본",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "c"
+      ],
+      "label": "5. GET /1234567"
+    },
+    {
+      "msg": [
+        "c",
+        "tree"
+      ],
+      "label": "/1234567 원본",
+      "dashed": true
+    }
+  ]
+}

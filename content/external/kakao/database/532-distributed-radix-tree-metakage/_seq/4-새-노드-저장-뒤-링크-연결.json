@@ -1,0 +1,70 @@
+{
+  "caption": "Split은 새 Child Node를 먼저 PUT하고 기존 노드의 링크를 두 번째 PUT으로 연결하므로, 첫 PUT만 성공한 동안에는 Root 탐색이 기존 노드를 사용합니다.",
+  "participants": [
+    {
+      "id": "tree",
+      "label": "분산 Radix Tree"
+    },
+    {
+      "id": "parent",
+      "label": "기존 노드 $/foo"
+    },
+    {
+      "id": "child",
+      "label": "새 노드 $/fooc"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "tree",
+        "child"
+      ],
+      "lines": [
+        "INSERT(/foocde) · Child 배열 최대 4KB",
+        "$/foo에 cde 삽입 중 공간 부족"
+      ]
+    },
+    {
+      "msg": [
+        "tree",
+        "child"
+      ],
+      "label": "1. PUT · cc(D), de(D)"
+    },
+    {
+      "msg": [
+        "child",
+        "tree"
+      ],
+      "label": "새 노드 저장 완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "parent",
+        "child"
+      ],
+      "lines": [
+        "$/foo의 ccc는 아직 유지",
+        "$/fooc로 가는 링크 없음",
+        "Root 탐색은 기존 $/foo 사용"
+      ]
+    },
+    {
+      "msg": [
+        "tree",
+        "parent"
+      ],
+      "label": "2. PUT · ccc 제거"
+    },
+    {
+      "msg": [
+        "parent",
+        "tree"
+      ],
+      "label": "c 링크 연결 완료",
+      "dashed": true
+    }
+  ]
+}

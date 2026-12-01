@@ -1,0 +1,98 @@
+{
+  "caption": "master 머지로 시작한 Jenkins 파이프라인은 이미지를 D2Hub에, 배포 설정을 GitOps 저장소에 보내며 Argo CD가 그 설정을 Kubernetes에 동기화합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "library",
+      "col": 0,
+      "row": 0,
+      "label": "공통 파이프라인",
+      "sub": "Jenkins 라이브러리",
+      "kind": "store"
+    },
+    {
+      "id": "project",
+      "col": 0,
+      "row": 1,
+      "label": "프로덕트 저장소",
+      "sub": "소스 · workflow.yaml",
+      "kind": "src"
+    },
+    {
+      "id": "jenkins",
+      "col": 1,
+      "row": 1,
+      "label": "Jenkins",
+      "sub": "빌드 · 설정 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "registry",
+      "col": 2,
+      "row": 0,
+      "label": "D2Hub",
+      "sub": "도커 이미지",
+      "kind": "store"
+    },
+    {
+      "id": "gitops",
+      "col": 2,
+      "row": 2,
+      "label": "GitOps 저장소",
+      "sub": "Helm 차트 · values",
+      "kind": "store"
+    },
+    {
+      "id": "argo",
+      "col": 3,
+      "row": 2,
+      "label": "Argo CD",
+      "kind": "proc"
+    },
+    {
+      "id": "cluster",
+      "col": 3,
+      "row": 0,
+      "label": "Kubernetes",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "library",
+      "to": "jenkins",
+      "label": "재사용",
+      "dashed": true
+    },
+    {
+      "from": "project",
+      "to": "jenkins",
+      "label": "머지"
+    },
+    {
+      "from": "jenkins",
+      "to": "registry",
+      "label": "이미지"
+    },
+    {
+      "from": "jenkins",
+      "to": "gitops",
+      "label": "설정"
+    },
+    {
+      "from": "gitops",
+      "to": "argo",
+      "label": "배포형상"
+    },
+    {
+      "from": "argo",
+      "to": "cluster",
+      "label": "동기화"
+    },
+    {
+      "from": "registry",
+      "to": "cluster",
+      "label": "pull"
+    }
+  ]
+}

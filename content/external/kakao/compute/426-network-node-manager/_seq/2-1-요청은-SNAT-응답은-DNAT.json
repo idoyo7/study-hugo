@@ -1,0 +1,69 @@
+{
+  "caption": "파드의 외부 요청은 SNAT로 출발지가 노드 IP로 바뀌고, 노드 IP로 돌아온 응답은 iptables와 conntrack의 암묵적 DNAT를 거쳐 파드에 전달됩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트 파드"
+    },
+    {
+      "id": "nat",
+      "label": "iptables · conntrack"
+    },
+    {
+      "id": "server",
+      "label": "외부 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "nat"
+      ],
+      "label": "1. 외부 요청"
+    },
+    {
+      "note": [
+        "client",
+        "nat"
+      ],
+      "lines": [
+        "노드에서 SNAT",
+        "SrcIP: 파드 IP → 노드 IP"
+      ]
+    },
+    {
+      "msg": [
+        "nat",
+        "server"
+      ],
+      "label": "2. 변환된 요청"
+    },
+    {
+      "msg": [
+        "server",
+        "nat"
+      ],
+      "label": "3. 노드 IP로 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "nat"
+      ],
+      "lines": [
+        "노드에서 암묵적 DNAT",
+        "DstIP: 노드 IP → 파드 IP"
+      ]
+    },
+    {
+      "msg": [
+        "nat",
+        "client"
+      ],
+      "label": "4. 파드로 응답",
+      "dashed": true
+    }
+  ]
+}

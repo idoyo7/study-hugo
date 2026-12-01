@@ -1,0 +1,88 @@
+{
+  "caption": "로우 버전 0의 Fetch에서는 C3를 제외하고 C5를 기본값으로 채웁니다. 이 원문 그림의 기본값 표기는 r2E입니다.",
+  "nodes": [
+    {
+      "id": "unchanged",
+      "col": 0,
+      "row": 0,
+      "label": "C1 · C2 · C4",
+      "sub": "추가 버전 0\n삭제 버전 0",
+      "kind": "store"
+    },
+    {
+      "id": "c3",
+      "col": 0,
+      "row": 1,
+      "label": "C3",
+      "sub": "추가 버전 0\n삭제 버전 2",
+      "kind": "store"
+    },
+    {
+      "id": "c5",
+      "col": 0,
+      "row": 2,
+      "label": "C5",
+      "sub": "추가 버전 1\n삭제 버전 0",
+      "kind": "store"
+    },
+    {
+      "id": "disk",
+      "col": 1,
+      "row": 0,
+      "label": "파일 값",
+      "sub": "C1 · C2 · C4",
+      "kind": "proc"
+    },
+    {
+      "id": "excluded",
+      "col": 1,
+      "row": 1,
+      "label": "조회 대상 제외",
+      "sub": "C3 값은 파일에 잔존",
+      "kind": "sink"
+    },
+    {
+      "id": "default",
+      "col": 1,
+      "row": 2,
+      "label": "기본값 r2E",
+      "sub": "로우 버전 0 < 추가 1\n파일에 C5 값 없음",
+      "kind": "proc"
+    },
+    {
+      "id": "result",
+      "col": 2,
+      "row": 1,
+      "label": "Fetch 결과",
+      "sub": "C1 · C2 · C4 · C5",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "unchanged",
+      "to": "disk",
+      "label": "읽기"
+    },
+    {
+      "from": "c3",
+      "to": "excluded",
+      "label": "제외"
+    },
+    {
+      "from": "c5",
+      "to": "default",
+      "label": "보충"
+    },
+    {
+      "from": "disk",
+      "to": "result",
+      "label": "원래 값"
+    },
+    {
+      "from": "default",
+      "to": "result",
+      "label": "기본값"
+    }
+  ]
+}

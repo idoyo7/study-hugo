@@ -1,0 +1,96 @@
+{
+  "caption": "GOGC를 끈 원문 예시에서 메모리 한계를 64 MiB에서 36 MiB로 낮추면 최대 메모리는 줄지만 GC CPU 비중은 2.9%에서 15.2%로 늘어납니다.",
+  "note": "GOGC off · 구성은 최대 메모리 시점 기준 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 64,
+    "unit": " MiB",
+    "ticks": [
+      0,
+      16,
+      32,
+      48,
+      64
+    ]
+  },
+  "lanes": [
+    {
+      "label": "한계 64 MiB",
+      "sub": "GC CPU 2.9%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 64,
+          "label": "최대 64.0 MiB",
+          "sub": "총 실행 시간 10.30 s",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "64 MiB 구성",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "기타 메모리",
+          "sub": "10.0 MiB",
+          "kind": "proc"
+        },
+        {
+          "start": 10,
+          "end": 30,
+          "label": "Live Heap",
+          "sub": "20.0 MiB",
+          "kind": "store"
+        },
+        {
+          "start": 30,
+          "end": 64,
+          "label": "새 Heap",
+          "sub": "약 34 MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "한계 36 MiB",
+      "sub": "GC CPU 15.2%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "label": "최대 36.0 MiB",
+          "sub": "총 실행 시간 11.79 s",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "36 MiB 구성",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "기타 메모리",
+          "sub": "10.0 MiB",
+          "kind": "proc"
+        },
+        {
+          "start": 10,
+          "end": 30,
+          "label": "Live Heap",
+          "sub": "20.0 MiB",
+          "kind": "store"
+        },
+        {
+          "start": 30,
+          "end": 36,
+          "label": "새 Heap",
+          "sub": "약 6 MiB",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

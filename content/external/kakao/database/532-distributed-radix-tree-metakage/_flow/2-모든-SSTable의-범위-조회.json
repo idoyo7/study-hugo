@@ -1,0 +1,115 @@
+{
+  "caption": "15~60의 짧은 범위를 조회해도 Memtable과 모든 SSTable에서 범위에 해당하는 데이터를 찾아야 합니다.",
+  "nodes": [
+    {
+      "id": "scan",
+      "col": 0,
+      "row": 1,
+      "label": "Range Scan",
+      "sub": "15~60",
+      "kind": "query"
+    },
+    {
+      "id": "mem",
+      "col": 1,
+      "row": 0,
+      "label": "메모리 Memtable",
+      "sub": "11, 13, 33, 98",
+      "kind": "store"
+    },
+    {
+      "id": "sst1",
+      "col": 1,
+      "row": 1,
+      "label": "디스크 SSTable ①",
+      "sub": "10, 20, 50, 80",
+      "kind": "store"
+    },
+    {
+      "id": "sst2",
+      "col": 1,
+      "row": 2,
+      "label": "디스크 SSTable ②",
+      "sub": "13, 16, 44, 77",
+      "kind": "store"
+    },
+    {
+      "id": "sst3",
+      "col": 1,
+      "row": 3,
+      "label": "디스크 SSTable ③",
+      "sub": "5, 36, 44, 55, 61, 63, 84, 92",
+      "kind": "store"
+    },
+    {
+      "id": "mem-range",
+      "col": 2,
+      "row": 0,
+      "label": "33",
+      "kind": "sink"
+    },
+    {
+      "id": "sst1-range",
+      "col": 2,
+      "row": 1,
+      "label": "20, 50",
+      "kind": "sink"
+    },
+    {
+      "id": "sst2-range",
+      "col": 2,
+      "row": 2,
+      "label": "16, 44",
+      "kind": "sink"
+    },
+    {
+      "id": "sst3-range",
+      "col": 2,
+      "row": 3,
+      "label": "36, 44, 55",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scan",
+      "to": "mem",
+      "label": "조회"
+    },
+    {
+      "from": "scan",
+      "to": "sst1",
+      "label": "조회"
+    },
+    {
+      "from": "scan",
+      "to": "sst2",
+      "label": "조회"
+    },
+    {
+      "from": "scan",
+      "to": "sst3",
+      "label": "조회"
+    },
+    {
+      "from": "mem",
+      "to": "mem-range",
+      "label": "추출"
+    },
+    {
+      "from": "sst1",
+      "to": "sst1-range",
+      "label": "추출"
+    },
+    {
+      "from": "sst2",
+      "to": "sst2-range",
+      "label": "추출"
+    },
+    {
+      "from": "sst3",
+      "to": "sst3-range",
+      "label": "추출"
+    }
+  ]
+}

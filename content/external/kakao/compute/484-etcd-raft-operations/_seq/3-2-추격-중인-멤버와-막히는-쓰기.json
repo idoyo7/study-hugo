@@ -1,0 +1,69 @@
+{
+  "caption": "네 번째 멤버가 로그를 따라잡는 동안 추가 설정의 복제가 부족하면 Cnew2의 commit과 뒤따르는 쓰기가 함께 지연됩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "leader",
+      "label": "leader"
+    },
+    {
+      "id": "followers",
+      "label": "기존 follower"
+    },
+    {
+      "id": "new",
+      "label": "네 번째 멤버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "leader",
+        "new"
+      ],
+      "label": "1. snapshot 전달"
+    },
+    {
+      "note": [
+        "new"
+      ],
+      "lines": [
+        "아직 로그를 따라잡는 중"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "leader"
+      ],
+      "label": "2. 다음 멤버 추가"
+    },
+    {
+      "msg": [
+        "leader",
+        "followers"
+      ],
+      "label": "3. Cnew2 · index 10103"
+    },
+    {
+      "msg": [
+        "client",
+        "leader"
+      ],
+      "label": "4. 다음 쓰기 요청"
+    },
+    {
+      "note": [
+        "leader",
+        "followers"
+      ],
+      "lines": [
+        "쿼럼 3을 채울 복제 부족 시 Cnew2 commit 지연",
+        "index 10104의 쓰기도 대기 · client timeout 위험"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "caption": "RSM은 서버마다 합의 모듈과 로그, 상태 머신을 두고 복제한 명령을 순서대로 처리합니다.",
+  "groups": [
+    {
+      "id": "server",
+      "label": "서버",
+      "members": [
+        "consensus",
+        "log",
+        "state"
+      ]
+    },
+    {
+      "id": "replicas",
+      "label": "다른 서버의 복제본",
+      "members": [
+        "peer",
+        "peer-log",
+        "peer-state"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "consensus",
+      "col": 1,
+      "row": 0,
+      "label": "합의 모듈",
+      "kind": "proc"
+    },
+    {
+      "id": "log",
+      "col": 1,
+      "row": 1,
+      "label": "명령 로그",
+      "kind": "store"
+    },
+    {
+      "id": "state",
+      "col": 1,
+      "row": 2,
+      "label": "상태 머신",
+      "kind": "proc"
+    },
+    {
+      "id": "peer",
+      "col": 2,
+      "row": 0,
+      "label": "합의 모듈",
+      "kind": "proc"
+    },
+    {
+      "id": "peer-log",
+      "col": 2,
+      "row": 1,
+      "label": "명령 로그",
+      "kind": "store"
+    },
+    {
+      "id": "peer-state",
+      "col": 2,
+      "row": 2,
+      "label": "상태 머신",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "consensus",
+      "label": "요청"
+    },
+    {
+      "from": "consensus",
+      "to": "peer",
+      "label": "복제"
+    },
+    {
+      "from": "consensus",
+      "to": "log",
+      "label": "로그 추가"
+    },
+    {
+      "from": "log",
+      "to": "state",
+      "label": "순서대로 적용"
+    },
+    {
+      "from": "peer",
+      "to": "peer-log",
+      "label": "로그 추가"
+    },
+    {
+      "from": "peer-log",
+      "to": "peer-state",
+      "label": "순서대로 적용"
+    }
+  ]
+}

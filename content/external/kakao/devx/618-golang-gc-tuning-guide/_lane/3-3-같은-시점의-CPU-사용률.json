@@ -1,0 +1,62 @@
+{
+  "caption": "원문 CPU 사용률도 12월 28일 0시에는 낮아지고 1월 1일 0시에는 높아져 Heap 객체 수와 비슷한 방향으로 움직입니다.",
+  "note": "cpu usage 패널의 전체 CPU 사용률 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "%",
+    "ticks": [
+      0,
+      15,
+      30,
+      45,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "12/26 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12/28 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "01/01 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 54,
+          "label": "약 54%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "01/02 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "label": "약 46%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

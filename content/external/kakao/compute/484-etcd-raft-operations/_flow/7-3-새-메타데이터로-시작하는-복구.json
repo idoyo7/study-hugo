@@ -1,0 +1,52 @@
+{
+  "caption": "백업 db를 복구할 때는 클러스터와 멤버의 uuid를 새 메타데이터로 덮어써서 새 etcd를 시작합니다.",
+  "nodes": [
+    {
+      "id": "backup",
+      "col": 0,
+      "row": 0,
+      "label": "백업 db 파일",
+      "kind": "store"
+    },
+    {
+      "id": "metadata",
+      "col": 0,
+      "row": 2,
+      "label": "새 메타데이터",
+      "sub": "클러스터·멤버 uuid",
+      "kind": "src"
+    },
+    {
+      "id": "restored",
+      "col": 1,
+      "row": 1,
+      "label": "복구된 db",
+      "sub": "호스트의 지정 경로",
+      "kind": "store"
+    },
+    {
+      "id": "etcd",
+      "col": 2,
+      "row": 1,
+      "label": "새 etcd",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "backup",
+      "to": "restored",
+      "label": "복원"
+    },
+    {
+      "from": "metadata",
+      "to": "restored",
+      "label": "덮어쓰기"
+    },
+    {
+      "from": "restored",
+      "to": "etcd",
+      "label": "시작"
+    }
+  ]
+}

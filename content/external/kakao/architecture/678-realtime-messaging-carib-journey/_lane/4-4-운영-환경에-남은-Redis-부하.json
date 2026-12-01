@@ -1,0 +1,84 @@
+{
+  "caption": "여러 채널에 접속자가 분산된 v1 운영 환경에서는 Redis CPU 사용률이 오후에 약 37%까지 올라 40%에 육박했습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "약 23%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "04:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "약 15%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "08:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "약 24%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "16:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "label": "약 37%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "20:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "약 26%",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

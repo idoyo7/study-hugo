@@ -1,0 +1,80 @@
+{
+  "caption": "원문 그림은 slave_net_timeout을 60초에서 10초로 낮춘 뒤, 한 사례에서 장애 탐지부터 Fail-over 완료까지 8.2초가 걸렸음을 보여 줍니다.",
+  "note": "60·10초는 설정값으로 요약 본문의 ‘구체적 값 미제시’와 상충하며, 나머지는 원문 그림에 표시된 사례 소요 시간입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "초",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "변경 전 설정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60초",
+          "sub": "slave_net_timeout",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "변경 후 설정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10초",
+          "sub": "전사 적용 · 신규 설치 기본값 변경",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "탐지부터 시작",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5초",
+          "sub": "원문 그림의 구간 표기",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "탐지부터 완료",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.2,
+          "label": "8.2초",
+          "sub": "Fail-over 완료까지",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "시작부터 완료",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3.0초",
+          "sub": "Fail-over 실행 구간",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

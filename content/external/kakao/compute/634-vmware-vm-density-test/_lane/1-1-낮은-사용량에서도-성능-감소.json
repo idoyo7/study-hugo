@@ -1,0 +1,105 @@
+{
+  "caption": "SPR Vendor B의 4 vCPU VM은 CPU 사용량이 20%와 40%인 조건 모두에서 VM 개수가 늘수록 성능이 감소합니다.",
+  "note": "4 vCPU·8GB MEM, CoreMark 평균값. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30000,
+    "unit": "회/s",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "20% · 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14400,
+          "label": "약 14,400회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20% · 10대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14000,
+          "label": "약 14,000회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20% · 30대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12600,
+          "label": "약 12,600회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20% · 60대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9600,
+          "label": "약 9,600회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "40% · 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29000,
+          "label": "약 29,000회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "40% · 10대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27000,
+          "label": "약 27,000회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "40% · 30대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20500,
+          "label": "약 20,500회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "40% · 60대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10500,
+          "label": "약 10,500회/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

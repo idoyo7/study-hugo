@@ -1,0 +1,51 @@
+{
+  "caption": "라이브 서버 장애 당시 CPU와 프로세스 CPU 사용률은 약 95%, 메모리 사용률은 약 92%까지 올라갔습니다.",
+  "note": "18:00~19:00 화면에서 읽은 지표별 최고 수준이며 동일 시점의 값은 아닙니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "CPU",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "프로세스 CPU",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "메모리",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "약 92%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

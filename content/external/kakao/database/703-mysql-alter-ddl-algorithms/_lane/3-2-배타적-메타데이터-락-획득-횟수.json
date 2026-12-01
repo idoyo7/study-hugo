@@ -1,0 +1,39 @@
+{
+  "caption": "Exclusive Metadata Lock은 Instant에서 커밋 전에 1회, In-Place에서 준비 전과 커밋 전에 총 2회 획득합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 2,
+    "unit": "회",
+    "ticks": [
+      0,
+      1,
+      2
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Instant",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1회",
+          "sub": "커밋 전",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "In-Place",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2회",
+          "sub": "준비 전 · 커밋 전",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "caption": "Spring Cloud Gateway는 레거시의 /* 경로를 유지하면서 /pay와 /pages 경로를 분리 서비스로 라우팅합니다.",
+  "nodes": [
+    {
+      "id": "ingress",
+      "col": 0,
+      "row": 0,
+      "label": "Ingress",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 0,
+      "row": 1,
+      "label": "Spring Cloud Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "pay",
+      "col": 1,
+      "row": 0,
+      "label": "/pay 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "legacy",
+      "col": 1,
+      "row": 1,
+      "label": "레거시",
+      "kind": "proc"
+    },
+    {
+      "id": "pages",
+      "col": 1,
+      "row": 2,
+      "label": "/pages 서비스",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ingress",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "pay",
+      "label": "/pay"
+    },
+    {
+      "from": "gateway",
+      "to": "legacy",
+      "label": "/*"
+    },
+    {
+      "from": "gateway",
+      "to": "pages",
+      "label": "/pages"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "caption": "삭제 설정이 아직 commit되지 않은 leader는 쓰기를 계속 받지만, 그 쓰기도 자신을 제외한 쿼럼에 복제합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "leader",
+      "label": "삭제될 leader"
+    },
+    {
+      "id": "others",
+      "label": "남은 서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "leader"
+      ],
+      "lines": [
+        "Cnew에는 자신이 없지만 아직 미커밋",
+        "step down 전까지 leader 역할 유지"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "leader"
+      ],
+      "label": "1. x=11 쓰기"
+    },
+    {
+      "msg": [
+        "leader",
+        "others"
+      ],
+      "label": "2. 쓰기 로그 복제"
+    },
+    {
+      "msg": [
+        "others",
+        "leader"
+      ],
+      "label": "3. 쿼럼만큼 복제 완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leader",
+        "others"
+      ],
+      "lines": [
+        "복제 수에서 leader 자신 제외",
+        "step down 뒤에도 남은 서버에 데이터 보존"
+      ]
+    }
+  ]
+}

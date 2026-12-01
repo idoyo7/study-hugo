@@ -1,0 +1,58 @@
+{
+  "caption": "안산은 여러 통신회사의 외부 회선부터 MMR실을 거쳐 서버에 이르는 내부 통신선로까지 경로를 이중화했습니다.",
+  "nodes": [
+    {
+      "id": "carriers",
+      "col": 0,
+      "row": 1,
+      "label": "통신회사",
+      "sub": "다수 사업자",
+      "kind": "src"
+    },
+    {
+      "id": "path-one",
+      "col": 1,
+      "row": 0,
+      "label": "통신 경로 1",
+      "sub": "외부 회선·MMR실\n내부 통신선로",
+      "kind": "proc"
+    },
+    {
+      "id": "path-two",
+      "col": 1,
+      "row": 2,
+      "label": "통신 경로 2",
+      "sub": "외부 회선·MMR실\n내부 통신선로",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 1,
+      "label": "서버 랙",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "carriers",
+      "to": "path-one",
+      "label": "통신"
+    },
+    {
+      "from": "carriers",
+      "to": "path-two",
+      "label": "통신"
+    },
+    {
+      "from": "path-one",
+      "to": "server",
+      "label": "통신"
+    },
+    {
+      "from": "path-two",
+      "to": "server",
+      "label": "통신"
+    }
+  ]
+}

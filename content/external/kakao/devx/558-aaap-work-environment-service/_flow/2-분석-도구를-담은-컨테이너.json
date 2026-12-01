@@ -1,0 +1,126 @@
+{
+  "caption": "AAAP 컨테이너는 Java·하둡 계열과 Python·R·노트북 계열 도구를 공통 작업환경에 함께 담습니다.",
+  "groups": [
+    {
+      "id": "container",
+      "label": "AAAP 컨테이너",
+      "members": [
+        "base",
+        "lib",
+        "settings",
+        "java",
+        "hadoop",
+        "clients",
+        "languages",
+        "packages",
+        "notebooks"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "clients",
+      "col": 0,
+      "row": 0,
+      "label": "Sqoop · Spark · Hive",
+      "kind": "proc"
+    },
+    {
+      "id": "hadoop",
+      "col": 0,
+      "row": 1,
+      "label": "Hadoop",
+      "kind": "proc"
+    },
+    {
+      "id": "java",
+      "col": 0,
+      "row": 2,
+      "label": "Java",
+      "kind": "proc"
+    },
+    {
+      "id": "lib",
+      "col": 1,
+      "row": 0,
+      "label": "aa-df-lib",
+      "kind": "proc"
+    },
+    {
+      "id": "settings",
+      "col": 1,
+      "row": 1,
+      "label": "환경변수",
+      "sub": "etc · sshd",
+      "kind": "proc"
+    },
+    {
+      "id": "base",
+      "col": 1,
+      "row": 3,
+      "label": "aa-df",
+      "kind": "proc"
+    },
+    {
+      "id": "notebooks",
+      "col": 2,
+      "row": 0,
+      "label": "Jupyter · Zeppelin",
+      "sub": "RStudio Server",
+      "kind": "proc"
+    },
+    {
+      "id": "packages",
+      "col": 2,
+      "row": 1,
+      "label": "conda",
+      "sub": "packages",
+      "kind": "proc"
+    },
+    {
+      "id": "languages",
+      "col": 2,
+      "row": 2,
+      "label": "Python · R",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "base",
+      "to": "java",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "java",
+      "to": "hadoop",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "hadoop",
+      "to": "clients",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "base",
+      "to": "languages",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "languages",
+      "to": "packages",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "packages",
+      "to": "notebooks",
+      "label": "기반",
+      "dashed": true
+    }
+  ]
+}

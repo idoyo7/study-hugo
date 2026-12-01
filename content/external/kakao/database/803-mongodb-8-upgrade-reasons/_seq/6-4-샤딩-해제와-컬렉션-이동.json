@@ -1,0 +1,55 @@
+{
+  "caption": "unshardCollection은 분산된 컬렉션을 한 샤드에 모으고, moveCollection은 비샤딩 상태를 유지하며 다른 샤드로 옮깁니다.",
+  "participants": [
+    {
+      "id": "a",
+      "label": "Shard A"
+    },
+    {
+      "id": "b",
+      "label": "Shard B"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "unshardCollection",
+      "steps": [
+        {
+          "note": [
+            "a",
+            "b"
+          ],
+          "lines": [
+            "컬렉션 A가 두 샤드에 분산된 상태"
+          ]
+        },
+        {
+          "msg": [
+            "b",
+            "a"
+          ],
+          "label": "컬렉션 A 통합"
+        },
+        {
+          "note": [
+            "a"
+          ],
+          "lines": [
+            "컬렉션 A의 샤딩 해제",
+            "unsplittable"
+          ]
+        }
+      ],
+      "elseLabel": "moveCollection",
+      "elseSteps": [
+        {
+          "msg": [
+            "a",
+            "b"
+          ],
+          "label": "비샤딩 컬렉션 A 이동"
+        }
+      ]
+    }
+  ]
+}

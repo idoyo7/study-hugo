@@ -1,0 +1,89 @@
+{
+  "caption": "순서가 뒤바뀐 응답을 conntrack이 INVALID로 오판하면 DNAT가 생략되어 노드가 Reset을 보내고, 서버가 돌려보낸 Reset이 파드의 연결을 종료합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트 파드"
+    },
+    {
+      "id": "nat",
+      "label": "iptables · conntrack"
+    },
+    {
+      "id": "stack",
+      "label": "노드 네트워크 스택"
+    },
+    {
+      "id": "server",
+      "label": "외부 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "server",
+        "nat"
+      ],
+      "label": "1. 순서가 뒤바뀐 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "nat",
+        "stack"
+      ],
+      "lines": [
+        "conntrack 버그로 INVALID 판정",
+        "DNAT 누락 · 목적지는 노드 IP"
+      ]
+    },
+    {
+      "msg": [
+        "nat",
+        "stack"
+      ],
+      "label": "2. 노드로 잘못 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "stack",
+        "nat"
+      ],
+      "label": "3. 모르는 연결의 Reset"
+    },
+    {
+      "msg": [
+        "nat",
+        "server"
+      ],
+      "label": "4. Reset 전달"
+    },
+    {
+      "msg": [
+        "server",
+        "nat"
+      ],
+      "label": "5. 종료 후 Reset 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "nat"
+      ],
+      "lines": [
+        "서버의 Reset은 정상 DNAT",
+        "DstIP: 노드 IP → 파드 IP"
+      ]
+    },
+    {
+      "msg": [
+        "nat",
+        "client"
+      ],
+      "label": "6. Reset · 연결 종료",
+      "dashed": true
+    }
+  ]
+}

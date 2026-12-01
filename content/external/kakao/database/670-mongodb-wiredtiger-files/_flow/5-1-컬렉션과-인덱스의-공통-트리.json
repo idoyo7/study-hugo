@@ -1,0 +1,99 @@
+{
+  "caption": "컬렉션과 인덱스는 모두 루트·내부 페이지의 WT_REF 배열이 하위 페이지를 가리키는 B+tree로 관리됩니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 1,
+      "label": "루트 페이지",
+      "sub": "WT_PAGE(ROOT)",
+      "kind": "store"
+    },
+    {
+      "id": "internal1",
+      "col": 1,
+      "row": 0,
+      "label": "내부 페이지",
+      "sub": "WT_PAGE(INTERNAL)",
+      "kind": "store"
+    },
+    {
+      "id": "internal2",
+      "col": 1,
+      "row": 2,
+      "label": "내부 페이지",
+      "sub": "WT_PAGE(INTERNAL)",
+      "kind": "store"
+    },
+    {
+      "id": "leaf1",
+      "col": 2,
+      "row": 0,
+      "label": "리프 페이지",
+      "sub": "WT_PAGE(LEAF)",
+      "kind": "store"
+    },
+    {
+      "id": "leaf2",
+      "col": 2,
+      "row": 1,
+      "label": "리프 페이지",
+      "sub": "WT_PAGE(LEAF)",
+      "kind": "store"
+    },
+    {
+      "id": "leaf3",
+      "col": 2,
+      "row": 2,
+      "label": "리프 페이지",
+      "sub": "WT_PAGE(LEAF)",
+      "kind": "store"
+    },
+    {
+      "id": "leaf4",
+      "col": 2,
+      "row": 3,
+      "label": "리프 페이지",
+      "sub": "WT_PAGE(LEAF)",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "internal1",
+      "label": "WT_REF",
+      "dashed": true
+    },
+    {
+      "from": "root",
+      "to": "internal2",
+      "label": "WT_REF",
+      "dashed": true
+    },
+    {
+      "from": "internal1",
+      "to": "leaf1",
+      "label": "WT_REF",
+      "dashed": true
+    },
+    {
+      "from": "internal1",
+      "to": "leaf2",
+      "label": "WT_REF",
+      "dashed": true
+    },
+    {
+      "from": "internal2",
+      "to": "leaf3",
+      "label": "WT_REF",
+      "dashed": true
+    },
+    {
+      "from": "internal2",
+      "to": "leaf4",
+      "label": "WT_REF",
+      "dashed": true
+    }
+  ]
+}

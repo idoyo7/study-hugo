@@ -1,0 +1,66 @@
+{
+  "caption": "C1을 삭제할 때 VERSION_DROPPED는 1로 기록되고, 이어 C2를 추가할 때 VERSION_ADDED는 2로 기록됩니다.",
+  "nodes": [
+    {
+      "id": "initial",
+      "col": 0,
+      "row": 0,
+      "label": "테이블 버전 0",
+      "kind": "store"
+    },
+    {
+      "id": "drop",
+      "col": 1,
+      "row": 0,
+      "label": "C1 삭제",
+      "sub": "테이블 버전 1",
+      "kind": "proc"
+    },
+    {
+      "id": "add",
+      "col": 2,
+      "row": 0,
+      "label": "C2 추가",
+      "sub": "테이블 버전 2",
+      "kind": "proc"
+    },
+    {
+      "id": "c1",
+      "col": 1,
+      "row": 2,
+      "label": "C1 변경 이력",
+      "sub": "VERSION_ADDED = 0\nVERSION_DROPPED = 1",
+      "kind": "store"
+    },
+    {
+      "id": "c2",
+      "col": 2,
+      "row": 2,
+      "label": "C2 변경 이력",
+      "sub": "VERSION_ADDED = 2\nVERSION_DROPPED = 0",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "initial",
+      "to": "drop",
+      "label": "ALTER"
+    },
+    {
+      "from": "drop",
+      "to": "add",
+      "label": "ALTER"
+    },
+    {
+      "from": "drop",
+      "to": "c1",
+      "label": "삭제 버전 기록"
+    },
+    {
+      "from": "add",
+      "to": "c2",
+      "label": "추가 버전 기록"
+    }
+  ]
+}

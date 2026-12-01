@@ -1,0 +1,76 @@
+{
+  "caption": "Strangler 패턴의 이전 초기에는 프록시가 레거시와 MSA에 요청을 미러링해, 기존 서비스를 운영하면서 새 서비스의 동작을 확인합니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "proxy",
+      "col": 0,
+      "row": 1,
+      "label": "프록시",
+      "sub": "Strangler",
+      "kind": "proc"
+    },
+    {
+      "id": "legacy",
+      "col": 1,
+      "row": 0,
+      "label": "레거시 서비스",
+      "sub": "모놀리식",
+      "kind": "proc"
+    },
+    {
+      "id": "legacy-db",
+      "col": 2,
+      "row": 0,
+      "label": "레거시 DB",
+      "kind": "store"
+    },
+    {
+      "id": "msa",
+      "col": 1,
+      "row": 2,
+      "label": "MSA 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "msa-db",
+      "col": 2,
+      "row": 2,
+      "label": "MSA DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "proxy",
+      "label": "요청"
+    },
+    {
+      "from": "proxy",
+      "to": "legacy",
+      "label": "미러링"
+    },
+    {
+      "from": "proxy",
+      "to": "msa",
+      "label": "미러링"
+    },
+    {
+      "from": "legacy",
+      "to": "legacy-db",
+      "label": "접근"
+    },
+    {
+      "from": "msa",
+      "to": "msa-db",
+      "label": "접근"
+    }
+  ]
+}

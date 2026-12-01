@@ -1,0 +1,98 @@
+{
+  "caption": "유효한 캐시가 있어도 MySQL은 Nonce와 비밀번호로 만든 응답 토큰을 검증하며, 잘못된 비밀번호로 만든 토큰은 로그인 실패로 이어집니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL"
+    },
+    {
+      "id": "cache",
+      "label": "서버 메모리 캐시"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "mysql"
+      ],
+      "label": "1. 재접속 요청"
+    },
+    {
+      "msg": [
+        "mysql",
+        "cache"
+      ],
+      "label": "2. 인증 정보 조회"
+    },
+    {
+      "msg": [
+        "cache",
+        "mysql"
+      ],
+      "label": "3. 유효한 인증 정보",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "mysql",
+        "client"
+      ],
+      "label": "4. 새 Nonce 전달"
+    },
+    {
+      "note": [
+        "client",
+        "mysql"
+      ],
+      "lines": [
+        "클라이언트: Nonce·비밀번호로 토큰 계산"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "mysql"
+      ],
+      "label": "5. 응답 토큰 전달",
+      "dashed": true
+    },
+    {
+      "note": [
+        "mysql",
+        "cache"
+      ],
+      "lines": [
+        "서버: Nonce·캐시된 이중 해시로 검증"
+      ]
+    },
+    {
+      "alt": "올바른 비밀번호 · 검증 일치",
+      "steps": [
+        {
+          "msg": [
+            "mysql",
+            "client"
+          ],
+          "label": "6. 로그인 성공",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "잘못된 비밀번호 · 검증 불일치",
+      "elseSteps": [
+        {
+          "msg": [
+            "mysql",
+            "client"
+          ],
+          "label": "6. 로그인 실패",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

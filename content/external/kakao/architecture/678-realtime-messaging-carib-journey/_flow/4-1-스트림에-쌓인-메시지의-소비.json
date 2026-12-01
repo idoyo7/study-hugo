@@ -1,0 +1,74 @@
+{
+  "caption": "Redis Streams의 개념도에서는 생산자가 메시지를 쌓고 Consumer Group A의 소비자들이 저장된 메시지를 읽습니다.",
+  "nodes": [
+    {
+      "id": "producer",
+      "col": 0,
+      "row": 1,
+      "label": "생산자",
+      "kind": "src"
+    },
+    {
+      "id": "stream",
+      "col": 1,
+      "row": 1,
+      "label": "Redis Streams",
+      "sub": "메시지 보관",
+      "kind": "store"
+    },
+    {
+      "id": "consumer1",
+      "col": 2,
+      "row": 0,
+      "label": "소비자 1",
+      "kind": "sink"
+    },
+    {
+      "id": "consumer2",
+      "col": 2,
+      "row": 1,
+      "label": "소비자 2",
+      "kind": "sink"
+    },
+    {
+      "id": "consumer3",
+      "col": 2,
+      "row": 2,
+      "label": "소비자 3",
+      "kind": "sink"
+    }
+  ],
+  "groups": [
+    {
+      "id": "consumer-group",
+      "label": "Consumer Group A",
+      "members": [
+        "consumer1",
+        "consumer2",
+        "consumer3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "producer",
+      "to": "stream",
+      "label": "발행"
+    },
+    {
+      "from": "stream",
+      "to": "consumer1",
+      "label": "읽기"
+    },
+    {
+      "from": "stream",
+      "to": "consumer2",
+      "label": "읽기"
+    },
+    {
+      "from": "stream",
+      "to": "consumer3",
+      "label": "읽기"
+    }
+  ]
+}

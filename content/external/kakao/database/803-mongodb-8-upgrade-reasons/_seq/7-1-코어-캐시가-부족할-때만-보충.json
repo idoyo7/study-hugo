@@ -1,0 +1,85 @@
+{
+  "caption": "Per-CPU TCMalloc은 코어별 Size Class 캐시에서 대부분의 요청을 처리하고, 캐시가 부족할 때만 Middle-end에서 객체를 보충합니다.",
+  "participants": [
+    {
+      "id": "thread",
+      "label": "요청 스레드"
+    },
+    {
+      "id": "cpu",
+      "label": "코어별 캐시"
+    },
+    {
+      "id": "middle",
+      "label": "Middle-end"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "thread",
+        "cpu"
+      ],
+      "label": "메모리 할당 요청"
+    },
+    {
+      "note": [
+        "cpu",
+        "middle"
+      ],
+      "lines": [
+        "CPU별 Slab · Size Class별 Free List",
+        "헤더 포인터: Begin · Current · End"
+      ]
+    },
+    {
+      "alt": "재사용 객체 있음",
+      "steps": [
+        {
+          "msg": [
+            "cpu",
+            "thread"
+          ],
+          "label": "메모리",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "캐시 고갈",
+      "elseSteps": [
+        {
+          "msg": [
+            "cpu",
+            "middle"
+          ],
+          "label": "객체 보충 요청"
+        },
+        {
+          "msg": [
+            "middle",
+            "cpu"
+          ],
+          "label": "Size Class 객체",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "cpu",
+            "thread"
+          ],
+          "label": "메모리",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "thread",
+        "cpu"
+      ],
+      "lines": [
+        "Linux Kernel 4.18의 rseq 활용",
+        "대부분의 요청을 코어 안에서 잠금 없이 처리"
+      ]
+    }
+  ]
+}

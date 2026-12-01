@@ -1,0 +1,97 @@
+{
+  "caption": "기존 키가 K1·K3·K10이면 양끝을 포함한 네 구간에 WT_INSERT_HEAD가 필요하며, 구간의 WT_INSERT는 자체 WT_UPDATE 체인을 참조합니다.",
+  "nodes": [
+    {
+      "id": "rows",
+      "col": 0,
+      "row": 1,
+      "label": "WT_ROW 배열",
+      "sub": "K1 · K3 · K10",
+      "kind": "store"
+    },
+    {
+      "id": "before",
+      "col": 1,
+      "row": 0,
+      "label": "WT_INSERT_HEAD",
+      "sub": "K1 앞",
+      "kind": "store"
+    },
+    {
+      "id": "between1",
+      "col": 1,
+      "row": 1,
+      "label": "WT_INSERT_HEAD",
+      "sub": "K1과 K3 사이",
+      "kind": "store"
+    },
+    {
+      "id": "between2",
+      "col": 1,
+      "row": 2,
+      "label": "WT_INSERT_HEAD",
+      "sub": "K3과 K10 사이",
+      "kind": "store"
+    },
+    {
+      "id": "after",
+      "col": 1,
+      "row": 3,
+      "label": "WT_INSERT_HEAD",
+      "sub": "K10 뒤",
+      "kind": "store"
+    },
+    {
+      "id": "insert",
+      "col": 2,
+      "row": 1,
+      "label": "WT_INSERT",
+      "sub": "구간의 스킵 리스트",
+      "kind": "store"
+    },
+    {
+      "id": "updates",
+      "col": 2,
+      "row": 2,
+      "label": "WT_UPDATE 체인",
+      "sub": "신규 키의 변경 이력",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rows",
+      "to": "before",
+      "label": "구간 대응",
+      "dashed": true
+    },
+    {
+      "from": "rows",
+      "to": "between1",
+      "label": "구간 대응",
+      "dashed": true
+    },
+    {
+      "from": "rows",
+      "to": "between2",
+      "label": "구간 대응",
+      "dashed": true
+    },
+    {
+      "from": "rows",
+      "to": "after",
+      "label": "구간 대응",
+      "dashed": true
+    },
+    {
+      "from": "between1",
+      "to": "insert",
+      "label": "참조"
+    },
+    {
+      "from": "insert",
+      "to": "updates",
+      "label": "upd"
+    }
+  ]
+}

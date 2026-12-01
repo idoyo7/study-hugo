@@ -1,0 +1,121 @@
+{
+  "caption": "Git Flow의 develop·release와 긴급 수정 경로를 쓰던 방식에서, master에서 분기하고 PR 검토 후 master에 머지하면 자동 배포되는 GitHub Flow로 단순화했습니다.",
+  "participants": [
+    {
+      "id": "master",
+      "label": "master"
+    },
+    {
+      "id": "develop",
+      "label": "develop"
+    },
+    {
+      "id": "work",
+      "label": "작업 브랜치"
+    },
+    {
+      "id": "release",
+      "label": "release"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "기존 Git Flow",
+      "steps": [
+        {
+          "note": [
+            "master",
+            "develop",
+            "work",
+            "release"
+          ],
+          "lines": [
+            "긴급 수정과 일반 배포의 경로 예시",
+            "feature와 hotfixes는 별도 작업 브랜치"
+          ]
+        },
+        {
+          "msg": [
+            "master",
+            "work"
+          ],
+          "label": "hotfixes 분기"
+        },
+        {
+          "msg": [
+            "work",
+            "master"
+          ],
+          "label": "긴급 수정 머지·배포"
+        },
+        {
+          "msg": [
+            "work",
+            "develop"
+          ],
+          "label": "긴급 수정 반영"
+        },
+        {
+          "msg": [
+            "develop",
+            "work"
+          ],
+          "label": "feature 분기"
+        },
+        {
+          "msg": [
+            "work",
+            "develop"
+          ],
+          "label": "feature 머지"
+        },
+        {
+          "msg": [
+            "develop",
+            "release"
+          ],
+          "label": "release 분기"
+        },
+        {
+          "msg": [
+            "release",
+            "master"
+          ],
+          "label": "release 머지·배포"
+        },
+        {
+          "msg": [
+            "release",
+            "develop"
+          ],
+          "label": "릴리즈 수정 반영"
+        }
+      ],
+      "elseLabel": "채택한 GitHub Flow",
+      "elseSteps": [
+        {
+          "msg": [
+            "master",
+            "work"
+          ],
+          "label": "개발 브랜치 분기"
+        },
+        {
+          "msg": [
+            "work",
+            "master"
+          ],
+          "label": "PR 검토 후 머지"
+        },
+        {
+          "note": [
+            "master"
+          ],
+          "lines": [
+            "master 머지로 자동 배포"
+          ]
+        }
+      ]
+    }
+  ]
+}

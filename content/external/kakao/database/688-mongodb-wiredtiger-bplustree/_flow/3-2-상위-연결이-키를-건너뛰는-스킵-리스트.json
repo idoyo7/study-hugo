@@ -1,0 +1,87 @@
+{
+  "caption": "다섯 키를 삽입한 예시에서 하위 연결은 키 1부터 5까지 순서대로 이어지고, 상위 연결은 키 1에서 키 5로 중간 키들을 건너뜁니다.",
+  "nodes": [
+    {
+      "id": "key1",
+      "col": 0,
+      "row": 0,
+      "label": "WT_INSERT",
+      "sub": "키 1 · 깊이 2",
+      "kind": "store"
+    },
+    {
+      "id": "key2",
+      "col": 0,
+      "row": 1,
+      "label": "WT_INSERT",
+      "sub": "키 2 · 깊이 1",
+      "kind": "store"
+    },
+    {
+      "id": "key3",
+      "col": 1,
+      "row": 2,
+      "label": "WT_INSERT",
+      "sub": "키 3 · 깊이 1",
+      "kind": "store"
+    },
+    {
+      "id": "key4",
+      "col": 2,
+      "row": 1,
+      "label": "WT_INSERT",
+      "sub": "키 4 · 깊이 1",
+      "kind": "store"
+    },
+    {
+      "id": "key5",
+      "col": 1,
+      "row": 0,
+      "label": "WT_INSERT",
+      "sub": "키 5 · 깊이 2",
+      "kind": "store"
+    },
+    {
+      "id": "null",
+      "col": 2,
+      "row": 0,
+      "label": "NULL",
+      "sub": "다음 항목 없음",
+      "kind": "store",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "key1",
+      "to": "key2",
+      "label": "next[0]"
+    },
+    {
+      "from": "key2",
+      "to": "key3",
+      "label": "next[0]"
+    },
+    {
+      "from": "key3",
+      "to": "key4",
+      "label": "next[0]"
+    },
+    {
+      "from": "key4",
+      "to": "key5",
+      "label": "next[0]"
+    },
+    {
+      "from": "key1",
+      "to": "key5",
+      "label": "next[1]"
+    },
+    {
+      "from": "key5",
+      "to": "null",
+      "label": "next[]",
+      "dashed": true
+    }
+  ]
+}

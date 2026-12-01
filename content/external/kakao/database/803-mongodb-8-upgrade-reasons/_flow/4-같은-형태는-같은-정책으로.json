@@ -1,0 +1,93 @@
+{
+  "caption": "값만 다른 같은 타입의 쿼리는 동일한 queryShapeHash로 식별되어 같은 Query Settings 실행 정책을 조회합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "q1",
+      "col": 0,
+      "row": 0,
+      "label": "{a: 1}",
+      "sub": "find 조건",
+      "kind": "src"
+    },
+    {
+      "id": "q2",
+      "col": 0,
+      "row": 2,
+      "label": "{a: 2}",
+      "sub": "find 조건",
+      "kind": "src"
+    },
+    {
+      "id": "shape",
+      "col": 1,
+      "row": 1,
+      "label": "형태 정규화",
+      "sub": "값 대신 타입 유지",
+      "kind": "proc"
+    },
+    {
+      "id": "bson",
+      "col": 2,
+      "row": 1,
+      "label": "BSON 직렬화",
+      "sub": "ns·collation 포함",
+      "kind": "proc"
+    },
+    {
+      "id": "hash",
+      "col": 2,
+      "row": 2,
+      "label": "SHA256 해시",
+      "sub": "queryShapeHash",
+      "kind": "proc"
+    },
+    {
+      "id": "settings",
+      "col": 3,
+      "row": 2,
+      "label": "설정 조회",
+      "sub": "형태별 실행 정책",
+      "kind": "query"
+    },
+    {
+      "id": "execution",
+      "col": 3,
+      "row": 3,
+      "label": "플랜 실행",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "shape",
+      "label": "정규화"
+    },
+    {
+      "from": "q2",
+      "to": "shape",
+      "label": "정규화"
+    },
+    {
+      "from": "shape",
+      "to": "bson",
+      "label": "직렬화"
+    },
+    {
+      "from": "bson",
+      "to": "hash",
+      "label": "해싱"
+    },
+    {
+      "from": "hash",
+      "to": "settings",
+      "label": "식별"
+    },
+    {
+      "from": "settings",
+      "to": "execution",
+      "label": "정책 적용"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "caption": "Final 단계에서 Atomic DDL 지원 엔진은 이름 교체 후 Data Dictionary를 갱신하고 커밋하며, 미지원 엔진은 Data Dictionary 갱신 후 이름을 교체합니다.",
+  "participants": [
+    {
+      "id": "ddl",
+      "label": "ALTER DDL"
+    },
+    {
+      "id": "tables",
+      "label": "기존·새 테이블"
+    },
+    {
+      "id": "dictionary",
+      "label": "Data Dictionary"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "Atomic DDL 지원",
+      "steps": [
+        {
+          "msg": [
+            "ddl",
+            "tables"
+          ],
+          "label": "1. 테이블 이름 교체"
+        },
+        {
+          "msg": [
+            "ddl",
+            "dictionary"
+          ],
+          "label": "2. 갱신·커밋"
+        }
+      ],
+      "elseLabel": "Atomic DDL 미지원",
+      "elseSteps": [
+        {
+          "msg": [
+            "ddl",
+            "dictionary"
+          ],
+          "label": "1. 갱신"
+        },
+        {
+          "msg": [
+            "ddl",
+            "tables"
+          ],
+          "label": "2. 테이블 이름 교체"
+        }
+      ]
+    },
+    {
+      "note": [
+        "ddl",
+        "tables",
+        "dictionary"
+      ],
+      "lines": [
+        "MDL_SHARED_READ 획득과 Metadata 최종 확인",
+        "사용한 객체·메모리 정리"
+      ]
+    }
+  ]
+}

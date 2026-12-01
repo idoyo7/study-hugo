@@ -1,0 +1,80 @@
+{
+  "caption": "WiredTiger의 루트와 인터널 페이지는 WT_REF 배열로 자식을 참조하며, 같은 레벨의 페이지끼리는 연결하지 않습니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 1,
+      "row": 0,
+      "label": "루트 페이지",
+      "sub": "__index · WT_REF 배열",
+      "kind": "store"
+    },
+    {
+      "id": "internal1",
+      "col": 0,
+      "row": 1,
+      "label": "인터널 페이지",
+      "sub": "__index · WT_REF 배열",
+      "kind": "store"
+    },
+    {
+      "id": "internal2",
+      "col": 2,
+      "row": 1,
+      "label": "인터널 페이지",
+      "sub": "__index · WT_REF 배열",
+      "kind": "store"
+    },
+    {
+      "id": "leaf1",
+      "col": 0,
+      "row": 2,
+      "label": "리프 페이지",
+      "sub": "레코드 저장",
+      "kind": "store"
+    },
+    {
+      "id": "leaf2",
+      "col": 1,
+      "row": 2,
+      "label": "리프 페이지",
+      "sub": "레코드 저장",
+      "kind": "store"
+    },
+    {
+      "id": "leaf3",
+      "col": 2,
+      "row": 2,
+      "label": "리프 페이지",
+      "sub": "레코드 저장",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "internal1",
+      "label": "WT_REF"
+    },
+    {
+      "from": "root",
+      "to": "internal2",
+      "label": "WT_REF"
+    },
+    {
+      "from": "internal1",
+      "to": "leaf1",
+      "label": "WT_REF"
+    },
+    {
+      "from": "internal1",
+      "to": "leaf2",
+      "label": "WT_REF"
+    },
+    {
+      "from": "internal2",
+      "to": "leaf3",
+      "label": "WT_REF"
+    }
+  ]
+}

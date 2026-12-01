@@ -1,0 +1,95 @@
+{
+  "caption": "일반 컬렉션의 _id 조회는 인덱스에서 얻은 RecordId로 컬렉션을 다시 찾지만, 클러스터드 컬렉션은 _id로 도큐먼트를 직접 찾습니다.",
+  "participants": [
+    {
+      "id": "query",
+      "label": "조회"
+    },
+    {
+      "id": "index",
+      "label": "_id 인덱스"
+    },
+    {
+      "id": "ordinary",
+      "label": "일반 컬렉션"
+    },
+    {
+      "id": "clustered",
+      "label": "클러스터드 컬렉션"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "일반 컬렉션",
+      "steps": [
+        {
+          "note": [
+            "index",
+            "ordinary"
+          ],
+          "lines": [
+            "인덱스: 키 _id · 값 RecordId",
+            "컬렉션: 키 RecordId · 값 도큐먼트"
+          ]
+        },
+        {
+          "msg": [
+            "query",
+            "index"
+          ],
+          "label": "1. _id 검색"
+        },
+        {
+          "msg": [
+            "index",
+            "query"
+          ],
+          "label": "2. RecordId",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "query",
+            "ordinary"
+          ],
+          "label": "3. RecordId 검색"
+        },
+        {
+          "msg": [
+            "ordinary",
+            "query"
+          ],
+          "label": "4. 도큐먼트",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "클러스터드 컬렉션",
+      "elseSteps": [
+        {
+          "note": [
+            "clustered"
+          ],
+          "lines": [
+            "키 _id",
+            "값 도큐먼트"
+          ]
+        },
+        {
+          "msg": [
+            "query",
+            "clustered"
+          ],
+          "label": "1. _id 검색"
+        },
+        {
+          "msg": [
+            "clustered",
+            "query"
+          ],
+          "label": "2. 도큐먼트",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "caption": "Test1과 Test2는 각각 전용 이벤트 큐와 스레드를 사용하므로 한 클러스터의 작업이 다른 클러스터의 HA 처리를 기다리게 하지 않습니다.",
+  "groups": [
+    {
+      "id": "controller",
+      "label": "Redis 컨트롤러",
+      "members": [
+        "queue1",
+        "queue2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "resource1",
+      "col": 0,
+      "row": 0,
+      "label": "Test1 리소스",
+      "kind": "src"
+    },
+    {
+      "id": "resource2",
+      "col": 0,
+      "row": 1,
+      "label": "Test2 리소스",
+      "kind": "src"
+    },
+    {
+      "id": "queue1",
+      "col": 1,
+      "row": 0,
+      "label": "Test1 이벤트 큐",
+      "sub": "전용 스레드",
+      "kind": "store"
+    },
+    {
+      "id": "queue2",
+      "col": 1,
+      "row": 1,
+      "label": "Test2 이벤트 큐",
+      "sub": "전용 스레드",
+      "kind": "store"
+    },
+    {
+      "id": "cluster1",
+      "col": 2,
+      "row": 0,
+      "label": "Test1 클러스터",
+      "kind": "store"
+    },
+    {
+      "id": "cluster2",
+      "col": 2,
+      "row": 1,
+      "label": "Test2 클러스터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "resource1",
+      "to": "queue1",
+      "label": "이벤트"
+    },
+    {
+      "from": "resource2",
+      "to": "queue2",
+      "label": "이벤트"
+    },
+    {
+      "from": "queue1",
+      "to": "cluster1",
+      "label": "처리"
+    },
+    {
+      "from": "queue2",
+      "to": "cluster2",
+      "label": "처리"
+    }
+  ]
+}

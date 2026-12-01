@@ -1,0 +1,69 @@
+{
+  "caption": "원문의 leader 삭제 예에서는 자신을 제외한 서버 3대에 설정을 복제한 뒤 commit하고 응답한 다음 heartbeat를 멈춥니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "leader",
+      "label": "삭제될 leader"
+    },
+    {
+      "id": "others",
+      "label": "남은 서버 3대"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "leader"
+      ],
+      "label": "1. leader 삭제 요청"
+    },
+    {
+      "msg": [
+        "leader",
+        "others"
+      ],
+      "label": "2. Cnew 복제"
+    },
+    {
+      "msg": [
+        "others",
+        "leader"
+      ],
+      "label": "3. 세 서버 복제 완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leader",
+        "others"
+      ],
+      "lines": [
+        "leader 자신을 제외한 쿼럼 충족",
+        "Cnew commit"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "client"
+      ],
+      "label": "4. 삭제 요청 OK",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leader",
+        "others"
+      ],
+      "lines": [
+        "leader의 step down · heartbeat 중단",
+        "남은 서버에서 다음 leader 선출"
+      ]
+    }
+  ]
+}

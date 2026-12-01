@@ -1,0 +1,63 @@
+{
+  "caption": "CPU 사용량 60%인 Turbo SPR Vendor A의 4 vCPU VM에서 샘플링한 초당 명령어 수는 평균 bogo ops와 같은 감소 방향을 보입니다.",
+  "note": "4 vCPU·8GB MEM, VM 한 대의 카운터. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "unit": "G/s",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "VM 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.5,
+          "label": "약 8.5 G/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 20대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "약 6.0 G/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 40대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.2,
+          "label": "약 3.2 G/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 60대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.1,
+          "label": "약 2.1 G/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

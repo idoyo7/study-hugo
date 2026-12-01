@@ -1,0 +1,77 @@
+{
+  "caption": "DKOS의 CronJob으로 실행한 백업 파드는 etcd db를 매일 MetaKage에 저장하고 클러스터별 최근 5일치를 남깁니다.",
+  "groups": [
+    {
+      "id": "dkos",
+      "label": "DKOS 클러스터",
+      "members": [
+        "cronjob",
+        "job",
+        "pod",
+        "db"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cronjob",
+      "col": 0,
+      "row": 0,
+      "label": "CronJob",
+      "sub": "매일 · 클러스터별 시각",
+      "kind": "src"
+    },
+    {
+      "id": "job",
+      "col": 1,
+      "row": 0,
+      "label": "Job",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 0,
+      "row": 1,
+      "label": "etcd db",
+      "kind": "store"
+    },
+    {
+      "id": "pod",
+      "col": 1,
+      "row": 1,
+      "label": "백업 파드",
+      "sub": "마스터 노드에서 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "metakage",
+      "col": 2,
+      "row": 1,
+      "label": "MetaKage",
+      "sub": "클러스터별 최근 5일",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cronjob",
+      "to": "job",
+      "label": "생성"
+    },
+    {
+      "from": "job",
+      "to": "pod",
+      "label": "실행"
+    },
+    {
+      "from": "db",
+      "to": "pod",
+      "label": "db 사본"
+    },
+    {
+      "from": "pod",
+      "to": "metakage",
+      "label": "백업"
+    }
+  ]
+}

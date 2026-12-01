@@ -1,0 +1,94 @@
+{
+  "caption": "서버 3대의 예에서 leader와 F1에 로그가 기록되면 쿼럼 2를 채우므로 F2의 응답 없이도 commit하고 x=1을 반환합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "leader",
+      "label": "leader"
+    },
+    {
+      "id": "f1",
+      "label": "F1"
+    },
+    {
+      "id": "f2",
+      "label": "F2"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "leader"
+      ],
+      "label": "1. x=1 쓰기"
+    },
+    {
+      "note": [
+        "leader"
+      ],
+      "lines": [
+        "lastIndex 0 다음에 기록",
+        "로그 index 1 · nextIndex [1,1]"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "f1"
+      ],
+      "label": "2. AppendEntry · x=1"
+    },
+    {
+      "msg": [
+        "leader",
+        "f2"
+      ],
+      "label": "3. AppendEntry · x=1"
+    },
+    {
+      "msg": [
+        "f1",
+        "leader"
+      ],
+      "label": "4. 로그 기록 완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leader",
+        "f1",
+        "f2"
+      ],
+      "lines": [
+        "leader와 F1로 쿼럼 2 충족",
+        "F2 응답 전 leader의 db에 commit"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "leader"
+      ],
+      "label": "5. x 조회"
+    },
+    {
+      "msg": [
+        "leader",
+        "client"
+      ],
+      "label": "6. 값 1",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "leader",
+        "f1"
+      ],
+      "label": "7. commit 사실 통지"
+    }
+  ]
+}

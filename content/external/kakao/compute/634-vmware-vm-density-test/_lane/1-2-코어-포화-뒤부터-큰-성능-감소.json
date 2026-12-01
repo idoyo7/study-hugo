@@ -1,0 +1,86 @@
+{
+  "caption": "CPU 사용량 100%인 SPR Vendor A의 4 vCPU VM은 물리 코어 포화에 해당하는 6대 이후부터 성능이 크게 감소합니다.",
+  "note": "4 vCPU·8GB MEM, CoreMark 평균값. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 80000,
+    "unit": "회/s",
+    "ticks": [
+      0,
+      20000,
+      40000,
+      60000,
+      80000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "VM 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70000,
+          "label": "약 70,000회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 6대",
+      "sub": "물리 코어 포화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 69000,
+          "label": "약 69,000회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 12대",
+      "sub": "스레드 포화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 51000,
+          "label": "약 51,000회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 20대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32000,
+          "label": "약 32,000회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 40대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15500,
+          "label": "약 15,500회/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 60대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12500,
+          "label": "약 12,500회/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

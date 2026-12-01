@@ -1,0 +1,78 @@
+{
+  "caption": "레플리카 증설 중 ReplicaOf에서 통신 오류가 나면 컨트롤러는 스택에 저장된 Action의 반대 작업으로 클러스터에서 파드를 제외하고 삭제합니다.",
+  "participants": [
+    {
+      "id": "controller",
+      "label": "Redis 컨트롤러"
+    },
+    {
+      "id": "pod",
+      "label": "Redis 파드"
+    },
+    {
+      "id": "cluster",
+      "label": "Redis 클러스터"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "controller"
+      ],
+      "lines": [
+        "작업별 Action을 스택에 저장"
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "pod"
+      ],
+      "label": "1. Create Pod"
+    },
+    {
+      "msg": [
+        "controller",
+        "pod"
+      ],
+      "label": "2. Annotation"
+    },
+    {
+      "msg": [
+        "controller",
+        "cluster"
+      ],
+      "label": "3. Meet"
+    },
+    {
+      "msg": [
+        "controller",
+        "pod"
+      ],
+      "label": "4. ReplicaOf"
+    },
+    {
+      "note": [
+        "controller",
+        "pod"
+      ],
+      "lines": [
+        "ReplicaOf 통신 오류 · 롤백 시작"
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "cluster"
+      ],
+      "label": "5. Forget"
+    },
+    {
+      "msg": [
+        "controller",
+        "pod"
+      ],
+      "label": "6. Delete Pod"
+    }
+  ]
+}

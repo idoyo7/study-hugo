@@ -1,0 +1,84 @@
+{
+  "caption": "In-Place는 준비 단계부터 MDL_EXCLUSIVE를 사용하며, 준비·변경 작업을 생략하는 Instant도 커밋 단계에서는 같은 락으로 다른 세션의 접근을 차단합니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "initial",
+      "col": 0,
+      "row": 0,
+      "label": "초기 락",
+      "sub": "MDL_SHARED_UPGRADABLE",
+      "kind": "src"
+    },
+    {
+      "id": "algorithm",
+      "col": 1,
+      "row": 0,
+      "label": "선택 알고리즘",
+      "kind": "query"
+    },
+    {
+      "id": "prepare",
+      "col": 2,
+      "row": 0,
+      "label": "준비 단계",
+      "sub": "MDL_EXCLUSIVE",
+      "kind": "proc"
+    },
+    {
+      "id": "alter",
+      "col": 2,
+      "row": 1,
+      "label": "변경 단계",
+      "sub": "락 강등 후 작업",
+      "kind": "proc"
+    },
+    {
+      "id": "instant",
+      "col": 1,
+      "row": 1,
+      "label": "준비·변경 생략",
+      "kind": "proc"
+    },
+    {
+      "id": "commit",
+      "col": 1,
+      "row": 2,
+      "label": "커밋 단계",
+      "sub": "MDL_EXCLUSIVE",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "initial",
+      "to": "algorithm",
+      "label": "획득 후"
+    },
+    {
+      "from": "algorithm",
+      "to": "prepare",
+      "label": "In-Place"
+    },
+    {
+      "from": "algorithm",
+      "to": "instant",
+      "label": "Instant"
+    },
+    {
+      "from": "prepare",
+      "to": "alter",
+      "label": "준비 완료"
+    },
+    {
+      "from": "alter",
+      "to": "commit",
+      "label": "변경 완료"
+    },
+    {
+      "from": "instant",
+      "to": "commit",
+      "label": "종료 준비"
+    }
+  ]
+}

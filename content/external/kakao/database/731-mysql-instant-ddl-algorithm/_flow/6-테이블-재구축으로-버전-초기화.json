@@ -1,0 +1,77 @@
+{
+  "caption": "테이블 재구축은 ROW_VERSION을 0으로 초기화하며, TRUNCATE TABLE도 초기화하지만 테이블의 데이터를 모두 삭제합니다.",
+  "nodes": [
+    {
+      "id": "before",
+      "col": 0,
+      "row": 1,
+      "label": "현재 테이블 버전",
+      "sub": "TOTAL_ROW_VERSIONS = 1",
+      "kind": "store"
+    },
+    {
+      "id": "optimize",
+      "col": 1,
+      "row": 0,
+      "label": "OPTIMIZE TABLE",
+      "sub": "테이블 재구축",
+      "kind": "proc"
+    },
+    {
+      "id": "alter",
+      "col": 1,
+      "row": 1,
+      "label": "ALTER TABLE",
+      "sub": "재구축을 수행하는 경우",
+      "kind": "proc"
+    },
+    {
+      "id": "truncate",
+      "col": 1,
+      "row": 2,
+      "label": "TRUNCATE TABLE",
+      "sub": "데이터 전체 삭제",
+      "kind": "proc"
+    },
+    {
+      "id": "after",
+      "col": 2,
+      "row": 1,
+      "label": "초기화된 버전",
+      "sub": "TOTAL_ROW_VERSIONS = 0",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before",
+      "to": "optimize",
+      "label": "재구축"
+    },
+    {
+      "from": "before",
+      "to": "alter",
+      "label": "재구축"
+    },
+    {
+      "from": "before",
+      "to": "truncate",
+      "label": "전체 삭제"
+    },
+    {
+      "from": "optimize",
+      "to": "after",
+      "label": "초기화"
+    },
+    {
+      "from": "alter",
+      "to": "after",
+      "label": "초기화"
+    },
+    {
+      "from": "truncate",
+      "to": "after",
+      "label": "초기화"
+    }
+  ]
+}

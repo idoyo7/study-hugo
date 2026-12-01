@@ -1,0 +1,81 @@
+{
+  "caption": "DaemonSet으로 각 노드의 호스트 네트워크에서 실행되는 network-node-manager는 Kubernetes API Server에 Watch를 요청해 Service 변화를 감시합니다.",
+  "groups": [
+    {
+      "id": "master",
+      "label": "마스터 노드",
+      "members": [
+        "api",
+        "manager-master"
+      ]
+    },
+    {
+      "id": "worker-left",
+      "label": "워커 노드",
+      "members": [
+        "manager-left"
+      ]
+    },
+    {
+      "id": "worker-right",
+      "label": "워커 노드",
+      "members": [
+        "manager-right"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "K8s API Server",
+      "sub": "Service 오브젝트",
+      "kind": "proc"
+    },
+    {
+      "id": "manager-master",
+      "col": 0,
+      "row": 2,
+      "label": "network-node-manager",
+      "sub": "Host Network Namespace",
+      "kind": "proc"
+    },
+    {
+      "id": "manager-left",
+      "col": 1,
+      "row": 2,
+      "label": "network-node-manager",
+      "sub": "Host Network Namespace",
+      "kind": "proc"
+    },
+    {
+      "id": "manager-right",
+      "col": 2,
+      "row": 2,
+      "label": "network-node-manager",
+      "sub": "Host Network Namespace",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "manager-master",
+      "to": "api",
+      "label": "Watch",
+      "dashed": true
+    },
+    {
+      "from": "manager-left",
+      "to": "api",
+      "label": "Watch",
+      "dashed": true
+    },
+    {
+      "from": "manager-right",
+      "to": "api",
+      "label": "Watch",
+      "dashed": true
+    }
+  ]
+}

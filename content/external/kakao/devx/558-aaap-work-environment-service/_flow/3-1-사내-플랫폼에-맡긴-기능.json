@@ -1,0 +1,85 @@
+{
+  "caption": "AAAP는 실행환경·이미지·영속 저장소·모니터링·알림 기능을 사내 플랫폼에 의존해 제공합니다.",
+  "nodes": [
+    {
+      "id": "aaap",
+      "col": 1,
+      "row": 1,
+      "label": "AAAP",
+      "sub": "작업환경 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "morpheus",
+      "col": 0,
+      "row": 0,
+      "label": "Morpheus",
+      "sub": "자원·유휴 상태",
+      "kind": "query"
+    },
+    {
+      "id": "watchtower",
+      "col": 0,
+      "row": 2,
+      "label": "Watchtower",
+      "sub": "카카오톡 알림",
+      "kind": "proc"
+    },
+    {
+      "id": "dkos",
+      "col": 2,
+      "row": 0,
+      "label": "DKOS",
+      "sub": "컨테이너 실행환경",
+      "kind": "proc"
+    },
+    {
+      "id": "d2hub",
+      "col": 2,
+      "row": 1,
+      "label": "D2Hub",
+      "sub": "이미지 빌드·저장",
+      "kind": "store"
+    },
+    {
+      "id": "tenth2",
+      "col": 2,
+      "row": 2,
+      "label": "Tenth2",
+      "sub": "영속 저장소",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "aaap",
+      "to": "dkos",
+      "label": "실행",
+      "dashed": true
+    },
+    {
+      "from": "aaap",
+      "to": "d2hub",
+      "label": "이미지",
+      "dashed": true
+    },
+    {
+      "from": "aaap",
+      "to": "tenth2",
+      "label": "저장",
+      "dashed": true
+    },
+    {
+      "from": "aaap",
+      "to": "morpheus",
+      "label": "상태 검사",
+      "dashed": true
+    },
+    {
+      "from": "aaap",
+      "to": "watchtower",
+      "label": "알림",
+      "dashed": true
+    }
+  ]
+}

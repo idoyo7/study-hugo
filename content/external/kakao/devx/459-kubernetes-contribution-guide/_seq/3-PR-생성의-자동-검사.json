@@ -1,0 +1,104 @@
+{
+  "caption": "PR 생성 이벤트를 받은 hook은 플러그인으로 승인 상태·변경 규모·CLA 서약을 확인하고 GitHub에 검사 결과와 리뷰어를 등록합니다.",
+  "participants": [
+    {
+      "id": "contributor",
+      "label": "기여자"
+    },
+    {
+      "id": "github",
+      "label": "GitHub"
+    },
+    {
+      "id": "hook",
+      "label": "hook"
+    },
+    {
+      "id": "plugins",
+      "label": "hook 플러그인"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "contributor",
+        "github"
+      ],
+      "label": "PR 생성"
+    },
+    {
+      "msg": [
+        "github",
+        "hook"
+      ],
+      "label": "생성 웹훅 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "hook",
+        "plugins"
+      ],
+      "label": "approve에 이벤트 전달"
+    },
+    {
+      "note": [
+        "plugins"
+      ],
+      "lines": [
+        "approve: 저장소 승인자 분석"
+      ]
+    },
+    {
+      "msg": [
+        "plugins",
+        "github"
+      ],
+      "label": "미승인 코멘트 등록"
+    },
+    {
+      "msg": [
+        "hook",
+        "plugins"
+      ],
+      "label": "size에 이벤트 전달"
+    },
+    {
+      "note": [
+        "plugins"
+      ],
+      "lines": [
+        "size: 변경 줄 수 분석",
+        "cla: 기여자의 CLA 서약 확인"
+      ]
+    },
+    {
+      "msg": [
+        "plugins",
+        "github"
+      ],
+      "label": "size/XS 라벨 부착"
+    },
+    {
+      "msg": [
+        "hook",
+        "plugins"
+      ],
+      "label": "cla에 이벤트 전달"
+    },
+    {
+      "msg": [
+        "plugins",
+        "github"
+      ],
+      "label": "cncf-cla: yes 라벨 부착"
+    },
+    {
+      "msg": [
+        "hook",
+        "github"
+      ],
+      "label": "리뷰어 배정"
+    }
+  ]
+}

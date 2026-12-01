@@ -1,0 +1,133 @@
+{
+  "caption": "normal_1·normal_2 복합 인덱스는 두 필드의 이름을 생략하고 타입·값 쌍을 순서대로 저장한 뒤 구분자 04와 RecordId를 붙입니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "index",
+      "col": 0,
+      "row": 1,
+      "label": "복합 인덱스",
+      "sub": "normal_1 · normal_2",
+      "kind": "src"
+    },
+    {
+      "id": "number",
+      "col": 1,
+      "row": 0,
+      "label": "숫자 100",
+      "sub": "두 필드의 값",
+      "kind": "src"
+    },
+    {
+      "id": "numberbytes",
+      "col": 2,
+      "row": 0,
+      "label": "2b · c8",
+      "sub": "타입·값 쌍 2회",
+      "kind": "store"
+    },
+    {
+      "id": "numbertail",
+      "col": 3,
+      "row": 0,
+      "label": "04 · 0010",
+      "sub": "구분자 · RecordId",
+      "kind": "store"
+    },
+    {
+      "id": "string",
+      "col": 1,
+      "row": 1,
+      "label": "문자열 \"100\"",
+      "sub": "두 필드의 값",
+      "kind": "src"
+    },
+    {
+      "id": "stringbytes",
+      "col": 2,
+      "row": 1,
+      "label": "3c · 31303000",
+      "sub": "타입·값 쌍 2회",
+      "kind": "store"
+    },
+    {
+      "id": "stringtail",
+      "col": 3,
+      "row": 1,
+      "label": "04 · 0020",
+      "sub": "구분자 · RecordId",
+      "kind": "store"
+    },
+    {
+      "id": "object",
+      "col": 1,
+      "row": 2,
+      "label": "객체 {\"n\":\"100\"}",
+      "sub": "두 필드의 값",
+      "kind": "src"
+    },
+    {
+      "id": "objectbytes",
+      "col": 2,
+      "row": 2,
+      "label": "46 · 객체 타입",
+      "sub": "3c6e003c3130300000",
+      "kind": "store"
+    },
+    {
+      "id": "objecttail",
+      "col": 3,
+      "row": 2,
+      "label": "04 · 0018",
+      "sub": "구분자 · RecordId",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "index",
+      "to": "number",
+      "label": "숫자"
+    },
+    {
+      "from": "index",
+      "to": "string",
+      "label": "문자열"
+    },
+    {
+      "from": "index",
+      "to": "object",
+      "label": "객체"
+    },
+    {
+      "from": "number",
+      "to": "numberbytes",
+      "label": "직렬화"
+    },
+    {
+      "from": "numberbytes",
+      "to": "numbertail",
+      "label": "덧붙임"
+    },
+    {
+      "from": "string",
+      "to": "stringbytes",
+      "label": "직렬화"
+    },
+    {
+      "from": "stringbytes",
+      "to": "stringtail",
+      "label": "덧붙임"
+    },
+    {
+      "from": "object",
+      "to": "objectbytes",
+      "label": "직렬화"
+    },
+    {
+      "from": "objectbytes",
+      "to": "objecttail",
+      "label": "2회 뒤"
+    }
+  ]
+}

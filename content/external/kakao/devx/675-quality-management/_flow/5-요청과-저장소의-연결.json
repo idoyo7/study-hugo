@@ -1,0 +1,124 @@
+{
+  "caption": "OLIVEX 앱은 내부·외부 요청을 받아 Redis·관계형 DB·OLIVE FARM API에 연결되며, OLIVE FARM API는 별도의 관계형 DB에 연결됩니다.",
+  "groups": [
+    {
+      "id": "olivex",
+      "label": "OLIVEX · OLIVE 외부 서비스",
+      "members": [
+        "private-x",
+        "public-x",
+        "apps-x",
+        "redis-x",
+        "db-x"
+      ]
+    },
+    {
+      "id": "farm",
+      "label": "OLIVE FARM",
+      "members": [
+        "private-f",
+        "apps-f",
+        "db-f"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "private-x",
+      "col": 0,
+      "row": 0,
+      "label": "내부 요청",
+      "sub": "Private Network",
+      "kind": "src"
+    },
+    {
+      "id": "public-x",
+      "col": 0,
+      "row": 2,
+      "label": "외부 요청",
+      "sub": "Public Network",
+      "kind": "src"
+    },
+    {
+      "id": "apps-x",
+      "col": 1,
+      "row": 1,
+      "label": "OLIVEX 앱",
+      "sub": "관리·스캔·API·배치",
+      "kind": "proc"
+    },
+    {
+      "id": "redis-x",
+      "col": 1,
+      "row": 0,
+      "label": "Redis",
+      "kind": "store"
+    },
+    {
+      "id": "db-x",
+      "col": 1,
+      "row": 2,
+      "label": "관계형 DB",
+      "kind": "store"
+    },
+    {
+      "id": "private-f",
+      "col": 2,
+      "row": 0,
+      "label": "내부 요청",
+      "sub": "Private Network",
+      "kind": "src"
+    },
+    {
+      "id": "apps-f",
+      "col": 2,
+      "row": 1,
+      "label": "OLIVEX FARM API",
+      "kind": "proc"
+    },
+    {
+      "id": "db-f",
+      "col": 2,
+      "row": 2,
+      "label": "관계형 DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "private-x",
+      "to": "apps-x",
+      "label": "요청"
+    },
+    {
+      "from": "public-x",
+      "to": "apps-x",
+      "label": "요청"
+    },
+    {
+      "from": "apps-x",
+      "to": "redis-x",
+      "label": "호출"
+    },
+    {
+      "from": "apps-x",
+      "to": "db-x",
+      "label": "호출"
+    },
+    {
+      "from": "apps-x",
+      "to": "apps-f",
+      "label": "호출"
+    },
+    {
+      "from": "private-f",
+      "to": "apps-f",
+      "label": "요청"
+    },
+    {
+      "from": "apps-f",
+      "to": "db-f",
+      "label": "호출"
+    }
+  ]
+}

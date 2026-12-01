@@ -1,0 +1,62 @@
+{
+  "caption": "원문의 Source 다운 사례에서는 Replica가 Dead Signal을 받아 Connecting으로 전환하고, Orchestrator가 복제 이상까지 확인해 약 2~6초에 Fail-over를 진행합니다.",
+  "participants": [
+    {
+      "id": "orchestrator",
+      "label": "Orchestrator"
+    },
+    {
+      "id": "source",
+      "label": "Source"
+    },
+    {
+      "id": "replica",
+      "label": "Replica"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "orchestrator",
+        "source"
+      ],
+      "lines": [
+        "Source MySQL 다운",
+        "Orchestrator: UnreachableMaster"
+      ]
+    },
+    {
+      "msg": [
+        "source",
+        "replica"
+      ],
+      "label": "1. Dead Signal",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "replica"
+      ],
+      "label": "2. 복제 상태 조회"
+    },
+    {
+      "msg": [
+        "replica",
+        "orchestrator"
+      ],
+      "label": "3. IO: Connecting",
+      "dashed": true
+    },
+    {
+      "note": [
+        "orchestrator",
+        "replica"
+      ],
+      "lines": [
+        "Replica SQL Running: Yes",
+        "Orchestrator: DeadMaster · Fail-over 진행"
+      ]
+    }
+  ]
+}

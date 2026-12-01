@@ -1,0 +1,53 @@
+{
+  "caption": "Fetch는 추가·삭제 버전이 모두 0인 컬럼의 파일 값을 읽고, 삭제 버전이 0보다 큰 컬럼은 조회 대상에서 제외합니다.",
+  "nodes": [
+    {
+      "id": "fetch",
+      "col": 0,
+      "row": 1,
+      "label": "Fetch",
+      "kind": "src"
+    },
+    {
+      "id": "history",
+      "col": 1,
+      "row": 1,
+      "label": "컬럼 변경 이력",
+      "sub": "VERSION_ADDED\nVERSION_DROPPED",
+      "kind": "query"
+    },
+    {
+      "id": "disk",
+      "col": 2,
+      "row": 0,
+      "label": "파일 값",
+      "sub": "저장된 값 그대로",
+      "kind": "sink"
+    },
+    {
+      "id": "excluded",
+      "col": 2,
+      "row": 2,
+      "label": "조회 대상 제외",
+      "sub": "삭제된 컬럼",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fetch",
+      "to": "history",
+      "label": "확인"
+    },
+    {
+      "from": "history",
+      "to": "disk",
+      "label": "모두 0"
+    },
+    {
+      "from": "history",
+      "to": "excluded",
+      "label": "삭제 > 0"
+    }
+  ]
+}

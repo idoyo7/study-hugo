@@ -1,0 +1,53 @@
+{
+  "caption": "복구된 옛 leader는 새 leader보다 낮은 term과 lastIndex를 확인하면 follower로 내려가고 term을 높은 값에 맞춥니다.",
+  "nodes": [
+    {
+      "id": "new",
+      "col": 0,
+      "row": 0,
+      "label": "새 leader",
+      "sub": "term 2 · lastIndex 2",
+      "kind": "src"
+    },
+    {
+      "id": "old",
+      "col": 0,
+      "row": 2,
+      "label": "복구된 옛 leader",
+      "sub": "term 1 · lastIndex 1",
+      "kind": "store"
+    },
+    {
+      "id": "compare",
+      "col": 1,
+      "row": 1,
+      "label": "임기·로그 비교",
+      "kind": "query"
+    },
+    {
+      "id": "follower",
+      "col": 2,
+      "row": 1,
+      "label": "follower",
+      "sub": "옛 leader의 term 2",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "new",
+      "to": "compare",
+      "label": "임기·로그"
+    },
+    {
+      "from": "old",
+      "to": "compare",
+      "label": "임기·로그"
+    },
+    {
+      "from": "compare",
+      "to": "follower",
+      "label": "상태 갱신"
+    }
+  ]
+}

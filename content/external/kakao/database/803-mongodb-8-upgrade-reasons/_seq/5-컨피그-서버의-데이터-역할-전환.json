@@ -1,0 +1,57 @@
+{
+  "caption": "mongos에서 전환 명령을 실행하면 메타데이터 전용 컨피그 서버를 사용자 데이터도 저장하는 Config Shard로 바꾸거나 다시 분리할 수 있습니다.",
+  "participants": [
+    {
+      "id": "mongos",
+      "label": "mongos"
+    },
+    {
+      "id": "config",
+      "label": "컨피그 서버"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "전용 CSRS에서 Config Shard로",
+      "steps": [
+        {
+          "msg": [
+            "mongos",
+            "config"
+          ],
+          "label": "Config Shard 전환"
+        },
+        {
+          "note": [
+            "mongos",
+            "config"
+          ],
+          "lines": [
+            "transitionFromDedicatedConfigServer",
+            "샤드 등록 · 메타데이터와 사용자 데이터 저장"
+          ]
+        }
+      ],
+      "elseLabel": "Config Shard에서 전용 CSRS로",
+      "elseSteps": [
+        {
+          "msg": [
+            "mongos",
+            "config"
+          ],
+          "label": "전용 서버 전환"
+        },
+        {
+          "note": [
+            "mongos",
+            "config"
+          ],
+          "lines": [
+            "transitionToDedicatedConfigServer",
+            "데이터 드레인 · 메타데이터 전용으로 복귀"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "caption": "recordId 7의 변경은 WT_ROW 배열을 직접 고치지 않고 대응하는 WT_UPDATE 항목에서 txnid 2416, 2414, 2412 순서의 체인으로 이어집니다.",
+  "nodes": [
+    {
+      "id": "rows",
+      "col": 0,
+      "row": 1,
+      "label": "WT_ROW 배열",
+      "sub": "recordId 7 항목",
+      "kind": "store"
+    },
+    {
+      "id": "base",
+      "col": 0,
+      "row": 2,
+      "label": "원본 키·값",
+      "sub": "recordId 7 · num 7",
+      "kind": "store"
+    },
+    {
+      "id": "updates",
+      "col": 1,
+      "row": 1,
+      "label": "WT_UPDATE 배열",
+      "sub": "WT_ROW와 같은 크기",
+      "kind": "store"
+    },
+    {
+      "id": "latest",
+      "col": 2,
+      "row": 0,
+      "label": "WT_UPDATE",
+      "sub": "txnid 2416 · cnt 3",
+      "kind": "store"
+    },
+    {
+      "id": "previous",
+      "col": 2,
+      "row": 1,
+      "label": "WT_UPDATE",
+      "sub": "txnid 2414 · cnt 2",
+      "kind": "store"
+    },
+    {
+      "id": "oldest",
+      "col": 2,
+      "row": 2,
+      "label": "WT_UPDATE",
+      "sub": "txnid 2412 · cnt 1",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rows",
+      "to": "base",
+      "label": "참조"
+    },
+    {
+      "from": "rows",
+      "to": "updates",
+      "label": "키 대응",
+      "dashed": true
+    },
+    {
+      "from": "updates",
+      "to": "latest",
+      "label": "헤드"
+    },
+    {
+      "from": "latest",
+      "to": "previous",
+      "label": "next"
+    },
+    {
+      "from": "previous",
+      "to": "oldest",
+      "label": "next"
+    }
+  ]
+}

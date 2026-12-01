@@ -1,0 +1,67 @@
+{
+  "caption": "authentication_string은 플러그인 식별자, 반복 횟수, 20바이트 솔트와 최종 해시를 함께 저장합니다.",
+  "nodes": [
+    {
+      "id": "stored",
+      "col": 0,
+      "row": 1,
+      "label": "저장 문자열",
+      "sub": "$A$005$<솔트><해시>",
+      "kind": "store"
+    },
+    {
+      "id": "plugin",
+      "col": 1,
+      "row": 0,
+      "label": "A · 플러그인",
+      "sub": "caching_sha2_password",
+      "kind": "store"
+    },
+    {
+      "id": "rounds",
+      "col": 1,
+      "row": 1,
+      "label": "005 · 반복 횟수",
+      "sub": "기본 5000회",
+      "kind": "store"
+    },
+    {
+      "id": "salt",
+      "col": 1,
+      "row": 2,
+      "label": "솔트",
+      "sub": "20바이트 임의 문자열",
+      "kind": "store"
+    },
+    {
+      "id": "digest",
+      "col": 1,
+      "row": 3,
+      "label": "최종 해시",
+      "sub": "32바이트 · 인코딩",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "stored",
+      "to": "plugin",
+      "label": "분리"
+    },
+    {
+      "from": "stored",
+      "to": "rounds",
+      "label": "분리"
+    },
+    {
+      "from": "stored",
+      "to": "salt",
+      "label": "분리"
+    },
+    {
+      "from": "stored",
+      "to": "digest",
+      "label": "분리"
+    }
+  ]
+}

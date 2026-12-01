@@ -1,0 +1,103 @@
+{
+  "caption": "SCAN(/foo/abcd)는 메모리의 Bloom Filter에서 접두 Key를 줄여 가며 확인하고, 마킹된 $/foo부터 스토리지를 탐색해 Root 접근을 생략합니다.",
+  "participants": [
+    {
+      "id": "tree",
+      "label": "분산 Radix Tree"
+    },
+    {
+      "id": "bloom",
+      "label": "Bloom Filter"
+    },
+    {
+      "id": "storage",
+      "label": "Hash Table"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "tree",
+        "bloom"
+      ],
+      "lines": [
+        "모듈 메모리의 Hint",
+        "마킹된 노드: $, $/1, $/12345, $/foo"
+      ]
+    },
+    {
+      "msg": [
+        "tree",
+        "bloom"
+      ],
+      "label": "접두 Key 확인"
+    },
+    {
+      "note": [
+        "tree",
+        "bloom"
+      ],
+      "lines": [
+        "뒤에서 한 글자씩 제거",
+        "$/foo/abcd: false",
+        "$/foo/abc: false",
+        "$/foo/ab: false",
+        "$/foo/a: false",
+        "$/foo/: false"
+      ]
+    },
+    {
+      "msg": [
+        "bloom",
+        "tree"
+      ],
+      "label": "$/foo: true",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "storage"
+      ],
+      "label": "GET $/foo"
+    },
+    {
+      "msg": [
+        "storage",
+        "tree"
+      ],
+      "label": "Child /abc",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "storage"
+      ],
+      "label": "GET $/foo/abc"
+    },
+    {
+      "msg": [
+        "storage",
+        "tree"
+      ],
+      "label": "Child d · Data flag",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "storage"
+      ],
+      "label": "GET /foo/abcd"
+    },
+    {
+      "msg": [
+        "storage",
+        "tree"
+      ],
+      "label": "/foo/abcd 원본",
+      "dashed": true
+    }
+  ]
+}

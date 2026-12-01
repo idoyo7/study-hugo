@@ -1,0 +1,57 @@
+{
+  "caption": "needs: build로 연결한 후속 job은 build 결과에 따라 on_success 또는 on_failure를 실행합니다.",
+  "participants": [
+    {
+      "id": "build",
+      "label": "build"
+    },
+    {
+      "id": "success",
+      "label": "on_success"
+    },
+    {
+      "id": "failure",
+      "label": "on_failure"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "build 성공 · success()",
+      "steps": [
+        {
+          "msg": [
+            "build",
+            "success"
+          ],
+          "label": "후속 job 실행"
+        },
+        {
+          "note": [
+            "failure"
+          ],
+          "lines": [
+            "실행 생략"
+          ]
+        }
+      ],
+      "elseLabel": "build 실패 · failure()",
+      "elseSteps": [
+        {
+          "msg": [
+            "build",
+            "failure"
+          ],
+          "label": "후속 job 실행"
+        },
+        {
+          "note": [
+            "success"
+          ],
+          "lines": [
+            "실행 생략"
+          ]
+        }
+      ]
+    }
+  ]
+}

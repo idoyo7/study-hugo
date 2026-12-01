@@ -1,0 +1,94 @@
+{
+  "caption": "Instant v1은 마지막 위치의 컬럼 추가만 지원하지만, v2는 위치와 관계없이 컬럼 추가와 삭제를 지원합니다.",
+  "nodes": [
+    {
+      "id": "instant",
+      "col": 0,
+      "row": 1,
+      "label": "Instant DDL",
+      "kind": "src"
+    },
+    {
+      "id": "v1",
+      "col": 1,
+      "row": 0,
+      "label": "Instant v1",
+      "sub": "MySQL 8.0.12",
+      "kind": "proc"
+    },
+    {
+      "id": "v2",
+      "col": 1,
+      "row": 2,
+      "label": "Instant v2",
+      "sub": "MySQL 8.0.29",
+      "kind": "proc"
+    },
+    {
+      "id": "add-v1",
+      "col": 2,
+      "row": 0,
+      "label": "컬럼 추가",
+      "sub": "마지막 위치만",
+      "kind": "sink"
+    },
+    {
+      "id": "drop-v1",
+      "col": 2,
+      "row": 1,
+      "label": "컬럼 삭제",
+      "sub": "미지원",
+      "kind": "sink",
+      "ghost": true
+    },
+    {
+      "id": "add-v2",
+      "col": 2,
+      "row": 2,
+      "label": "컬럼 추가",
+      "sub": "위치 무관",
+      "kind": "sink"
+    },
+    {
+      "id": "drop-v2",
+      "col": 2,
+      "row": 3,
+      "label": "컬럼 삭제",
+      "sub": "위치 무관",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "instant",
+      "to": "v1",
+      "label": "초기"
+    },
+    {
+      "from": "instant",
+      "to": "v2",
+      "label": "개선"
+    },
+    {
+      "from": "v1",
+      "to": "add-v1",
+      "label": "지원"
+    },
+    {
+      "from": "v1",
+      "to": "drop-v1",
+      "label": "미지원",
+      "dashed": true
+    },
+    {
+      "from": "v2",
+      "to": "add-v2",
+      "label": "지원"
+    },
+    {
+      "from": "v2",
+      "to": "drop-v2",
+      "label": "지원"
+    }
+  ]
+}

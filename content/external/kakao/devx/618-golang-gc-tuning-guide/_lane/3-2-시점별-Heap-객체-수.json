@@ -1,0 +1,63 @@
+{
+  "caption": "원문 Heap 객체 수는 12월 26일 0시 약 4억 5천만 개에서 12월 28일 0시 약 4억 개로 낮아집니다.",
+  "note": "go_memstats_heap_objects · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 500,
+    "unit": "백만 개",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ]
+  },
+  "lanes": [
+    {
+      "label": "12/26 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 450,
+          "label": "약 450백만 개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "12/28 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 400,
+          "label": "약 400백만 개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "01/01 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 430,
+          "label": "약 430백만 개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "01/02 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 410,
+          "label": "약 410백만 개",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

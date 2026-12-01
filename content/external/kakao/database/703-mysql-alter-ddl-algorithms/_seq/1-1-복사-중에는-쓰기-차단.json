@@ -1,0 +1,75 @@
+{
+  "caption": "Copy는 다른 세션의 쓰기를 차단한 채 전체 데이터를 복사하고, 이름 교체와 기존 테이블 삭제가 끝나면 새 테이블에서 읽기와 쓰기를 처리합니다.",
+  "participants": [
+    {
+      "id": "session",
+      "label": "다른 세션"
+    },
+    {
+      "id": "old",
+      "label": "기존 테이블"
+    },
+    {
+      "id": "new",
+      "label": "새 테이블"
+    },
+    {
+      "id": "ddl",
+      "label": "ALTER DDL"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "ddl",
+        "new"
+      ],
+      "label": "1. DDL 적용·생성"
+    },
+    {
+      "note": [
+        "session",
+        "old"
+      ],
+      "lines": [
+        "복사 중 읽기 허용",
+        "다른 세션의 쓰기는 완료까지 차단"
+      ]
+    },
+    {
+      "msg": [
+        "session",
+        "old"
+      ],
+      "label": "2. 읽기"
+    },
+    {
+      "msg": [
+        "old",
+        "new"
+      ],
+      "label": "3. 전체 데이터 복사"
+    },
+    {
+      "msg": [
+        "ddl",
+        "new"
+      ],
+      "label": "4. 테이블 이름 변경"
+    },
+    {
+      "msg": [
+        "ddl",
+        "old"
+      ],
+      "label": "5. 기존 테이블 삭제"
+    },
+    {
+      "msg": [
+        "session",
+        "new"
+      ],
+      "label": "6. 읽기·쓰기"
+    }
+  ]
+}

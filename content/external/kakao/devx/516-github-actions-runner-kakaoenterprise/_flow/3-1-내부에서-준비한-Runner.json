@@ -1,0 +1,82 @@
+{
+  "caption": "당시 카카오엔터프라이즈의 내부 GitHub Enterprise는 클라우드 Runner를 사용할 수 없어 로컬 또는 중앙 제공 Runner로 CI를 실행했습니다.",
+  "groups": [
+    {
+      "id": "public",
+      "label": "퍼블릭 환경",
+      "members": [
+        "github",
+        "cloud"
+      ]
+    },
+    {
+      "id": "internal",
+      "label": "내부 환경",
+      "members": [
+        "enterprise",
+        "local",
+        "central"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "github",
+      "col": 0,
+      "row": 0,
+      "label": "퍼블릭 GitHub",
+      "kind": "src"
+    },
+    {
+      "id": "cloud",
+      "col": 1,
+      "row": 0,
+      "label": "클라우드 Runner",
+      "kind": "proc"
+    },
+    {
+      "id": "enterprise",
+      "col": 0,
+      "row": 2,
+      "label": "GitHub Enterprise",
+      "kind": "src"
+    },
+    {
+      "id": "local",
+      "col": 1,
+      "row": 2,
+      "label": "로컬 Runner",
+      "kind": "proc"
+    },
+    {
+      "id": "central",
+      "col": 1,
+      "row": 3,
+      "label": "중앙 제공 Runner",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "github",
+      "to": "cloud",
+      "label": "CI 실행"
+    },
+    {
+      "from": "enterprise",
+      "to": "cloud",
+      "label": "사용 불가",
+      "dashed": true
+    },
+    {
+      "from": "enterprise",
+      "to": "local",
+      "label": "CI 실행"
+    },
+    {
+      "from": "enterprise",
+      "to": "central",
+      "label": "CI 실행"
+    }
+  ]
+}

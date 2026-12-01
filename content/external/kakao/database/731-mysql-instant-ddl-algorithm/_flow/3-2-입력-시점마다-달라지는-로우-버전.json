@@ -1,0 +1,80 @@
+{
+  "caption": "컬럼 추가와 삭제로 테이블 버전이 0·1·2로 바뀌어도 기존 로우는 그대로 남으며, 각 단계에서 새로 입력한 로우에는 당시의 버전 정보가 반영됩니다.",
+  "nodes": [
+    {
+      "id": "table0",
+      "col": 0,
+      "row": 0,
+      "label": "테이블 버전 0",
+      "sub": "C1·C2·C3·C4\nC5 없음",
+      "kind": "store"
+    },
+    {
+      "id": "table1",
+      "col": 1,
+      "row": 0,
+      "label": "테이블 버전 1",
+      "sub": "C1·C2·C3·C4·C5\nC5 추가",
+      "kind": "store"
+    },
+    {
+      "id": "table2",
+      "col": 2,
+      "row": 0,
+      "label": "테이블 버전 2",
+      "sub": "C1·C2·C4·C5\nC3 삭제",
+      "kind": "store"
+    },
+    {
+      "id": "row0",
+      "col": 0,
+      "row": 2,
+      "label": "첫 번째 로우",
+      "sub": "ROW_VERSION 영역 없음\nC1·C2·C3·C4",
+      "kind": "store"
+    },
+    {
+      "id": "row1",
+      "col": 1,
+      "row": 2,
+      "label": "두 번째 로우",
+      "sub": "ROW_VERSION = 1\nC1·C2·C3·C4·C5",
+      "kind": "store"
+    },
+    {
+      "id": "row2",
+      "col": 2,
+      "row": 2,
+      "label": "세 번째 로우",
+      "sub": "ROW_VERSION = 2\nC1·C2·C4·C5",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "table0",
+      "to": "table1",
+      "label": "C5 추가"
+    },
+    {
+      "from": "table1",
+      "to": "table2",
+      "label": "C3 삭제"
+    },
+    {
+      "from": "table0",
+      "to": "row0",
+      "label": "로우 입력"
+    },
+    {
+      "from": "table1",
+      "to": "row1",
+      "label": "로우 입력"
+    },
+    {
+      "from": "table2",
+      "to": "row2",
+      "label": "로우 입력"
+    }
+  ]
+}

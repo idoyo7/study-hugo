@@ -1,0 +1,85 @@
+{
+  "caption": "메모리에서 변경된 Page의 기록은 MTR과 공유 로그 버퍼를 거쳐 Redo Log File에 먼저 저장되고, 데이터 파일에는 나중에 반영됩니다.",
+  "groups": [
+    {
+      "id": "memory",
+      "label": "메모리",
+      "members": [
+        "page",
+        "mtr",
+        "buffer"
+      ]
+    },
+    {
+      "id": "disk",
+      "label": "디스크",
+      "members": [
+        "data",
+        "redo"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "page",
+      "col": 1,
+      "row": 0,
+      "label": "Buffer Pool",
+      "sub": "변경된 Page",
+      "kind": "store"
+    },
+    {
+      "id": "mtr",
+      "col": 0,
+      "row": 2,
+      "label": "MTR 로그",
+      "sub": "세션별 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "buffer",
+      "col": 1,
+      "row": 2,
+      "label": "Redo Log Buffer",
+      "sub": "공유 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "data",
+      "col": 2,
+      "row": 0,
+      "label": "데이터 파일",
+      "kind": "store"
+    },
+    {
+      "id": "redo",
+      "col": 2,
+      "row": 2,
+      "label": "Redo Log File",
+      "sub": "기본 2개",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "page",
+      "to": "mtr",
+      "label": "변경 기록"
+    },
+    {
+      "from": "mtr",
+      "to": "buffer",
+      "label": "복사"
+    },
+    {
+      "from": "buffer",
+      "to": "redo",
+      "label": "① 기록"
+    },
+    {
+      "from": "page",
+      "to": "data",
+      "label": "② 반영"
+    }
+  ]
+}

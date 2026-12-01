@@ -1,0 +1,52 @@
+{
+  "caption": "60노드로 늘린 캐시 클러스터에서는 서버마다 32GB 중 300MB만 사용해 31GB가 넘는 메모리를 낭비했습니다.",
+  "note": "서버 한 대 기준이며, 300MB는 0.3GB로 환산하고 미사용 막대는 원문에 표시된 하한 31GB까지만 그렸습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 32,
+    "unit": "GB",
+    "ticks": [
+      0,
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "lanes": [
+    {
+      "label": "서버 사양",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "32GB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "실제 사용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "label": "300MB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "미사용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 31,
+          "label": "31GB 초과",
+          "sub": "막대는 하한 표시",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "caption": "History Store의 같은 키에 속한 네 과거 버전은 서로 이어지는 시작·종료 타임스탬프 구간으로 구분됩니다.",
+  "note": "축은 66b329e7 대비 16진 ts 차이입니다. 공통: Btree ID=1e, Key=82, Type=3, HS Value=1f00000075…; Counter는 시작·종료·내구 순서입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 64,
+    "unit": " ts",
+    "ticks": [
+      0,
+      16,
+      32,
+      48,
+      64
+    ]
+  },
+  "lanes": [
+    {
+      "label": "버전 1",
+      "sub": "Counter 1·2·1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "66b329e7~66b329f7",
+          "sub": "Durable ts 66b329e7",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "버전 2",
+      "sub": "Counter 2·1·2",
+      "segments": [
+        {
+          "start": 16,
+          "end": 39,
+          "label": "66b329f7~66b32a0e",
+          "sub": "Durable ts 66b329f7",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "버전 3",
+      "sub": "Counter 1·1·1",
+      "segments": [
+        {
+          "start": 39,
+          "end": 46,
+          "label": "66b32a0e~66b32a15",
+          "sub": "Durable ts 66b32a0e",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "버전 4",
+      "sub": "Counter 1·1·1",
+      "segments": [
+        {
+          "start": 46,
+          "end": 52,
+          "label": "66b32a15~66b32a1b",
+          "sub": "Durable ts 66b32a15",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

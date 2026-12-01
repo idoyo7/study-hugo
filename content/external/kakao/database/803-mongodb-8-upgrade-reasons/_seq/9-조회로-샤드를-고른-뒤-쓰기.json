@@ -1,0 +1,89 @@
+{
+  "caption": "Two-Phase Protocol은 관련 샤드에서 대상을 조회한 뒤 선택된 단일 샤드에만 쓰므로 최소 두 번의 왕복이 필요합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "mongos",
+      "label": "mongos"
+    },
+    {
+      "id": "candidates",
+      "label": "관련 샤드"
+    },
+    {
+      "id": "selected",
+      "label": "선택된 샤드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "mongos"
+      ],
+      "label": "샤드키 없는 쓰기"
+    },
+    {
+      "msg": [
+        "mongos",
+        "candidates"
+      ],
+      "label": "1단계 단건 조회"
+    },
+    {
+      "msg": [
+        "candidates",
+        "mongos"
+      ],
+      "label": "후보 도큐먼트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "mongos",
+        "candidates"
+      ],
+      "lines": [
+        "_clusterQueryWithoutShardKey",
+        "결과 병합 · 정렬 조건을 고려한 샤드 선정"
+      ]
+    },
+    {
+      "msg": [
+        "mongos",
+        "selected"
+      ],
+      "label": "2단계 쓰기"
+    },
+    {
+      "msg": [
+        "selected",
+        "mongos"
+      ],
+      "label": "쓰기 결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "mongos",
+        "candidates",
+        "selected"
+      ],
+      "lines": [
+        "_clusterWriteWithoutShardKey",
+        "하나의 트랜잭션 · 최종 쓰기는 단일 샤드"
+      ]
+    },
+    {
+      "msg": [
+        "mongos",
+        "client"
+      ],
+      "label": "완료",
+      "dashed": true
+    }
+  ]
+}

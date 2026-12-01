@@ -1,0 +1,78 @@
+{
+  "caption": "원문 자동 리포트 예시의 파일별 인지 복잡도는 0~9입니다.",
+  "note": "원문 표의 Cognitive Complexity 값이며 AI 도입 성과의 실측값이 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "인지 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "HtmlReportFileMetric.java",
+          "sub": "인지 복잡도 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "인지 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "IssuePartConsumerFilterBuilder.java",
+          "sub": "인지 복잡도 2",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "인지 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "ScannerUserConstant.java",
+          "sub": "인지 복잡도 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "인지 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "SummaryIssue.java",
+          "sub": "인지 복잡도 6",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "인지 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "PostProcessorContext.java",
+          "sub": "인지 복잡도 9",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "caption": "Docker 기반 Kubernetes에서 Cgroup Driver는 kubelet과 runc가 각각 사용하는 libcontainer에 포함됩니다.",
+  "nodes": [
+    {
+      "id": "kubelet",
+      "col": 0,
+      "row": 0,
+      "label": "kubelet",
+      "sub": "Driver 설정",
+      "kind": "src"
+    },
+    {
+      "id": "kubelet-libcontainer",
+      "col": 0,
+      "row": 1,
+      "label": "libcontainer",
+      "sub": "Cgroup Driver 포함",
+      "kind": "proc"
+    },
+    {
+      "id": "docker",
+      "col": 1,
+      "row": 0,
+      "label": "Docker Daemon",
+      "sub": "kubelet과 같은 Driver",
+      "kind": "src"
+    },
+    {
+      "id": "containerd",
+      "col": 1,
+      "row": 1,
+      "label": "containerd",
+      "kind": "proc"
+    },
+    {
+      "id": "runc",
+      "col": 1,
+      "row": 2,
+      "label": "runc",
+      "sub": "Docker의 Driver 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "runc-libcontainer",
+      "col": 2,
+      "row": 2,
+      "label": "libcontainer",
+      "sub": "Cgroup Driver 포함",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kubelet",
+      "to": "kubelet-libcontainer",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "docker",
+      "to": "containerd",
+      "label": "명령",
+      "dashed": true
+    },
+    {
+      "from": "containerd",
+      "to": "runc",
+      "label": "명령",
+      "dashed": true
+    },
+    {
+      "from": "runc",
+      "to": "runc-libcontainer",
+      "label": "사용",
+      "dashed": true
+    }
+  ]
+}

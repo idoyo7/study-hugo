@@ -1,0 +1,91 @@
+{
+  "caption": "Singleflight는 진행 중인 같은 키의 요청에 후속 호출을 합쳐 Redis 호출을 한 번으로 줄입니다.",
+  "nodes": [
+    {
+      "id": "call1",
+      "col": 0,
+      "row": 0,
+      "label": "함수 호출 1",
+      "sub": "같은 키",
+      "kind": "src"
+    },
+    {
+      "id": "call2",
+      "col": 0,
+      "row": 1,
+      "label": "함수 호출 2",
+      "sub": "같은 키",
+      "kind": "src"
+    },
+    {
+      "id": "call3",
+      "col": 0,
+      "row": 2,
+      "label": "함수 호출 3",
+      "sub": "같은 키",
+      "kind": "src"
+    },
+    {
+      "id": "call4",
+      "col": 0,
+      "row": 3,
+      "label": "함수 호출 4",
+      "sub": "같은 키",
+      "kind": "src"
+    },
+    {
+      "id": "singleflight",
+      "col": 1,
+      "row": 1,
+      "label": "Singleflight",
+      "kind": "proc"
+    },
+    {
+      "id": "redis",
+      "col": 2,
+      "row": 1,
+      "label": "Redis",
+      "kind": "store"
+    }
+  ],
+  "groups": [
+    {
+      "id": "carib",
+      "label": "카리브 서버",
+      "members": [
+        "call1",
+        "call2",
+        "call3",
+        "call4",
+        "singleflight"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "call1",
+      "to": "singleflight",
+      "label": "요청"
+    },
+    {
+      "from": "call2",
+      "to": "singleflight",
+      "label": "요청"
+    },
+    {
+      "from": "call3",
+      "to": "singleflight",
+      "label": "요청"
+    },
+    {
+      "from": "call4",
+      "to": "singleflight",
+      "label": "요청"
+    },
+    {
+      "from": "singleflight",
+      "to": "redis",
+      "label": "1회 호출"
+    }
+  ]
+}

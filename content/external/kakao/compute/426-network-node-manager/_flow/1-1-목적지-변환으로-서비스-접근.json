@@ -1,0 +1,131 @@
+{
+  "caption": "network-node-manager가 파드 패킷의 목적지를 External-IP에서 Cluster-IP로 바꾸면, IPVS는 서비스 파드가 없는 노드의 요청도 Service Pod A와 B로 전달합니다.",
+  "groups": [
+    {
+      "id": "node-a",
+      "label": "Node A",
+      "members": [
+        "client-a",
+        "dnat-a",
+        "ipvs-a",
+        "service-a",
+        "service-b"
+      ]
+    },
+    {
+      "id": "node-b",
+      "label": "Node B",
+      "members": [
+        "client-b",
+        "dnat-b",
+        "ipvs-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client-a",
+      "col": 0,
+      "row": 0,
+      "label": "Client Pod A",
+      "sub": "목적지 External-IP",
+      "kind": "src"
+    },
+    {
+      "id": "dnat-a",
+      "col": 0,
+      "row": 1,
+      "label": "iptables DNAT",
+      "sub": "목적지 Cluster-IP",
+      "kind": "proc"
+    },
+    {
+      "id": "ipvs-a",
+      "col": 0,
+      "row": 2,
+      "label": "IPVS",
+      "sub": "Cluster-IP 규칙",
+      "kind": "proc"
+    },
+    {
+      "id": "service-a",
+      "col": 1,
+      "row": 1,
+      "label": "Service Pod A",
+      "kind": "sink"
+    },
+    {
+      "id": "service-b",
+      "col": 1,
+      "row": 2,
+      "label": "Service Pod B",
+      "kind": "sink"
+    },
+    {
+      "id": "client-b",
+      "col": 2,
+      "row": 0,
+      "label": "Client Pod B",
+      "sub": "목적지 External-IP",
+      "kind": "src"
+    },
+    {
+      "id": "dnat-b",
+      "col": 2,
+      "row": 1,
+      "label": "iptables DNAT",
+      "sub": "목적지 Cluster-IP",
+      "kind": "proc"
+    },
+    {
+      "id": "ipvs-b",
+      "col": 2,
+      "row": 2,
+      "label": "IPVS",
+      "sub": "Cluster-IP 규칙",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client-a",
+      "to": "dnat-a",
+      "label": "요청"
+    },
+    {
+      "from": "dnat-a",
+      "to": "ipvs-a",
+      "label": "변환"
+    },
+    {
+      "from": "ipvs-a",
+      "to": "service-a",
+      "label": "분산"
+    },
+    {
+      "from": "ipvs-a",
+      "to": "service-b",
+      "label": "분산"
+    },
+    {
+      "from": "client-b",
+      "to": "dnat-b",
+      "label": "요청"
+    },
+    {
+      "from": "dnat-b",
+      "to": "ipvs-b",
+      "label": "변환"
+    },
+    {
+      "from": "ipvs-b",
+      "to": "service-a",
+      "label": "분산"
+    },
+    {
+      "from": "ipvs-b",
+      "to": "service-b",
+      "label": "분산"
+    }
+  ]
+}

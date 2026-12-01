@@ -1,0 +1,75 @@
+{
+  "caption": "롤백은 Undo Log의 최신 레코드부터 데이터를 원복하며, 원복 과정의 변경도 MTR을 통해 Redo Log에 기록합니다.",
+  "participants": [
+    {
+      "id": "rollback",
+      "label": "롤백 처리"
+    },
+    {
+      "id": "undo",
+      "label": "Undo Log"
+    },
+    {
+      "id": "mtr",
+      "label": "원복용 MTR"
+    },
+    {
+      "id": "redo",
+      "label": "Redo Log"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "rollback",
+        "undo",
+        "mtr",
+        "redo"
+      ],
+      "lines": [
+        "최신 Undo 레코드부터 원복 작업 반복"
+      ]
+    },
+    {
+      "msg": [
+        "rollback",
+        "undo"
+      ],
+      "label": "1. 최신 레코드 조회"
+    },
+    {
+      "msg": [
+        "undo",
+        "rollback"
+      ],
+      "label": "2. 원복 정보",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "rollback",
+        "mtr"
+      ],
+      "label": "3. 원복 변경 기록"
+    },
+    {
+      "msg": [
+        "mtr",
+        "redo"
+      ],
+      "label": "4. commit()으로 기록"
+    },
+    {
+      "note": [
+        "rollback",
+        "undo",
+        "mtr",
+        "redo"
+      ],
+      "lines": [
+        "원복 완료 후 트랜잭션 종료·Lock 해제",
+        "cleanup()으로 메모리·변경 테이블 정보 초기화"
+      ]
+    }
+  ]
+}

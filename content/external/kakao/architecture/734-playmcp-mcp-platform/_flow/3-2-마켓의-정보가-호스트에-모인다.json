@@ -1,0 +1,111 @@
+{
+  "caption": "PlayMCP 내부의 Registry와 Bindings는 연결·인증 정보를 Host에 제공하고, Host는 외부 LLM과 원격 MCP 서버를 연결합니다. 원문에서 설명을 위해 단순화한 개념 구성입니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "playmcp",
+      "label": "PlayMCP",
+      "members": [
+        "registry",
+        "bindings",
+        "host"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "registry",
+      "col": 1,
+      "row": 0,
+      "label": "MCP Server\nRegistry",
+      "sub": "서버 정보·연결 설정",
+      "kind": "store"
+    },
+    {
+      "id": "bindings",
+      "col": 1,
+      "row": 2,
+      "label": "User-MCP Server\nBindings",
+      "sub": "선택·사용자 인증",
+      "kind": "store"
+    },
+    {
+      "id": "host",
+      "col": 2,
+      "row": 1,
+      "label": "MCP Host",
+      "sub": "AI 채팅·Client 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "llm",
+      "col": 3,
+      "row": 0,
+      "label": "LLM",
+      "kind": "proc"
+    },
+    {
+      "id": "server1",
+      "col": 3,
+      "row": 1,
+      "label": "원격 MCP 서버 1",
+      "kind": "proc"
+    },
+    {
+      "id": "server2",
+      "col": 3,
+      "row": 2,
+      "label": "원격 MCP 서버 2",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "registry",
+      "label": "탐색 요청"
+    },
+    {
+      "from": "user",
+      "to": "bindings",
+      "label": "선택·인증"
+    },
+    {
+      "from": "user",
+      "to": "host",
+      "label": "프롬프트"
+    },
+    {
+      "from": "registry",
+      "to": "host",
+      "label": "연결 정보"
+    },
+    {
+      "from": "bindings",
+      "to": "host",
+      "label": "선택·인증"
+    },
+    {
+      "from": "host",
+      "to": "llm",
+      "label": "프롬프트"
+    },
+    {
+      "from": "host",
+      "to": "server1",
+      "label": "도구 인자"
+    },
+    {
+      "from": "host",
+      "to": "server2",
+      "label": "인자·인증"
+    }
+  ]
+}

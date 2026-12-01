@@ -1,0 +1,105 @@
+{
+  "caption": "롱폴링은 이벤트를 기다렸다가 요청에 응답하고, 웹소켓은 연결 수락 뒤 양방향으로 메시지를 주고받습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    },
+    {
+      "id": "event",
+      "label": "이벤트"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "롱폴링",
+      "steps": [
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "1. 요청"
+        },
+        {
+          "note": [
+            "server"
+          ],
+          "lines": [
+            "이벤트를 기다리며 응답 지연"
+          ]
+        },
+        {
+          "msg": [
+            "event",
+            "server"
+          ],
+          "label": "2. 이벤트 발생",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "event",
+            "server"
+          ],
+          "label": "3. 이벤트 발생",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "웹소켓",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "1. 연결 요청"
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "2. 연결 수락",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "event",
+            "server"
+          ],
+          "label": "3. 이벤트 발생",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. 메시지 전달",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "5. 메시지 전송",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

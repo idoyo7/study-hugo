@@ -1,0 +1,67 @@
+{
+  "caption": "재생성된 컨트롤러는 커스텀 리소스와 파드 목록을 읽어 전체 상태를 리컨사일한 뒤 이벤트 큐를 만들고 처리를 재개합니다.",
+  "participants": [
+    {
+      "id": "controller",
+      "label": "Redis 컨트롤러"
+    },
+    {
+      "id": "resources",
+      "label": "커스텀 리소스"
+    },
+    {
+      "id": "pods",
+      "label": "Redis 파드"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "controller"
+      ],
+      "lines": [
+        "Deployment가 컨트롤러 파드 재생성"
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "resources"
+      ],
+      "label": "1. 리소스 목록 조회"
+    },
+    {
+      "msg": [
+        "resources",
+        "controller"
+      ],
+      "label": "2. 현재 리소스 목록",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "controller",
+        "pods"
+      ],
+      "label": "3. 파드 목록 조회"
+    },
+    {
+      "msg": [
+        "pods",
+        "controller"
+      ],
+      "label": "4. 현재 파드 목록",
+      "dashed": true
+    },
+    {
+      "note": [
+        "controller",
+        "pods"
+      ],
+      "lines": [
+        "전체 리소스 리컨사일",
+        "완료 후 이벤트 큐 생성·처리 재개"
+      ]
+    }
+  ]
+}

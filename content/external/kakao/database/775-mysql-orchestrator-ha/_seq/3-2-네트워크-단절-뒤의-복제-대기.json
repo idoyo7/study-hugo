@@ -1,0 +1,71 @@
+{
+  "caption": "네트워크만 단절되면 Replica가 Dead Signal을 받지 못하므로, slave_net_timeout이 지나 IO 상태가 Connecting으로 바뀔 때까지 Fail-over 확정이 지연됩니다.",
+  "participants": [
+    {
+      "id": "orchestrator",
+      "label": "Orchestrator"
+    },
+    {
+      "id": "source",
+      "label": "Source"
+    },
+    {
+      "id": "replica",
+      "label": "Replica"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "orchestrator",
+        "source",
+        "replica"
+      ],
+      "lines": [
+        "네트워크 단절 · Source 프로세스 정상",
+        "Dead Signal 미수신 · UnreachableMaster"
+      ]
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "replica"
+      ],
+      "label": "1. 복제 상태 조회"
+    },
+    {
+      "msg": [
+        "replica",
+        "orchestrator"
+      ],
+      "label": "2. IO·SQL: Yes",
+      "dashed": true
+    },
+    {
+      "note": [
+        "source",
+        "replica"
+      ],
+      "lines": [
+        "binlog·heartbeat 수신 없음",
+        "slave_net_timeout까지 대기",
+        "원문 그림의 대기 구간: 30~60초"
+      ]
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "replica"
+      ],
+      "label": "3. 복제 상태 재조회"
+    },
+    {
+      "msg": [
+        "replica",
+        "orchestrator"
+      ],
+      "label": "4. IO: Connecting",
+      "dashed": true
+    }
+  ]
+}

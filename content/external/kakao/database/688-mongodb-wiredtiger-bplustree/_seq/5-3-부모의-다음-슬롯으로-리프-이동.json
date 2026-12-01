@@ -1,0 +1,67 @@
+{
+  "caption": "첫 리프의 끝에 도달한 커서는 home으로 부모에 접근하고, 부모의 다음 WT_REF 슬롯을 통해 651개 항목이 있는 리프로 이동합니다.",
+  "participants": [
+    {
+      "id": "cursor",
+      "label": "커서"
+    },
+    {
+      "id": "parent",
+      "label": "부모 루트 페이지"
+    },
+    {
+      "id": "next",
+      "label": "다음 리프"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "cursor"
+      ],
+      "lines": [
+        "현재 리프: 1,981개 항목",
+        "num 1981에서 페이지 끝 도달"
+      ]
+    },
+    {
+      "msg": [
+        "cursor",
+        "parent"
+      ],
+      "label": "1. home으로 부모 접근"
+    },
+    {
+      "note": [
+        "parent"
+      ],
+      "lines": [
+        "WT_REF 배열의 현재 슬롯 검색",
+        "0번에서 다음 1번 슬롯 선택"
+      ]
+    },
+    {
+      "msg": [
+        "parent",
+        "cursor"
+      ],
+      "label": "2. 다음 WT_REF 확인",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "cursor",
+        "next"
+      ],
+      "label": "3. page로 리프 접근"
+    },
+    {
+      "msg": [
+        "next",
+        "cursor"
+      ],
+      "label": "4. 다음 로우 조회 결과",
+      "dashed": true
+    }
+  ]
+}

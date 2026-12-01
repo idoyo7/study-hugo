@@ -1,0 +1,75 @@
+{
+  "caption": "테스트에서 작아진 로우는 제자리에서 버전 3으로 수정됐고, 커진 로우는 기존 값을 남긴 채 파일 뒤쪽에 버전 3으로 새로 입력됐습니다.",
+  "participants": [
+    {
+      "id": "update",
+      "label": "Update"
+    },
+    {
+      "id": "existing",
+      "label": "기존 로우"
+    },
+    {
+      "id": "tail",
+      "label": "파일 뒷부분"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "update",
+        "existing"
+      ],
+      "lines": [
+        "현재 테이블 버전 3",
+        "수정 전 로우 버전 1 · C2 값 r2B"
+      ]
+    },
+    {
+      "alt": "Row Header + Data 크기 감소",
+      "steps": [
+        {
+          "msg": [
+            "update",
+            "existing"
+          ],
+          "label": "C2 값 rU로 수정"
+        },
+        {
+          "msg": [
+            "existing",
+            "update"
+          ],
+          "label": "제자리 수정 · 버전 3",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "Row Header + Data 크기 증가",
+      "elseSteps": [
+        {
+          "msg": [
+            "update",
+            "tail"
+          ],
+          "label": "C2 값 rBRBRBR… 입력"
+        },
+        {
+          "msg": [
+            "tail",
+            "update"
+          ],
+          "label": "새 로우 · 버전 3",
+          "dashed": true
+        },
+        {
+          "note": [
+            "existing"
+          ],
+          "lines": [
+            "기존 로우 값은 파일에 잔존"
+          ]
+        }
+      ]
+    }
+  ]
+}

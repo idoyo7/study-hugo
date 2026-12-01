@@ -1,0 +1,81 @@
+{
+  "caption": "캐시의 여러 버전 중 리컨실리에이션이 선택한 디스크 이미지는 블록 매니저와 파일 시스템·OS 인터페이스를 거쳐 데이터 파일에 기록됩니다.",
+  "nodes": [
+    {
+      "id": "cache",
+      "col": 0,
+      "row": 0,
+      "label": "캐시",
+      "sub": "메모리의 여러 버전",
+      "kind": "store"
+    },
+    {
+      "id": "eviction",
+      "col": 0,
+      "row": 1,
+      "label": "이빅션",
+      "kind": "proc"
+    },
+    {
+      "id": "reconciliation",
+      "col": 1,
+      "row": 0,
+      "label": "리컨실리에이션",
+      "sub": "디스크 이미지 선택",
+      "kind": "proc"
+    },
+    {
+      "id": "block",
+      "col": 2,
+      "row": 0,
+      "label": "블록 매니저",
+      "kind": "proc"
+    },
+    {
+      "id": "filesystem",
+      "col": 2,
+      "row": 1,
+      "label": "파일 시스템·OS",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 2,
+      "row": 2,
+      "label": "데이터 파일",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cache",
+      "to": "eviction",
+      "label": "대상 페이지"
+    },
+    {
+      "from": "cache",
+      "to": "reconciliation",
+      "label": "페이지"
+    },
+    {
+      "from": "eviction",
+      "to": "reconciliation",
+      "label": "페이지"
+    },
+    {
+      "from": "reconciliation",
+      "to": "block",
+      "label": "이미지"
+    },
+    {
+      "from": "block",
+      "to": "filesystem",
+      "label": "쓰기"
+    },
+    {
+      "from": "filesystem",
+      "to": "database",
+      "label": "저장"
+    }
+  ]
+}

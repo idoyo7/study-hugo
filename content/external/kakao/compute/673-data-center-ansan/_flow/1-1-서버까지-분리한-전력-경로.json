@@ -1,0 +1,109 @@
+{
+  "caption": "안산은 주전력의 100% 용량을 갖춘 예비 전력망과 내부 전력설비의 이중화로 서버까지 전력 공급을 유지하도록 설계했습니다.",
+  "nodes": [
+    {
+      "id": "substation-a",
+      "col": 0,
+      "row": 0,
+      "label": "변전소 A",
+      "sub": "주 전력망",
+      "kind": "src"
+    },
+    {
+      "id": "substation-b",
+      "col": 0,
+      "row": 2,
+      "label": "변전소 B",
+      "sub": "예비 전력망",
+      "kind": "src"
+    },
+    {
+      "id": "main-path",
+      "col": 1,
+      "row": 0,
+      "label": "주 전력설비",
+      "sub": "전력인입·수배전반\n변압기·UPS·PDU",
+      "kind": "proc"
+    },
+    {
+      "id": "reserve-path",
+      "col": 1,
+      "row": 2,
+      "label": "예비 전력설비",
+      "sub": "전력인입·수배전반\n변압기·UPS·PDU",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 1,
+      "label": "서버 랙",
+      "kind": "sink"
+    },
+    {
+      "id": "battery-a",
+      "col": 2,
+      "row": 0,
+      "label": "배터리 A",
+      "kind": "store"
+    },
+    {
+      "id": "battery-b",
+      "col": 2,
+      "row": 3,
+      "label": "배터리 B",
+      "sub": "15분 백업전력",
+      "kind": "store"
+    },
+    {
+      "id": "generator",
+      "col": 0,
+      "row": 3,
+      "label": "발전기",
+      "sub": "12시간 백업전력",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "substation-a",
+      "to": "main-path",
+      "label": "전력 공급"
+    },
+    {
+      "from": "substation-b",
+      "to": "reserve-path",
+      "label": "예비 공급",
+      "dashed": true
+    },
+    {
+      "from": "main-path",
+      "to": "server",
+      "label": "전력 공급"
+    },
+    {
+      "from": "reserve-path",
+      "to": "server",
+      "label": "예비 공급",
+      "dashed": true
+    },
+    {
+      "from": "battery-a",
+      "to": "main-path",
+      "label": "백업전력",
+      "dashed": true
+    },
+    {
+      "from": "battery-b",
+      "to": "reserve-path",
+      "label": "백업전력",
+      "dashed": true
+    },
+    {
+      "from": "generator",
+      "to": "reserve-path",
+      "label": "백업전력",
+      "dashed": true
+    }
+  ]
+}

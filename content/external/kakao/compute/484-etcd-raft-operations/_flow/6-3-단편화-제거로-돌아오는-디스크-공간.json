@@ -1,0 +1,53 @@
+{
+  "caption": "compaction으로 삭제한 revision의 공간은 defragmentation으로 회수하며, 정리 작업 중에는 읽기와 쓰기가 막힙니다.",
+  "nodes": [
+    {
+      "id": "before",
+      "col": 0,
+      "row": 0,
+      "label": "정리 전 db",
+      "sub": "rev 1·2 삭제 공간 잔존",
+      "kind": "store"
+    },
+    {
+      "id": "defrag",
+      "col": 1,
+      "row": 0,
+      "label": "단편화 제거",
+      "sub": "etcdctl defrag",
+      "kind": "proc"
+    },
+    {
+      "id": "after",
+      "col": 2,
+      "row": 0,
+      "label": "공간 회수된 db",
+      "sub": "rev 3: x=2 · rev 4: x=5",
+      "kind": "store"
+    },
+    {
+      "id": "blocked",
+      "col": 1,
+      "row": 2,
+      "label": "읽기·쓰기 차단",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before",
+      "to": "defrag",
+      "label": "정리"
+    },
+    {
+      "from": "defrag",
+      "to": "after",
+      "label": "완료"
+    },
+    {
+      "from": "defrag",
+      "to": "blocked",
+      "label": "진행 중"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "caption": "Express Plan 조건을 충족하는 쿼리는 범용 플랜 준비를 생략하며, 조건을 벗어나면 캐시 조회와 쿼리 플래닝 경로를 사용합니다.",
+  "participants": [
+    {
+      "id": "request",
+      "label": "쿼리 요청"
+    },
+    {
+      "id": "planning",
+      "label": "범용 플랜 준비"
+    },
+    {
+      "id": "execution",
+      "label": "쿼리 실행"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "request"
+      ],
+      "lines": [
+        "Find 정규화",
+        "Aggregation 파이프라인 최적화"
+      ]
+    },
+    {
+      "alt": "Express Plan 조건 충족",
+      "steps": [
+        {
+          "msg": [
+            "request",
+            "execution"
+          ],
+          "label": "Express Plan"
+        },
+        {
+          "msg": [
+            "execution",
+            "request"
+          ],
+          "label": "조회 결과",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "조건 미충족",
+      "elseSteps": [
+        {
+          "msg": [
+            "request",
+            "planning"
+          ],
+          "label": "플랜 캐시 조회"
+        },
+        {
+          "note": [
+            "planning",
+            "execution"
+          ],
+          "lines": [
+            "캐시 적중: 캐시된 플랜",
+            "미적중: 단일 후보 또는 Multi-Planning"
+          ]
+        },
+        {
+          "msg": [
+            "planning",
+            "execution"
+          ],
+          "label": "선정 플랜·실행 준비"
+        },
+        {
+          "msg": [
+            "execution",
+            "request"
+          ],
+          "label": "조회 결과",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

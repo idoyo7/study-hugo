@@ -1,0 +1,63 @@
+{
+  "caption": "서비스 배포·상태 변화·오류 이벤트가 발생하면 장애 알림 시스템은 카카오톡·메일·카카오워크·사내게시판 네 채널로 알림을 보냅니다.",
+  "nodes": [
+    {
+      "id": "notification",
+      "col": 0,
+      "row": 1,
+      "label": "장애 알림 시스템",
+      "sub": "배포·상태 변화·오류",
+      "kind": "src"
+    },
+    {
+      "id": "kakaotalk",
+      "col": 1,
+      "row": 0,
+      "label": "카카오톡",
+      "kind": "sink"
+    },
+    {
+      "id": "mail",
+      "col": 1,
+      "row": 1,
+      "label": "메일",
+      "kind": "sink"
+    },
+    {
+      "id": "kakaowork",
+      "col": 1,
+      "row": 2,
+      "label": "카카오워크",
+      "kind": "sink"
+    },
+    {
+      "id": "board",
+      "col": 1,
+      "row": 3,
+      "label": "사내게시판",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "notification",
+      "to": "kakaotalk",
+      "label": "알림"
+    },
+    {
+      "from": "notification",
+      "to": "mail",
+      "label": "알림"
+    },
+    {
+      "from": "notification",
+      "to": "kakaowork",
+      "label": "알림"
+    },
+    {
+      "from": "notification",
+      "to": "board",
+      "label": "알림"
+    }
+  ]
+}

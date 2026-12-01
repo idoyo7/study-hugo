@@ -1,0 +1,54 @@
+{
+  "caption": "Instant DDL 뒤에도 파일에는 rC가 남고 rE는 없지만, Fetch는 메타데이터를 반영해 rC를 제외하고 rE를 조회 결과에 채웁니다.",
+  "nodes": [
+    {
+      "id": "disk",
+      "col": 0,
+      "row": 0,
+      "label": "파일의 기존 로우",
+      "sub": "C1·C2·C3·C4\nrA·rB·rC·rD",
+      "kind": "store"
+    },
+    {
+      "id": "metadata",
+      "col": 0,
+      "row": 2,
+      "label": "테이블 메타데이터",
+      "sub": "C3 삭제 · C5 추가\nC5 기본값 rE",
+      "kind": "store"
+    },
+    {
+      "id": "fetch",
+      "col": 1,
+      "row": 1,
+      "label": "Fetch",
+      "sub": "파일 값과 메타데이터",
+      "kind": "proc"
+    },
+    {
+      "id": "result",
+      "col": 2,
+      "row": 1,
+      "label": "SELECT 결과",
+      "sub": "C1·C2·C4·C5\nrA·rB·rD·rE",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disk",
+      "to": "fetch",
+      "label": "저장값"
+    },
+    {
+      "from": "metadata",
+      "to": "fetch",
+      "label": "변경 정보"
+    },
+    {
+      "from": "fetch",
+      "to": "result",
+      "label": "추출"
+    }
+  ]
+}

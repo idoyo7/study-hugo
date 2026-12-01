@@ -1,0 +1,73 @@
+{
+  "caption": "start()로 초기화된 MTR은 commit()에서 변경 내역과 로그 모드를 검토하며, 처리 대상이면 Command를 실행한 뒤 자원을 반환합니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "row": 0,
+      "label": "MTR 초기화",
+      "sub": "MTR_STATE_ACTIVE",
+      "kind": "src"
+    },
+    {
+      "id": "commit",
+      "col": 1,
+      "row": 0,
+      "label": "MTR 커밋",
+      "sub": "MTR_STATE_COMMITTING",
+      "kind": "proc"
+    },
+    {
+      "id": "check",
+      "col": 1,
+      "row": 1,
+      "label": "기록 처리 판정",
+      "sub": "변경 내역·로그 모드",
+      "kind": "query"
+    },
+    {
+      "id": "command",
+      "col": 2,
+      "row": 1,
+      "label": "MTR Command",
+      "sub": "execute()",
+      "kind": "proc"
+    },
+    {
+      "id": "release",
+      "col": 2,
+      "row": 2,
+      "label": "자원 반환",
+      "sub": "MTR_STATE_COMMITTED",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "commit",
+      "label": "commit()"
+    },
+    {
+      "from": "commit",
+      "to": "check",
+      "label": "검토"
+    },
+    {
+      "from": "check",
+      "to": "command",
+      "label": "대상"
+    },
+    {
+      "from": "check",
+      "to": "release",
+      "label": "대상 아님"
+    },
+    {
+      "from": "command",
+      "to": "release",
+      "label": "처리 완료"
+    }
+  ]
+}

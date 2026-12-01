@@ -1,0 +1,40 @@
+{
+  "caption": "DKOS API가 바닐라 클러스터를 구축하고 애드온 인스톨러에 알리면, 인스톨러가 해당 클러스터에 애드온을 설치합니다.",
+  "participants": [
+    {
+      "id": "api",
+      "label": "DKOS API"
+    },
+    {
+      "id": "cluster",
+      "label": "바닐라 클러스터"
+    },
+    {
+      "id": "installer",
+      "label": "애드온 인스톨러"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "api",
+        "cluster"
+      ],
+      "label": "1. 클러스터 구축"
+    },
+    {
+      "msg": [
+        "api",
+        "installer"
+      ],
+      "label": "2. 설치 알림"
+    },
+    {
+      "msg": [
+        "installer",
+        "cluster"
+      ],
+      "label": "3. 애드온 설치"
+    }
+  ]
+}

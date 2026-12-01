@@ -1,0 +1,44 @@
+{
+  "caption": "원문 heavyJob의 할당량 510.68 MB 중 507.67 MB가 slice 생성 줄에 집중되어 있습니다.",
+  "note": "화면 표시 합계 510.68 MB · 전체의 71.66% · 각 줄의 flat과 cum 값은 동일",
+  "axis": {
+    "kind": "linear",
+    "max": 520,
+    "unit": " MB",
+    "ticks": [
+      0,
+      130,
+      260,
+      390,
+      520
+    ]
+  },
+  "lanes": [
+    {
+      "label": "55행",
+      "sub": "slice 생성",
+      "segments": [
+        {
+          "start": 0,
+          "end": 507.67,
+          "label": "507.67 MB",
+          "sub": "make([]int, 10000)",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "60행",
+      "sub": "JSON 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3 MB",
+          "sub": "c.JSON",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

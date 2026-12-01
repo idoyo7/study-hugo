@@ -1,0 +1,57 @@
+{
+  "caption": "vCPU 총합을 물리 코어 수에 맞추는 설명용 예시에서는 VM당 vCPU가 많을수록 배치 대수가 줄고, PM 코어가 두 배면 대수가 두 배가 됩니다.",
+  "note": "32·64코어는 원문의 구성 설명용 예시이며 실제 집적도 측정 결과가 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 16,
+    "unit": "대",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "lanes": [
+    {
+      "label": "32코어 PM",
+      "sub": "VM당 2 vCPU",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "VM 16대",
+          "sub": "vCPU 합계 32",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "32코어 PM",
+      "sub": "VM당 8 vCPU",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "VM 4대",
+          "sub": "vCPU 합계 32",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "64코어 PM",
+      "sub": "VM당 8 vCPU",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "VM 8대",
+          "sub": "vCPU 합계 64",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

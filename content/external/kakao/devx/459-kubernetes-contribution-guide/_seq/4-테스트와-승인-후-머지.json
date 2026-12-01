@@ -1,0 +1,114 @@
+{
+  "caption": "리뷰를 마친 PR은 Org 멤버의 ok-to-test 라벨로 테스트를 시작하며, 승인 후 tide가 머지 조건을 확인해야 master 브랜치에 머지됩니다.",
+  "participants": [
+    {
+      "id": "members",
+      "label": "Org 멤버·승인자"
+    },
+    {
+      "id": "github",
+      "label": "GitHub"
+    },
+    {
+      "id": "prow",
+      "label": "prow"
+    },
+    {
+      "id": "api",
+      "label": "Kubernetes API Server"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "github",
+        "prow"
+      ],
+      "lines": [
+        "리뷰어의 /lgtm 코멘트",
+        "lgtm 플러그인의 OWNERS 파일 확인",
+        "lgtm 라벨이 붙은 PR"
+      ]
+    },
+    {
+      "msg": [
+        "members",
+        "github"
+      ],
+      "label": "/ok-to-test 코멘트"
+    },
+    {
+      "msg": [
+        "prow",
+        "github"
+      ],
+      "label": "ok-to-test 라벨 부착"
+    },
+    {
+      "msg": [
+        "prow",
+        "api"
+      ],
+      "label": "trigger의 prowJob 생성"
+    },
+    {
+      "msg": [
+        "api",
+        "prow"
+      ],
+      "label": "presubmit prowJob 실행"
+    },
+    {
+      "msg": [
+        "prow",
+        "github"
+      ],
+      "label": "종료 코드로 상태 갱신",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "members",
+        "github"
+      ],
+      "label": "승인자의 승인 코멘트"
+    },
+    {
+      "msg": [
+        "github",
+        "prow"
+      ],
+      "label": "코멘트 이벤트 전달",
+      "dashed": true
+    },
+    {
+      "note": [
+        "prow"
+      ],
+      "lines": [
+        "approve 플러그인의 승인 권한 확인"
+      ]
+    },
+    {
+      "msg": [
+        "prow",
+        "github"
+      ],
+      "label": "approved 라벨 부착"
+    },
+    {
+      "msg": [
+        "prow",
+        "github"
+      ],
+      "label": "tide의 머지 조건 확인"
+    },
+    {
+      "msg": [
+        "prow",
+        "github"
+      ],
+      "label": "master 브랜치에 머지"
+    }
+  ]
+}

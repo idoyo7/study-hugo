@@ -1,0 +1,80 @@
+{
+  "caption": "리빌드가 필요한 In-Place 작업은 복사 중 들어오는 쓰기를 DML Log에 쌓고, 복사가 끝나면 새 테이블에 적용한 뒤 테이블을 교체합니다.",
+  "participants": [
+    {
+      "id": "session",
+      "label": "다른 세션"
+    },
+    {
+      "id": "old",
+      "label": "기존 테이블"
+    },
+    {
+      "id": "log",
+      "label": "DML Log"
+    },
+    {
+      "id": "new",
+      "label": "새 테이블"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "old",
+        "log",
+        "new"
+      ],
+      "lines": [
+        "리빌드용 임시 테이블 생성·DDL 적용",
+        "로그 한도: innodb_online_alter_log_max_size"
+      ]
+    },
+    {
+      "msg": [
+        "session",
+        "old"
+      ],
+      "label": "1. 읽기·쓰기"
+    },
+    {
+      "msg": [
+        "old",
+        "new"
+      ],
+      "label": "2. 기존 데이터 복사"
+    },
+    {
+      "msg": [
+        "session",
+        "log"
+      ],
+      "label": "3. 복사 중 쓰기 적재"
+    },
+    {
+      "msg": [
+        "log",
+        "new"
+      ],
+      "label": "4. 복사 후 로그 적용"
+    },
+    {
+      "note": [
+        "old",
+        "log",
+        "new"
+      ],
+      "lines": [
+        "테이블 이름 교체",
+        "기존 테이블과 DML Log 삭제"
+      ]
+    },
+    {
+      "msg": [
+        "session",
+        "new"
+      ],
+      "label": "5. 읽기·쓰기"
+    }
+  ]
+}

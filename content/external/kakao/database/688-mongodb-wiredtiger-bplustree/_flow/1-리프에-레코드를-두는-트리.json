@@ -1,0 +1,64 @@
+{
+  "caption": "일반적인 B+Tree 예시에서는 상위 노드가 키 범위별 리프를 가리키고, 레코드를 담은 리프들은 순서대로 연결됩니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 1,
+      "row": 0,
+      "label": "상위 노드",
+      "sub": "분기 키 3 · 5",
+      "kind": "store"
+    },
+    {
+      "id": "left",
+      "col": 0,
+      "row": 1,
+      "label": "리프 · 키 1, 2",
+      "sub": "레코드 d₁ · d₂",
+      "kind": "store"
+    },
+    {
+      "id": "middle",
+      "col": 1,
+      "row": 1,
+      "label": "리프 · 키 3, 4",
+      "sub": "레코드 d₃ · d₄",
+      "kind": "store"
+    },
+    {
+      "id": "right",
+      "col": 2,
+      "row": 1,
+      "label": "리프 · 키 5, 6, 7",
+      "sub": "레코드 d₅ · d₆ · d₇",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "left",
+      "label": "자식 참조"
+    },
+    {
+      "from": "root",
+      "to": "middle",
+      "label": "자식 참조"
+    },
+    {
+      "from": "root",
+      "to": "right",
+      "label": "자식 참조"
+    },
+    {
+      "from": "left",
+      "to": "middle",
+      "label": "다음"
+    },
+    {
+      "from": "middle",
+      "to": "right",
+      "label": "다음"
+    }
+  ]
+}

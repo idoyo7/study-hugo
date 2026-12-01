@@ -1,0 +1,95 @@
+{
+  "caption": "앞선 탐색에서 확인한 $/foo/abc를 Bloom Filter에 마킹하면 다음 SCAN(/foo/abcd)는 $/foo를 거치지 않고 $/foo/abc부터 시작합니다.",
+  "participants": [
+    {
+      "id": "tree",
+      "label": "분산 Radix Tree"
+    },
+    {
+      "id": "bloom",
+      "label": "Bloom Filter"
+    },
+    {
+      "id": "storage",
+      "label": "Hash Table"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "tree",
+        "bloom"
+      ],
+      "label": "$/foo/abc 마킹"
+    },
+    {
+      "note": [
+        "tree",
+        "bloom"
+      ],
+      "lines": [
+        "다음 SCAN(/foo/abcd)"
+      ]
+    },
+    {
+      "msg": [
+        "tree",
+        "bloom"
+      ],
+      "label": "$/foo/abcd 확인"
+    },
+    {
+      "msg": [
+        "bloom",
+        "tree"
+      ],
+      "label": "false",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "bloom"
+      ],
+      "label": "$/foo/abc 확인"
+    },
+    {
+      "msg": [
+        "bloom",
+        "tree"
+      ],
+      "label": "true",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "storage"
+      ],
+      "label": "GET $/foo/abc"
+    },
+    {
+      "msg": [
+        "storage",
+        "tree"
+      ],
+      "label": "Child d · Data flag",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tree",
+        "storage"
+      ],
+      "label": "GET /foo/abcd"
+    },
+    {
+      "msg": [
+        "storage",
+        "tree"
+      ],
+      "label": "/foo/abcd 원본",
+      "dashed": true
+    }
+  ]
+}

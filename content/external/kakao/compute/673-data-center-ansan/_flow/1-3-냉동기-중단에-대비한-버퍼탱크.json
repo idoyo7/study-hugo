@@ -1,0 +1,52 @@
+{
+  "caption": "안산은 냉수 공급망을 이중화하고 버퍼탱크를 설치해 냉동기가 멈춰도 서버실 냉방을 유지하도록 설계했습니다.",
+  "nodes": [
+    {
+      "id": "chiller",
+      "col": 0,
+      "row": 0,
+      "label": "냉동기",
+      "kind": "src"
+    },
+    {
+      "id": "buffer",
+      "col": 0,
+      "row": 2,
+      "label": "버퍼탱크",
+      "kind": "store"
+    },
+    {
+      "id": "air-conditioner",
+      "col": 1,
+      "row": 1,
+      "label": "항온항습기",
+      "sub": "냉수 공급망 이중화",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 1,
+      "label": "서버 랙",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chiller",
+      "to": "air-conditioner",
+      "label": "냉수 공급"
+    },
+    {
+      "from": "buffer",
+      "to": "air-conditioner",
+      "label": "중단 대비",
+      "dashed": true
+    },
+    {
+      "from": "air-conditioner",
+      "to": "server",
+      "label": "냉방"
+    }
+  ]
+}

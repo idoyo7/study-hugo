@@ -1,0 +1,81 @@
+{
+  "caption": "컨트롤러는 커스텀 리소스 삭제 시 해당 클러스터를 제거하고, 마스터 수 변경 시 파드를 증설하고 슬롯을 리밸런싱합니다.",
+  "participants": [
+    {
+      "id": "resource",
+      "label": "커스텀 리소스"
+    },
+    {
+      "id": "controller",
+      "label": "Redis 컨트롤러"
+    },
+    {
+      "id": "cluster",
+      "label": "Redis 클러스터"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "Test2 삭제",
+      "steps": [
+        {
+          "msg": [
+            "resource",
+            "controller"
+          ],
+          "label": "1. 삭제 이벤트",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "controller",
+            "cluster"
+          ],
+          "label": "2. Test2 파드 삭제"
+        },
+        {
+          "note": [
+            "controller"
+          ],
+          "lines": [
+            "Test2 이벤트 큐 제거"
+          ]
+        }
+      ],
+      "elseLabel": "Test1 마스터 수 변경",
+      "elseSteps": [
+        {
+          "msg": [
+            "resource",
+            "controller"
+          ],
+          "label": "1. 마스터 수 2 → 3",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "controller",
+            "cluster"
+          ],
+          "label": "2. 마스터·레플리카 추가"
+        },
+        {
+          "msg": [
+            "controller",
+            "cluster"
+          ],
+          "label": "3. 슬롯 리밸런싱"
+        },
+        {
+          "note": [
+            "cluster"
+          ],
+          "lines": [
+            "변경 후 마스터 3개",
+            "마스터당 레플리카 1개"
+          ]
+        }
+      ]
+    }
+  ]
+}

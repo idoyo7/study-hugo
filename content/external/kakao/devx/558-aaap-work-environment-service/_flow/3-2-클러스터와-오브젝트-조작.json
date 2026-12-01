@@ -1,0 +1,87 @@
+{
+  "caption": "AAAP-CLI는 DKOS로 클러스터를 조작하고, 쿠버네티스 API로 파드와 이를 뒷받침하는 ConfigMap·Secret·PV를 조작합니다.",
+  "groups": [
+    {
+      "id": "cluster",
+      "label": "쿠버네티스 클러스터",
+      "members": [
+        "api",
+        "objects",
+        "pod"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cli",
+      "col": 0,
+      "row": 2,
+      "label": "AAAP-CLI",
+      "sub": "사용자 컴퓨터",
+      "kind": "src"
+    },
+    {
+      "id": "dkos",
+      "col": 2,
+      "row": 0,
+      "label": "DKOS",
+      "sub": "API 주소 제공",
+      "kind": "proc"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 2,
+      "label": "쿠버네티스 API",
+      "kind": "proc"
+    },
+    {
+      "id": "objects",
+      "col": 2,
+      "row": 2,
+      "label": "ConfigMap · Secret",
+      "sub": "PV",
+      "kind": "store"
+    },
+    {
+      "id": "pod",
+      "col": 1,
+      "row": 3,
+      "label": "파드",
+      "sub": "작업환경 컨테이너",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cli",
+      "to": "dkos",
+      "label": "클러스터",
+      "dashed": true
+    },
+    {
+      "from": "cli",
+      "to": "api",
+      "label": "조작",
+      "dashed": true
+    },
+    {
+      "from": "api",
+      "to": "objects",
+      "label": "조작",
+      "dashed": true
+    },
+    {
+      "from": "api",
+      "to": "pod",
+      "label": "생성",
+      "dashed": true
+    },
+    {
+      "from": "objects",
+      "to": "pod",
+      "label": "구성",
+      "dashed": true
+    }
+  ]
+}

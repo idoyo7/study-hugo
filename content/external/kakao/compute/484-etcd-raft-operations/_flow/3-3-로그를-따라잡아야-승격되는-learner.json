@@ -1,0 +1,54 @@
+{
+  "caption": "learner는 쿼럼에서 제외된 채 로그를 받으며, 로그를 모두 따라잡았을 때만 일반 follower로 승격됩니다.",
+  "nodes": [
+    {
+      "id": "learner",
+      "col": 0,
+      "row": 1,
+      "label": "learner",
+      "sub": "로그 수신 · 쿼럼 제외",
+      "kind": "store"
+    },
+    {
+      "id": "check",
+      "col": 1,
+      "row": 1,
+      "label": "로그 추격 완료",
+      "sub": "promote API 판정",
+      "kind": "query"
+    },
+    {
+      "id": "follower",
+      "col": 2,
+      "row": 0,
+      "label": "일반 follower",
+      "sub": "쿼럼 계산에 포함",
+      "kind": "sink"
+    },
+    {
+      "id": "reject",
+      "col": 2,
+      "row": 2,
+      "label": "승격 거절",
+      "sub": "learner 상태 유지",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "learner",
+      "to": "check",
+      "label": "승격 요청"
+    },
+    {
+      "from": "check",
+      "to": "follower",
+      "label": "완료"
+    },
+    {
+      "from": "check",
+      "to": "reject",
+      "label": "미완료"
+    }
+  ]
+}

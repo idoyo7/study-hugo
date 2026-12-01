@@ -1,0 +1,60 @@
+{
+  "caption": "Coordinator는 모든 Donor의 minFetchTimestamp 중 최댓값을 골라 Recipient가 사용할 공통 복제 시점을 정합니다.",
+  "participants": [
+    {
+      "id": "donor",
+      "label": "Donor"
+    },
+    {
+      "id": "coordinator",
+      "label": "Coordinator"
+    },
+    {
+      "id": "recipient",
+      "label": "Recipient"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "coordinator",
+        "donor"
+      ],
+      "label": "준비 시점 요청"
+    },
+    {
+      "note": [
+        "donor",
+        "coordinator"
+      ],
+      "lines": [
+        "각 Donor가 destinedRecipient 기록 시작",
+        "이 시점이 minFetchTimestamp"
+      ]
+    },
+    {
+      "msg": [
+        "donor",
+        "coordinator"
+      ],
+      "label": "minFetchTimestamp",
+      "dashed": true
+    },
+    {
+      "note": [
+        "coordinator"
+      ],
+      "lines": [
+        "수신 값의 최댓값 선정",
+        "cloneTimestamp"
+      ]
+    },
+    {
+      "msg": [
+        "coordinator",
+        "recipient"
+      ],
+      "label": "복제 기준 시점"
+    }
+  ]
+}

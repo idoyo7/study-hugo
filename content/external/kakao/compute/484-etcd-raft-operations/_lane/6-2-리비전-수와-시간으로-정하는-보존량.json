@@ -1,0 +1,114 @@
+{
+  "caption": "원문 가정에서 retention 1,000인 revision 모드는 최대 1,000개를 남기고, retention 8h인 periodic 모드는 시간당 100개씩 생긴 이력을 최대 800개 남깁니다.",
+  "note": "원문 예시: revision 분당 100·시간당 6000, periodic 시간당 100·etcd 3.3.",
+  "axis": {
+    "kind": "linear",
+    "max": 1000,
+    "unit": "",
+    "ticks": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "revision 5분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 500,
+          "label": "보존 500개",
+          "sub": "revision 0~500",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "revision 10분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1000,
+          "label": "보존 1,000개",
+          "sub": "revision 0~1000",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "revision 15분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1000,
+          "label": "보존 1,000개",
+          "sub": "revision 500~1500",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "revision 20분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1000,
+          "label": "보존 1,000개",
+          "sub": "revision 1000~2000",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "periodic 7h",
+      "segments": [
+        {
+          "start": 0,
+          "end": 700,
+          "label": "보존 700개",
+          "sub": "revision 0~700",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "periodic 8h",
+      "segments": [
+        {
+          "start": 0,
+          "end": 800,
+          "label": "보존 800개",
+          "sub": "revision 0~800",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "periodic 9h",
+      "segments": [
+        {
+          "start": 0,
+          "end": 800,
+          "label": "보존 800개",
+          "sub": "compact 100 · revision 100~900",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "periodic 10·11h",
+      "segments": [
+        {
+          "start": 0,
+          "end": 800,
+          "label": "각각 보존 800개",
+          "sub": "10h: compact 200 · rev 200~1000 / 11h: compact 300 · rev 300~1100",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

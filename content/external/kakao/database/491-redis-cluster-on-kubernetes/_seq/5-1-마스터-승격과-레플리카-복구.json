@@ -1,0 +1,63 @@
+{
+  "caption": "마스터 파드 장애 시 Redis가 레플리카를 새 마스터로 승격하고, 컨트롤러는 삭제 알림에 따라 새 파드를 만들어 새 마스터의 레플리카로 등록합니다.",
+  "participants": [
+    {
+      "id": "watch",
+      "label": "파드 Watch"
+    },
+    {
+      "id": "controller",
+      "label": "Redis 컨트롤러"
+    },
+    {
+      "id": "pod",
+      "label": "새 파드"
+    },
+    {
+      "id": "cluster",
+      "label": "Redis 클러스터"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "watch",
+        "cluster"
+      ],
+      "lines": [
+        "마스터 2 파드 장애"
+      ]
+    },
+    {
+      "msg": [
+        "watch",
+        "controller"
+      ],
+      "label": "1. 파드 삭제 이벤트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "cluster"
+      ],
+      "lines": [
+        "Redis 자체 선출로 레플리카 2 승격",
+        "컨트롤러의 삭제 알림 수신과 병행"
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "pod"
+      ],
+      "label": "2. 새 파드 생성"
+    },
+    {
+      "msg": [
+        "controller",
+        "pod"
+      ],
+      "label": "3. 새 마스터에 복제 등록"
+    }
+  ]
+}

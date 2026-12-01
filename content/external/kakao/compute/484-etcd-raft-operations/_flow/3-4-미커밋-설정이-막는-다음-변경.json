@@ -1,0 +1,52 @@
+{
+  "caption": "etcd의 기본 restriction은 leader 로그에 commit되지 않은 설정이 있으면 다음 설정 변경을 거절합니다.",
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 1,
+      "label": "다음 설정 요청",
+      "kind": "src"
+    },
+    {
+      "id": "check",
+      "col": 1,
+      "row": 1,
+      "label": "미커밋 설정",
+      "sub": "leader 로그에서 확인",
+      "kind": "query"
+    },
+    {
+      "id": "reject",
+      "col": 2,
+      "row": 0,
+      "label": "요청 거절",
+      "sub": "기존 설정 처리 중",
+      "kind": "sink"
+    },
+    {
+      "id": "accept",
+      "col": 2,
+      "row": 2,
+      "label": "다음 설정 처리",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "check",
+      "label": "검사"
+    },
+    {
+      "from": "check",
+      "to": "reject",
+      "label": "있음"
+    },
+    {
+      "from": "check",
+      "to": "accept",
+      "label": "없음"
+    }
+  ]
+}

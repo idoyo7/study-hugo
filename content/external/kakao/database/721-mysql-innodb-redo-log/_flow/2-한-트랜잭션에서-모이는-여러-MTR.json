@@ -1,0 +1,88 @@
+{
+  "caption": "한 UPDATE 트랜잭션에서도 Undo Page 변경, 데이터 Page 변경, 커밋 관련 정보가 각각 MTR에 기록되어 공유 Redo Log Buffer로 모입니다.",
+  "groups": [
+    {
+      "id": "transaction",
+      "label": "사용자 트랜잭션",
+      "members": [
+        "update",
+        "undo",
+        "data",
+        "commit"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "update",
+      "col": 0,
+      "row": 1,
+      "label": "UPDATE 트랜잭션",
+      "kind": "src"
+    },
+    {
+      "id": "undo",
+      "col": 1,
+      "row": 0,
+      "label": "Undo MTR",
+      "sub": "Undo Page 변경",
+      "kind": "proc"
+    },
+    {
+      "id": "data",
+      "col": 1,
+      "row": 1,
+      "label": "데이터 MTR",
+      "sub": "데이터 Page 변경",
+      "kind": "proc"
+    },
+    {
+      "id": "commit",
+      "col": 1,
+      "row": 2,
+      "label": "커밋 MTR",
+      "sub": "커밋 관련 정보",
+      "kind": "proc"
+    },
+    {
+      "id": "buffer",
+      "col": 2,
+      "row": 1,
+      "label": "Redo Log Buffer",
+      "sub": "공유 메모리",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "update",
+      "to": "undo",
+      "label": "기록"
+    },
+    {
+      "from": "update",
+      "to": "data",
+      "label": "기록"
+    },
+    {
+      "from": "update",
+      "to": "commit",
+      "label": "기록"
+    },
+    {
+      "from": "undo",
+      "to": "buffer",
+      "label": "복사"
+    },
+    {
+      "from": "data",
+      "to": "buffer",
+      "label": "복사"
+    },
+    {
+      "from": "commit",
+      "to": "buffer",
+      "label": "복사"
+    }
+  ]
+}

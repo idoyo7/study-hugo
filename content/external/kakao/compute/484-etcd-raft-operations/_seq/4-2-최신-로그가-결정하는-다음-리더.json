@@ -1,0 +1,77 @@
+{
+  "caption": "기존 leader가 다운되면 로그가 뒤처진 F2의 선거는 실패하고, 최신 로그를 가진 F1이 F2의 표를 얻어 새 leader가 됩니다.",
+  "participants": [
+    {
+      "id": "old",
+      "label": "기존 leader"
+    },
+    {
+      "id": "f1",
+      "label": "F1"
+    },
+    {
+      "id": "f2",
+      "label": "F2"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "old",
+        "f1",
+        "f2"
+      ],
+      "lines": [
+        "기존 leader 다운",
+        "F1의 lastIndex 1 · F2의 lastIndex 0"
+      ]
+    },
+    {
+      "msg": [
+        "f2",
+        "f1"
+      ],
+      "label": "1. 먼저 RequestVote"
+    },
+    {
+      "msg": [
+        "f1",
+        "f2"
+      ],
+      "label": "2. 오래된 로그로 거절",
+      "dashed": true
+    },
+    {
+      "note": [
+        "f1",
+        "f2"
+      ],
+      "lines": [
+        "이후 F1도 election timeout",
+        "F2와 같은 term · 더 최신인 로그"
+      ]
+    },
+    {
+      "msg": [
+        "f1",
+        "f2"
+      ],
+      "label": "3. RequestVote"
+    },
+    {
+      "msg": [
+        "f2",
+        "f1"
+      ],
+      "label": "4. 투표 OK",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "f1",
+        "f2"
+      ],
+      "label": "5. 새 leader의 heartbeat"
+    }
+  ]
+}

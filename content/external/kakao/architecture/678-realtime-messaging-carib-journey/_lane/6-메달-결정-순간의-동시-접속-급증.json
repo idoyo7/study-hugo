@@ -1,0 +1,108 @@
+{
+  "caption": "실서비스의 단일 채널 동시 접속은 올림픽 메달이 결정된 22시 6분경 약 48K까지 급증했다가 줄어들었습니다.",
+  "note": "2024-08-04 관측이며 22:06경 약 48K는 원문 본문 값입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 50000,
+    "unit": "개",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "21:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12500,
+          "label": "약 12500개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "21:40",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13500,
+          "label": "약 13500개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "22:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18000,
+          "label": "약 18000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "22:06경",
+      "sub": "메달 결정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48000,
+          "label": "약 48000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "22:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36000,
+          "label": "약 36000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "22:24경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29000,
+          "label": "약 29000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "22:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22000,
+          "label": "약 22000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12500,
+          "label": "약 12500개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "caption": "데이터 플레인의 kubelet은 bootstrap-token으로 CSR을 생성하고, 승인 후 받은 인증서로 KubeConfig를 만들어 컨트롤 플레인에 조인합니다.",
+  "participants": [
+    {
+      "id": "dkos",
+      "label": "DKOS"
+    },
+    {
+      "id": "kubelet",
+      "label": "데이터 플레인 kubelet"
+    },
+    {
+      "id": "control",
+      "label": "컨트롤 플레인"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "dkos",
+        "control"
+      ],
+      "label": "1. 토큰 요청"
+    },
+    {
+      "msg": [
+        "control",
+        "dkos"
+      ],
+      "label": "2. bootstrap-token 발급",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "dkos",
+        "kubelet"
+      ],
+      "label": "3. 토큰 설정·기동"
+    },
+    {
+      "msg": [
+        "kubelet",
+        "control"
+      ],
+      "label": "4. CSR 생성"
+    },
+    {
+      "note": [
+        "control"
+      ],
+      "lines": [
+        "kube-controller-manager의",
+        "CSR 승인"
+      ]
+    },
+    {
+      "msg": [
+        "control",
+        "kubelet"
+      ],
+      "label": "5. root CA 서명 인증서",
+      "dashed": true
+    },
+    {
+      "note": [
+        "kubelet"
+      ],
+      "lines": [
+        "인증서 기반",
+        "KubeConfig 생성"
+      ]
+    },
+    {
+      "msg": [
+        "kubelet",
+        "control"
+      ],
+      "label": "6. kube-apiserver 조인"
+    }
+  ]
+}

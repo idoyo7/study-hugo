@@ -1,0 +1,75 @@
+{
+  "caption": "일반적인 Kubernetes 구성에서는 Redis 파드가 다른 위치에서 복구되어도 클라이언트가 같은 Service를 통해 접근합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "network",
+      "label": "Ingress·Service"
+    },
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes"
+    },
+    {
+      "id": "redis",
+      "label": "Redis 파드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "network"
+      ],
+      "label": "1. 서비스 접근"
+    },
+    {
+      "msg": [
+        "network",
+        "redis"
+      ],
+      "label": "2. 요청 전달"
+    },
+    {
+      "note": [
+        "redis"
+      ],
+      "lines": [
+        "Redis 파드 장애"
+      ]
+    },
+    {
+      "msg": [
+        "kubernetes",
+        "redis"
+      ],
+      "label": "3. 파드 재생성"
+    },
+    {
+      "note": [
+        "kubernetes",
+        "redis"
+      ],
+      "lines": [
+        "다른 위치에서 파드 복구"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "network"
+      ],
+      "label": "4. 같은 서비스 접근"
+    },
+    {
+      "msg": [
+        "network",
+        "redis"
+      ],
+      "label": "5. 복구된 파드로 전달"
+    }
+  ]
+}

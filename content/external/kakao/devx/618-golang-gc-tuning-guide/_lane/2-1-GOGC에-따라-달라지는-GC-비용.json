@@ -1,0 +1,42 @@
+{
+  "caption": "원문 예시에서 GOGC를 25에서 100으로 높이면 GC CPU 비중이 20.3%에서 6.4%로 줄어듭니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 25,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ]
+  },
+  "lanes": [
+    {
+      "label": "GOGC 25",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20.3,
+          "label": "GC CPU 20.3%",
+          "sub": "총 실행 시간 12.54 s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GOGC 100",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.4,
+          "label": "GC CPU 6.4%",
+          "sub": "총 실행 시간 10.68 s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

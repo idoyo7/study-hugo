@@ -1,0 +1,79 @@
+{
+  "caption": "원문 자동 리포트 예시의 파일별 순환 복잡도는 0~27입니다.",
+  "note": "원문 표의 Cyclomatic Complexity 값이며 AI 도입 성과의 실측값이 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "순환 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "HtmlReportFileMetric.java",
+          "sub": "순환 복잡도 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "순환 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "IssuePartConsumerFilterBuilder.java",
+          "sub": "순환 복잡도 7",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "순환 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "ScannerUserConstant.java",
+          "sub": "순환 복잡도 1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "순환 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "SummaryIssue.java",
+          "sub": "순환 복잡도 19",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "순환 복잡도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "PostProcessorContext.java",
+          "sub": "순환 복잡도 27",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

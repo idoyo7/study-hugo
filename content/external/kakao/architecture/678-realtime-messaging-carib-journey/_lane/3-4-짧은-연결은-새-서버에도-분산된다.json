@@ -1,0 +1,72 @@
+{
+  "caption": "짧은 연결을 반복하는 예시에서는 총 1만 개 연결이 신규 서버를 포함한 다섯 서버에 각각 2000개씩 분산됩니다.",
+  "note": "실측이 아닌 부하 분산 예시이며, 카리브도 주기적인 재연결을 채택했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 3000,
+    "unit": "개",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "기존 서버 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000,
+          "label": "2000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기존 서버 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000,
+          "label": "2000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기존 서버 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000,
+          "label": "2000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기존 서버 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000,
+          "label": "2000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "신규 서버",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000,
+          "label": "2000개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

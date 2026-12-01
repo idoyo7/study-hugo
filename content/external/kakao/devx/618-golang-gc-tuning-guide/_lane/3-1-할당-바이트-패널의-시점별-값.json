@@ -1,0 +1,62 @@
+{
+  "caption": "원문 할당 바이트 패널에서 읽은 네 시점 중 1월 1일 0시의 표시값이 약 1,100 MiB로 가장 큽니다.",
+  "note": "go_memstats_alloc_bytes_total 패널 표시값 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1200,
+    "unit": " MiB",
+    "ticks": [
+      0,
+      300,
+      600,
+      900,
+      1200
+    ]
+  },
+  "lanes": [
+    {
+      "label": "12/26 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 950,
+          "label": "약 950 MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "12/28 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 950,
+          "label": "약 950 MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "01/01 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1100,
+          "label": "약 1,100 MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "01/02 00시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 930,
+          "label": "약 930 MiB",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

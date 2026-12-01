@@ -1,0 +1,66 @@
+{
+  "caption": "원문에서 private-desktop 생성은 약 30분, private-workstation은 3~10분, GPU 환경은 약 5분이며, 미리 생성한 공용 환경은 즉시 사용할 수 있습니다.",
+  "note": "원문 표의 소요 시간입니다. 범위는 상한까지 표시하며, 공용 환경의 0은 생성 시간이 아니라 즉시 사용을 뜻합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "분",
+    "ticks": [
+      0,
+      5,
+      10,
+      20,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "private-desktop",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30분",
+          "sub": "일반적인 프로젝트 단위 환경",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "private-workstation",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "3~10분",
+          "sub": "CPU·RAM 집약적 작업",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "public-workstation",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "즉시 사용",
+          "sub": "미리 생성한 환경에서 일회성·단발성 작업",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "gpu-workstation",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5분",
+          "sub": "GPU 가속이 필요한 작업",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "caption": "MongoDB 8.0은 가능한 경우 여러 insert를 하나의 applyOps 엔트리로 묶어 개별 oplog 기록을 줄입니다.",
+  "participants": [
+    {
+      "id": "insert",
+      "label": "벌크 insert"
+    },
+    {
+      "id": "oplog",
+      "label": "oplog.rs"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "MongoDB 8.0 이전",
+      "steps": [
+        {
+          "msg": [
+            "insert",
+            "oplog"
+          ],
+          "label": "insert 1 · ts x"
+        },
+        {
+          "msg": [
+            "insert",
+            "oplog"
+          ],
+          "label": "insert 2 · ts y"
+        },
+        {
+          "msg": [
+            "insert",
+            "oplog"
+          ],
+          "label": "insert 3 · ts z"
+        },
+        {
+          "note": [
+            "oplog"
+          ],
+          "lines": [
+            "각 엔트리에 별도 optime"
+          ]
+        }
+      ],
+      "elseLabel": "MongoDB 8.0 이후",
+      "elseSteps": [
+        {
+          "msg": [
+            "insert",
+            "oplog"
+          ],
+          "label": "insert 3개 · ts x"
+        },
+        {
+          "note": [
+            "insert",
+            "oplog"
+          ],
+          "lines": [
+            "applyOps 배열을 담은 단일 엔트리",
+            "internalInsertMaxBatchSize 기본값 500"
+          ]
+        }
+      ]
+    }
+  ]
+}

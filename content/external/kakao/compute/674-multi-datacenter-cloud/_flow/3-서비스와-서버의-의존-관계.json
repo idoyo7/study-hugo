@@ -1,0 +1,95 @@
+{
+  "caption": "원문 예시에서 서비스 B는 F·G에, F·G는 각각 서버 C·D에 의존하며, 이 관계에 연결된 서비스와 서버는 모두 비정상으로 표시됩니다.",
+  "nodes": [
+    {
+      "id": "normal-services-left",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 A·C·D",
+      "sub": "정상",
+      "kind": "proc"
+    },
+    {
+      "id": "normal-services-middle",
+      "col": 1,
+      "row": 0,
+      "label": "서비스 E·H",
+      "sub": "정상",
+      "kind": "proc"
+    },
+    {
+      "id": "normal-servers",
+      "col": 2,
+      "row": 0,
+      "label": "서버 A·B",
+      "sub": "정상",
+      "kind": "proc"
+    },
+    {
+      "id": "service-b",
+      "col": 0,
+      "row": 1,
+      "label": "서비스 B",
+      "sub": "비정상",
+      "kind": "proc"
+    },
+    {
+      "id": "service-f",
+      "col": 1,
+      "row": 1,
+      "label": "서비스 F",
+      "sub": "비정상",
+      "kind": "proc"
+    },
+    {
+      "id": "service-g",
+      "col": 1,
+      "row": 2,
+      "label": "서비스 G",
+      "sub": "비정상",
+      "kind": "proc"
+    },
+    {
+      "id": "server-c",
+      "col": 2,
+      "row": 1,
+      "label": "서버 C",
+      "sub": "비정상",
+      "kind": "proc"
+    },
+    {
+      "id": "server-d",
+      "col": 2,
+      "row": 2,
+      "label": "서버 D",
+      "sub": "비정상",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service-b",
+      "to": "service-f",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "service-b",
+      "to": "service-g",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "service-f",
+      "to": "server-c",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "service-g",
+      "to": "server-d",
+      "label": "의존",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "caption": "쿠버네티스 안의 Redis 컨트롤러는 Test1 커스텀 리소스를 전용 큐와 스레드로 처리해 마스터 2개와 레플리카 2개를 생성합니다.",
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "쿠버네티스 클러스터",
+      "members": [
+        "resource",
+        "controller",
+        "redis"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "resource",
+      "col": 1,
+      "row": 0,
+      "label": "Test1 리소스",
+      "sub": "마스터당 레플리카 1개",
+      "kind": "store"
+    },
+    {
+      "id": "controller",
+      "col": 1,
+      "row": 1,
+      "label": "Redis 컨트롤러",
+      "sub": "Test1 큐·전용 스레드",
+      "kind": "proc"
+    },
+    {
+      "id": "redis",
+      "col": 2,
+      "row": 1,
+      "label": "Test1 클러스터",
+      "sub": "마스터 2 · 레플리카 2",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "resource",
+      "label": "추가"
+    },
+    {
+      "from": "resource",
+      "to": "controller",
+      "label": "생성 이벤트"
+    },
+    {
+      "from": "controller",
+      "to": "redis",
+      "label": "생성"
+    }
+  ]
+}

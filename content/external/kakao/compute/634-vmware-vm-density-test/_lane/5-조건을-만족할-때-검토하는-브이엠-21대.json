@@ -1,0 +1,33 @@
+{
+  "caption": "Cascade Silver 4214에서 4 vCPU·8GB VM의 평균 CPU 사용량이 40%이고 성능 저하를 20%까지 허용한다면 PM당 21대를 검토할 수 있습니다.",
+  "note": "원문이 강조한 셀의 값입니다. 메모리·디스크가 충분하다는 전제의 검토 예시이며 운영 확정 대수가 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "대",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Cascade",
+      "sub": "4214 · 2.20GHz",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "최대 VM 21대",
+          "sub": "4 vCPU · 8GB MEM",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

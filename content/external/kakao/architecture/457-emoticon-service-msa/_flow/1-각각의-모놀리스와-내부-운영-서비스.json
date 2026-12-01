@@ -1,0 +1,48 @@
+{
+  "caption": "이모티콘 서비스와 스튜디오, 내부 운영용 Admin 두 개는 각각 모놀리스로 운영됐습니다.",
+  "groups": [
+    {
+      "id": "internal",
+      "label": "내부 운영 서비스",
+      "members": [
+        "service-admin",
+        "studio-admin"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "service",
+      "col": 0,
+      "row": 0,
+      "label": "이모티콘 서비스",
+      "sub": "Java 7 · Play 1.2.7",
+      "kind": "proc"
+    },
+    {
+      "id": "studio",
+      "col": 0,
+      "row": 1,
+      "label": "이모티콘 스튜디오",
+      "sub": "Kotlin · Spring",
+      "kind": "proc"
+    },
+    {
+      "id": "service-admin",
+      "col": 1,
+      "row": 0,
+      "label": "서비스 운영 Admin",
+      "sub": "Ruby on Rails",
+      "kind": "proc"
+    },
+    {
+      "id": "studio-admin",
+      "col": 1,
+      "row": 1,
+      "label": "스튜디오 Admin",
+      "sub": "Ruby on Rails",
+      "kind": "proc"
+    }
+  ],
+  "edges": []
+}

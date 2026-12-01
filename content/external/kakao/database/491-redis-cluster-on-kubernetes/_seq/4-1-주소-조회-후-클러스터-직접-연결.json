@@ -1,0 +1,57 @@
+{
+  "caption": "lettuce 클라이언트는 시작할 때 컨트롤러에서 Redis 주소를 한 번 받은 뒤 클러스터에 직접 연결하고 그 연결로 상태 변경 이벤트를 받습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "controller",
+      "label": "Redis 컨트롤러"
+    },
+    {
+      "id": "cluster",
+      "label": "Redis 클러스터"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client"
+      ],
+      "lines": [
+        "lettuce · 서버 시작 시 한 번 조회"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "controller"
+      ],
+      "label": "1. HTTP 주소 요청"
+    },
+    {
+      "msg": [
+        "controller",
+        "client"
+      ],
+      "label": "2. 노드 주소 목록",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "cluster"
+      ],
+      "label": "3. 받은 주소로 연결"
+    },
+    {
+      "msg": [
+        "cluster",
+        "client"
+      ],
+      "label": "4. 상태 변경 이벤트",
+      "dashed": true
+    }
+  ]
+}

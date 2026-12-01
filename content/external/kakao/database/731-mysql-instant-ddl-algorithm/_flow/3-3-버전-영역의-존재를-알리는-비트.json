@@ -1,0 +1,81 @@
+{
+  "caption": "로우 헤더의 INFO BITS 중 두 번째 비트가 1이면 로우 메타데이터에 1바이트 ROW_VERSION 영역이 존재합니다.",
+  "nodes": [
+    {
+      "id": "metadata",
+      "col": 0,
+      "row": 1,
+      "label": "로우 메타데이터",
+      "kind": "store"
+    },
+    {
+      "id": "additional",
+      "col": 1,
+      "row": 0,
+      "label": "추가 메타데이터",
+      "kind": "store"
+    },
+    {
+      "id": "header",
+      "col": 1,
+      "row": 1,
+      "label": "로우 헤더",
+      "kind": "store"
+    },
+    {
+      "id": "version",
+      "col": 1,
+      "row": 2,
+      "label": "ROW_VERSION",
+      "sub": "1바이트",
+      "kind": "store"
+    },
+    {
+      "id": "other",
+      "col": 2,
+      "row": 0,
+      "label": "기타 헤더 필드",
+      "kind": "store"
+    },
+    {
+      "id": "bits",
+      "col": 2,
+      "row": 1,
+      "label": "INFO BITS",
+      "sub": "4비트 · 두 번째 비트\nX1XX: 버전 영역 존재",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "metadata",
+      "to": "additional",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "metadata",
+      "to": "header",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "metadata",
+      "to": "version",
+      "label": "비트 1",
+      "dashed": true
+    },
+    {
+      "from": "header",
+      "to": "other",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "header",
+      "to": "bits",
+      "label": "구성",
+      "dashed": true
+    }
+  ]
+}

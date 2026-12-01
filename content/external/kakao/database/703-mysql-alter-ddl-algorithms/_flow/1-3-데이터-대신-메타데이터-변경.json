@@ -1,0 +1,52 @@
+{
+  "caption": "Instant는 테이블 데이터를 재구축하지 않고, 읽기와 쓰기의 대상인 테이블에 속한 Metadata와 Row Version을 변경합니다.",
+  "nodes": [
+    {
+      "id": "session",
+      "col": 0,
+      "row": 0,
+      "label": "다른 세션",
+      "kind": "src"
+    },
+    {
+      "id": "table",
+      "col": 1,
+      "row": 0,
+      "label": "대상 테이블",
+      "kind": "store"
+    },
+    {
+      "id": "ddl",
+      "col": 0,
+      "row": 1,
+      "label": "ALTER DDL",
+      "kind": "src"
+    },
+    {
+      "id": "metadata",
+      "col": 1,
+      "row": 1,
+      "label": "Metadata",
+      "sub": "Row Version 변경",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "session",
+      "to": "table",
+      "label": "읽기·쓰기"
+    },
+    {
+      "from": "ddl",
+      "to": "metadata",
+      "label": "변경"
+    },
+    {
+      "from": "metadata",
+      "to": "table",
+      "label": "소속",
+      "dashed": true
+    }
+  ]
+}

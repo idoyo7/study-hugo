@@ -1,0 +1,43 @@
+{
+  "caption": "원문의 확장 예시에서는 저장 용량이 부족하면 마스터와 그 레플리카를 추가하고, 읽기 부하가 커지면 레플리카를 추가합니다.",
+  "nodes": [
+    {
+      "id": "before",
+      "col": 0,
+      "row": 1,
+      "label": "기존 클러스터",
+      "sub": "마스터 1 · 레플리카 1",
+      "kind": "store"
+    },
+    {
+      "id": "capacity",
+      "col": 1,
+      "row": 0,
+      "label": "마스터 증설 결과",
+      "sub": "마스터 2 · 레플리카 2",
+      "kind": "sink"
+    },
+    {
+      "id": "throughput",
+      "col": 1,
+      "row": 2,
+      "label": "레플리카 증설 결과",
+      "sub": "마스터 1 · 레플리카 2",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before",
+      "to": "capacity",
+      "label": "용량 부족",
+      "dashed": true
+    },
+    {
+      "from": "before",
+      "to": "throughput",
+      "label": "부하 급증",
+      "dashed": true
+    }
+  ]
+}

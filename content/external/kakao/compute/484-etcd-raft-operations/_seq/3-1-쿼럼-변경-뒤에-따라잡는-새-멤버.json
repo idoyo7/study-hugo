@@ -1,0 +1,79 @@
+{
+  "caption": "3대에서 4대로 늘리는 설정은 기록 즉시 쿼럼을 3으로 바꾸며, 추가 요청에 응답한 뒤 새 멤버에게 snapshot을 전달합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "leader",
+      "label": "leader"
+    },
+    {
+      "id": "followers",
+      "label": "기존 F1·F2"
+    },
+    {
+      "id": "new",
+      "label": "새 멤버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "leader"
+      ],
+      "label": "1. 네 번째 멤버 추가"
+    },
+    {
+      "note": [
+        "leader"
+      ],
+      "lines": [
+        "index 10102에 Cnew 기록",
+        "즉시 서버 4대 · 쿼럼 3 적용"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "followers"
+      ],
+      "label": "2. Cnew 복제"
+    },
+    {
+      "msg": [
+        "followers",
+        "leader"
+      ],
+      "label": "3. 두 서버 기록 완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leader",
+        "new"
+      ],
+      "lines": [
+        "쿼럼 충족 후 설정 commit",
+        "전달할 snapshot은 최신 파일과 현재 로그의 합본"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "client"
+      ],
+      "label": "4. 추가 요청 OK",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "leader",
+        "new"
+      ],
+      "label": "5. snapshot으로 db 구성"
+    }
+  ]
+}

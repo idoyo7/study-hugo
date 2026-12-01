@@ -1,0 +1,77 @@
+{
+  "caption": "Raft 노드는 선거 시간 초과로 Candidate가 된 뒤 과반수의 표를 얻어야 Leader가 되며, 선출 실패 시 재선거하고 다른 리더가 선출되면 Follower로 돌아갑니다.",
+  "nodes": [
+    {
+      "id": "initial-follower",
+      "col": 0,
+      "row": 0,
+      "label": "Follower",
+      "sub": "모든 노드의 시작 상태",
+      "kind": "src"
+    },
+    {
+      "id": "candidate",
+      "col": 1,
+      "row": 0,
+      "label": "Candidate",
+      "sub": "리더 선거 진행",
+      "kind": "query"
+    },
+    {
+      "id": "leader",
+      "col": 2,
+      "row": 0,
+      "label": "Leader",
+      "sub": "5노드 중 최소 3표",
+      "kind": "proc"
+    },
+    {
+      "id": "retry",
+      "col": 1,
+      "row": 2,
+      "label": "Candidate",
+      "sub": "선거 재시작",
+      "kind": "query"
+    },
+    {
+      "id": "returned-follower",
+      "col": 2,
+      "row": 2,
+      "label": "Follower",
+      "sub": "리더 선출 참여 상태로 복귀",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "initial-follower",
+      "to": "candidate",
+      "label": "시간 초과",
+      "dashed": true
+    },
+    {
+      "from": "candidate",
+      "to": "leader",
+      "label": "과반수",
+      "dashed": true
+    },
+    {
+      "from": "candidate",
+      "to": "retry",
+      "label": "리더 선출 실패",
+      "dashed": true
+    },
+    {
+      "from": "candidate",
+      "to": "returned-follower",
+      "label": "타 리더",
+      "dashed": true
+    },
+    {
+      "from": "leader",
+      "to": "returned-follower",
+      "label": "높은 term",
+      "dashed": true
+    }
+  ]
+}

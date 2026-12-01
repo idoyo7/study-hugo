@@ -1,0 +1,117 @@
+{
+  "caption": "제거 전의 PBWM 글로벌 락은 세컨더리에서 oplog 배치를 병렬 적용하는 동안 관련 없는 데이터의 읽기까지 대기시켰습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "pbwm",
+      "label": "제거 전 PBWM 락",
+      "members": [
+        "apply",
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "batch",
+      "col": 0,
+      "row": 1,
+      "label": "oplog 배치",
+      "sub": "Fetch·버퍼·Batcher",
+      "kind": "src"
+    },
+    {
+      "id": "apply",
+      "col": 1,
+      "row": 1,
+      "label": "Oplog Applier",
+      "kind": "proc"
+    },
+    {
+      "id": "w1",
+      "col": 2,
+      "row": 0,
+      "label": "쓰기 스레드",
+      "kind": "proc"
+    },
+    {
+      "id": "w2",
+      "col": 2,
+      "row": 1,
+      "label": "쓰기 스레드",
+      "kind": "proc"
+    },
+    {
+      "id": "w3",
+      "col": 2,
+      "row": 2,
+      "label": "쓰기 스레드",
+      "kind": "proc"
+    },
+    {
+      "id": "w4",
+      "col": 2,
+      "row": 3,
+      "label": "쓰기 스레드",
+      "kind": "proc"
+    },
+    {
+      "id": "secondary",
+      "col": 3,
+      "row": 1,
+      "label": "세컨더리",
+      "sub": "실제 컬렉션",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "batch",
+      "to": "apply",
+      "label": "전달"
+    },
+    {
+      "from": "apply",
+      "to": "w1",
+      "label": "분배"
+    },
+    {
+      "from": "apply",
+      "to": "w2",
+      "label": "분배"
+    },
+    {
+      "from": "apply",
+      "to": "w3",
+      "label": "분배"
+    },
+    {
+      "from": "apply",
+      "to": "w4",
+      "label": "분배"
+    },
+    {
+      "from": "w1",
+      "to": "secondary",
+      "label": "적용"
+    },
+    {
+      "from": "w2",
+      "to": "secondary",
+      "label": "적용"
+    },
+    {
+      "from": "w3",
+      "to": "secondary",
+      "label": "적용"
+    },
+    {
+      "from": "w4",
+      "to": "secondary",
+      "label": "적용"
+    }
+  ]
+}

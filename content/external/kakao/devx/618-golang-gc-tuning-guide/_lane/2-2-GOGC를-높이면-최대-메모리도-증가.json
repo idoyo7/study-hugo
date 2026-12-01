@@ -1,0 +1,58 @@
+{
+  "caption": "원문 예시에서 최대 Live Heap은 20 MiB로 같지만 GOGC를 25에서 100으로 높이면 최대 메모리는 25 MiB에서 40 MiB로 늘어납니다.",
+  "note": "최대 메모리 시점의 구성 비교 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": " MiB",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "GOGC 25",
+      "sub": "최대 25.0 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "Live Heap",
+          "sub": "20.0 MiB",
+          "kind": "store"
+        },
+        {
+          "start": 20,
+          "end": 25,
+          "label": "새 Heap",
+          "sub": "약 5 MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "GOGC 100",
+      "sub": "최대 40.0 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "Live Heap",
+          "sub": "20.0 MiB",
+          "kind": "store"
+        },
+        {
+          "start": 20,
+          "end": 40,
+          "label": "새 Heap",
+          "sub": "약 20 MiB",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

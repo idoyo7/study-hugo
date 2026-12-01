@@ -1,0 +1,71 @@
+{
+  "caption": "로그를 snapshot으로 저장한 뒤 메모리에는 최근 5,000개를 남기며, 이미 비운 로그가 필요한 follower에는 snapshot을 전달합니다.",
+  "groups": [
+    {
+      "id": "memory",
+      "label": "leader 메모리",
+      "members": [
+        "log",
+        "retained"
+      ]
+    },
+    {
+      "id": "filesystem",
+      "label": "leader 파일시스템",
+      "members": [
+        "snapshot"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "log",
+      "col": 0,
+      "row": 0,
+      "label": "누적 로그",
+      "sub": "snapshot-count 100,000",
+      "kind": "store"
+    },
+    {
+      "id": "retained",
+      "col": 0,
+      "row": 2,
+      "label": "남은 로그",
+      "sub": "최근 5,000개",
+      "kind": "store"
+    },
+    {
+      "id": "snapshot",
+      "col": 1,
+      "row": 0,
+      "label": "최근 snapshot",
+      "kind": "store"
+    },
+    {
+      "id": "follower",
+      "col": 2,
+      "row": 0,
+      "label": "느린 follower",
+      "sub": "비워진 로그 필요",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "log",
+      "to": "snapshot",
+      "label": "저장"
+    },
+    {
+      "from": "log",
+      "to": "retained",
+      "label": "truncate"
+    },
+    {
+      "from": "snapshot",
+      "to": "follower",
+      "label": "전송",
+      "dashed": true
+    }
+  ]
+}

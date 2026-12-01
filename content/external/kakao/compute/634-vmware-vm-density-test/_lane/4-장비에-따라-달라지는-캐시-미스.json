@@ -1,0 +1,84 @@
+{
+  "caption": "같은 SPR CPU 모델에서도 비교한 VM 개수별 캐시 미스 비율은 Vendor B 장비가 Vendor A 장비보다 높게 관측됩니다.",
+  "note": "CPU 사용량 60%, 4 vCPU·8GB MEM. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 80,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "lanes": [
+    {
+      "label": "A · VM 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "캐시 미스 약 3%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "B · VM 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "캐시 미스 약 6%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "A · VM 12대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "캐시 미스 약 28%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "B · VM 12대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 54,
+          "label": "캐시 미스 약 54%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "A · VM 60대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "캐시 미스 약 35%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "B · VM 60대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 59,
+          "label": "캐시 미스 약 59%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

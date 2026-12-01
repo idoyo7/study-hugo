@@ -1,0 +1,67 @@
+{
+  "caption": "원문의 x 값 이력에서 compaction 3을 수행하면 revision 1·2는 조회할 수 없고 revision 3의 값 2와 revision 4의 값 5는 남습니다.",
+  "note": "막대는 정리 전 revision별 x 값이며, 최신 조회와 --rev=0의 결과는 5입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 5,
+    "unit": "",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "revision 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "x = 1",
+          "sub": "compaction 3 후 조회 오류",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "revision 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "x = 3",
+          "sub": "compaction 3 후 조회 오류",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "revision 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "x = 2",
+          "sub": "compaction 3 후에도 조회 가능",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "revision 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "x = 5",
+          "sub": "compaction 3 후에도 조회 가능",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

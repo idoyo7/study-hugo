@@ -1,0 +1,72 @@
+{
+  "caption": "cgroupfs Driver는 cgroupfs를 직접 제어하고 systemd Driver는 D-Bus로 systemd를 거치지만, 두 경로 모두 같은 cgroupfs에 도달합니다.",
+  "groups": [
+    {
+      "id": "user-level",
+      "label": "사용자 영역",
+      "members": [
+        "cgroupfs-driver",
+        "systemd-driver",
+        "systemd"
+      ]
+    },
+    {
+      "id": "kernel-level",
+      "label": "커널 영역",
+      "members": [
+        "cgroupfs"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cgroupfs-driver",
+      "col": 1,
+      "row": 0,
+      "label": "cgroupfs Driver",
+      "kind": "src"
+    },
+    {
+      "id": "systemd-driver",
+      "col": 0,
+      "row": 1,
+      "label": "systemd Driver",
+      "kind": "src"
+    },
+    {
+      "id": "systemd",
+      "col": 1,
+      "row": 1,
+      "label": "systemd",
+      "kind": "proc"
+    },
+    {
+      "id": "cgroupfs",
+      "col": 2,
+      "row": 0,
+      "label": "cgroupfs",
+      "sub": "Cgroup 제어 파일시스템",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cgroupfs-driver",
+      "to": "cgroupfs",
+      "label": "직접 제어",
+      "dashed": true
+    },
+    {
+      "from": "systemd-driver",
+      "to": "systemd",
+      "label": "D-Bus",
+      "dashed": true
+    },
+    {
+      "from": "systemd",
+      "to": "cgroupfs",
+      "label": "제어",
+      "dashed": true
+    }
+  ]
+}

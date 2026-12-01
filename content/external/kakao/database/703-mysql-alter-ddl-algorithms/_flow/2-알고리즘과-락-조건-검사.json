@@ -1,0 +1,74 @@
+{
+  "caption": "요청한 알고리즘을 지원하지 않거나 필요한 락 모드와 사용자 지정 모드가 충돌하면 Initialization에서 오류로 중지합니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "algorithm",
+      "col": 0,
+      "row": 0,
+      "label": "알고리즘 지원",
+      "sub": "사용자 요청 기준",
+      "kind": "query"
+    },
+    {
+      "id": "mode",
+      "col": 1,
+      "row": 0,
+      "label": "필요 락 모드",
+      "sub": "지원 검사 함수 반환값",
+      "kind": "query"
+    },
+    {
+      "id": "conflict",
+      "col": 1,
+      "row": 1,
+      "label": "락 모드 충돌",
+      "sub": "사용자 지정값과 비교",
+      "kind": "query"
+    },
+    {
+      "id": "error",
+      "col": 0,
+      "row": 1,
+      "label": "오류",
+      "sub": "작업 중지",
+      "kind": "sink"
+    },
+    {
+      "id": "execution",
+      "col": 2,
+      "row": 1,
+      "label": "Execution",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "algorithm",
+      "to": "mode",
+      "label": "지원"
+    },
+    {
+      "from": "algorithm",
+      "to": "error",
+      "label": "미지원",
+      "dashed": true
+    },
+    {
+      "from": "mode",
+      "to": "conflict",
+      "label": "비교"
+    },
+    {
+      "from": "conflict",
+      "to": "error",
+      "label": "충돌",
+      "dashed": true
+    },
+    {
+      "from": "conflict",
+      "to": "execution",
+      "label": "일치"
+    }
+  ]
+}

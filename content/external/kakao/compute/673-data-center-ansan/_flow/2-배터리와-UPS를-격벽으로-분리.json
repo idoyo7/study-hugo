@@ -1,0 +1,146 @@
+{
+  "caption": "안산은 네 보조전력 구역을 독립적으로 설계하고 각 배터리실과 UPS실을 방화 격벽으로 분리해 화재 확산에 대비했습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "battery-room-a1",
+      "label": "배터리실",
+      "members": [
+        "battery-a1"
+      ]
+    },
+    {
+      "id": "ups-room-a1",
+      "label": "UPS실",
+      "members": [
+        "ups-a1"
+      ]
+    },
+    {
+      "id": "battery-room-b1",
+      "label": "배터리실",
+      "members": [
+        "battery-b1"
+      ]
+    },
+    {
+      "id": "ups-room-b1",
+      "label": "UPS실",
+      "members": [
+        "ups-b1"
+      ]
+    },
+    {
+      "id": "battery-room-a2",
+      "label": "배터리실",
+      "members": [
+        "battery-a2"
+      ]
+    },
+    {
+      "id": "ups-room-a2",
+      "label": "UPS실",
+      "members": [
+        "ups-a2"
+      ]
+    },
+    {
+      "id": "battery-room-b2",
+      "label": "배터리실",
+      "members": [
+        "battery-b2"
+      ]
+    },
+    {
+      "id": "ups-room-b2",
+      "label": "UPS실",
+      "members": [
+        "ups-b2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "battery-a1",
+      "col": 0,
+      "row": 0,
+      "label": "배터리-A1",
+      "kind": "store"
+    },
+    {
+      "id": "ups-a1",
+      "col": 1,
+      "row": 0,
+      "label": "UPS-A1",
+      "kind": "proc"
+    },
+    {
+      "id": "battery-b1",
+      "col": 2,
+      "row": 0,
+      "label": "배터리-B1",
+      "kind": "store"
+    },
+    {
+      "id": "ups-b1",
+      "col": 3,
+      "row": 0,
+      "label": "UPS-B1",
+      "kind": "proc"
+    },
+    {
+      "id": "battery-a2",
+      "col": 0,
+      "row": 2,
+      "label": "배터리-A2",
+      "kind": "store"
+    },
+    {
+      "id": "ups-a2",
+      "col": 1,
+      "row": 2,
+      "label": "UPS-A2",
+      "kind": "proc"
+    },
+    {
+      "id": "battery-b2",
+      "col": 2,
+      "row": 2,
+      "label": "배터리-B2",
+      "kind": "store"
+    },
+    {
+      "id": "ups-b2",
+      "col": 3,
+      "row": 2,
+      "label": "UPS-B2",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "battery-a1",
+      "to": "ups-a1",
+      "label": "보조전력",
+      "dashed": true
+    },
+    {
+      "from": "battery-b1",
+      "to": "ups-b1",
+      "label": "보조전력",
+      "dashed": true
+    },
+    {
+      "from": "battery-a2",
+      "to": "ups-a2",
+      "label": "보조전력",
+      "dashed": true
+    },
+    {
+      "from": "battery-b2",
+      "to": "ups-b2",
+      "label": "보조전력",
+      "dashed": true
+    }
+  ]
+}

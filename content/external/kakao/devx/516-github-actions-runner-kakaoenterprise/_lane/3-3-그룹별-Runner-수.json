@@ -1,0 +1,42 @@
+{
+  "caption": "원문 화면의 Runner 수는 Default 그룹 16개, 선택된 조직 두 곳에 제공하는 DevOps 그룹 4개입니다.",
+  "note": "원문 화면 기준이며 두 그룹 모두 공개 저장소는 접근 대상에서 제외됩니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 16,
+    "unit": "개",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Default",
+      "sub": "전체 조직",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "Runner 16개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "DevOps",
+      "sub": "선택 조직 2곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "Runner 4개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

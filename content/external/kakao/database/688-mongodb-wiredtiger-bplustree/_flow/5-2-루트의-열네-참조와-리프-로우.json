@@ -1,0 +1,79 @@
+{
+  "caption": "10,000건을 넣은 관찰 예제는 루트와 리프의 두 계층이며, 루트의 유효한 WT_REF 14개가 가리키는 리프들의 로우 수 합계는 10,000입니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 1,
+      "row": 0,
+      "label": "루트 페이지",
+      "kind": "store"
+    },
+    {
+      "id": "refs",
+      "col": 1,
+      "row": 1,
+      "label": "WT_REF 배열",
+      "sub": "유효 항목 14개",
+      "kind": "store"
+    },
+    {
+      "id": "cursor",
+      "col": 0,
+      "row": 1,
+      "label": "현재 커서",
+      "sub": "cbt",
+      "kind": "query"
+    },
+    {
+      "id": "first",
+      "col": 0,
+      "row": 2,
+      "label": "첫 리프",
+      "sub": "1,981개 로우",
+      "kind": "store"
+    },
+    {
+      "id": "second",
+      "col": 1,
+      "row": 2,
+      "label": "두 번째 리프",
+      "sub": "651개 로우",
+      "kind": "store"
+    },
+    {
+      "id": "last",
+      "col": 2,
+      "row": 2,
+      "label": "마지막 리프",
+      "sub": "400개 로우",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "refs",
+      "label": "__index"
+    },
+    {
+      "from": "refs",
+      "to": "first",
+      "label": "0번 참조"
+    },
+    {
+      "from": "refs",
+      "to": "second",
+      "label": "1번 참조"
+    },
+    {
+      "from": "refs",
+      "to": "last",
+      "label": "13번 참조"
+    },
+    {
+      "from": "cursor",
+      "to": "first",
+      "label": "현재 참조"
+    }
+  ]
+}

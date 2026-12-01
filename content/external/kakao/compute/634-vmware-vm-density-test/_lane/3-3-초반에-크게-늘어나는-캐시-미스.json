@@ -1,0 +1,63 @@
+{
+  "caption": "CPU 사용량 60%인 Turbo SPR Vendor A의 4 vCPU VM은 초반에 캐시 미스가 크게 증가하고, 12대 이후에는 증가 폭이 작아집니다.",
+  "note": "4 vCPU·8GB MEM, VM 한 대의 카운터. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "VM 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "캐시 미스 약 4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 12대",
+      "sub": "vCPU 합계 48",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "캐시 미스 약 28%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 20대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "캐시 미스 약 30%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VM 60대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "캐시 미스 약 35%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

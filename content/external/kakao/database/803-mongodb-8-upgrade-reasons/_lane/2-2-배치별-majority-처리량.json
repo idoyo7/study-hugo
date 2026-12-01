@@ -1,0 +1,91 @@
+{
+  "caption": "YCSB의 majority 쓰기 실험에서 MongoDB 8.0은 배치 1·10·100 모두 7.0보다 높은 처리량을 보였습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 50000,
+    "unit": " ops/s",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "배치 1",
+      "sub": "MongoDB 7.0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2500,
+          "label": "약 2,500 ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "배치 1",
+      "sub": "MongoDB 8.0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3700,
+          "label": "약 3,700 ops/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "배치 10",
+      "sub": "MongoDB 7.0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15000,
+          "label": "약 15,000 ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "배치 10",
+      "sub": "MongoDB 8.0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19000,
+          "label": "약 19,000 ops/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "배치 100",
+      "sub": "MongoDB 7.0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33000,
+          "label": "약 33,000 ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "배치 100",
+      "sub": "MongoDB 8.0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49000,
+          "label": "약 49,000 ops/s",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "caption": "원격 MCP 연결이 끊긴 뒤 다른 서버 인스턴스로 재연결되면 기존 세션과 일치하지 않아 세션이 무효화될 수 있습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "MCP Client"
+    },
+    {
+      "id": "original",
+      "label": "기존 서버 인스턴스"
+    },
+    {
+      "id": "other",
+      "label": "다른 서버 인스턴스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "original"
+      ],
+      "label": "1. 초기화·연결"
+    },
+    {
+      "note": [
+        "client",
+        "original"
+      ],
+      "lines": [
+        "기존 인스턴스에 세션 수립",
+        "이후 연결 종료"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "other"
+      ],
+      "label": "2. 재연결"
+    },
+    {
+      "note": [
+        "other"
+      ],
+      "lines": [
+        "기존 세션과 불일치",
+        "세션 무효화 가능"
+      ]
+    }
+  ]
+}

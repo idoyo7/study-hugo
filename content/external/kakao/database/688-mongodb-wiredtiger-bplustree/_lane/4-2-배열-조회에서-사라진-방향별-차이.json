@@ -1,0 +1,40 @@
+{
+  "caption": "재시작 후 WT_ROW 배열을 조회한 테스트에서는 오름차순이 초당 16,929건, 내림차순이 초당 16,906건으로 처리량이 거의 같았습니다.",
+  "font": 1.15,
+  "note": "원문 실측 · 데이터 10,000건 · 오름차순 인덱스 · limit(100)",
+  "axis": {
+    "kind": "linear",
+    "max": 18000,
+    "unit": "",
+    "ticks": [
+      0,
+      6000,
+      12000,
+      18000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "오름차순",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16929,
+          "label": "16,929 query/sec",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "내림차순",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16906,
+          "label": "16,906 query/sec",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

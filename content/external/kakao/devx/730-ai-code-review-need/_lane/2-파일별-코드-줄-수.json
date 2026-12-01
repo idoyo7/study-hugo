@@ -1,0 +1,78 @@
+{
+  "caption": "원문 자동 리포트 예시의 파일별 코드 줄 수는 14~102줄입니다.",
+  "note": "원문에 제시된 리포트 예시이며 AI 도입 성과의 실측값이 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 120,
+    "unit": "줄",
+    "ticks": [
+      0,
+      30,
+      60,
+      90,
+      120
+    ]
+  },
+  "lanes": [
+    {
+      "label": "코드 줄 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "HtmlReportFileMetric.java",
+          "sub": "14줄",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "코드 줄 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "IssuePartConsumerFilterBuilder.java",
+          "sub": "34줄",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "코드 줄 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "ScannerUserConstant.java",
+          "sub": "15줄",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "코드 줄 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 63,
+          "label": "SummaryIssue.java",
+          "sub": "63줄",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "코드 줄 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 102,
+          "label": "PostProcessorContext.java",
+          "sub": "102줄",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

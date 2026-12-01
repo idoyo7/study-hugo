@@ -1,0 +1,58 @@
+{
+  "caption": "SSE는 연결을 맺은 뒤 이벤트가 발생할 때마다 서버에서 클라이언트로 메시지를 전달합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    },
+    {
+      "id": "event",
+      "label": "이벤트"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "1. 연결 요청"
+    },
+    {
+      "msg": [
+        "event",
+        "server"
+      ],
+      "label": "2. 이벤트 발생",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "3. 메시지 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "event",
+        "server"
+      ],
+      "label": "4. 이벤트 발생",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "5. 메시지 전달",
+      "dashed": true
+    }
+  ]
+}

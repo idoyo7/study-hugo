@@ -1,0 +1,86 @@
+{
+  "caption": "MySQL 5.7에서 Redo 기록과 dirty page가 있는 MTR은 log_sys_mutex로 로그 복사를 보호하고, Flush 순서 잠금을 유지한 채 Page를 Flush List에 등록합니다.",
+  "participants": [
+    {
+      "id": "mtr",
+      "label": "세션별 MTR"
+    },
+    {
+      "id": "mutex",
+      "label": "Mutex"
+    },
+    {
+      "id": "buffer",
+      "label": "Redo Log Buffer"
+    },
+    {
+      "id": "list",
+      "label": "Flush List"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "mtr",
+        "mutex",
+        "buffer",
+        "list"
+      ],
+      "lines": [
+        "MTR_LOG_ALL · dirty page가 있는 경우",
+        "로그 버퍼 잠금: log_sys_mutex",
+        "Flush 순서 잠금: log_flush_order_mutex"
+      ]
+    },
+    {
+      "msg": [
+        "mtr",
+        "mutex"
+      ],
+      "label": "1. 로그 버퍼 잠금 확보"
+    },
+    {
+      "msg": [
+        "mtr",
+        "buffer"
+      ],
+      "label": "2. memcpy로 기록 복사"
+    },
+    {
+      "msg": [
+        "mtr",
+        "mutex"
+      ],
+      "label": "3. Flush 순서 잠금 확보"
+    },
+    {
+      "msg": [
+        "mtr",
+        "mutex"
+      ],
+      "label": "4. 로그 버퍼 잠금 반환"
+    },
+    {
+      "msg": [
+        "mtr",
+        "list"
+      ],
+      "label": "5. 변경 Page 등록"
+    },
+    {
+      "msg": [
+        "mtr",
+        "mutex"
+      ],
+      "label": "6. Flush 순서 잠금 반환"
+    },
+    {
+      "note": [
+        "mtr"
+      ],
+      "lines": [
+        "MTR 자원 해제"
+      ]
+    }
+  ]
+}

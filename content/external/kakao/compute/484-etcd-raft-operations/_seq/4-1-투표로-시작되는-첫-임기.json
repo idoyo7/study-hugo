@@ -1,0 +1,83 @@
+{
+  "caption": "처음에는 모두 term 0의 follower이며, timeout된 서버가 term 1로 선거를 시작해 쿼럼의 표를 얻으면 leader가 됩니다.",
+  "participants": [
+    {
+      "id": "candidate",
+      "label": "선거 시작 서버"
+    },
+    {
+      "id": "f1",
+      "label": "F1"
+    },
+    {
+      "id": "f2",
+      "label": "F2"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "candidate",
+        "f1",
+        "f2"
+      ],
+      "lines": [
+        "처음에는 모두 follower · term 0",
+        "첫 timeout 서버는 candidate · term 1"
+      ]
+    },
+    {
+      "msg": [
+        "candidate",
+        "f1"
+      ],
+      "label": "1. RequestVote"
+    },
+    {
+      "msg": [
+        "candidate",
+        "f2"
+      ],
+      "label": "2. RequestVote"
+    },
+    {
+      "msg": [
+        "f1",
+        "candidate"
+      ],
+      "label": "3. 투표 OK",
+      "dashed": true
+    },
+    {
+      "note": [
+        "candidate"
+      ],
+      "lines": [
+        "자기 표와 F1의 표로 쿼럼 2",
+        "leader 선출"
+      ]
+    },
+    {
+      "msg": [
+        "f2",
+        "candidate"
+      ],
+      "label": "4. 투표 OK",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "candidate",
+        "f1"
+      ],
+      "label": "5. Append · term 1"
+    },
+    {
+      "msg": [
+        "candidate",
+        "f2"
+      ],
+      "label": "6. Append · term 1"
+    }
+  ]
+}

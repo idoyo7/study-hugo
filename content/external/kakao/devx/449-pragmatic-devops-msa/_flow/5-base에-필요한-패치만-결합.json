@@ -1,0 +1,67 @@
+{
+  "caption": "원문의 설정 예시에서는 overlay가 base를 참조하고 레플리카 80개와 CPU 제한 7000m 패치를 결합해 배포 리소스를 구성합니다.",
+  "nodes": [
+    {
+      "id": "base",
+      "col": 0,
+      "row": 0,
+      "label": "base",
+      "sub": "Deployment · Service\nConfigMap",
+      "kind": "store"
+    },
+    {
+      "id": "replicas",
+      "col": 0,
+      "row": 1,
+      "label": "레플리카 패치",
+      "sub": "replicas: 80",
+      "kind": "src"
+    },
+    {
+      "id": "cpu",
+      "col": 0,
+      "row": 2,
+      "label": "CPU 제한 패치",
+      "sub": "cpu: 7000m",
+      "kind": "src"
+    },
+    {
+      "id": "overlay",
+      "col": 1,
+      "row": 1,
+      "label": "overlay 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "resources",
+      "col": 2,
+      "row": 1,
+      "label": "배포 리소스",
+      "sub": "기본 리소스와 패치 결합",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "base",
+      "to": "overlay",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "replicas",
+      "to": "overlay",
+      "label": "적용"
+    },
+    {
+      "from": "cpu",
+      "to": "overlay",
+      "label": "적용"
+    },
+    {
+      "from": "overlay",
+      "to": "resources",
+      "label": "구성"
+    }
+  ]
+}

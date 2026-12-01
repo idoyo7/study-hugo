@@ -1,0 +1,70 @@
+{
+  "caption": "PlayMCP는 저장된 사용자 키를 MCP Host에 전달하고, Host는 서버가 지정한 커스텀 HTTP 헤더에 키를 담아 원격 MCP 서버가 사용자를 식별하도록 합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "bindings",
+      "label": "User-MCP Server\nBindings"
+    },
+    {
+      "id": "host",
+      "label": "MCP Host"
+    },
+    {
+      "id": "server",
+      "label": "원격 MCP 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "bindings"
+      ],
+      "label": "1. 서버 선택·키 등록"
+    },
+    {
+      "msg": [
+        "user",
+        "host"
+      ],
+      "label": "2. 프롬프트"
+    },
+    {
+      "note": [
+        "host"
+      ],
+      "lines": [
+        "Registry에서 연결 정보 제공",
+        "엔드포인트·인증 헤더 이름"
+      ]
+    },
+    {
+      "msg": [
+        "bindings",
+        "host"
+      ],
+      "label": "3. 저장된 사용자 키"
+    },
+    {
+      "msg": [
+        "host",
+        "server"
+      ],
+      "label": "4. 헤더를 포함한 POST"
+    },
+    {
+      "note": [
+        "host",
+        "server"
+      ],
+      "lines": [
+        "X-API-KEY: <사용자 키>",
+        "원격 MCP 서버가 키로 사용자 식별"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "caption": "5노드 Raft HA 구성 예에서는 각 Manager와 Backend DB를 같은 서버에 두고, 선출된 리더가 서비스의 Source와 Replica를 모니터링합니다.",
+  "groups": [
+    {
+      "id": "other-servers",
+      "label": "나머지 서버 4대",
+      "members": [
+        "other-managers",
+        "other-dbs"
+      ]
+    },
+    {
+      "id": "leader-server",
+      "label": "리더 서버",
+      "members": [
+        "leader",
+        "leader-db"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "other-managers",
+      "col": 0,
+      "row": 0,
+      "label": "Manager",
+      "sub": "4대",
+      "kind": "proc"
+    },
+    {
+      "id": "other-dbs",
+      "col": 0,
+      "row": 2,
+      "label": "Backend DB",
+      "sub": "서버마다 1개",
+      "kind": "store"
+    },
+    {
+      "id": "leader",
+      "col": 1,
+      "row": 0,
+      "label": "Manager",
+      "sub": "Leader",
+      "kind": "proc"
+    },
+    {
+      "id": "leader-db",
+      "col": 1,
+      "row": 2,
+      "label": "Backend DB",
+      "sub": "리더의 로컬 DB",
+      "kind": "store"
+    },
+    {
+      "id": "source",
+      "col": 2,
+      "row": 0,
+      "label": "Source",
+      "sub": "서비스 MySQL",
+      "kind": "store"
+    },
+    {
+      "id": "replica",
+      "col": 2,
+      "row": 2,
+      "label": "Replica",
+      "sub": "서비스 MySQL",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "leader",
+      "to": "other-managers",
+      "label": "Raft",
+      "dashed": true
+    },
+    {
+      "from": "other-managers",
+      "to": "other-dbs",
+      "label": "DB 접근"
+    },
+    {
+      "from": "leader",
+      "to": "leader-db",
+      "label": "DB 접근"
+    },
+    {
+      "from": "leader",
+      "to": "source",
+      "label": "상태 조회"
+    },
+    {
+      "from": "leader",
+      "to": "replica",
+      "label": "상태 조회"
+    },
+    {
+      "from": "source",
+      "to": "replica",
+      "label": "복제"
+    }
+  ]
+}

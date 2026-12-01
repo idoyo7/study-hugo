@@ -1,0 +1,54 @@
+{
+  "caption": "워크플로는 runs-on 라벨로 공용 또는 프로젝트별 Runner를 선택하며, k8s에서는 Idle인 하나가 작업을 맡아 Active 상태가 됩니다.",
+  "nodes": [
+    {
+      "id": "workflow",
+      "col": 0,
+      "row": 1,
+      "label": "워크플로",
+      "sub": "runs-on 라벨",
+      "kind": "src"
+    },
+    {
+      "id": "ian",
+      "col": 1,
+      "row": 0,
+      "label": "프로젝트 A Runner",
+      "sub": "라벨 ian",
+      "kind": "proc"
+    },
+    {
+      "id": "shared",
+      "col": 1,
+      "row": 1,
+      "label": "공용 Runner",
+      "sub": "Idle 선택 · 작업 시 Active",
+      "kind": "proc"
+    },
+    {
+      "id": "aaron",
+      "col": 1,
+      "row": 2,
+      "label": "프로젝트 B Runner",
+      "sub": "라벨 aaron",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workflow",
+      "to": "ian",
+      "label": "ian"
+    },
+    {
+      "from": "workflow",
+      "to": "shared",
+      "label": "k8s"
+    },
+    {
+      "from": "workflow",
+      "to": "aaron",
+      "label": "aaron"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "caption": "hostNetwork에서는 Redis 파드가 노드 B의 N 포트로 복구되어도 클라이언트가 노드 A의 K 포트에 접근하면 연결이 회복되지 않습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "old",
+      "label": "노드 A · 포트 K"
+    },
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes"
+    },
+    {
+      "id": "new",
+      "label": "노드 B · 포트 N"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "old"
+      ],
+      "label": "1. Redis 직접 접근"
+    },
+    {
+      "note": [
+        "old"
+      ],
+      "lines": [
+        "기존 Redis 파드 장애"
+      ]
+    },
+    {
+      "msg": [
+        "kubernetes",
+        "new"
+      ],
+      "label": "2. Redis 파드 복구"
+    },
+    {
+      "msg": [
+        "client",
+        "old"
+      ],
+      "label": "3. 이전 주소로 접근"
+    },
+    {
+      "note": [
+        "client",
+        "old"
+      ],
+      "lines": [
+        "이전 주소로 연결 실패",
+        "파드 복구만으로 연결 회복 불가"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "caption": "MCP Host는 여러 Client를 관리하며, 각 Client는 하나의 MCP Server와 일대일 연결을 유지합니다.",
+  "groups": [
+    {
+      "id": "host",
+      "label": "MCP Host",
+      "members": [
+        "client1",
+        "client2",
+        "client3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "client1",
+      "col": 1,
+      "row": 0,
+      "label": "MCP Client 1",
+      "kind": "proc"
+    },
+    {
+      "id": "client2",
+      "col": 1,
+      "row": 1,
+      "label": "MCP Client 2",
+      "kind": "proc"
+    },
+    {
+      "id": "client3",
+      "col": 1,
+      "row": 2,
+      "label": "MCP Client 3",
+      "kind": "proc"
+    },
+    {
+      "id": "server1",
+      "col": 2,
+      "row": 0,
+      "label": "MCP Server 1",
+      "kind": "proc"
+    },
+    {
+      "id": "server2",
+      "col": 2,
+      "row": 1,
+      "label": "MCP Server 2",
+      "kind": "proc"
+    },
+    {
+      "id": "server3",
+      "col": 2,
+      "row": 2,
+      "label": "MCP Server 3",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "host",
+      "label": "요청"
+    },
+    {
+      "from": "client1",
+      "to": "server1",
+      "label": "MCP 호출"
+    },
+    {
+      "from": "client2",
+      "to": "server2",
+      "label": "MCP 호출"
+    },
+    {
+      "from": "client3",
+      "to": "server3",
+      "label": "MCP 호출"
+    }
+  ]
+}

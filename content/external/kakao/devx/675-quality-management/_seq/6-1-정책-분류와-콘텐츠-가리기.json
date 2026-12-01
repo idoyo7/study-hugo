@@ -1,0 +1,75 @@
+{
+  "caption": "세이프봇은 생성·신고된 콘텐츠를 운영 정책으로 분류하고, 스팸·유해 콘텐츠는 분류 사유를 기록한 뒤 판별 과정에 이상이 없으면 가립니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "이용자"
+    },
+    {
+      "id": "service",
+      "label": "서비스"
+    },
+    {
+      "id": "safebot",
+      "label": "세이프봇"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "service"
+      ],
+      "label": "1. 콘텐츠 생성·신고"
+    },
+    {
+      "msg": [
+        "service",
+        "safebot"
+      ],
+      "label": "2. 콘텐츠 분석 요청"
+    },
+    {
+      "alt": "운영 정책상 스팸·유해 콘텐츠",
+      "steps": [
+        {
+          "note": [
+            "safebot"
+          ],
+          "lines": [
+            "분류 사유 기록"
+          ]
+        },
+        {
+          "msg": [
+            "safebot",
+            "service"
+          ],
+          "label": "3. 분류 결과·사유",
+          "dashed": true
+        },
+        {
+          "note": [
+            "service",
+            "safebot"
+          ],
+          "lines": [
+            "판별 과정에 이상이 없으면",
+            "해당 콘텐츠 가리기"
+          ]
+        }
+      ],
+      "elseLabel": "운영 정책상 정상 콘텐츠",
+      "elseSteps": [
+        {
+          "msg": [
+            "safebot",
+            "service"
+          ],
+          "label": "3. 정상 분류 결과",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

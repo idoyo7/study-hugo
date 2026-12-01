@@ -1,0 +1,54 @@
+{
+  "caption": "테이블 버전은 변경 컬럼 수와 무관하게 Instant ALTER 문마다 1씩 증가하며, 로우에는 입력하거나 수정할 당시의 테이블 버전이 기록됩니다.",
+  "nodes": [
+    {
+      "id": "alter",
+      "col": 0,
+      "row": 0,
+      "label": "Instant ALTER",
+      "sub": "문장 1회",
+      "kind": "src"
+    },
+    {
+      "id": "table-version",
+      "col": 1,
+      "row": 0,
+      "label": "테이블 버전",
+      "sub": "초기 0 · ALTER마다 +1",
+      "kind": "store"
+    },
+    {
+      "id": "write",
+      "col": 0,
+      "row": 2,
+      "label": "로우 입력·수정",
+      "sub": "INSERT · UPDATE",
+      "kind": "src"
+    },
+    {
+      "id": "row-version",
+      "col": 1,
+      "row": 2,
+      "label": "로우 버전",
+      "sub": "입력·수정 당시의 값",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "alter",
+      "to": "table-version",
+      "label": "+1"
+    },
+    {
+      "from": "table-version",
+      "to": "row-version",
+      "label": "현재 값 기록"
+    },
+    {
+      "from": "write",
+      "to": "row-version",
+      "label": "기록"
+    }
+  ]
+}

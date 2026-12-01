@@ -1,0 +1,135 @@
+{
+  "caption": "TCMalloc의 할당 요청은 로컬 캐시에서 시작하며, 메모리가 부족하면 중앙 캐시와 PageHeap을 거쳐 OS까지 전달됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "front",
+      "label": "Front-end",
+      "members": [
+        "thread",
+        "cpu"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "middle",
+      "label": "Middle-end",
+      "members": [
+        "central"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "back",
+      "label": "Back-end",
+      "members": [
+        "legacy",
+        "huge"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자 코드",
+      "kind": "src"
+    },
+    {
+      "id": "thread",
+      "col": 1,
+      "row": 0,
+      "label": "Per-thread",
+      "sub": "기존 로컬 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "cpu",
+      "col": 1,
+      "row": 1,
+      "label": "Per-CPU",
+      "sub": "8.0 로컬 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "central",
+      "col": 2,
+      "row": 0,
+      "label": "Transfer Cache",
+      "sub": "Central Free List",
+      "kind": "store"
+    },
+    {
+      "id": "legacy",
+      "col": 3,
+      "row": 0,
+      "label": "기존 PageHeap",
+      "kind": "store"
+    },
+    {
+      "id": "huge",
+      "col": 3,
+      "row": 1,
+      "label": "Hugepage-Aware",
+      "sub": "PageHeap · 2MB",
+      "kind": "store"
+    },
+    {
+      "id": "os",
+      "col": 4,
+      "row": 0,
+      "label": "OS",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "thread",
+      "label": "할당"
+    },
+    {
+      "from": "user",
+      "to": "cpu",
+      "label": "할당"
+    },
+    {
+      "from": "thread",
+      "to": "central",
+      "label": "부족",
+      "dashed": true
+    },
+    {
+      "from": "cpu",
+      "to": "central",
+      "label": "부족",
+      "dashed": true
+    },
+    {
+      "from": "central",
+      "to": "legacy",
+      "label": "부족",
+      "dashed": true
+    },
+    {
+      "from": "central",
+      "to": "huge",
+      "label": "부족",
+      "dashed": true
+    },
+    {
+      "from": "legacy",
+      "to": "os",
+      "label": "부족",
+      "dashed": true
+    },
+    {
+      "from": "huge",
+      "to": "os",
+      "label": "부족",
+      "dashed": true
+    }
+  ]
+}

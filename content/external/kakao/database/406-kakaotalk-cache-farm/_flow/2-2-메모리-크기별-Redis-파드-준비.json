@@ -1,0 +1,98 @@
+{
+  "caption": "Kubernetes 캐시 팜은 메모리 크기별 StatefulSet으로 1GB·4GB·16GB Redis 파드를 미리 준비합니다.",
+  "nodes": [
+    {
+      "id": "kubernetes",
+      "col": 0,
+      "row": 1,
+      "label": "Kubernetes",
+      "kind": "src"
+    },
+    {
+      "id": "m1",
+      "col": 1,
+      "row": 0,
+      "label": "StatefulSet",
+      "sub": "M1 타입",
+      "kind": "proc"
+    },
+    {
+      "id": "m4",
+      "col": 1,
+      "row": 1,
+      "label": "StatefulSet",
+      "sub": "M4 타입",
+      "kind": "proc"
+    },
+    {
+      "id": "m16",
+      "col": 1,
+      "row": 2,
+      "label": "StatefulSet",
+      "sub": "M16 타입",
+      "kind": "proc"
+    },
+    {
+      "id": "redis1",
+      "col": 2,
+      "row": 0,
+      "label": "Redis 파드",
+      "sub": "1GB 타입",
+      "kind": "store"
+    },
+    {
+      "id": "redis4",
+      "col": 2,
+      "row": 1,
+      "label": "Redis 파드",
+      "sub": "4GB 타입",
+      "kind": "store"
+    },
+    {
+      "id": "redis16",
+      "col": 2,
+      "row": 2,
+      "label": "Redis 파드",
+      "sub": "16GB 타입",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kubernetes",
+      "to": "m1",
+      "label": "관리",
+      "dashed": true
+    },
+    {
+      "from": "kubernetes",
+      "to": "m4",
+      "label": "관리",
+      "dashed": true
+    },
+    {
+      "from": "kubernetes",
+      "to": "m16",
+      "label": "관리",
+      "dashed": true
+    },
+    {
+      "from": "m1",
+      "to": "redis1",
+      "label": "생성",
+      "dashed": true
+    },
+    {
+      "from": "m4",
+      "to": "redis4",
+      "label": "생성",
+      "dashed": true
+    },
+    {
+      "from": "m16",
+      "to": "redis16",
+      "label": "생성",
+      "dashed": true
+    }
+  ]
+}

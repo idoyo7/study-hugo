@@ -1,0 +1,78 @@
+{
+  "caption": "원문 자동 리포트 예시의 파일별 커버리지는 0~100%로 차이가 납니다.",
+  "note": "파일별 리포트 예시이며 팀 평균이나 AI 도입 성과의 실측값이 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "커버리지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "HtmlReportFileMetric.java",
+          "sub": "100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "커버리지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90.476,
+          "label": "IssuePartConsumerFilterBuilder.java",
+          "sub": "90.476%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "커버리지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "ScannerUserConstant.java",
+          "sub": "0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "커버리지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "SummaryIssue.java",
+          "sub": "65%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "커버리지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88.235,
+          "label": "PostProcessorContext.java",
+          "sub": "88.235%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

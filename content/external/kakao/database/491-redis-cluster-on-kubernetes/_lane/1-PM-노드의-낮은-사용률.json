@@ -1,0 +1,62 @@
+{
+  "caption": "PM 기반 Redis 클러스터의 네 노드는 평소 리소스 일부만 사용하며, 원문 그림에 표시된 사용률은 10~15%입니다.",
+  "note": "원문 그림에 표시된 노드별 리소스 사용률",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Node1 (PM)",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Node2 (PM)",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "12%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Node3 (PM)",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "15%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Node4 (PM)",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "caption": "리샤딩은 oplog를 따라잡은 뒤 쓰기를 차단하고, 모든 Recipient의 일관성을 확인한 다음 임시 컬렉션으로 전환합니다.",
+  "participants": [
+    {
+      "id": "donor",
+      "label": "Donor"
+    },
+    {
+      "id": "coordinator",
+      "label": "Coordinator"
+    },
+    {
+      "id": "recipient",
+      "label": "Recipient"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "recipient",
+        "donor"
+      ],
+      "label": "oplog 조회"
+    },
+    {
+      "msg": [
+        "donor",
+        "recipient"
+      ],
+      "label": "변경 배치",
+      "dashed": true
+    },
+    {
+      "note": [
+        "coordinator",
+        "recipient"
+      ],
+      "lines": [
+        "Recipient의 oplog 적용",
+        "차단 진입 임계치 기본값 500ms"
+      ]
+    },
+    {
+      "msg": [
+        "coordinator",
+        "donor"
+      ],
+      "label": "쓰기 차단 요청"
+    },
+    {
+      "msg": [
+        "donor",
+        "recipient"
+      ],
+      "label": "잔여 oplog",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "recipient",
+        "coordinator"
+      ],
+      "label": "일관성 확인 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "coordinator",
+        "recipient"
+      ],
+      "label": "커밋"
+    },
+    {
+      "note": [
+        "donor",
+        "coordinator",
+        "recipient"
+      ],
+      "lines": [
+        "임시 컬렉션 이름 변경 · 쓰기 차단 해제",
+        "쓰기 차단 단계의 중단은 최대 2초"
+      ]
+    }
+  ]
+}

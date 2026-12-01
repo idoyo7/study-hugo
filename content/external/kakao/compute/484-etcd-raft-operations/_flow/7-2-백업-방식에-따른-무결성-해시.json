@@ -1,0 +1,66 @@
+{
+  "caption": "같은 db를 백업해도 etcdctl snapshot save로 만든 파일에는 무결성 해시가 포함되고 단순 복사한 파일에는 포함되지 않습니다.",
+  "nodes": [
+    {
+      "id": "db",
+      "col": 0,
+      "row": 1,
+      "label": "etcd db",
+      "sub": "commit한 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "save",
+      "col": 1,
+      "row": 0,
+      "label": "snapshot save",
+      "sub": "etcdctl",
+      "kind": "proc"
+    },
+    {
+      "id": "copy",
+      "col": 1,
+      "row": 2,
+      "label": "파일 단순 복사",
+      "kind": "proc"
+    },
+    {
+      "id": "hashed",
+      "col": 2,
+      "row": 0,
+      "label": "백업 db",
+      "sub": "무결성 해시 포함",
+      "kind": "store"
+    },
+    {
+      "id": "unhashed",
+      "col": 2,
+      "row": 2,
+      "label": "복사한 db",
+      "sub": "무결성 해시 없음",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "db",
+      "to": "save",
+      "label": "백업"
+    },
+    {
+      "from": "db",
+      "to": "copy",
+      "label": "복사"
+    },
+    {
+      "from": "save",
+      "to": "hashed",
+      "label": "저장"
+    },
+    {
+      "from": "copy",
+      "to": "unhashed",
+      "label": "저장"
+    }
+  ]
+}

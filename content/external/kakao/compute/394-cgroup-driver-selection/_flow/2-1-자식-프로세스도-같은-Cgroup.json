@@ -1,0 +1,116 @@
+{
+  "caption": "컨테이너 A의 예처럼 fork로 생성된 자식 프로세스도 해당 컨테이너의 Container Cgroup 안에 속합니다.",
+  "groups": [
+    {
+      "id": "container-a",
+      "label": "컨테이너 A",
+      "members": [
+        "parent",
+        "child-left",
+        "child-middle",
+        "child-right",
+        "grandchild-left",
+        "grandchild-middle",
+        "grandchild-right"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "cgroup-a",
+      "label": "Container Cgroup A",
+      "members": [
+        "parent",
+        "child-left",
+        "child-middle",
+        "child-right",
+        "grandchild-left",
+        "grandchild-middle",
+        "grandchild-right"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "parent",
+      "col": 1,
+      "row": 0,
+      "label": "프로세스",
+      "kind": "src"
+    },
+    {
+      "id": "child-left",
+      "col": 0,
+      "row": 1,
+      "label": "프로세스",
+      "kind": "proc"
+    },
+    {
+      "id": "child-middle",
+      "col": 1,
+      "row": 1,
+      "label": "프로세스",
+      "kind": "proc"
+    },
+    {
+      "id": "child-right",
+      "col": 2,
+      "row": 1,
+      "label": "프로세스",
+      "kind": "proc"
+    },
+    {
+      "id": "grandchild-left",
+      "col": 0,
+      "row": 2,
+      "label": "프로세스",
+      "kind": "proc"
+    },
+    {
+      "id": "grandchild-middle",
+      "col": 1,
+      "row": 2,
+      "label": "프로세스",
+      "kind": "proc"
+    },
+    {
+      "id": "grandchild-right",
+      "col": 2,
+      "row": 2,
+      "label": "프로세스",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "parent",
+      "to": "child-left",
+      "label": "fork"
+    },
+    {
+      "from": "parent",
+      "to": "child-middle",
+      "label": "fork"
+    },
+    {
+      "from": "parent",
+      "to": "child-right",
+      "label": "fork"
+    },
+    {
+      "from": "child-left",
+      "to": "grandchild-left",
+      "label": "fork"
+    },
+    {
+      "from": "child-right",
+      "to": "grandchild-middle",
+      "label": "fork"
+    },
+    {
+      "from": "child-right",
+      "to": "grandchild-right",
+      "label": "fork"
+    }
+  ]
+}

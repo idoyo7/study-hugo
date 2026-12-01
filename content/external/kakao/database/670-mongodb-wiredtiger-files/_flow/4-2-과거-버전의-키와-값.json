@@ -1,0 +1,95 @@
+{
+  "caption": "원문의 구분자 가정에 따르면 네 이력의 공통 값은 Btree ID 1e·Key 82·Type 3이며, durable ts·카운터는 시작 값과 같고 hs_value에는 과거 도큐먼트가 들어 있습니다.",
+  "nodes": [
+    {
+      "id": "key1",
+      "col": 0,
+      "row": 0,
+      "label": "시작 66b329e7",
+      "sub": "KEY · 카운터 1",
+      "kind": "store"
+    },
+    {
+      "id": "value1",
+      "col": 1,
+      "row": 0,
+      "label": "종료 66b329f7",
+      "sub": "종료 카운터 2 · AAA 1",
+      "kind": "store"
+    },
+    {
+      "id": "key3",
+      "col": 0,
+      "row": 1,
+      "label": "시작 66b329f7",
+      "sub": "KEY · 카운터 2",
+      "kind": "store"
+    },
+    {
+      "id": "value3",
+      "col": 1,
+      "row": 1,
+      "label": "종료 66b32a0e",
+      "sub": "종료 카운터 1 · AAA 3",
+      "kind": "store"
+    },
+    {
+      "id": "key5",
+      "col": 0,
+      "row": 2,
+      "label": "시작 66b32a0e",
+      "sub": "KEY · 카운터 1",
+      "kind": "store"
+    },
+    {
+      "id": "value5",
+      "col": 1,
+      "row": 2,
+      "label": "종료 66b32a15",
+      "sub": "종료 카운터 1 · AAA 5",
+      "kind": "store"
+    },
+    {
+      "id": "key7",
+      "col": 0,
+      "row": 3,
+      "label": "시작 66b32a15",
+      "sub": "KEY · 카운터 1",
+      "kind": "store"
+    },
+    {
+      "id": "value7",
+      "col": 1,
+      "row": 3,
+      "label": "종료 66b32a1b",
+      "sub": "종료 카운터 1 · AAA 7",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "key1",
+      "to": "value1",
+      "label": "값 참조",
+      "dashed": true
+    },
+    {
+      "from": "key3",
+      "to": "value3",
+      "label": "값 참조",
+      "dashed": true
+    },
+    {
+      "from": "key5",
+      "to": "value5",
+      "label": "값 참조",
+      "dashed": true
+    },
+    {
+      "from": "key7",
+      "to": "value7",
+      "label": "값 참조",
+      "dashed": true
+    }
+  ]
+}

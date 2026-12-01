@@ -1,0 +1,91 @@
+{
+  "caption": "Buffer Pool의 Flush List에 등록된 dirty page는 동기 또는 비동기 방식으로 Flush되며, 최종 데이터 파일 기록은 file_io()로 모입니다.",
+  "groups": [
+    {
+      "id": "pool",
+      "label": "Buffer Pool",
+      "members": [
+        "page",
+        "list"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "page",
+      "col": 0,
+      "row": 0,
+      "label": "변경 Page",
+      "sub": "dirty page",
+      "kind": "store"
+    },
+    {
+      "id": "list",
+      "col": 0,
+      "row": 1,
+      "label": "Flush List",
+      "kind": "store"
+    },
+    {
+      "id": "async",
+      "col": 1,
+      "row": 0,
+      "label": "비동기 Flush",
+      "kind": "proc"
+    },
+    {
+      "id": "sync",
+      "col": 1,
+      "row": 2,
+      "label": "동기 Flush",
+      "kind": "proc"
+    },
+    {
+      "id": "write",
+      "col": 2,
+      "row": 1,
+      "label": "데이터 파일 기록",
+      "sub": "file_io()",
+      "kind": "proc"
+    },
+    {
+      "id": "data",
+      "col": 2,
+      "row": 2,
+      "label": "데이터 파일",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "page",
+      "to": "list",
+      "label": "등록"
+    },
+    {
+      "from": "list",
+      "to": "async",
+      "label": "비동기"
+    },
+    {
+      "from": "list",
+      "to": "sync",
+      "label": "동기"
+    },
+    {
+      "from": "async",
+      "to": "write",
+      "label": "쓰기"
+    },
+    {
+      "from": "sync",
+      "to": "write",
+      "label": "쓰기"
+    },
+    {
+      "from": "write",
+      "to": "data",
+      "label": "반영"
+    }
+  ]
+}
