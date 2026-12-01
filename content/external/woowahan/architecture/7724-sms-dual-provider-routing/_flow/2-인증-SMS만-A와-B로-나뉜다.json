@@ -1,0 +1,121 @@
+{
+  "caption": "인증 SMS만 Weighted Routing Policy를 거쳐 A와 B 토픽으로 나뉘고, 일반 SMS·해외 SMS·MMS는 Default Routing Policy를 거쳐 A 토픽으로만 갑니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "gen",
+      "col": 0,
+      "row": 0,
+      "label": "일반 SMS",
+      "kind": "src"
+    },
+    {
+      "id": "intl",
+      "col": 0,
+      "row": 1,
+      "label": "해외 SMS",
+      "kind": "src"
+    },
+    {
+      "id": "mms",
+      "col": 0,
+      "row": 2,
+      "label": "MMS",
+      "kind": "src"
+    },
+    {
+      "id": "auth",
+      "col": 0,
+      "row": 3,
+      "label": "인증 SMS",
+      "kind": "src"
+    },
+    {
+      "id": "def",
+      "col": 1,
+      "row": 1,
+      "label": "Default Routing Policy",
+      "kind": "query"
+    },
+    {
+      "id": "wgt",
+      "col": 1,
+      "row": 3,
+      "label": "Weighted Routing Policy",
+      "kind": "query"
+    },
+    {
+      "id": "ta",
+      "col": 2,
+      "row": 1,
+      "label": "A System Sms Topic",
+      "sub": "Kafka",
+      "kind": "store"
+    },
+    {
+      "id": "tb",
+      "col": 2,
+      "row": 3,
+      "label": "B System Sms Topic",
+      "sub": "Kafka",
+      "kind": "store"
+    },
+    {
+      "id": "wa",
+      "col": 3,
+      "row": 1,
+      "label": "A System Worker",
+      "sub": "외부 A System",
+      "kind": "sink"
+    },
+    {
+      "id": "wb",
+      "col": 3,
+      "row": 3,
+      "label": "B System Worker",
+      "sub": "외부 B System",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gen",
+      "to": "def"
+    },
+    {
+      "from": "intl",
+      "to": "def"
+    },
+    {
+      "from": "mms",
+      "to": "def"
+    },
+    {
+      "from": "auth",
+      "to": "wgt"
+    },
+    {
+      "from": "def",
+      "to": "ta",
+      "label": "A로만"
+    },
+    {
+      "from": "wgt",
+      "to": "ta",
+      "label": "비율"
+    },
+    {
+      "from": "wgt",
+      "to": "tb",
+      "label": "비율"
+    },
+    {
+      "from": "ta",
+      "to": "wa"
+    },
+    {
+      "from": "tb",
+      "to": "wb"
+    }
+  ]
+}

@@ -29,6 +29,8 @@ weight: 1
 
 발송처를 정하는 Router 모듈에 외부 시스템별 트래픽 비율을 두었습니다. 인증 SMS에는 비율에 따라 A와 B로 요청을 나누는 Weighted Routing Policy를 적용했습니다. B가 아직 처리하지 못하는 일반 SMS, 해외 SMS, MMS는 Default Routing Policy를 사용해 모든 유형을 처리할 수 있는 A로만 보냈습니다. 이후 B에서 일반 SMS, 해외 SMS, MMS 순으로 구현을 마치는 대로 Weighted Routing Policy를 적용하는 방식입니다.
 
+{{< flow src="_flow/2-인증-SMS만-A와-B로-나뉜다.json" />}}
+
 비율을 조정해야 하는 상황도 분명했습니다. A에 장애가 나면 B로만, B에 장애가 나면 A로만 요청을 보내야 했습니다. A의 동시 처리량을 넘어서는 경우에는 A와 B에 50:50으로 나누는 것도 요구사항이었습니다.
 
 Spring Boot에서는 application.yml에 `sms.systems.routing.weight.A`와 `B`를 두고 `@Value`로 읽어 분산할 수 있습니다. Weighted Routing Policy가 그 비율에 맞춰 요청을 보낼 Kafka 토픽을 고르면 됩니다. 문제는 비율을 바꿀 때였습니다. 이 구성만으로는 프로퍼티를 다시 적용하려고 배포해야 했지만, 팀에는 운영 중 배포 없이 트래픽을 전환할 방법이 필요했습니다.

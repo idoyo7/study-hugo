@@ -1,0 +1,68 @@
+{
+  "caption": "추천이 생성되면 담당 팀에 Slack 알림이 가고, 팀은 후보 타입을 골라 Jira 티켓을 만들거나 사유를 남겨 예외 처리합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "rec",
+      "col": 0,
+      "row": 0,
+      "label": "추천 데이터",
+      "kind": "src"
+    },
+    {
+      "id": "slack",
+      "col": 1,
+      "row": 0,
+      "label": "Slack 알림",
+      "sub": "팀 멘션",
+      "kind": "proc"
+    },
+    {
+      "id": "team",
+      "col": 2,
+      "row": 0,
+      "label": "서비스 담당 팀",
+      "sub": "검토·판단",
+      "kind": "query"
+    },
+    {
+      "id": "jira",
+      "col": 3,
+      "row": 0,
+      "label": "Jira 티켓",
+      "sub": "작업자·예상일",
+      "kind": "sink"
+    },
+    {
+      "id": "exc",
+      "col": 3,
+      "row": 1,
+      "label": "예외 처리",
+      "sub": "사유 입력",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rec",
+      "to": "slack",
+      "label": "생성"
+    },
+    {
+      "from": "slack",
+      "to": "team",
+      "label": "전달"
+    },
+    {
+      "from": "team",
+      "to": "jira",
+      "label": "선택"
+    },
+    {
+      "from": "team",
+      "to": "exc",
+      "label": "예외",
+      "dashed": true
+    }
+  ]
+}

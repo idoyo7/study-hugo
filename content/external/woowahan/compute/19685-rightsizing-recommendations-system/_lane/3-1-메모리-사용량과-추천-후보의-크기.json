@@ -1,0 +1,61 @@
+{
+  "caption": "최근 2주 최대 사용량 3GB에 20% 버퍼를 더한 3.6GB를 기준으로 보면, 8GB인 현재 타입 대신 4GB의 c6g.large나 8GB의 m6g.large가 후보가 됩니다.",
+  "note": "예시 롤의 메모리 기준입니다. 점선은 최대 사용량 3GB에 버퍼 20%를 더한 값이며, 절감률은 원문 본문 수치입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 8,
+    "unit": "GB",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "lanes": [
+    {
+      "label": "현재 c6g.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "메모리 8GB",
+          "sub": "시간당 $0.154",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "추천 c6g.large",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "메모리 4GB",
+          "sub": "시간당 $0.077 · 약 50% 절감",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추천 m6g.large",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "메모리 8GB",
+          "sub": "시간당 $0.094 · 약 38% 절감",
+          "kind": "store"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "at": 3.6,
+      "label": "최대 사용량+버퍼 3.6GB",
+      "kind": "query"
+    }
+  ]
+}

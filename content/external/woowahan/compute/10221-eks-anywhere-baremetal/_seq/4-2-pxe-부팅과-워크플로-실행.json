@@ -1,0 +1,75 @@
+{
+  "caption": "PXE로 부팅한 노드는 Boots에서 IP와 iPXE 스크립트를 받아 Hook OS를 띄우고, Tink Server에서 받은 워크플로를 하나씩 실행해 결과를 보고합니다.",
+  "participants": [
+    {
+      "id": "N",
+      "label": "설치 대상 노드"
+    },
+    {
+      "id": "B",
+      "label": "Boots"
+    },
+    {
+      "id": "T",
+      "label": "Tink Server"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "N",
+        "B"
+      ],
+      "label": "1. DHCP 요청"
+    },
+    {
+      "msg": [
+        "B",
+        "N"
+      ],
+      "label": "2. IP · iPXE 스크립트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "N"
+      ],
+      "lines": [
+        "Hook OS를 메모리에",
+        "내려받아 부팅"
+      ]
+    },
+    {
+      "msg": [
+        "N",
+        "T"
+      ],
+      "label": "3. MAC으로 워크플로 요청"
+    },
+    {
+      "msg": [
+        "T",
+        "N"
+      ],
+      "label": "4. 워크플로",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "N",
+        "T"
+      ],
+      "label": "5. 작업별 결과 보고"
+    },
+    {
+      "note": [
+        "N",
+        "T"
+      ],
+      "lines": [
+        "Bottlerocket 또는 Ubuntu와",
+        "EKS-A 컴포넌트 설치"
+      ]
+    }
+  ]
+}

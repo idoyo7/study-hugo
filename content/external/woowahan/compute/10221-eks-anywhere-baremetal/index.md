@@ -57,11 +57,15 @@ EKS-A는 클러스터의 생성·확장·삭제를 관리하는 오픈소스 Ops
 
 명령을 실행하는 곳은 Bootstrap(admin) 노드입니다. etcd와 API 서버 같은 시스템 컴포넌트는 Control Plane 노드에, 워크로드는 Data Plane 노드에 배치합니다. `eksctl`의 `anywhere` 플러그인은 클러스터 배포뿐 아니라 노드 추가·제거와 클러스터 삭제에도 쓰입니다.
 
+{{< flow src="_flow/4-1-bootstrap-노드가-두-평면에-설치.json" />}}
+
 명령 뒤의 베어메탈 설치 작업은 Tinkerbell이 맡습니다. 데이터 센터 기업 Equinix가 만든 프로비저닝 자동화 오픈소스입니다. 배포를 시작하면 kind가 Bootstrap 노드에 임시 로컬 Kubernetes를 만들고, Tinkerbell은 이 환경에서 대상 노드에 EKS-D와 EKS-A를 설치할 준비를 합니다. vSphere에 배포할 때는 Tinkerbell 대신 vSphere의 스택을 사용합니다.
 
 장비에서는 네트워크 부팅부터 시작합니다. PXE로 부팅한 노드가 DHCP 요청을 보내면, DHCP 서버이자 TFTP 서버인 Boots가 IP 주소와 iPXE 스크립트를 전달합니다. 노드는 이 스크립트로 Hook OS(Linux Kit)를 메모리에 받아 부팅한 뒤, 실제 운영체제인 Bottlerocket 또는 Ubuntu와 EKS-A 컴포넌트를 설치하는 순서입니다. Boots는 DHCP를 위해 네트워크 2계층을 사용해야 하므로, 이 단계에서는 다른 컴포넌트와 달리 단독 컨테이너로 실행됩니다.
 
 Hook OS 안에서는 Tink Worker가 움직입니다. 노드의 MAC 주소를 Tink Server에 보내 자신이 실행할 워크플로를 요청하고, 작업을 하나씩 마칠 때마다 결과를 보고하는 에이전트입니다. Tink Controller는 하드웨어 정보와 템플릿, 노드별 워크플로를 관리합니다. 하드웨어 스펙을 담은 메타데이터 저장소 Hegel은 EC2 메타데이터와 비슷한 형식의 정보를 HTTP로 제공하며, Rufio는 BMC로 머신의 시작·종료와 부팅 순서를 제어합니다.
+
+{{< seq src="_seq/4-2-pxe-부팅과-워크플로-실행.json" />}}
 
 설치가 끝나면 관리 위치도 바뀝니다. Tinkerbell 서비스는 새 클러스터로 옮겨져 Pod로 실행되고, Bootstrap 노드에 있던 서비스와 임시 Kubernetes는 삭제됩니다. 생성 결과는 `kube-system`의 Kubernetes 필수 컴포넌트와 `eksa-system`의 EKS-A·Tinkerbell 컴포넌트로 확인합니다. 옮겨 간 Tinkerbell 컴포넌트는 이후 클러스터 구성을 변경할 때도 사용합니다.
 

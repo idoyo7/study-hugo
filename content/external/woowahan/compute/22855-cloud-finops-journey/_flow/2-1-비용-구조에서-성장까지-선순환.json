@@ -1,0 +1,86 @@
+{
+  "caption": "판매원가를 낮추면 가격이 내려가고, 고객 경험과 트래픽, 판매자, 상품 선택의 폭이 차례로 커지며 다시 비용 구조를 낮추는 선순환입니다.",
+  "nodes": [
+    {
+      "id": "lcs",
+      "col": 0,
+      "row": 0,
+      "label": "Lower Cost Structure",
+      "sub": "FinOps가 기여하는 자리",
+      "kind": "query"
+    },
+    {
+      "id": "lp",
+      "col": 1,
+      "row": 0,
+      "label": "Lower Prices",
+      "kind": "proc"
+    },
+    {
+      "id": "sel",
+      "col": 1,
+      "row": 1,
+      "label": "Selection",
+      "sub": "상품 선택의 폭",
+      "kind": "proc"
+    },
+    {
+      "id": "sellers",
+      "col": 0,
+      "row": 1,
+      "label": "Sellers",
+      "kind": "src"
+    },
+    {
+      "id": "ce",
+      "col": 2,
+      "row": 1,
+      "label": "Customer Experience",
+      "kind": "sink"
+    },
+    {
+      "id": "traffic",
+      "col": 1,
+      "row": 2,
+      "label": "Traffic",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sellers",
+      "to": "lcs",
+      "rate": 900
+    },
+    {
+      "from": "lcs",
+      "to": "lp",
+      "rate": 900
+    },
+    {
+      "from": "lp",
+      "to": "ce",
+      "rate": 900
+    },
+    {
+      "from": "sellers",
+      "to": "sel",
+      "rate": 900
+    },
+    {
+      "from": "sel",
+      "to": "ce",
+      "rate": 900
+    },
+    {
+      "from": "ce",
+      "to": "traffic",
+      "rate": 900
+    },
+    {
+      "from": "traffic",
+      "to": "sellers",
+      "rate": 900
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "caption": "두 프레임워크에서 뽑은 네 기능을 FinOps 플랫폼이 개발팀에 제공하고, 개발팀이 그 결과로 최적화를 이어 갑니다.",
+  "groups": [
+    {
+      "id": "fw",
+      "label": "FinOps 프레임워크 · The Frugal Architect",
+      "members": [
+        "measure",
+        "biz",
+        "unit",
+        "opt"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "measure",
+      "col": 0,
+      "row": 0,
+      "label": "측정/관찰",
+      "kind": "src"
+    },
+    {
+      "id": "biz",
+      "col": 0,
+      "row": 1,
+      "label": "비즈니스 지표 연결",
+      "kind": "src"
+    },
+    {
+      "id": "unit",
+      "col": 0,
+      "row": 2,
+      "label": "단위 경제학",
+      "kind": "src"
+    },
+    {
+      "id": "opt",
+      "col": 0,
+      "row": 3,
+      "label": "최적화",
+      "kind": "sink"
+    },
+    {
+      "id": "plat",
+      "col": 1,
+      "row": 1,
+      "label": "FinOps 플랫폼",
+      "kind": "proc"
+    },
+    {
+      "id": "dev",
+      "col": 2,
+      "row": 1,
+      "label": "개발팀",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "measure",
+      "to": "plat",
+      "rate": 800
+    },
+    {
+      "from": "biz",
+      "to": "plat",
+      "rate": 800
+    },
+    {
+      "from": "unit",
+      "to": "plat",
+      "rate": 800
+    },
+    {
+      "from": "plat",
+      "to": "dev",
+      "label": "제공",
+      "rate": 800
+    },
+    {
+      "from": "dev",
+      "to": "opt",
+      "label": "실행",
+      "dashed": true
+    }
+  ]
+}

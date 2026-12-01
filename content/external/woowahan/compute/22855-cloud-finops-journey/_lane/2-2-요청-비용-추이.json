@@ -1,0 +1,72 @@
+{
+  "caption": "Amazon은 마이크로서비스 단위의 요청 처리 비용을 추적해, 2020년 $593을 정점으로 2023년 $317까지 낮아졌다고 발표했습니다.",
+  "note": "요청 10건당 비용이며 값은 발표 화면에 표시된 수치입니다",
+  "axis": {
+    "kind": "linear",
+    "max": 600,
+    "unit": "달러",
+    "ticks": [
+      0,
+      200,
+      400,
+      600
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2019",
+      "segments": [
+        {
+          "start": 0,
+          "end": 567,
+          "label": "$567",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2020",
+      "segments": [
+        {
+          "start": 0,
+          "end": 593,
+          "label": "$593",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "2021",
+      "segments": [
+        {
+          "start": 0,
+          "end": 495,
+          "label": "$495",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2022",
+      "segments": [
+        {
+          "start": 0,
+          "end": 468,
+          "label": "$468",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2023",
+      "segments": [
+        {
+          "start": 0,
+          "end": 317,
+          "label": "$317",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}
