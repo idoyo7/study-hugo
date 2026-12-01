@@ -1,0 +1,88 @@
+{
+  "caption": "ZGateway는 서로 다른 호출자의 요청을 사용 사례·샤드별로 묶고 중복 키를 병합하며, 대기 시간·크기·요청 수 중 한 조건에 닿으면 전송합니다.",
+  "groups": [
+    {
+      "id": "batcher",
+      "label": "ZGateway 공용 배처",
+      "members": [
+        "grouping",
+        "coalescing",
+        "flush"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "clientA",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트 A",
+      "kind": "src"
+    },
+    {
+      "id": "clientB",
+      "col": 0,
+      "row": 2,
+      "label": "클라이언트 B",
+      "kind": "src"
+    },
+    {
+      "id": "grouping",
+      "col": 1,
+      "row": 0,
+      "label": "요청 그룹화",
+      "sub": "사용 사례·물리 샤드",
+      "kind": "proc"
+    },
+    {
+      "id": "coalescing",
+      "col": 1,
+      "row": 1,
+      "label": "중복 키 병합",
+      "kind": "proc"
+    },
+    {
+      "id": "flush",
+      "col": 1,
+      "row": 2,
+      "label": "전송 조건",
+      "sub": "대기 시간·크기·요청 수",
+      "kind": "query"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 2,
+      "label": "ZServer",
+      "sub": "더 적고 큰 RPC",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "clientA",
+      "to": "grouping",
+      "label": "요청"
+    },
+    {
+      "from": "clientB",
+      "to": "grouping",
+      "label": "요청"
+    },
+    {
+      "from": "grouping",
+      "to": "coalescing",
+      "label": "묶음"
+    },
+    {
+      "from": "coalescing",
+      "to": "flush",
+      "label": "배치"
+    },
+    {
+      "from": "flush",
+      "to": "server",
+      "label": "조건 충족"
+    }
+  ]
+}

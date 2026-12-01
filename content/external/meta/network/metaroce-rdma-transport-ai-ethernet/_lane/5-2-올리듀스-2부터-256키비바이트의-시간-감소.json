@@ -1,0 +1,105 @@
+{
+  "caption": "원문 그림의 64 GPU all-reduce 비교에서 2~256 KiB의 완료 시간은 기준보다 약 9.5~27.5% 짧습니다.",
+  "note": "완료 시간 감소율 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23.5,
+          "label": "약 23.5% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "4 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "약 24% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "8 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27.5,
+          "label": "약 27.5% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "16 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "약 25% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "32 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "약 26% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "64 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.5,
+          "label": "약 13.5% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "128 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.5,
+          "label": "약 9.5% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "256 KiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21.5,
+          "label": "약 21.5% 감소",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "caption": "비차단으로 설계한 각 AI Zone의 CTSW를 ATSW 계층으로 연결하며, Zone 간 구간은 오버서브스크립션과 ECMP를 적용합니다.",
+  "groups": [
+    {
+      "id": "zone1",
+      "label": "AI Zone 1 · 비차단",
+      "members": [
+        "ctsw1",
+        "rtsw1",
+        "hosts1"
+      ]
+    },
+    {
+      "id": "zone2",
+      "label": "AI Zone 2 · 비차단",
+      "members": [
+        "ctsw2",
+        "rtsw2",
+        "hosts2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ctsw1",
+      "col": 0,
+      "row": 0,
+      "label": "CTSW 1…n",
+      "sub": "스파인 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "rtsw1",
+      "col": 0,
+      "row": 1,
+      "label": "RTSW 1…m",
+      "sub": "리프 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "hosts1",
+      "col": 0,
+      "row": 2,
+      "label": "GPU 호스트",
+      "kind": "proc"
+    },
+    {
+      "id": "atsw",
+      "col": 1,
+      "row": 0,
+      "label": "ATSW 1…k",
+      "sub": "집계 학습 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "ctsw2",
+      "col": 2,
+      "row": 0,
+      "label": "CTSW 1…n",
+      "sub": "스파인 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "rtsw2",
+      "col": 2,
+      "row": 1,
+      "label": "RTSW 1…m",
+      "sub": "리프 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "hosts2",
+      "col": 2,
+      "row": 2,
+      "label": "GPU 호스트",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hosts1",
+      "to": "rtsw1",
+      "label": "8×400G"
+    },
+    {
+      "from": "rtsw1",
+      "to": "ctsw1",
+      "label": "400G"
+    },
+    {
+      "from": "ctsw1",
+      "to": "atsw",
+      "label": "ECMP"
+    },
+    {
+      "from": "atsw",
+      "to": "ctsw2",
+      "label": "ECMP"
+    },
+    {
+      "from": "ctsw2",
+      "to": "rtsw2",
+      "label": "400G"
+    },
+    {
+      "from": "rtsw2",
+      "to": "hosts2",
+      "label": "8×400G"
+    }
+  ]
+}

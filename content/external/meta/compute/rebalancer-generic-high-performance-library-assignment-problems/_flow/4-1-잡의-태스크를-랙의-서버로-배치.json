@@ -1,0 +1,57 @@
+{
+  "caption": "태스크는 잡 파티션에 속한 객체이고 서버는 랙 스코프에 속한 빈이며, CPU와 스토리지는 배치에 사용하는 자원 차원입니다.",
+  "groups": [
+    {
+      "id": "job",
+      "label": "잡 · 파티션",
+      "members": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "rack",
+      "label": "랙 · 스코프",
+      "members": [
+        "servers"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tasks",
+      "col": 0,
+      "row": 0,
+      "label": "태스크 · 객체",
+      "sub": "CPU·스토리지 소비",
+      "kind": "src"
+    },
+    {
+      "id": "manager",
+      "col": 1,
+      "row": 0,
+      "label": "클러스터 관리자",
+      "sub": "예: Kubernetes",
+      "kind": "proc"
+    },
+    {
+      "id": "servers",
+      "col": 2,
+      "row": 0,
+      "label": "서버 · 빈",
+      "sub": "CPU·스토리지 제공",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tasks",
+      "to": "manager",
+      "label": "배치 대상"
+    },
+    {
+      "from": "manager",
+      "to": "servers",
+      "label": "배치"
+    }
+  ]
+}

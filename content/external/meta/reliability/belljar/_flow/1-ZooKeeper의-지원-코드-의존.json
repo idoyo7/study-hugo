@@ -1,0 +1,56 @@
+{
+  "caption": "의존성이 적은 Apache ZooKeeper 배포도 원격 서비스, 라이브러리, 함께 배치된 바이너리 등 여러 형태의 지원 코드에 의존합니다.",
+  "nodes": [
+    {
+      "id": "zookeeper",
+      "col": 0,
+      "row": 1,
+      "label": "Apache ZooKeeper",
+      "kind": "store"
+    },
+    {
+      "id": "remote",
+      "col": 1,
+      "row": 0,
+      "label": "원격 서비스",
+      "sub": "서비스 탐색",
+      "kind": "proc"
+    },
+    {
+      "id": "library",
+      "col": 1,
+      "row": 1,
+      "label": "라이브러리",
+      "sub": "로깅·라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "binary",
+      "col": 1,
+      "row": 2,
+      "label": "함께 배치된 바이너리",
+      "sub": "설정·바이너리 배포",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "zookeeper",
+      "to": "remote",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "zookeeper",
+      "to": "library",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "zookeeper",
+      "to": "binary",
+      "label": "의존",
+      "dashed": true
+    }
+  ]
+}

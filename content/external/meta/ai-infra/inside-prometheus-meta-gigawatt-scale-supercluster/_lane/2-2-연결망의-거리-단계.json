@@ -1,0 +1,51 @@
+{
+  "caption": "원문 연결망 개념도는 건물 간 연결의 규모를 5km·10km·100km의 세 거리 단계로 나타냅니다.",
+  "note": "원문 개념도의 범위 표기이며, 개별 링크의 실측 거리나 최대 연결 거리를 뜻하지 않습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "km",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "안쪽 범위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5km",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "중간 범위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10km",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "바깥 범위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100km",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

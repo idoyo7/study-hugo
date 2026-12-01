@@ -1,0 +1,80 @@
+{
+  "caption": "MTIA 300에서는 호스트 CPU가 통신 명령을 HBM에 일괄 복사한 뒤 ME가 NIC로 요청을 보내므로, 호스트의 지속적인 통신 지휘가 필요하지 않습니다.",
+  "groups": [
+    {
+      "id": "accelerator",
+      "label": "MTIA 가속기",
+      "members": [
+        "compute",
+        "hbm",
+        "me",
+        "nic"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "host",
+      "col": 0,
+      "row": 1,
+      "label": "호스트 CPU",
+      "kind": "src"
+    },
+    {
+      "id": "compute",
+      "col": 1,
+      "row": 0,
+      "label": "연산부",
+      "kind": "proc"
+    },
+    {
+      "id": "hbm",
+      "col": 1,
+      "row": 1,
+      "label": "HBM",
+      "kind": "store"
+    },
+    {
+      "id": "me",
+      "col": 2,
+      "row": 1,
+      "label": "메시지 엔진",
+      "sub": "ME · 자율 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "nic",
+      "col": 1,
+      "row": 2,
+      "label": "NIC",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "compute",
+      "label": "연산 커널"
+    },
+    {
+      "from": "host",
+      "to": "hbm",
+      "label": "일괄 복사"
+    },
+    {
+      "from": "hbm",
+      "to": "me",
+      "label": "통신 명령"
+    },
+    {
+      "from": "me",
+      "to": "nic",
+      "label": "요청"
+    },
+    {
+      "from": "hbm",
+      "to": "nic",
+      "label": "데이터"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "caption": "Orchestrator는 B의 용량과 Twine 복제본을 먼저 늘리고 이동 전후 검증을 거쳐 수요를 옮긴 뒤, A의 복제본과 용량을 줄입니다.",
+  "participants": [
+    {
+      "id": "orchestrator",
+      "label": "Orchestrator"
+    },
+    {
+      "id": "capacity",
+      "label": "용량·Twine 관리"
+    },
+    {
+      "id": "validation",
+      "label": "검증"
+    },
+    {
+      "id": "demand",
+      "label": "수요 이동"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "orchestrator",
+        "capacity"
+      ],
+      "lines": [
+        "각 단계의 완료 후 다음 단계 실행",
+        "이동 중에는 중복 용량 버퍼 확보"
+      ]
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "1. B 용량 추가"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "2. B Twine 증설"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "validation"
+      ],
+      "label": "3. 이동 전 검증"
+    },
+    {
+      "msg": [
+        "validation",
+        "orchestrator"
+      ],
+      "label": "검증 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "demand"
+      ],
+      "label": "4. A에서 B로 수요 이동"
+    },
+    {
+      "msg": [
+        "demand",
+        "orchestrator"
+      ],
+      "label": "이동 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "validation"
+      ],
+      "label": "5. 이동 후 검증"
+    },
+    {
+      "msg": [
+        "validation",
+        "orchestrator"
+      ],
+      "label": "검증 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "6. A Twine 축소"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "7. A 용량 회수"
+    }
+  ]
+}

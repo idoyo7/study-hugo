@@ -1,0 +1,103 @@
+{
+  "caption": "DrP는 요청 큐를 거쳐 분석기를 실행하고, 분석 결과를 조회용 DB와 후처리 큐로 전달합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "entry",
+      "col": 0,
+      "row": 0,
+      "label": "분석 요청",
+      "sub": "DrP UI·알림·Thrift",
+      "kind": "src"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 0,
+      "label": "API 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "queue",
+      "col": 1,
+      "row": 1,
+      "label": "분석 큐",
+      "kind": "store"
+    },
+    {
+      "id": "execution",
+      "col": 2,
+      "row": 1,
+      "label": "실행 계층",
+      "sub": "DrP 분석기",
+      "kind": "proc"
+    },
+    {
+      "id": "sources",
+      "col": 2,
+      "row": 2,
+      "label": "공통 데이터",
+      "sub": "DS1·DS2·…·DS3",
+      "kind": "store"
+    },
+    {
+      "id": "db",
+      "col": 3,
+      "row": 0,
+      "label": "분석 DB",
+      "kind": "store"
+    },
+    {
+      "id": "consumers",
+      "col": 3,
+      "row": 1,
+      "label": "결과 이용",
+      "sub": "DrP UI·API·CLI",
+      "kind": "sink"
+    },
+    {
+      "id": "postqueue",
+      "col": 3,
+      "row": 2,
+      "label": "후처리 큐",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "api",
+      "label": "요청"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "등록"
+    },
+    {
+      "from": "queue",
+      "to": "execution",
+      "label": "전달"
+    },
+    {
+      "from": "sources",
+      "to": "execution",
+      "label": "조회 데이터"
+    },
+    {
+      "from": "execution",
+      "to": "db",
+      "label": "저장"
+    },
+    {
+      "from": "db",
+      "to": "consumers",
+      "label": "조회 결과"
+    },
+    {
+      "from": "execution",
+      "to": "postqueue",
+      "label": "전달"
+    }
+  ]
+}

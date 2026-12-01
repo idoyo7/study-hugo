@@ -1,0 +1,128 @@
+{
+  "caption": "10km 초과 AI Backbone 연결은 광 계층에 주 경로와 보호 경로를 두어 IP 플랫폼의 보호용 포트 사용을 줄입니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "site-1",
+      "label": "거점 1 · 800G ZR 수만 개",
+      "members": [
+        "backend-1",
+        "frontend-1",
+        "optical-1"
+      ]
+    },
+    {
+      "id": "site-2",
+      "label": "거점 2 · 800G ZR 수만 개",
+      "members": [
+        "backend-2",
+        "frontend-2",
+        "optical-2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "backend-1",
+      "col": 0,
+      "row": 0,
+      "label": "백엔드 DC 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "frontend-1",
+      "col": 0,
+      "row": 2,
+      "label": "프런트엔드 DC 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "optical-1",
+      "col": 1,
+      "row": 1,
+      "label": "광 보호 스위치",
+      "sub": "다중화(MUX)",
+      "kind": "proc"
+    },
+    {
+      "id": "working",
+      "col": 2,
+      "row": 0,
+      "label": "주 경로",
+      "kind": "proc"
+    },
+    {
+      "id": "protection",
+      "col": 2,
+      "row": 2,
+      "label": "보호 경로",
+      "kind": "proc"
+    },
+    {
+      "id": "optical-2",
+      "col": 3,
+      "row": 1,
+      "label": "광 보호 스위치",
+      "sub": "다중화(MUX)",
+      "kind": "proc"
+    },
+    {
+      "id": "backend-2",
+      "col": 4,
+      "row": 0,
+      "label": "백엔드 DC 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "frontend-2",
+      "col": 4,
+      "row": 2,
+      "label": "프런트엔드 DC 스위치",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "backend-1",
+      "to": "optical-1",
+      "label": "800G ZR"
+    },
+    {
+      "from": "frontend-1",
+      "to": "optical-1",
+      "label": "800G ZR"
+    },
+    {
+      "from": "optical-1",
+      "to": "working",
+      "label": "전송"
+    },
+    {
+      "from": "working",
+      "to": "optical-2",
+      "label": "전송"
+    },
+    {
+      "from": "optical-1",
+      "to": "protection",
+      "label": "절체",
+      "dashed": true
+    },
+    {
+      "from": "protection",
+      "to": "optical-2",
+      "label": "전송",
+      "dashed": true
+    },
+    {
+      "from": "optical-2",
+      "to": "backend-2",
+      "label": "800G ZR"
+    },
+    {
+      "from": "optical-2",
+      "to": "frontend-2",
+      "label": "800G ZR"
+    }
+  ]
+}

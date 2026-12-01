@@ -1,0 +1,88 @@
+{
+  "caption": "Regional Fluidity의 Solver는 서비스 제약·최적화 목적·수요 귀속·공급량을 함께 고려해 Orchestrator가 실행할 배치 계획을 만듭니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "constraints",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 제약",
+      "sub": "의존성·트래픽 비율",
+      "kind": "query"
+    },
+    {
+      "id": "objective",
+      "col": 0,
+      "row": 1,
+      "label": "최적화 목적",
+      "kind": "src"
+    },
+    {
+      "id": "attribution",
+      "col": 0,
+      "row": 2,
+      "label": "수요 귀속",
+      "kind": "src"
+    },
+    {
+      "id": "supply",
+      "col": 0,
+      "row": 3,
+      "label": "공급량",
+      "kind": "src"
+    },
+    {
+      "id": "solver",
+      "col": 1,
+      "row": 1,
+      "label": "Solver",
+      "kind": "proc"
+    },
+    {
+      "id": "plan",
+      "col": 2,
+      "row": 1,
+      "label": "배치 계획",
+      "kind": "store"
+    },
+    {
+      "id": "orchestrator",
+      "col": 3,
+      "row": 1,
+      "label": "Orchestrator",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "constraints",
+      "to": "solver",
+      "label": "제약"
+    },
+    {
+      "from": "objective",
+      "to": "solver",
+      "label": "목적"
+    },
+    {
+      "from": "attribution",
+      "to": "solver",
+      "label": "수요"
+    },
+    {
+      "from": "supply",
+      "to": "solver",
+      "label": "공급"
+    },
+    {
+      "from": "solver",
+      "to": "plan",
+      "label": "계획"
+    },
+    {
+      "from": "plan",
+      "to": "orchestrator",
+      "label": "전달"
+    }
+  ]
+}

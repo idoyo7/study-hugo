@@ -1,0 +1,69 @@
+{
+  "caption": "몇 주마다 반복되는 자동 갱신은 문맥의 경로와 누락을 점검하고 비평을 다시 수행해 오래된 참조를 고칩니다.",
+  "nodes": [
+    {
+      "id": "context",
+      "col": 0,
+      "row": 0,
+      "label": "문맥 파일",
+      "kind": "store"
+    },
+    {
+      "id": "paths",
+      "col": 1,
+      "row": 0,
+      "label": "파일 경로 검증",
+      "sub": "몇 주마다 자동 실행",
+      "kind": "query"
+    },
+    {
+      "id": "gaps",
+      "col": 2,
+      "row": 0,
+      "label": "안내 누락 탐지",
+      "kind": "query"
+    },
+    {
+      "id": "critics",
+      "col": 2,
+      "row": 1,
+      "label": "독립 비평",
+      "sub": "비평 에이전트 재실행",
+      "kind": "query"
+    },
+    {
+      "id": "repair",
+      "col": 1,
+      "row": 1,
+      "label": "오래된 참조 수정",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "context",
+      "to": "paths",
+      "label": "검증"
+    },
+    {
+      "from": "paths",
+      "to": "gaps",
+      "label": "점검"
+    },
+    {
+      "from": "gaps",
+      "to": "critics",
+      "label": "재검토"
+    },
+    {
+      "from": "critics",
+      "to": "repair",
+      "label": "수정"
+    },
+    {
+      "from": "repair",
+      "to": "context",
+      "label": "반영"
+    }
+  ]
+}

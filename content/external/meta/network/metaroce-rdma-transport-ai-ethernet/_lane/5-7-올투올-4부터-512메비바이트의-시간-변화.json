@@ -1,0 +1,105 @@
+{
+  "caption": "원문 그림의 64 GPU all-to-all 비교에서 64 MiB는 완료 시간이 약 29% 감소하지만, 8 MiB와 32 MiB는 증가합니다.",
+  "note": "막대 길이는 완료 시간 변화율의 절댓값 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "4 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.5,
+          "label": "약 13.5% 감소",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.5,
+          "label": "약 3.5% 증가",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10% 감소",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "32 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10.5,
+          "label": "약 10.5% 증가",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "64 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "약 29% 감소",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "128 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10% 감소",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "256 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.5,
+          "label": "약 3.5% 감소",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "512 MiB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.5,
+          "label": "약 0.5% 감소",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

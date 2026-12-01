@@ -1,0 +1,85 @@
+{
+  "caption": "품질 불량 표시가 있는 delta는 새 데이터 도착을 중단시키고, 불량 대상 파티션은 이전 파티션과 더 많은 delta로 대체해 오류 전파를 막습니다.",
+  "participants": [
+    {
+      "id": "metadata",
+      "label": "파티션 메타데이터"
+    },
+    {
+      "id": "ingestion",
+      "label": "수집 시스템"
+    },
+    {
+      "id": "target",
+      "label": "대상 테이블"
+    },
+    {
+      "id": "operator",
+      "label": "담당자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "ingestion",
+        "metadata"
+      ],
+      "label": "품질 불량 표시"
+    },
+    {
+      "alt": "delta 파티션 불량",
+      "steps": [
+        {
+          "note": [
+            "ingestion",
+            "target"
+          ],
+          "lines": [
+            "새 파티션 도착 중단"
+          ]
+        },
+        {
+          "msg": [
+            "ingestion",
+            "operator"
+          ],
+          "label": "품질 문제 알림",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "대상 파티션 불량",
+      "elseSteps": [
+        {
+          "msg": [
+            "ingestion",
+            "target"
+          ],
+          "label": "이전 파티션 조회"
+        },
+        {
+          "msg": [
+            "target",
+            "ingestion"
+          ],
+          "label": "이전 파티션",
+          "dashed": true
+        },
+        {
+          "note": [
+            "ingestion"
+          ],
+          "lines": [
+            "더 많은 delta와 병합"
+          ]
+        },
+        {
+          "msg": [
+            "ingestion",
+            "target"
+          ],
+          "label": "재구성 결과 저장"
+        }
+      ]
+    }
+  ]
+}

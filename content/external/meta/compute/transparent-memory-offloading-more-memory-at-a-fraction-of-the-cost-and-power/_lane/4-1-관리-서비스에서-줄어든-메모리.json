@@ -1,0 +1,94 @@
+{
+  "caption": "TMO는 데이터센터와 애플리케이션 관리 서비스에서 서버 전체 메모리의 평균 13%를 절감합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 절감분 9%·4%·13%는 원문에 표시된 서버 전체 메모리 대비 값입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 25,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ]
+  },
+  "lanes": [
+    {
+      "label": "데이터센터 관리",
+      "sub": "TMO 적용 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "약 13%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "데이터센터 관리",
+      "sub": "TMO 적용 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4%",
+          "sub": "서버 메모리 9% 절감",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "애플리케이션 관리",
+      "sub": "TMO 적용 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "애플리케이션 관리",
+      "sub": "TMO 적용 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3%",
+          "sub": "서버 메모리 4% 절감",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "합계",
+      "sub": "TMO 적용 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "합계",
+      "sub": "TMO 적용 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "sub": "서버 메모리 13% 절감",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

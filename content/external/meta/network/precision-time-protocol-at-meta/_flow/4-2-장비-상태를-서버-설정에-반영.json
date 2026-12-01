@@ -1,0 +1,84 @@
+{
+  "caption": "c4u는 ts2phc·oscillatord·tzdata 정보를 모아 ptp4u 설정을 생성하고 SIGHUP으로 변경 사항을 반영합니다.",
+  "nodes": [
+    {
+      "id": "ts2phc",
+      "col": 0,
+      "row": 0,
+      "label": "ts2phc",
+      "sub": "동기화 품질",
+      "kind": "src"
+    },
+    {
+      "id": "oscillatord",
+      "col": 0,
+      "row": 1,
+      "label": "oscillatord",
+      "sub": "원자시계 상태",
+      "kind": "src"
+    },
+    {
+      "id": "tzdata",
+      "col": 0,
+      "row": 2,
+      "label": "tzdata",
+      "sub": "UTC 오프셋",
+      "kind": "src"
+    },
+    {
+      "id": "c4u",
+      "col": 1,
+      "row": 1,
+      "label": "c4u",
+      "kind": "proc"
+    },
+    {
+      "id": "config",
+      "col": 2,
+      "row": 1,
+      "label": "ptp4u 설정",
+      "sub": "정확도·등급·UTC 차이",
+      "kind": "store"
+    },
+    {
+      "id": "ptp4u",
+      "col": 2,
+      "row": 2,
+      "label": "ptp4u",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ts2phc",
+      "to": "c4u",
+      "label": "품질"
+    },
+    {
+      "from": "oscillatord",
+      "to": "c4u",
+      "label": "상태"
+    },
+    {
+      "from": "tzdata",
+      "to": "c4u",
+      "label": "시차"
+    },
+    {
+      "from": "c4u",
+      "to": "config",
+      "label": "생성"
+    },
+    {
+      "from": "config",
+      "to": "ptp4u",
+      "label": "설정"
+    },
+    {
+      "from": "c4u",
+      "to": "ptp4u",
+      "label": "SIGHUP",
+      "dashed": true
+    }
+  ]
+}

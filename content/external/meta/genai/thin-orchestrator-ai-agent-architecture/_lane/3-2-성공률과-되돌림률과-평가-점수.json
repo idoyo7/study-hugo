@@ -1,0 +1,53 @@
+{
+  "caption": "원문 성과 표에서 Thin Orchestrator의 작업별 수동 프롬프트 없는 성공률은 약 70%, 운영 되돌림률은 약 0.2%, 출시 시 평가 점수는 약 95.5%입니다.",
+  "note": "수동 프롬프트 엔지니어링 요구: 없음 · 원문 표에 표시된 근삿값이며 세 항목은 서로 다른 지표",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "작업 성공률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "약 70%",
+          "sub": "작업별 수동 프롬프트 없음",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "운영 되돌림률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.2,
+          "label": "약 0.2%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "출시 시 평가 점수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95.5,
+          "label": "약 95.5%",
+          "sub": "SWE-bench 방식",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

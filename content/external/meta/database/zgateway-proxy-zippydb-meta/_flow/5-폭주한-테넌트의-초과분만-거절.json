@@ -1,0 +1,110 @@
+{
+  "caption": "통제된 과부하 실험에서 자원 제어와 테넌트별 DLS는 폭주한 테넌트의 초과 요청만 거절하며 유효 처리율 약 97~98%를 유지했습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "cpu",
+      "col": 0,
+      "row": 0,
+      "label": "CPU 제어기",
+      "sub": "AIMD",
+      "kind": "proc"
+    },
+    {
+      "id": "memory",
+      "col": 1,
+      "row": 0,
+      "label": "메모리 핸들러",
+      "sub": "OOM 보호",
+      "kind": "proc"
+    },
+    {
+      "id": "incoming",
+      "col": 0,
+      "row": 1,
+      "label": "유입 요청",
+      "sub": "수백 테넌트",
+      "kind": "src"
+    },
+    {
+      "id": "admission",
+      "col": 1,
+      "row": 1,
+      "label": "공유 토큰 버킷",
+      "sub": "동적 수용 속도",
+      "kind": "query"
+    },
+    {
+      "id": "tenant",
+      "col": 2,
+      "row": 1,
+      "label": "테넌트별 버킷",
+      "sub": "사용 사례·우선순위",
+      "kind": "store"
+    },
+    {
+      "id": "roundrobin",
+      "col": 3,
+      "row": 1,
+      "label": "라운드 로빈",
+      "sub": "공정 배분",
+      "kind": "proc"
+    },
+    {
+      "id": "shed",
+      "col": 2,
+      "row": 2,
+      "label": "초과 요청 거절",
+      "sub": "폭주한 테넌트만",
+      "kind": "sink"
+    },
+    {
+      "id": "execution",
+      "col": 3,
+      "row": 2,
+      "label": "요청 실행",
+      "sub": "유효 처리율 약 97~98%",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cpu",
+      "to": "admission",
+      "label": "속도 조절",
+      "dashed": true
+    },
+    {
+      "from": "memory",
+      "to": "admission",
+      "label": "속도 조절",
+      "dashed": true
+    },
+    {
+      "from": "incoming",
+      "to": "admission",
+      "label": "요청"
+    },
+    {
+      "from": "admission",
+      "to": "tenant",
+      "label": "수용"
+    },
+    {
+      "from": "tenant",
+      "to": "roundrobin",
+      "label": "순회"
+    },
+    {
+      "from": "roundrobin",
+      "to": "execution",
+      "label": "실행"
+    },
+    {
+      "from": "tenant",
+      "to": "shed",
+      "label": "버킷 포화",
+      "dashed": true
+    }
+  ]
+}

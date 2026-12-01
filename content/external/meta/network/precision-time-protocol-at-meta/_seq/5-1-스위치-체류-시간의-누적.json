@@ -1,0 +1,109 @@
+{
+  "caption": "각 TC는 양방향 패킷의 체류 시간을 Correction Field에 누적하고, 서버는 Delay Response로 수신 시각 T4와 누적 보정값을 돌려줍니다.",
+  "participants": [
+    {
+      "id": "server",
+      "label": "시간 서버"
+    },
+    {
+      "id": "tc1",
+      "label": "TC 1"
+    },
+    {
+      "id": "tc2",
+      "label": "TC 2"
+    },
+    {
+      "id": "client",
+      "label": "클라이언트"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "server",
+        "tc1"
+      ],
+      "label": "Sync · CF 0ns"
+    },
+    {
+      "msg": [
+        "tc1",
+        "tc2"
+      ],
+      "label": "Sync · CF 423ns"
+    },
+    {
+      "msg": [
+        "tc2",
+        "client"
+      ],
+      "label": "Sync · CF 864ns"
+    },
+    {
+      "note": [
+        "server",
+        "client"
+      ],
+      "lines": [
+        "T1: 서버 송신 · T2: 클라이언트 수신",
+        "순방향 누적 보정값 CFa = 864ns"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "tc2"
+      ],
+      "label": "지연 요청 · CF 0ns"
+    },
+    {
+      "msg": [
+        "tc2",
+        "tc1"
+      ],
+      "label": "지연 요청 · CF 451ns"
+    },
+    {
+      "msg": [
+        "tc1",
+        "server"
+      ],
+      "label": "지연 요청 · CF 874ns"
+    },
+    {
+      "msg": [
+        "server",
+        "tc1"
+      ],
+      "label": "응답 · T4·874ns",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tc1",
+        "tc2"
+      ],
+      "label": "응답 · T4·874ns",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tc2",
+        "client"
+      ],
+      "label": "응답 · T4·874ns",
+      "dashed": true
+    },
+    {
+      "note": [
+        "server",
+        "client"
+      ],
+      "lines": [
+        "T3: 클라이언트 송신 · T4: 서버 수신",
+        "역방향 누적 보정값 CFb = 874ns"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "caption": "IS·MAG·XRPM·XDPM은 각각 tokenize를 거쳐 사전과 인덱스 목록으로 나뉘며, 생성된 출력은 서로 다른 압축 경로로 보냅니다.",
+  "nodes": [
+    {
+      "id": "is",
+      "col": 0,
+      "row": 0,
+      "label": "IS",
+      "sub": "2바이트 토큰",
+      "kind": "src"
+    },
+    {
+      "id": "mag",
+      "col": 0,
+      "row": 1,
+      "label": "MAG",
+      "sub": "2바이트 토큰",
+      "kind": "src"
+    },
+    {
+      "id": "xrpm",
+      "col": 0,
+      "row": 2,
+      "label": "XRPM",
+      "sub": "4바이트 토큰",
+      "kind": "src"
+    },
+    {
+      "id": "xdpm",
+      "col": 0,
+      "row": 3,
+      "label": "XDPM",
+      "sub": "4바이트 토큰",
+      "kind": "src"
+    },
+    {
+      "id": "tokenize",
+      "col": 1,
+      "row": 1,
+      "label": "tokenize",
+      "sub": "필드별 독립 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "huffman",
+      "col": 2,
+      "row": 0,
+      "label": "huffman",
+      "kind": "sink"
+    },
+    {
+      "id": "compress",
+      "col": 2,
+      "row": 2,
+      "label": "compress",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "is",
+      "to": "tokenize",
+      "label": "토큰화"
+    },
+    {
+      "from": "mag",
+      "to": "tokenize",
+      "label": "토큰화"
+    },
+    {
+      "from": "xrpm",
+      "to": "tokenize",
+      "label": "토큰화"
+    },
+    {
+      "from": "xdpm",
+      "to": "tokenize",
+      "label": "토큰화"
+    },
+    {
+      "from": "tokenize",
+      "to": "huffman",
+      "label": "출력 분기"
+    },
+    {
+      "from": "tokenize",
+      "to": "compress",
+      "label": "출력 분기"
+    }
+  ]
+}

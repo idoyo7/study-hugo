@@ -1,0 +1,113 @@
+{
+  "caption": "오케스트레이터는 작업 이벤트와 통신·연산·메모리의 워크로드 이벤트를 연결하며, 실패한 작업을 큐 등록 단계로 되돌립니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "job-generator",
+      "col": 0,
+      "row": 0,
+      "label": "작업 생성기",
+      "kind": "src"
+    },
+    {
+      "id": "enqueue",
+      "col": 1,
+      "row": 0,
+      "label": "큐 등록",
+      "kind": "store"
+    },
+    {
+      "id": "start",
+      "col": 2,
+      "row": 0,
+      "label": "작업 시작",
+      "kind": "proc"
+    },
+    {
+      "id": "checkpoint",
+      "col": 3,
+      "row": 0,
+      "label": "체크포인트",
+      "kind": "store"
+    },
+    {
+      "id": "failure-generator",
+      "col": 0,
+      "row": 2,
+      "label": "장애 생성기",
+      "kind": "src"
+    },
+    {
+      "id": "failure",
+      "col": 1,
+      "row": 2,
+      "label": "작업 실패",
+      "kind": "proc"
+    },
+    {
+      "id": "workload",
+      "col": 2,
+      "row": 2,
+      "label": "워크로드 이벤트",
+      "sub": "통신·연산·메모리·통신",
+      "kind": "proc"
+    },
+    {
+      "id": "complete",
+      "col": 3,
+      "row": 2,
+      "label": "작업 완료",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "job-generator",
+      "to": "enqueue",
+      "label": "등록"
+    },
+    {
+      "from": "enqueue",
+      "to": "start",
+      "label": "시작"
+    },
+    {
+      "from": "start",
+      "to": "checkpoint",
+      "label": "체크포인트"
+    },
+    {
+      "from": "checkpoint",
+      "to": "complete",
+      "label": "완료"
+    },
+    {
+      "from": "start",
+      "to": "workload",
+      "label": "실행"
+    },
+    {
+      "from": "workload",
+      "to": "complete",
+      "label": "완료"
+    },
+    {
+      "from": "failure-generator",
+      "to": "failure",
+      "label": "장애",
+      "dashed": true
+    },
+    {
+      "from": "workload",
+      "to": "failure",
+      "label": "실패",
+      "dashed": true
+    },
+    {
+      "from": "failure",
+      "to": "enqueue",
+      "label": "재등록",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "caption": "원문의 미국 엣지 배치 최적화안에서는 추가 사이트가 0곳에서 6곳으로 늘어날 때 60ms 미만 지연으로 포괄하는 이용자 비율이 약 52.5%에서 약 75%로 높아집니다.",
+  "note": "미국 이용자 대상 엣지 배치 최적화안 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "추가 0곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 52.5,
+          "label": "약 52.5%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "추가 1곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 61,
+          "label": "약 61%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "추가 2곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "label": "약 68%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "추가 3곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71.5,
+          "label": "약 71.5%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "추가 4곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 72.5,
+          "label": "약 72.5%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "추가 5곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "label": "약 74%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "추가 6곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "약 75%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

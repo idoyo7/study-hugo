@@ -1,0 +1,76 @@
+{
+  "caption": "Configerator는 각 호스트의 Strobelight에 지속적 수집과 트리거 기반 수집을 위한 설정을 전달합니다.",
+  "groups": [
+    {
+      "id": "host-a",
+      "label": "호스트",
+      "members": [
+        "strobe-a"
+      ]
+    },
+    {
+      "id": "host-b",
+      "label": "호스트",
+      "members": [
+        "strobe-b"
+      ]
+    },
+    {
+      "id": "host-c",
+      "label": "호스트",
+      "members": [
+        "strobe-c"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "config",
+      "col": 1,
+      "row": 0,
+      "label": "Configerator",
+      "kind": "src"
+    },
+    {
+      "id": "strobe-a",
+      "col": 0,
+      "row": 2,
+      "label": "Strobelight",
+      "kind": "proc"
+    },
+    {
+      "id": "strobe-b",
+      "col": 1,
+      "row": 2,
+      "label": "Strobelight",
+      "kind": "proc"
+    },
+    {
+      "id": "strobe-c",
+      "col": 2,
+      "row": 2,
+      "label": "Strobelight",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "strobe-a",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "config",
+      "to": "strobe-b",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "config",
+      "to": "strobe-c",
+      "label": "설정",
+      "dashed": true
+    }
+  ]
+}

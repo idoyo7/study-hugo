@@ -1,0 +1,115 @@
+{
+  "caption": "2~128 MB 메시지의 분할 방식에서는 QP를 4개에서 16개로 늘려도 정규화 대역폭이 높아지지 않습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2 MB · QP 4",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2 MB · QP 16",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8 MB · QP 4",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8 MB · QP 16",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "32 MB · QP 4",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "약 24%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "32 MB · QP 16",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "128 MB · QP 4",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "128 MB · QP 16",
+      "sub": "분할",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22,
+          "label": "약 22%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "caption": "Flexible Paxos에서는 장애 뒤 남은 acceptor로 값 저장을 마쳐도, 더 큰 선출 쿼럼을 확보하지 못해 다음 리더 선출이 실패할 수 있습니다.",
+  "participants": [
+    {
+      "id": "leader",
+      "label": "현재 리더"
+    },
+    {
+      "id": "acceptors",
+      "label": "acceptor 집합"
+    },
+    {
+      "id": "candidate",
+      "label": "다음 리더 후보"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "leader",
+        "acceptors"
+      ],
+      "label": "Prepare"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "leader"
+      ],
+      "label": "Promise · 선출 쿼럼",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leader",
+        "acceptors"
+      ],
+      "lines": [
+        "일부 acceptor 장애",
+        "남은 노드로 쓰기 쿼럼 확보 가능"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "acceptors"
+      ],
+      "label": "Propose · 값 저장"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "leader"
+      ],
+      "label": "Accept · 쓰기 쿼럼",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "candidate",
+        "acceptors"
+      ],
+      "label": "Prepare"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "candidate"
+      ],
+      "label": "Promise · 일부 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "acceptors",
+        "candidate"
+      ],
+      "lines": [
+        "선출 쿼럼 미달",
+        "다음 리더 선출 실패"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "caption": "여러 경로로 분산된 M0·M1·M2의 패킷은 도착 순서와 관계없이 각 패킷이 가리키는 최종 메모리 위치에 기록됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "receiver-memory",
+      "label": "수신 메모리",
+      "members": [
+        "m0",
+        "m1",
+        "m2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sender",
+      "col": 0,
+      "row": 1,
+      "label": "송신 QP",
+      "sub": "M0·M1·M2",
+      "kind": "src"
+    },
+    {
+      "id": "path1",
+      "col": 1,
+      "row": 0,
+      "label": "경로 1",
+      "sub": "경로 윈도·RTT",
+      "kind": "proc"
+    },
+    {
+      "id": "path2",
+      "col": 1,
+      "row": 1,
+      "label": "경로 2",
+      "sub": "경로 윈도·RTT",
+      "kind": "proc"
+    },
+    {
+      "id": "path3",
+      "col": 1,
+      "row": 2,
+      "label": "경로 3",
+      "sub": "경로 윈도·RTT",
+      "kind": "proc"
+    },
+    {
+      "id": "receiver",
+      "col": 2,
+      "row": 1,
+      "label": "수신 QP",
+      "sub": "재정렬 버퍼 없음",
+      "kind": "proc"
+    },
+    {
+      "id": "m0",
+      "col": 3,
+      "row": 0,
+      "label": "M0 영역",
+      "kind": "store"
+    },
+    {
+      "id": "m1",
+      "col": 3,
+      "row": 1,
+      "label": "M1 영역",
+      "kind": "store"
+    },
+    {
+      "id": "m2",
+      "col": 3,
+      "row": 2,
+      "label": "M2 영역",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sender",
+      "to": "path1",
+      "label": "분산"
+    },
+    {
+      "from": "sender",
+      "to": "path2",
+      "label": "분산"
+    },
+    {
+      "from": "sender",
+      "to": "path3",
+      "label": "분산"
+    },
+    {
+      "from": "path1",
+      "to": "receiver",
+      "label": "패킷"
+    },
+    {
+      "from": "path2",
+      "to": "receiver",
+      "label": "패킷"
+    },
+    {
+      "from": "path3",
+      "to": "receiver",
+      "label": "패킷"
+    },
+    {
+      "from": "receiver",
+      "to": "m0",
+      "label": "기록"
+    },
+    {
+      "from": "receiver",
+      "to": "m1",
+      "label": "기록"
+    },
+    {
+      "from": "receiver",
+      "to": "m2",
+      "label": "기록"
+    }
+  ]
+}

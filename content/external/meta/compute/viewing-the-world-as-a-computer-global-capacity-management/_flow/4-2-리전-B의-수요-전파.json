@@ -1,0 +1,105 @@
+{
+  "caption": "리전 B에서는 IG가 WEB과 Foo를 호출하고 FEED와 Foo가 Bar를 호출하므로, 하위 서비스의 부하도 최초 수요 출처까지 연결해 추적해야 합니다.",
+  "groups": [
+    {
+      "id": "regionB",
+      "label": "리전 B",
+      "members": [
+        "web",
+        "ig",
+        "feed",
+        "foo",
+        "bar"
+      ],
+      "pad": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "facebook",
+      "col": 0,
+      "row": 0,
+      "label": "Facebook",
+      "kind": "src"
+    },
+    {
+      "id": "instagram",
+      "col": 2,
+      "row": 0,
+      "label": "Instagram",
+      "kind": "src"
+    },
+    {
+      "id": "web",
+      "col": 0,
+      "row": 1,
+      "label": "WEB",
+      "kind": "proc"
+    },
+    {
+      "id": "ig",
+      "col": 2,
+      "row": 1,
+      "label": "IG",
+      "kind": "proc"
+    },
+    {
+      "id": "feed",
+      "col": 0,
+      "row": 2,
+      "label": "FEED",
+      "kind": "proc"
+    },
+    {
+      "id": "foo",
+      "col": 2,
+      "row": 2,
+      "label": "Foo",
+      "kind": "proc"
+    },
+    {
+      "id": "bar",
+      "col": 1,
+      "row": 3,
+      "label": "Bar",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "facebook",
+      "to": "web",
+      "label": "요청"
+    },
+    {
+      "from": "instagram",
+      "to": "ig",
+      "label": "요청"
+    },
+    {
+      "from": "ig",
+      "to": "web",
+      "label": "호출"
+    },
+    {
+      "from": "ig",
+      "to": "foo",
+      "label": "호출"
+    },
+    {
+      "from": "web",
+      "to": "feed",
+      "label": "호출"
+    },
+    {
+      "from": "feed",
+      "to": "bar",
+      "label": "호출"
+    },
+    {
+      "from": "foo",
+      "to": "bar",
+      "label": "호출"
+    }
+  ]
+}

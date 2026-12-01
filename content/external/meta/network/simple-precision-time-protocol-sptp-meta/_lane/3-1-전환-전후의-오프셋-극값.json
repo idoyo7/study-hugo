@@ -1,0 +1,66 @@
+{
+  "caption": "ptp4l에서 SPTP로 전환한 단일 클라이언트의 표시 구간에서, 전환 전후 오프셋의 주요 극값은 절댓값 약 35ns 이내에 놓입니다.",
+  "note": "막대 길이는 오프셋의 절댓값이며, 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "ns",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "전환선 이전",
+      "sub": "음의 극값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 −35ns",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전환선 부근",
+      "sub": "양의 극값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 +35ns",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전환선 이후",
+      "sub": "양의 극값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "약 +29ns",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전환선 이후",
+      "sub": "음의 극값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "약 −34ns",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

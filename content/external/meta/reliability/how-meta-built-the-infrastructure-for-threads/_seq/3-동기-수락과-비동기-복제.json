@@ -1,0 +1,106 @@
+{
+  "caption": "ZippyDB의 쓰기는 Secondary 두 곳의 수락을 거쳐 응답하며, 팔로워 복제는 별도의 비동기 경로로 진행됩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "primary",
+      "label": "Primary"
+    },
+    {
+      "id": "secondaries",
+      "label": "Secondary 두 곳"
+    },
+    {
+      "id": "root",
+      "label": "루트 팔로워"
+    },
+    {
+      "id": "follower",
+      "label": "팔로워"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "쓰기 요청",
+      "steps": [
+        {
+          "msg": [
+            "client",
+            "primary"
+          ],
+          "label": "1. put"
+        },
+        {
+          "msg": [
+            "primary",
+            "secondaries"
+          ],
+          "label": "2. accept · 동기 복제"
+        },
+        {
+          "msg": [
+            "secondaries",
+            "primary"
+          ],
+          "label": "3. accepted",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "primary",
+            "client"
+          ],
+          "label": "4. 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "읽기 요청",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "primary"
+          ],
+          "label": "1. get"
+        },
+        {
+          "msg": [
+            "primary",
+            "client"
+          ],
+          "label": "2. 응답",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "primary",
+        "follower"
+      ],
+      "lines": [
+        "아래는 별도의 비동기 복제 경로",
+        "위 요청·응답과의 선후 관계는 표시하지 않음"
+      ]
+    },
+    {
+      "msg": [
+        "primary",
+        "root"
+      ],
+      "label": "비동기 복제",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "root",
+        "follower"
+      ],
+      "label": "비동기 복제",
+      "dashed": true
+    }
+  ]
+}

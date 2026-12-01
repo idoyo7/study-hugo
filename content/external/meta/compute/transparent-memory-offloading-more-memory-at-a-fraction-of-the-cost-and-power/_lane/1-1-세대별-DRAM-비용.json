@@ -1,0 +1,66 @@
+{
+  "caption": "서버 세대가 바뀌면서 DRAM의 인프라 비용 비중은 약 15%에서 당시 전망치인 33% 수준으로 높아집니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 원문의 33%는 당시 전망치입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 35,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Gen 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "DRAM 약 15%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Gen 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "DRAM 약 21%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Gen 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "DRAM 약 29%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Gen 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33,
+          "label": "DRAM 약 33%",
+          "sub": "당시 전망 수준",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "caption": "제시된 Time Card와 NIC PHC의 관측 오프셋은 양·음 방향 모두 감시 기준인 절댓값 50ns 안에 있습니다.",
+  "note": "약 04:00~15:00 관측의 양·음 방향 극값을 절댓값으로 표시했습니다. 50ns는 감시 기준입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "ns",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ]
+  },
+  "markers": [
+    {
+      "at": 50,
+      "label": "감시 기준 50ns",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "양의 극값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42,
+          "label": "약 +42ns",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "음의 극값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "약 -44ns",
+          "sub": "막대는 절댓값 44ns",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

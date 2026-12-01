@@ -1,0 +1,54 @@
+{
+  "caption": "자연어 라우터는 파이프라인 상태 질문을 대시보드와 장애 패턴 대조로, 필드 추가 요청을 검증을 거친 설정 생성으로 연결합니다.",
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 1,
+      "label": "엔지니어 요청",
+      "sub": "자연어",
+      "kind": "src"
+    },
+    {
+      "id": "router",
+      "col": 1,
+      "row": 1,
+      "label": "자연어 라우터",
+      "sub": "오케스트레이션 계층",
+      "kind": "query"
+    },
+    {
+      "id": "health",
+      "col": 2,
+      "row": 0,
+      "label": "대시보드 점검",
+      "sub": "장애 패턴 85개 이상 대조",
+      "kind": "proc"
+    },
+    {
+      "id": "config",
+      "col": 2,
+      "row": 2,
+      "label": "설정 생성",
+      "sub": "여러 단계의 검증",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "router",
+      "label": "요청"
+    },
+    {
+      "from": "router",
+      "to": "health",
+      "label": "상태 질문"
+    },
+    {
+      "from": "router",
+      "to": "config",
+      "label": "필드 추가"
+    }
+  ]
+}

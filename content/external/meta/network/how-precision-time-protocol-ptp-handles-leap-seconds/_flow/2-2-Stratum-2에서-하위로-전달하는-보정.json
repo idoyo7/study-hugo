@@ -1,0 +1,93 @@
+{
+  "caption": "대규모 NTP 구성에서는 위성과 어플라이언스 아래의 Stratum 2 서버가 스미어링을 수행하고 하위 Stratum 3 클라이언트에 시간을 전달합니다.",
+  "nodes": [
+    {
+      "id": "satellites",
+      "col": 0,
+      "row": 0,
+      "label": "Stratum 0",
+      "sub": "위성",
+      "kind": "src"
+    },
+    {
+      "id": "appliances",
+      "col": 0,
+      "row": 1,
+      "label": "Stratum 1",
+      "sub": "어플라이언스",
+      "kind": "proc"
+    },
+    {
+      "id": "servers",
+      "col": 1,
+      "row": 1,
+      "label": "Stratum 2",
+      "sub": "NTP 서버 · 스미어링",
+      "kind": "proc"
+    },
+    {
+      "id": "client-a",
+      "col": 2,
+      "row": 0,
+      "label": "Stratum 3",
+      "sub": "NTP 클라이언트",
+      "kind": "sink"
+    },
+    {
+      "id": "client-b",
+      "col": 2,
+      "row": 1,
+      "label": "Stratum 3",
+      "sub": "NTP 클라이언트",
+      "kind": "sink"
+    },
+    {
+      "id": "client-c",
+      "col": 2,
+      "row": 2,
+      "label": "Stratum 3",
+      "sub": "NTP 클라이언트",
+      "kind": "sink"
+    },
+    {
+      "id": "client-d",
+      "col": 2,
+      "row": 3,
+      "label": "Stratum 3",
+      "sub": "NTP 클라이언트",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "satellites",
+      "to": "appliances",
+      "label": "시각 전달"
+    },
+    {
+      "from": "appliances",
+      "to": "servers",
+      "label": "시각 전달"
+    },
+    {
+      "from": "servers",
+      "to": "client-a",
+      "label": "NTP"
+    },
+    {
+      "from": "servers",
+      "to": "client-b",
+      "label": "NTP"
+    },
+    {
+      "from": "servers",
+      "to": "client-c",
+      "label": "NTP"
+    },
+    {
+      "from": "servers",
+      "to": "client-d",
+      "label": "NTP"
+    }
+  ]
+}

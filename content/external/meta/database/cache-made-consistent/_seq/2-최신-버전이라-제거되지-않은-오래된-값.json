@@ -1,0 +1,84 @@
+{
+  "caption": "이전 메타데이터에 최신 버전이 붙은 뒤 무효화 처리까지 실패하면, 낮은 버전만 제거하는 오류 처리기는 잘못된 캐시 항목을 남깁니다.",
+  "participants": [
+    {
+      "id": "cache",
+      "label": "캐시"
+    },
+    {
+      "id": "database",
+      "label": "데이터베이스"
+    },
+    {
+      "id": "writer",
+      "label": "쓰기 클라이언트"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "cache",
+        "database"
+      ],
+      "label": "1. 메타데이터 조회"
+    },
+    {
+      "msg": [
+        "database",
+        "cache"
+      ],
+      "label": "2. metadata=0",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "writer",
+        "database"
+      ],
+      "label": "3. 두 테이블 원자 갱신"
+    },
+    {
+      "msg": [
+        "cache",
+        "database"
+      ],
+      "label": "4. 버전 조회"
+    },
+    {
+      "msg": [
+        "database",
+        "cache"
+      ],
+      "label": "5. version=4",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "database",
+        "cache"
+      ],
+      "label": "6. 새 값·버전 무효화",
+      "dashed": true
+    },
+    {
+      "note": [
+        "cache"
+      ],
+      "lines": [
+        "무효화 처리 중 일시적 오류",
+        "drop_cache(key, version)"
+      ]
+    },
+    {
+      "note": [
+        "cache",
+        "database"
+      ],
+      "lines": [
+        "캐시: metadata=0 @version 4",
+        "DB: metadata=1 @version 4",
+        "같은 버전이므로 제거되지 않음"
+      ]
+    }
+  ]
+}

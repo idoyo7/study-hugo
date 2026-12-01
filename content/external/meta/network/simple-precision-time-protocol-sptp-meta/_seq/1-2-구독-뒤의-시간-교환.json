@@ -1,0 +1,73 @@
+{
+  "caption": "앞선 여섯 번의 구독 협상 뒤에 시간 정보 전달과 지연 요청·응답이 이어져, 원문의 PTP 예시는 총 11회 교환이 됩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "시간 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "7. Announce",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "8. Sync",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "Sync: 서버 송신 T1 · 클라이언트 수신 T2"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "9. Followup",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "10. Delay Request"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "11. Delay Response",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "지연 요청: 클라이언트 송신 T3 · 서버 수신 T4",
+        "협상 결과에 따라 전체 또는 일부 반복"
+      ]
+    }
+  ]
+}

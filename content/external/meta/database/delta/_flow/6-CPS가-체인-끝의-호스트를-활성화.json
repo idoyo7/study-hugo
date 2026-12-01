@@ -1,0 +1,139 @@
+{
+  "caption": "CPS는 체인 2와 체인 3의 끝에 있는 S5를 활성화해 빠진 구성원을 채웁니다.",
+  "groups": [
+    {
+      "id": "chain2",
+      "label": "체인 2",
+      "members": [
+        "c2s2",
+        "c2s1",
+        "c2s3",
+        "c2s5"
+      ]
+    },
+    {
+      "id": "chain3",
+      "label": "체인 3",
+      "members": [
+        "c3s3",
+        "c3s2",
+        "c3s4",
+        "c3s5"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "c2s2",
+      "col": 0,
+      "row": 0,
+      "label": "S2",
+      "sub": "head",
+      "kind": "store"
+    },
+    {
+      "id": "c2s1",
+      "col": 0,
+      "row": 1,
+      "label": "S1",
+      "kind": "store"
+    },
+    {
+      "id": "c2s3",
+      "col": 0,
+      "row": 2,
+      "label": "S3",
+      "kind": "store"
+    },
+    {
+      "id": "c2s5",
+      "col": 0,
+      "row": 3,
+      "label": "S5",
+      "sub": "활성화 대상",
+      "kind": "store"
+    },
+    {
+      "id": "cps",
+      "col": 1,
+      "row": 3,
+      "label": "CPS",
+      "sub": "컨트롤 플레인 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "c3s3",
+      "col": 2,
+      "row": 0,
+      "label": "S3",
+      "sub": "head",
+      "kind": "store"
+    },
+    {
+      "id": "c3s2",
+      "col": 2,
+      "row": 1,
+      "label": "S2",
+      "kind": "store"
+    },
+    {
+      "id": "c3s4",
+      "col": 2,
+      "row": 2,
+      "label": "S4",
+      "kind": "store"
+    },
+    {
+      "id": "c3s5",
+      "col": 2,
+      "row": 3,
+      "label": "S5",
+      "sub": "활성화 대상",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "c2s2",
+      "to": "c2s1",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "c2s1",
+      "to": "c2s3",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "c2s3",
+      "to": "c2s5",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "c3s3",
+      "to": "c3s2",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "c3s2",
+      "to": "c3s4",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "c3s4",
+      "to": "c3s5",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "cps",
+      "to": "c2s5",
+      "label": "활성화",
+      "dashed": true
+    },
+    {
+      "from": "cps",
+      "to": "c3s5",
+      "label": "활성화",
+      "dashed": true
+    }
+  ]
+}

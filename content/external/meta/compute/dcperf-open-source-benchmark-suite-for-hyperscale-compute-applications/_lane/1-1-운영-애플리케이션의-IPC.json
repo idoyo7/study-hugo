@@ -1,0 +1,85 @@
+{
+  "caption": "운영 애플리케이션 5개의 물리 코어당 IPC는 0.8~2.1이며, 원문에 표시된 평균은 1.31입니다.",
+  "note": "물리 코어당 IPC · 막대와 평균은 원문 그림의 표기값",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "운영 앱 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.3,
+          "label": "IPC 1.3",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "운영 앱 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "label": "IPC 1.4",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "운영 앱 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8,
+          "label": "IPC 0.8",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "운영 앱 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.1,
+          "label": "IPC 2.1",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "운영 앱 5",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.95,
+          "label": "IPC 0.95",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "운영 앱 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.31,
+          "label": "IPC 1.31",
+          "sub": "원문의 붉은 원 표시",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

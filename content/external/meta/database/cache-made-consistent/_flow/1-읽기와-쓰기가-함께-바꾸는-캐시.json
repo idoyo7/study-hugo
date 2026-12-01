@@ -1,0 +1,65 @@
+{
+  "caption": "불변 데이터를 담는 정적 캐시와 달리, TAO와 Memcache는 읽기의 채우기와 쓰기의 무효화가 같은 캐시 상태를 바꾸므로 경쟁 조건이 생깁니다.",
+  "nodes": [
+    {
+      "id": "read",
+      "col": 0,
+      "row": 0,
+      "label": "읽기 경로",
+      "kind": "src"
+    },
+    {
+      "id": "write",
+      "col": 0,
+      "row": 2,
+      "label": "쓰기 경로",
+      "kind": "src"
+    },
+    {
+      "id": "static",
+      "col": 1,
+      "row": 0,
+      "label": "정적 캐시",
+      "sub": "불변 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "dynamic",
+      "col": 1,
+      "row": 1,
+      "label": "TAO·Memcache",
+      "sub": "두 경로의 상태 변경",
+      "kind": "store"
+    },
+    {
+      "id": "database",
+      "col": 1,
+      "row": 2,
+      "label": "데이터베이스",
+      "sub": "쓰기·복제로 상태 변경",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "read",
+      "to": "static",
+      "label": "채우기"
+    },
+    {
+      "from": "read",
+      "to": "dynamic",
+      "label": "채우기"
+    },
+    {
+      "from": "write",
+      "to": "dynamic",
+      "label": "무효화"
+    },
+    {
+      "from": "write",
+      "to": "database",
+      "label": "쓰기"
+    }
+  ]
+}

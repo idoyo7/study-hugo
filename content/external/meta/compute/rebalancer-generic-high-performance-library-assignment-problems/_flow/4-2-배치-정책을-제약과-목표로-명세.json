@@ -1,0 +1,90 @@
+{
+  "caption": "원문 코드의 태스크 배치 명세는 서버 자원 한도와 랙별 잡당 태스크 수를 제약으로, 서버 사이의 자원 활용량 균형을 목표로 표현합니다.",
+  "nodes": [
+    {
+      "id": "placement",
+      "col": 0,
+      "row": 1,
+      "label": "태스크 배치 명세",
+      "kind": "src"
+    },
+    {
+      "id": "capacity",
+      "col": 1,
+      "row": 0,
+      "label": "CapacitySpec",
+      "kind": "proc"
+    },
+    {
+      "id": "group-count",
+      "col": 1,
+      "row": 1,
+      "label": "GroupCountSpec",
+      "sub": "랙 · 잡 파티션",
+      "kind": "proc"
+    },
+    {
+      "id": "balance",
+      "col": 1,
+      "row": 2,
+      "label": "BalanceSpec",
+      "kind": "proc"
+    },
+    {
+      "id": "capacity-limit",
+      "col": 2,
+      "row": 0,
+      "label": "자원 활용량 한도",
+      "sub": "서버 · CPU·스토리지",
+      "kind": "sink"
+    },
+    {
+      "id": "job-limit",
+      "col": 2,
+      "row": 1,
+      "label": "잡별 태스크 수",
+      "sub": "랙당 최대 1개",
+      "kind": "sink"
+    },
+    {
+      "id": "balanced",
+      "col": 2,
+      "row": 2,
+      "label": "자원 활용량 균형",
+      "sub": "서버 · CPU·스토리지",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "placement",
+      "to": "capacity",
+      "label": "제약"
+    },
+    {
+      "from": "placement",
+      "to": "group-count",
+      "label": "제약"
+    },
+    {
+      "from": "placement",
+      "to": "balance",
+      "label": "목표"
+    },
+    {
+      "from": "capacity",
+      "to": "capacity-limit",
+      "label": "제한"
+    },
+    {
+      "from": "group-count",
+      "to": "job-limit",
+      "label": "제한"
+    },
+    {
+      "from": "balance",
+      "to": "balanced",
+      "label": "균형화"
+    }
+  ]
+}

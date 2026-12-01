@@ -1,0 +1,78 @@
+{
+  "caption": "일반 쿼리는 집계자가 작업을 분산하고, 각 노드가 블록 위치와 데이터를 조회한 뒤 부분 결과를 모아 정렬된 결과로 반환합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "aggregator",
+      "label": "집계자"
+    },
+    {
+      "id": "query",
+      "label": "쿼리 노드"
+    },
+    {
+      "id": "locality",
+      "label": "locality 서비스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "aggregator"
+      ],
+      "label": "1. 쿼리 요청"
+    },
+    {
+      "msg": [
+        "aggregator",
+        "query"
+      ],
+      "label": "2. 분할·필터·정렬 전달"
+    },
+    {
+      "msg": [
+        "query",
+        "locality"
+      ],
+      "label": "3. 블록 위치 조회"
+    },
+    {
+      "msg": [
+        "locality",
+        "query"
+      ],
+      "label": "4. 블록 위치",
+      "dashed": true
+    },
+    {
+      "note": [
+        "query",
+        "locality"
+      ],
+      "lines": [
+        "쿼리 캐시·수집 노드·Manifold에서",
+        "보조 인덱스와 데이터 블록 읽기"
+      ]
+    },
+    {
+      "msg": [
+        "query",
+        "aggregator"
+      ],
+      "label": "5. 부분 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "aggregator",
+        "client"
+      ],
+      "label": "6. 정렬된 결과",
+      "dashed": true
+    }
+  ]
+}

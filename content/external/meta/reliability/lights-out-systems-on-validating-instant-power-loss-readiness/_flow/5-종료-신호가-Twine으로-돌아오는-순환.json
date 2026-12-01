@@ -1,0 +1,126 @@
+{
+  "caption": "Twine Scheduler가 조율하는 서비스 종료는 의존 관계를 거쳐 Twine 자체의 종료로 돌아오며, A2와 Service-Z도 서로의 종료를 유발합니다.",
+  "nodes": [
+    {
+      "id": "scheduler",
+      "col": 0,
+      "row": 1,
+      "label": "Twine Scheduler",
+      "kind": "src"
+    },
+    {
+      "id": "x",
+      "col": 0,
+      "row": 0,
+      "label": "Service-X",
+      "kind": "sink"
+    },
+    {
+      "id": "z",
+      "col": 1,
+      "row": 0,
+      "label": "Service-Z",
+      "sub": "A2 종료 유발",
+      "kind": "proc"
+    },
+    {
+      "id": "y",
+      "col": 1,
+      "row": 1,
+      "label": "Service-Y",
+      "kind": "proc"
+    },
+    {
+      "id": "b",
+      "col": 2,
+      "row": 0,
+      "label": "B",
+      "kind": "proc"
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 1,
+      "label": "C",
+      "kind": "proc"
+    },
+    {
+      "id": "a",
+      "col": 1,
+      "row": 2,
+      "label": "A",
+      "kind": "proc"
+    },
+    {
+      "id": "a1",
+      "col": 0,
+      "row": 2,
+      "label": "A1",
+      "kind": "proc"
+    },
+    {
+      "id": "a2",
+      "col": 2,
+      "row": 2,
+      "label": "A2",
+      "sub": "Service-Z 종료 유발",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scheduler",
+      "to": "x",
+      "label": "종료 신호",
+      "dashed": true
+    },
+    {
+      "from": "scheduler",
+      "to": "y",
+      "label": "종료 신호",
+      "dashed": true
+    },
+    {
+      "from": "scheduler",
+      "to": "z",
+      "label": "종료 신호",
+      "dashed": true
+    },
+    {
+      "from": "y",
+      "to": "a",
+      "label": "핵심 의존",
+      "dashed": true
+    },
+    {
+      "from": "y",
+      "to": "b",
+      "label": "핵심 의존",
+      "dashed": true
+    },
+    {
+      "from": "y",
+      "to": "c",
+      "label": "핵심 의존",
+      "dashed": true
+    },
+    {
+      "from": "a",
+      "to": "a1",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "a",
+      "to": "a2",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "a1",
+      "to": "scheduler",
+      "label": "종료 유발",
+      "dashed": true
+    }
+  ]
+}

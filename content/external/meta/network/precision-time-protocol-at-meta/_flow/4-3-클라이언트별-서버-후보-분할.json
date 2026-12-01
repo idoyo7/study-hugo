@@ -1,0 +1,85 @@
+{
+  "caption": "샤딩 예시에서 클라이언트 1에는 서버 1·2·3을, 클라이언트 2에는 서버 2·3·4를 후보로 배정합니다.",
+  "nodes": [
+    {
+      "id": "client1",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트 1",
+      "kind": "query"
+    },
+    {
+      "id": "server1",
+      "col": 1,
+      "row": 0,
+      "label": "시간 서버 1",
+      "kind": "src"
+    },
+    {
+      "id": "server2",
+      "col": 1,
+      "row": 1,
+      "label": "시간 서버 2",
+      "kind": "src"
+    },
+    {
+      "id": "server3",
+      "col": 1,
+      "row": 2,
+      "label": "시간 서버 3",
+      "kind": "src"
+    },
+    {
+      "id": "server4",
+      "col": 1,
+      "row": 3,
+      "label": "시간 서버 4",
+      "kind": "src"
+    },
+    {
+      "id": "client2",
+      "col": 2,
+      "row": 2,
+      "label": "클라이언트 2",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client1",
+      "to": "server1",
+      "label": "후보",
+      "dashed": true
+    },
+    {
+      "from": "client1",
+      "to": "server2",
+      "label": "후보",
+      "dashed": true
+    },
+    {
+      "from": "client1",
+      "to": "server3",
+      "label": "후보",
+      "dashed": true
+    },
+    {
+      "from": "client2",
+      "to": "server2",
+      "label": "후보",
+      "dashed": true
+    },
+    {
+      "from": "client2",
+      "to": "server3",
+      "label": "후보",
+      "dashed": true
+    },
+    {
+      "from": "client2",
+      "to": "server4",
+      "label": "후보",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "caption": "Meta는 2022년 Fleetscanner·Ripple 발표 이후 산업 공동 연구와 생성형 AI 탐지를 거쳐 2025년 HWSentinel을 발표했습니다.",
+  "note": "막대는 2016년부터 사건까지의 경과 연수입니다. 연도는 첨부 타임라인 기준입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 9,
+    "unit": "년",
+    "ticks": [
+      0,
+      3,
+      6,
+      9
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2022년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "6년 · Fleetscanner·Ripple 발표",
+          "sub": "Meta SDC 연구지원 선정 5건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2023년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "7년 · OCP 공동 작업",
+          "sub": "Meta·Google·ARM·AMD·Intel·NVIDIA·Microsoft",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2024년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "8년 · 생성형 AI SDC 탐지",
+          "sub": "OCP 연구지원 선정 6건·서버 복원력 명세",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2025년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "9년 · HWSentinel 발표",
+          "sub": "ASPLOS 2025 · 테스트 없는 대규모 SDC 탐지",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

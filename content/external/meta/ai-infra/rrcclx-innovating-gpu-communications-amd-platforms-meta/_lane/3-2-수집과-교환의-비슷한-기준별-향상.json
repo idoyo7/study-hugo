@@ -1,0 +1,114 @@
+{
+  "caption": "MI300의 저정밀도 FP32 AllGather와 AllToAll은 0.5GB와 2.0GB에서 BF16과 FP8 어느 쪽을 기준으로 삼아도 비슷한 성능 향상률을 보입니다.",
+  "note": "0.5·2.0GB 지점 발췌 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 80,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "lanes": [
+    {
+      "label": "AllGather",
+      "sub": "0.5GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 69,
+          "label": "BF16 대비 약 69%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "AllGather",
+      "sub": "0.5GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 69,
+          "label": "FP8 대비 약 69%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "AllGather",
+      "sub": "2.0GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 73,
+          "label": "BF16 대비 약 73%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "AllGather",
+      "sub": "2.0GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "label": "FP8 대비 약 74%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "AllToAll",
+      "sub": "0.5GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "label": "BF16 대비 약 46%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "AllToAll",
+      "sub": "0.5GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "label": "FP8 대비 약 46%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "AllToAll",
+      "sub": "2.0GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "label": "BF16 대비 약 49%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "AllToAll",
+      "sub": "2.0GB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "label": "FP8 대비 약 49%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

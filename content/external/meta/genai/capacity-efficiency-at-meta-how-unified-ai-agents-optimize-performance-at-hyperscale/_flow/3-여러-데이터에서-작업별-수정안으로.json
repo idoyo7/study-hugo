@@ -1,0 +1,90 @@
+{
+  "caption": "회귀 수정과 최적화는 여러 데이터원의 맥락을 공통 MCP 도구로 모으고, 작업별 스킬의 전문 지식을 적용해 실행 가능한 수정안으로 연결합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "profiling",
+      "col": 0,
+      "row": 0,
+      "label": "프로파일링 데이터",
+      "kind": "src"
+    },
+    {
+      "id": "experiments",
+      "col": 0,
+      "row": 1,
+      "label": "실험 결과",
+      "kind": "src"
+    },
+    {
+      "id": "code-config",
+      "col": 0,
+      "row": 2,
+      "label": "코드·설정 이력",
+      "kind": "src"
+    },
+    {
+      "id": "documents",
+      "col": 0,
+      "row": 3,
+      "label": "문서",
+      "kind": "src"
+    },
+    {
+      "id": "context",
+      "col": 1,
+      "row": 1,
+      "label": "맥락 수집",
+      "sub": "공통 MCP 도구",
+      "kind": "proc"
+    },
+    {
+      "id": "expertise",
+      "col": 2,
+      "row": 1,
+      "label": "전문 지식 적용",
+      "sub": "작업별 스킬",
+      "kind": "proc"
+    },
+    {
+      "id": "resolution",
+      "col": 3,
+      "row": 1,
+      "label": "수정안",
+      "sub": "실행 가능한 해결책",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "profiling",
+      "to": "context",
+      "label": "조회"
+    },
+    {
+      "from": "experiments",
+      "to": "context",
+      "label": "조회"
+    },
+    {
+      "from": "code-config",
+      "to": "context",
+      "label": "조회"
+    },
+    {
+      "from": "documents",
+      "to": "context",
+      "label": "추출"
+    },
+    {
+      "from": "context",
+      "to": "expertise",
+      "label": "해석"
+    },
+    {
+      "from": "expertise",
+      "to": "resolution",
+      "label": "생성"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "caption": "BellJar는 선택한 원격 서비스·라이브러리·로컬 바이너리만 사용할 수 있게 하고, 허용 목록 밖의 기능이 차단된 상태에서 복구를 시험합니다.",
+  "groups": [
+    {
+      "id": "available",
+      "label": "BellJar에서 사용할 수 있는 범위",
+      "members": [
+        "zookeeper",
+        "remote",
+        "library",
+        "binary"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zookeeper",
+      "col": 0,
+      "row": 1,
+      "label": "Apache ZooKeeper",
+      "sub": "복구 시험 대상",
+      "kind": "store"
+    },
+    {
+      "id": "remote",
+      "col": 1,
+      "row": 0,
+      "label": "원격 서비스",
+      "sub": "허용한 대상만",
+      "kind": "proc"
+    },
+    {
+      "id": "library",
+      "col": 1,
+      "row": 1,
+      "label": "라이브러리",
+      "sub": "허용한 대상만",
+      "kind": "proc"
+    },
+    {
+      "id": "binary",
+      "col": 1,
+      "row": 2,
+      "label": "함께 배치된 바이너리",
+      "sub": "허용한 대상만",
+      "kind": "proc"
+    },
+    {
+      "id": "unavailable",
+      "col": 2,
+      "row": 1,
+      "label": "허용 목록 밖 기능",
+      "sub": "사용 불가",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "zookeeper",
+      "to": "remote",
+      "label": "복구 의존",
+      "dashed": true
+    },
+    {
+      "from": "zookeeper",
+      "to": "library",
+      "label": "복구 의존",
+      "dashed": true
+    },
+    {
+      "from": "zookeeper",
+      "to": "binary",
+      "label": "복구 의존",
+      "dashed": true
+    }
+  ]
+}

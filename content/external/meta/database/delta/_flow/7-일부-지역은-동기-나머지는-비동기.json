@@ -1,0 +1,74 @@
+{
+  "caption": "글로벌 복제기는 그림의 지역 A·B에는 동기로, 지역 C·D에는 비동기로 객체를 전파해 클라이언트가 모든 지역의 완료를 기다리지 않게 합니다.",
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "replicator",
+      "col": 1,
+      "row": 1,
+      "label": "글로벌 복제기",
+      "kind": "proc"
+    },
+    {
+      "id": "a",
+      "col": 2,
+      "row": 0,
+      "label": "Delta 지역 A",
+      "kind": "store"
+    },
+    {
+      "id": "b",
+      "col": 2,
+      "row": 1,
+      "label": "Delta 지역 B",
+      "kind": "store"
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 2,
+      "label": "Delta 지역 C",
+      "kind": "store"
+    },
+    {
+      "id": "d",
+      "col": 2,
+      "row": 3,
+      "label": "Delta 지역 D",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "replicator",
+      "label": "put"
+    },
+    {
+      "from": "replicator",
+      "to": "a",
+      "label": "동기"
+    },
+    {
+      "from": "replicator",
+      "to": "b",
+      "label": "동기"
+    },
+    {
+      "from": "replicator",
+      "to": "c",
+      "label": "비동기"
+    },
+    {
+      "from": "replicator",
+      "to": "d",
+      "label": "비동기"
+    }
+  ]
+}

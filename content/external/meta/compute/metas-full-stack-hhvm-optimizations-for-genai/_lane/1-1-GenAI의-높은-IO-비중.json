@@ -1,0 +1,41 @@
+{
+  "caption": "전체 요청 시간에서 I/O가 차지하는 비중은 일반 요청이 약 70%, GenAI 요청이 약 90%입니다.",
+  "note": "원문 Figure 1 캡션에 제시된 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "일반 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "I/O 약 70%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GenAI 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "I/O 약 90%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

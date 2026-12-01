@@ -1,0 +1,61 @@
+{
+  "caption": "지식과 레시피를 분리한 네 계층에서 평가 체계가 개선 루프의 변경을 검증하고, 개선 루프는 지식과 분석 절차를 갱신합니다.",
+  "nodes": [
+    {
+      "id": "knowledge",
+      "col": 0,
+      "row": 0,
+      "label": "지식 체계",
+      "sub": "탐색 가능한 파일 구조",
+      "kind": "store"
+    },
+    {
+      "id": "recipes",
+      "col": 1,
+      "row": 0,
+      "label": "추론 파이프라인",
+      "sub": "단계별 레시피",
+      "kind": "proc"
+    },
+    {
+      "id": "evaluation",
+      "col": 0,
+      "row": 2,
+      "label": "평가 체계",
+      "sub": "개선마다 늘어나는 평가",
+      "kind": "query"
+    },
+    {
+      "id": "improvement",
+      "col": 1,
+      "row": 2,
+      "label": "자동 개선 루프",
+      "sub": "교정의 자동 컴파일",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "recipes",
+      "to": "knowledge",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "evaluation",
+      "to": "improvement",
+      "label": "검증",
+      "dashed": true
+    },
+    {
+      "from": "improvement",
+      "to": "knowledge",
+      "label": "갱신"
+    },
+    {
+      "from": "improvement",
+      "to": "recipes",
+      "label": "갱신"
+    }
+  ]
+}

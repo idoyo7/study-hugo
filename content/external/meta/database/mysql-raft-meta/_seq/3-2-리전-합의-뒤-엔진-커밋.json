@@ -1,0 +1,95 @@
+{
+  "caption": "리더는 리전 내부 합의 뒤 엔진을 커밋하고 사용자에게 응답하며, 복제본의 트랜잭션 적용을 위한 커밋 마커를 비동기로 보냅니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL 리더"
+    },
+    {
+      "id": "myraft",
+      "label": "리더 MyRaft"
+    },
+    {
+      "id": "members",
+      "label": "복제 구성원"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "mysql"
+      ],
+      "label": "1. 쓰기 요청"
+    },
+    {
+      "msg": [
+        "mysql",
+        "myraft"
+      ],
+      "label": "2. 커밋 대기"
+    },
+    {
+      "msg": [
+        "myraft",
+        "members"
+      ],
+      "label": "3. AppendEntries",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "members",
+        "myraft"
+      ],
+      "label": "로그 기록 ACK",
+      "dashed": true
+    },
+    {
+      "note": [
+        "myraft",
+        "members"
+      ],
+      "lines": [
+        "리더 리전의 3개 구성원 중 2개 ACK로 합의",
+        "다른 리전의 ACK는 합의에서 제외"
+      ]
+    },
+    {
+      "msg": [
+        "myraft",
+        "mysql"
+      ],
+      "label": "4. 합의 완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "mysql"
+      ],
+      "lines": [
+        "5. 엔진 커밋"
+      ]
+    },
+    {
+      "msg": [
+        "mysql",
+        "user"
+      ],
+      "label": "6. 완료 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "myraft",
+        "members"
+      ],
+      "label": "7. 적용용 커밋 마커",
+      "dashed": true
+    }
+  ]
+}

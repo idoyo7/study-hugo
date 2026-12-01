@@ -1,0 +1,95 @@
+{
+  "caption": "ZR 도입 전에는 라우터와 광 회선 시스템 사이에 여러 독립형 트랜스폰더가 필요했고, IP와 광 계층의 경계가 명확했습니다.",
+  "groups": [
+    {
+      "id": "ip",
+      "label": "IP 장비",
+      "members": [
+        "router"
+      ]
+    },
+    {
+      "id": "optical",
+      "label": "광 장비",
+      "members": [
+        "transponder-1",
+        "transponder-2",
+        "transponder-3",
+        "ols"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "router",
+      "col": 0,
+      "row": 1,
+      "label": "8슬롯 라우터",
+      "sub": "약 300 × 400G",
+      "kind": "proc"
+    },
+    {
+      "id": "transponder-1",
+      "col": 1,
+      "row": 0,
+      "label": "트랜스폰더 1",
+      "sub": "6.4T · 최대 2kW",
+      "kind": "proc"
+    },
+    {
+      "id": "transponder-2",
+      "col": 1,
+      "row": 1,
+      "label": "트랜스폰더 2",
+      "sub": "6.4T · 최대 2kW",
+      "kind": "proc"
+    },
+    {
+      "id": "transponder-3",
+      "col": 1,
+      "row": 2,
+      "label": "트랜스폰더 3",
+      "sub": "6.4T · 최대 2kW",
+      "kind": "proc"
+    },
+    {
+      "id": "ols",
+      "col": 2,
+      "row": 1,
+      "label": "광 회선 시스템",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "router",
+      "to": "transponder-1",
+      "label": "전송"
+    },
+    {
+      "from": "router",
+      "to": "transponder-2",
+      "label": "전송"
+    },
+    {
+      "from": "router",
+      "to": "transponder-3",
+      "label": "전송"
+    },
+    {
+      "from": "transponder-1",
+      "to": "ols",
+      "label": "광 신호"
+    },
+    {
+      "from": "transponder-2",
+      "to": "ols",
+      "label": "광 신호"
+    },
+    {
+      "from": "transponder-3",
+      "to": "ols",
+      "label": "광 신호"
+    }
+  ]
+}

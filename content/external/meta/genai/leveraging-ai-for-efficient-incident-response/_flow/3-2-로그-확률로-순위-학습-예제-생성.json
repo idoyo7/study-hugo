@@ -1,0 +1,85 @@
+{
+  "caption": "기존 RCA 모델로 각 변경의 로그 확률을 구해 관련성 순위를 매기고, 실제 원인을 맨 앞에 둔 순위 목록을 새 학습 예제의 정답으로 만듭니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "original-example",
+      "col": 0,
+      "row": 1,
+      "label": "단일 정답 예제",
+      "sub": "조사·변경 N개·정답 X",
+      "kind": "src"
+    },
+    {
+      "id": "model",
+      "col": 1,
+      "row": 1,
+      "label": "Llama 2 7B",
+      "sub": "기존 RCA 모델",
+      "kind": "proc"
+    },
+    {
+      "id": "first-score",
+      "col": 2,
+      "row": 0,
+      "label": "변경 1",
+      "sub": "로그 확률",
+      "kind": "proc"
+    },
+    {
+      "id": "last-score",
+      "col": 2,
+      "row": 2,
+      "label": "변경 N",
+      "sub": "로그 확률",
+      "kind": "proc"
+    },
+    {
+      "id": "known-cause",
+      "col": 3,
+      "row": 0,
+      "label": "확인된 실제 원인",
+      "kind": "src"
+    },
+    {
+      "id": "ranked-example",
+      "col": 3,
+      "row": 1,
+      "label": "순위 목록 예제",
+      "sub": "상위 Y개 변경\n실제 원인 선두",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "original-example",
+      "to": "model",
+      "label": "입력"
+    },
+    {
+      "from": "model",
+      "to": "first-score",
+      "label": "산출"
+    },
+    {
+      "from": "model",
+      "to": "last-score",
+      "label": "산출"
+    },
+    {
+      "from": "first-score",
+      "to": "ranked-example",
+      "label": "순위화"
+    },
+    {
+      "from": "last-score",
+      "to": "ranked-example",
+      "label": "순위화"
+    },
+    {
+      "from": "known-cause",
+      "to": "ranked-example",
+      "label": "선두 배치"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "caption": "CUDA 라이브러리를 포함한 학습 작업의 스택은 항상 일관되게 유지하고, 작업이 의존하는 OS·커널·드라이버와 펌웨어·네트워킹은 점진적으로 바꿉니다.",
+  "groups": [
+    {
+      "id": "container",
+      "label": "작업 컨테이너",
+      "members": [
+        "job"
+      ]
+    },
+    {
+      "id": "lower-stack",
+      "label": "하위 구성요소",
+      "members": [
+        "os",
+        "firmware",
+        "network"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "job",
+      "col": 0,
+      "row": 1,
+      "label": "학습 작업·CUDA",
+      "sub": "항상 일관된 스택",
+      "kind": "proc"
+    },
+    {
+      "id": "os",
+      "col": 1,
+      "row": 0,
+      "label": "OS·커널·드라이버",
+      "sub": "점진 업그레이드",
+      "kind": "proc"
+    },
+    {
+      "id": "firmware",
+      "col": 1,
+      "row": 1,
+      "label": "펌웨어",
+      "sub": "점진 업그레이드",
+      "kind": "proc"
+    },
+    {
+      "id": "network",
+      "col": 1,
+      "row": 2,
+      "label": "네트워킹",
+      "sub": "점진 업그레이드",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "job",
+      "to": "os",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "job",
+      "to": "firmware",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "job",
+      "to": "network",
+      "label": "의존",
+      "dashed": true
+    }
+  ]
+}

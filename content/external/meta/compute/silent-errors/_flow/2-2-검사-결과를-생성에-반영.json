@@ -1,0 +1,107 @@
+{
+  "caption": "Fleetscanner는 검사 저장소·세부 제어·통계 모델을 바탕으로 검사를 생성하고, 운영 밖 검사 결과를 다시 통계 모델에 반영합니다.",
+  "groups": [
+    {
+      "id": "fleetscanner",
+      "label": "Fleetscanner",
+      "members": [
+        "repository",
+        "controls",
+        "generation",
+        "models",
+        "results"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "repository",
+      "col": 0,
+      "row": 0,
+      "label": "검사 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "controls",
+      "col": 1,
+      "row": 0,
+      "label": "세부 제어",
+      "sub": "검사 빈도 조절",
+      "kind": "proc"
+    },
+    {
+      "id": "generation",
+      "col": 1,
+      "row": 1,
+      "label": "검사 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "models",
+      "col": 0,
+      "row": 2,
+      "label": "통계 모델",
+      "kind": "proc"
+    },
+    {
+      "id": "results",
+      "col": 1,
+      "row": 2,
+      "label": "결과 DB",
+      "kind": "store"
+    },
+    {
+      "id": "testing",
+      "col": 2,
+      "row": 1,
+      "label": "운영 밖 검사",
+      "sub": "워크로드 이동 후",
+      "kind": "query"
+    },
+    {
+      "id": "analytics",
+      "col": 2,
+      "row": 2,
+      "label": "장기 분석",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "repository",
+      "to": "generation",
+      "label": "검사 제공"
+    },
+    {
+      "from": "controls",
+      "to": "generation",
+      "label": "제어 설정",
+      "dashed": true
+    },
+    {
+      "from": "models",
+      "to": "generation",
+      "label": "모델 반영"
+    },
+    {
+      "from": "generation",
+      "to": "testing",
+      "label": "검사 전달"
+    },
+    {
+      "from": "testing",
+      "to": "results",
+      "label": "검사 결과"
+    },
+    {
+      "from": "results",
+      "to": "models",
+      "label": "결과 입력"
+    },
+    {
+      "from": "results",
+      "to": "analytics",
+      "label": "결과 제공"
+    }
+  ]
+}

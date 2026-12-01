@@ -1,0 +1,113 @@
+{
+  "caption": "각각 H100 24,576개를 갖춘 두 클러스터는 Grand Teton·Open Rack 기반에 서로 다른 400Gbps 패브릭을 연결하며, 게시 당시 Llama 3는 RoCE에서 학습 중입니다.",
+  "groups": [
+    {
+      "id": "roce-cluster",
+      "label": "RoCE 클러스터",
+      "members": [
+        "roce",
+        "teton-roce",
+        "rack-roce"
+      ]
+    },
+    {
+      "id": "ib-cluster",
+      "label": "InfiniBand 클러스터",
+      "members": [
+        "ib",
+        "teton-ib",
+        "rack-ib"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "roce",
+      "col": 0,
+      "row": 0,
+      "label": "RoCE",
+      "sub": "Arista 7800\nWedge400 · Minipack2",
+      "kind": "proc"
+    },
+    {
+      "id": "teton-roce",
+      "col": 0,
+      "row": 1,
+      "label": "Grand Teton",
+      "sub": "H100 24,576개",
+      "kind": "proc"
+    },
+    {
+      "id": "rack-roce",
+      "col": 0,
+      "row": 2,
+      "label": "Open Rack",
+      "sub": "전력·랙 아키텍처",
+      "kind": "proc"
+    },
+    {
+      "id": "llama",
+      "col": 1,
+      "row": 1,
+      "label": "Llama 3",
+      "sub": "게시 당시 학습 중",
+      "kind": "sink"
+    },
+    {
+      "id": "ib",
+      "col": 2,
+      "row": 0,
+      "label": "InfiniBand",
+      "sub": "NVIDIA Quantum2",
+      "kind": "proc"
+    },
+    {
+      "id": "teton-ib",
+      "col": 2,
+      "row": 1,
+      "label": "Grand Teton",
+      "sub": "H100 24,576개",
+      "kind": "proc"
+    },
+    {
+      "id": "rack-ib",
+      "col": 2,
+      "row": 2,
+      "label": "Open Rack",
+      "sub": "전력·랙 아키텍처",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "teton-roce",
+      "to": "roce",
+      "label": "400Gbps 연결",
+      "dashed": true
+    },
+    {
+      "from": "teton-roce",
+      "to": "rack-roce",
+      "label": "전력·랙 기반",
+      "dashed": true
+    },
+    {
+      "from": "llama",
+      "to": "teton-roce",
+      "label": "학습 기반",
+      "dashed": true
+    },
+    {
+      "from": "teton-ib",
+      "to": "ib",
+      "label": "400Gbps 연결",
+      "dashed": true
+    },
+    {
+      "from": "teton-ib",
+      "to": "rack-ib",
+      "label": "전력·랙 기반",
+      "dashed": true
+    }
+  ]
+}

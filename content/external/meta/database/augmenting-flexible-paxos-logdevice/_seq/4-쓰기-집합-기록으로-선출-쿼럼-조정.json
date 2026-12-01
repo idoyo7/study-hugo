@@ -1,0 +1,84 @@
+{
+  "caption": "현재 리더가 축소한 쓰기 집합을 재구성 쓰기로 남기면, 다음 리더 후보는 선출 중 그 기록을 받아 실제 쓰기 집합에 맞춰 쿼럼을 확보합니다.",
+  "participants": [
+    {
+      "id": "leader",
+      "label": "현재 리더"
+    },
+    {
+      "id": "acceptors",
+      "label": "acceptor 집합"
+    },
+    {
+      "id": "candidate",
+      "label": "다음 리더 후보"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "leader",
+        "acceptors"
+      ],
+      "label": "Prepare · 전체 집합"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "leader"
+      ],
+      "label": "Promise · 선출 쿼럼",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leader",
+        "acceptors"
+      ],
+      "lines": [
+        "일부 acceptor 장애 감지",
+        "제외 노드 사용 중단 후 집합 축소"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "acceptors"
+      ],
+      "label": "축소 집합 재구성 쓰기"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "leader"
+      ],
+      "label": "Accept · 쓰기 쿼럼",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "candidate",
+        "acceptors"
+      ],
+      "label": "Prepare · 전체 집합"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "candidate"
+      ],
+      "label": "투표·쓰기 집합 기록",
+      "dashed": true
+    },
+    {
+      "note": [
+        "acceptors",
+        "candidate"
+      ],
+      "lines": [
+        "기록된 쓰기 집합 기준으로",
+        "선출 쿼럼 조정 및 확보"
+      ]
+    }
+  ]
+}

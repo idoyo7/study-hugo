@@ -1,0 +1,54 @@
+{
+  "caption": "Cluster X 방향 출력이 줄어든 SDSW1은 원격 FDSW의 입력을 줄이고, 같은 조정이 이어져 예시의 Cluster X-1 RDSW1은 해당 방향 전송 링크 하나를 잃습니다.",
+  "participants": [
+    {
+      "id": "spine",
+      "label": "SDSW1"
+    },
+    {
+      "id": "fabric",
+      "label": "X-1의 FDSW0"
+    },
+    {
+      "id": "rack",
+      "label": "X-1의 RDSW1"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "spine",
+        "rack"
+      ],
+      "lines": [
+        "SDSW1–Cluster X의 FDSW1 링크 장애",
+        "중단 대상: Cluster X의 모든 RDSW 도달 가능성"
+      ]
+    },
+    {
+      "msg": [
+        "spine",
+        "fabric"
+      ],
+      "label": "선택 링크 광고 중단"
+    },
+    {
+      "note": [
+        "spine",
+        "fabric"
+      ],
+      "lines": [
+        "각 장비에서 입력 4·남은 출력 3",
+        "입력 링크 1개씩 무작위 선택",
+        "원문 예시: FDSW0 연결, 이어서 RDSW1 연결"
+      ]
+    },
+    {
+      "msg": [
+        "fabric",
+        "rack"
+      ],
+      "label": "선택 링크 광고 중단"
+    }
+  ]
+}

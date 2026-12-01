@@ -1,0 +1,109 @@
+{
+  "caption": "fbclock은 NIC PHC의 시각과 데몬이 공유 메모리에 기록한 동기화·오차 정보를 결합해 가장 이른 시각과 가장 늦은 시각을 반환합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "client",
+      "label": "클라이언트 호스트",
+      "members": [
+        "ptp4l",
+        "phc",
+        "daemon",
+        "shared",
+        "library",
+        "window"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gm",
+      "col": 0,
+      "row": 0,
+      "label": "PTP GM",
+      "kind": "src"
+    },
+    {
+      "id": "ptp4l",
+      "col": 1,
+      "row": 0,
+      "label": "ptp4l",
+      "kind": "proc"
+    },
+    {
+      "id": "phc",
+      "col": 2,
+      "row": 0,
+      "label": "NIC PHC",
+      "kind": "store"
+    },
+    {
+      "id": "daemon",
+      "col": 1,
+      "row": 1,
+      "label": "fbclock 데몬",
+      "kind": "proc"
+    },
+    {
+      "id": "shared",
+      "col": 2,
+      "row": 1,
+      "label": "공유 메모리",
+      "sub": "동기화·오차·유지 계수",
+      "kind": "store"
+    },
+    {
+      "id": "library",
+      "col": 3,
+      "row": 1,
+      "label": "fbclock API",
+      "kind": "proc"
+    },
+    {
+      "id": "window",
+      "col": 3,
+      "row": 2,
+      "label": "시각 구간",
+      "sub": "earliest · latest",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gm",
+      "to": "ptp4l",
+      "label": "PTP"
+    },
+    {
+      "from": "ptp4l",
+      "to": "phc",
+      "label": "보정",
+      "dashed": true
+    },
+    {
+      "from": "ptp4l",
+      "to": "daemon",
+      "label": "상태 정보"
+    },
+    {
+      "from": "daemon",
+      "to": "shared",
+      "label": "기록"
+    },
+    {
+      "from": "shared",
+      "to": "library",
+      "label": "상태"
+    },
+    {
+      "from": "phc",
+      "to": "library",
+      "label": "시각"
+    },
+    {
+      "from": "library",
+      "to": "window",
+      "label": "반환"
+    }
+  ]
+}

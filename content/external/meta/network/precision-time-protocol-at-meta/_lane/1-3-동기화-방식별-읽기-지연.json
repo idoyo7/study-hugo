@@ -1,0 +1,43 @@
+{
+  "caption": "commit-wait 읽기 실험에서 전체 곡선의 구간 최대 지연은 PTP 구간보다 NTP 구간에서 크게 나타납니다.",
+  "note": "범례가 없는 개별 곡선은 합쳐 구간별 전체 최댓값으로 표시했습니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1000,
+    "unit": "ms",
+    "ticks": [
+      0,
+      200,
+      400,
+      600,
+      800,
+      1000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "PTP",
+      "sub": "약 10:00~16:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "최대 약 70ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "NTP",
+      "sub": "약 16:10~22:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 900,
+          "label": "최대 약 900ms",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

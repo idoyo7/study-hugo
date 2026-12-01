@@ -1,0 +1,88 @@
+{
+  "caption": "송신 CPU 프록시는 수신자의 CTS를 받은 뒤 RDMA 쓰기를 게시하며, 수신자는 채널 버퍼를 다시 준비한 뒤 다음 CTS를 보내 전송량을 제한합니다.",
+  "participants": [
+    {
+      "id": "sender-cpu",
+      "label": "송신 CPU 프록시"
+    },
+    {
+      "id": "sender-nic",
+      "label": "송신 RDMA NIC"
+    },
+    {
+      "id": "receiver-nic",
+      "label": "수신 RDMA NIC"
+    },
+    {
+      "id": "receiver-cpu",
+      "label": "수신 CPU 프록시"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "sender-cpu",
+        "receiver-cpu"
+      ],
+      "lines": [
+        "송신 GPU의 계산 버퍼에서 채널 버퍼로 복사",
+        "수신 채널 버퍼의 준비"
+      ]
+    },
+    {
+      "msg": [
+        "receiver-cpu",
+        "sender-cpu"
+      ],
+      "label": "1. CTS · 크기·메모리"
+    },
+    {
+      "msg": [
+        "sender-cpu",
+        "sender-nic"
+      ],
+      "label": "2. RDMA 쓰기 게시"
+    },
+    {
+      "msg": [
+        "sender-nic",
+        "receiver-nic"
+      ],
+      "label": "3. RDMA 데이터"
+    },
+    {
+      "msg": [
+        "sender-nic",
+        "sender-cpu"
+      ],
+      "label": "4. 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "receiver-nic",
+        "receiver-cpu"
+      ],
+      "label": "5. 완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "sender-cpu",
+        "receiver-cpu"
+      ],
+      "lines": [
+        "수신 GPU의 채널 버퍼에서 계산 버퍼로 복사",
+        "양쪽 CPU 프록시의 채널 버퍼 재사용 처리",
+        "수신 버퍼가 준비될 때마다 다음 CTS로 반복"
+      ]
+    },
+    {
+      "msg": [
+        "receiver-cpu",
+        "sender-cpu"
+      ],
+      "label": "6. 다음 CTS"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "caption": "FOQS의 MySQL은 한 리전의 프라이머리에서 서로 다른 두 리전의 세컨더리로 반동기 복제를 수행합니다.",
+  "groups": [
+    {
+      "id": "region-x",
+      "label": "리전 X",
+      "members": [
+        "primary"
+      ]
+    },
+    {
+      "id": "region-y",
+      "label": "리전 Y",
+      "members": [
+        "secondary-y"
+      ]
+    },
+    {
+      "id": "region-z",
+      "label": "리전 Z",
+      "members": [
+        "secondary-z"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "primary",
+      "col": 0,
+      "row": 1,
+      "label": "MySQL",
+      "sub": "프라이머리 · BINLOG",
+      "kind": "store"
+    },
+    {
+      "id": "secondary-y",
+      "col": 1,
+      "row": 0,
+      "label": "MySQL",
+      "sub": "세컨더리 · BINLOG",
+      "kind": "store"
+    },
+    {
+      "id": "secondary-z",
+      "col": 1,
+      "row": 2,
+      "label": "MySQL",
+      "sub": "세컨더리 · BINLOG",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "primary",
+      "to": "secondary-y",
+      "label": "반동기"
+    },
+    {
+      "from": "primary",
+      "to": "secondary-z",
+      "label": "반동기"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "caption": "원문의 서비스별 트래픽 분포에서 Logging이 36.4%로 가장 큰 비중을 차지합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Logging",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36.4,
+          "label": "36.4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "ZippyDB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16.7,
+          "label": "16.7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Everstore",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.1,
+          "label": "13.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기타",
+      "sub": "low-touch",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10.9,
+          "label": "10.9%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Business 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.8,
+          "label": "9.8%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Warm Storage",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.1,
+          "label": "6.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Multifeed",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.7,
+          "label": "3.7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Business 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.3,
+          "label": "3.3%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

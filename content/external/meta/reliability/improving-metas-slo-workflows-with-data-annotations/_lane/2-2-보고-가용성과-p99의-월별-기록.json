@@ -1,0 +1,114 @@
+{
+  "caption": "SLICK의 설명용 화면에서 보고 가용성 항목은 6월에 93.99%로 낮아지고, p99 지연시간 항목은 4월 88.4%에서 7월 97.82%로 높아집니다.",
+  "note": "설명용 예시입니다. p99 지연시간 행도 원문에 표시된 백분율을 옮겼습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "보고 가용성",
+      "sub": "2020-04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97.88,
+          "label": "97.88%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "보고 가용성",
+      "sub": "2020-05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98.61,
+          "label": "98.61%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "보고 가용성",
+      "sub": "2020-06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 93.99,
+          "label": "93.99%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "보고 가용성",
+      "sub": "2020-07",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.08,
+          "label": "99.08%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99 지연시간",
+      "sub": "2020-04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88.4,
+          "label": "88.4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99 지연시간",
+      "sub": "2020-05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 96.38,
+          "label": "96.38%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99 지연시간",
+      "sub": "2020-06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97.39,
+          "label": "97.39%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99 지연시간",
+      "sub": "2020-07",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97.82,
+          "label": "97.82%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

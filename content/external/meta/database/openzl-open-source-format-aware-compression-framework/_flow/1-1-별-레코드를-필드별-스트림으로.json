@@ -1,0 +1,79 @@
+{
+  "caption": "SAO 파서는 헤더를 따로 압축하고, 별 레코드의 여섯 필드를 각각 같은 타입과 의미를 가진 스트림으로 분리합니다.",
+  "nodes": [
+    {
+      "id": "parse",
+      "col": 0,
+      "row": 1,
+      "label": "SAO 파서",
+      "sub": "별 레코드 배열",
+      "kind": "proc"
+    },
+    {
+      "id": "header",
+      "col": 1,
+      "row": 0,
+      "label": "헤더",
+      "sub": "바이트 스트림",
+      "kind": "proc"
+    },
+    {
+      "id": "compress",
+      "col": 2,
+      "row": 0,
+      "label": "compress",
+      "kind": "sink"
+    },
+    {
+      "id": "sra",
+      "col": 1,
+      "row": 1,
+      "label": "SRA0",
+      "sub": "U64",
+      "kind": "proc"
+    },
+    {
+      "id": "sdec",
+      "col": 1,
+      "row": 2,
+      "label": "SDEC0",
+      "sub": "8바이트 토큰",
+      "kind": "proc"
+    },
+    {
+      "id": "fields",
+      "col": 1,
+      "row": 3,
+      "label": "IS · MAG",
+      "sub": "XRPM · XDPM",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "parse",
+      "to": "header",
+      "label": "분리"
+    },
+    {
+      "from": "header",
+      "to": "compress",
+      "label": "압축"
+    },
+    {
+      "from": "parse",
+      "to": "sra",
+      "label": "추출"
+    },
+    {
+      "from": "parse",
+      "to": "sdec",
+      "label": "추출"
+    },
+    {
+      "from": "parse",
+      "to": "fields",
+      "label": "각각 추출"
+    }
+  ]
+}

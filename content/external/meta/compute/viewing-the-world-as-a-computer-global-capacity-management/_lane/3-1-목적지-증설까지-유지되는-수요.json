@@ -1,0 +1,114 @@
+{
+  "caption": "원문의 초기 상태와 리전 B 증설 단계에서는 Facebook 수요의 리전별 분포가 A 60%·B 40%로 유지되며, 서비스별 Facebook 비중은 서로 다릅니다.",
+  "note": "초기·B 증설 단계의 예시 값이며, 증설 용량의 절대값은 제시되지 않았습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "리전 A",
+      "sub": "Facebook 수요 분포",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "리전 B",
+      "sub": "Facebook 수요 분포",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "40%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "A 첫째 서비스",
+      "sub": "Facebook 비중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "80%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "A 둘째 서비스",
+      "sub": "Facebook 비중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "85%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "A 셋째 서비스",
+      "sub": "Facebook 비중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "40%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "B 첫째 서비스",
+      "sub": "Facebook 비중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "75%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "B 둘째 서비스",
+      "sub": "Facebook 비중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "80%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "B 셋째 서비스",
+      "sub": "Facebook 비중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "30%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

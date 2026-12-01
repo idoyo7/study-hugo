@@ -1,0 +1,115 @@
+{
+  "caption": "fbclock은 클라이언트에 시간을 제공하는 API 안에서 호출마다 카운터를 갱신해 실제 소비자가 경험하는 오차 구간을 관측합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "monitor",
+      "label": "API 내부 모니터링",
+      "members": [
+        "b10",
+        "b100",
+        "b1000",
+        "bover"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ptp4l",
+      "col": 0,
+      "row": 0,
+      "label": "ptp4l",
+      "kind": "src"
+    },
+    {
+      "id": "calc",
+      "col": 1,
+      "row": 0,
+      "label": "오차 구간 계산",
+      "kind": "proc"
+    },
+    {
+      "id": "api",
+      "col": 2,
+      "row": 0,
+      "label": "fbclock API",
+      "kind": "proc"
+    },
+    {
+      "id": "client",
+      "col": 3,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "sink"
+    },
+    {
+      "id": "b10",
+      "col": 0,
+      "row": 2,
+      "label": "<10μs",
+      "sub": "원자적 카운터",
+      "kind": "store"
+    },
+    {
+      "id": "b100",
+      "col": 1,
+      "row": 2,
+      "label": "<100μs",
+      "sub": "원자적 카운터",
+      "kind": "store"
+    },
+    {
+      "id": "b1000",
+      "col": 2,
+      "row": 2,
+      "label": "<1ms",
+      "sub": "원자적 카운터",
+      "kind": "store"
+    },
+    {
+      "id": "bover",
+      "col": 3,
+      "row": 2,
+      "label": ">1ms",
+      "sub": "원자적 카운터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ptp4l",
+      "to": "calc",
+      "label": "상태"
+    },
+    {
+      "from": "calc",
+      "to": "api",
+      "label": "구간"
+    },
+    {
+      "from": "api",
+      "to": "client",
+      "label": "반환"
+    },
+    {
+      "from": "api",
+      "to": "b10",
+      "label": "집계"
+    },
+    {
+      "from": "api",
+      "to": "b100",
+      "label": "집계"
+    },
+    {
+      "from": "api",
+      "to": "b1000",
+      "label": "집계"
+    },
+    {
+      "from": "api",
+      "to": "bover",
+      "label": "집계"
+    }
+  ]
+}

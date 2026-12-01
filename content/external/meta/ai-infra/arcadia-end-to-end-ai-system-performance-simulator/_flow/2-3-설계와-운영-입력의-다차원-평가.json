@@ -1,0 +1,103 @@
+{
+  "caption": "Arcadia는 시스템 계획과 워크로드·인프라 조건을 함께 입력받아 성능, 비용, 자원 활용률, 신뢰성·가용성을 평가합니다.",
+  "nodes": [
+    {
+      "id": "plans",
+      "col": 0,
+      "row": 0,
+      "label": "AI 시스템·모델 계획",
+      "sub": "장기 계획·워크로드 분포",
+      "kind": "src"
+    },
+    {
+      "id": "network-input",
+      "col": 0,
+      "row": 1,
+      "label": "토폴로지·라우팅",
+      "sub": "데이터센터 평면도",
+      "kind": "src"
+    },
+    {
+      "id": "hardware-input",
+      "col": 0,
+      "row": 3,
+      "label": "하드웨어 사양",
+      "sub": "장애 도메인",
+      "kind": "src"
+    },
+    {
+      "id": "arcadia",
+      "col": 1,
+      "row": 1,
+      "label": "Arcadia",
+      "sub": "통합 시뮬레이션",
+      "kind": "proc"
+    },
+    {
+      "id": "performance",
+      "col": 2,
+      "row": 0,
+      "label": "학습·추론 성능",
+      "kind": "sink"
+    },
+    {
+      "id": "cost",
+      "col": 2,
+      "row": 1,
+      "label": "설비·운영 비용",
+      "sub": "Capex·Opex",
+      "kind": "sink"
+    },
+    {
+      "id": "utilization",
+      "col": 2,
+      "row": 2,
+      "label": "자원 활용률",
+      "kind": "sink"
+    },
+    {
+      "id": "reliability",
+      "col": 2,
+      "row": 3,
+      "label": "신뢰성·가용성",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plans",
+      "to": "arcadia",
+      "label": "입력"
+    },
+    {
+      "from": "network-input",
+      "to": "arcadia",
+      "label": "입력"
+    },
+    {
+      "from": "hardware-input",
+      "to": "arcadia",
+      "label": "입력"
+    },
+    {
+      "from": "arcadia",
+      "to": "performance",
+      "label": "산출"
+    },
+    {
+      "from": "arcadia",
+      "to": "cost",
+      "label": "산출"
+    },
+    {
+      "from": "arcadia",
+      "to": "utilization",
+      "label": "산출"
+    },
+    {
+      "from": "arcadia",
+      "to": "reliability",
+      "label": "산출"
+    }
+  ]
+}

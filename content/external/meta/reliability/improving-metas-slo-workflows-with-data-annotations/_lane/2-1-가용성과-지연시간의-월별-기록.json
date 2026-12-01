@@ -1,0 +1,114 @@
+{
+  "caption": "SLICK의 설명용 화면에서 2020년 4~7월 가용성 항목은 99.91~99.996%, 지연시간 항목은 99.4~99.89%로 표시됩니다.",
+  "note": "원문 화면의 설명용 예시 값이며 새 기능의 실측 성과가 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "가용성",
+      "sub": "2020-04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.91,
+          "label": "99.91%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "가용성",
+      "sub": "2020-05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.98,
+          "label": "99.98%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "가용성",
+      "sub": "2020-06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.92,
+          "label": "99.92%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "가용성",
+      "sub": "2020-07",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.996,
+          "label": "99.996%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "지연시간",
+      "sub": "2020-04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.4,
+          "label": "99.4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "지연시간",
+      "sub": "2020-05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.82,
+          "label": "99.82%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "지연시간",
+      "sub": "2020-06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.89,
+          "label": "99.89%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "지연시간",
+      "sub": "2020-07",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.84,
+          "label": "99.84%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

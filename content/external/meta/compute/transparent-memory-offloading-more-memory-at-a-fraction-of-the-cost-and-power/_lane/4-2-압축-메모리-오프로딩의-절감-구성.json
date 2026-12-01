@@ -1,0 +1,120 @@
+{
+  "caption": "압축 메모리 오프로딩의 절감분은 애플리케이션마다 익명 메모리와 파일 기반 메모리의 구성이 다릅니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 그림의 수치는 본문의 7~12% 범위와 일치하지 않아 그림 기준으로 옮겼습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 24,
+    "unit": "%",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Ads A",
+      "sub": "합계 약 19.5%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.3,
+          "label": "익명",
+          "sub": "약 6.3%",
+          "kind": "store"
+        },
+        {
+          "start": 6.3,
+          "end": 19.5,
+          "label": "파일 기반",
+          "sub": "약 13.2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Ads C",
+      "sub": "합계 약 12.6%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.8,
+          "label": "익명",
+          "sub": "약 7.8%",
+          "kind": "store"
+        },
+        {
+          "start": 7.8,
+          "end": 12.6,
+          "label": "파일 기반",
+          "sub": "약 4.8%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Web",
+      "sub": "합계 약 13%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "익명",
+          "sub": "약 13%",
+          "kind": "store"
+        },
+        {
+          "start": 13,
+          "end": 13,
+          "label": "파일 기반",
+          "sub": "약 0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Warehouse",
+      "sub": "합계 약 10.6%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.3,
+          "label": "익명",
+          "sub": "약 9.3%",
+          "kind": "store"
+        },
+        {
+          "start": 9.3,
+          "end": 10.6,
+          "label": "파일 기반",
+          "sub": "약 1.3%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Feed",
+      "sub": "합계 약 6.2%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.2,
+          "label": "익명",
+          "sub": "약 6.2%",
+          "kind": "store"
+        },
+        {
+          "start": 6.2,
+          "end": 6.2,
+          "label": "파일 기반",
+          "sub": "약 0%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

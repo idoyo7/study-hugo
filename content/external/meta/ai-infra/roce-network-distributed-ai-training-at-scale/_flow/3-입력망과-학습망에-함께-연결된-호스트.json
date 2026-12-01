@@ -1,0 +1,111 @@
+{
+  "caption": "AI 랙의 호스트는 입력 데이터를 공급하는 프런트엔드와 GPU 사이의 학습 통신을 담당하는 독립 백엔드에 함께 연결됩니다.",
+  "groups": [
+    {
+      "id": "fe",
+      "label": "프런트엔드 FE",
+      "members": [
+        "fsw",
+        "rsw"
+      ]
+    },
+    {
+      "id": "rack",
+      "label": "AI 랙",
+      "members": [
+        "host1",
+        "host2"
+      ]
+    },
+    {
+      "id": "be",
+      "label": "백엔드 BE",
+      "members": [
+        "rtsw",
+        "ctsw"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fsw",
+      "col": 0,
+      "row": 0,
+      "label": "FSW",
+      "sub": "패브릭 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "rsw",
+      "col": 0,
+      "row": 1,
+      "label": "RSW",
+      "sub": "랙 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "host1",
+      "col": 1,
+      "row": 1,
+      "label": "호스트 1",
+      "sub": "FE 100G·200G",
+      "kind": "proc"
+    },
+    {
+      "id": "host2",
+      "col": 1,
+      "row": 2,
+      "label": "호스트 2",
+      "sub": "FE 100G·200G",
+      "kind": "proc"
+    },
+    {
+      "id": "rtsw",
+      "col": 2,
+      "row": 1,
+      "label": "RTSW",
+      "sub": "랙 학습 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "ctsw",
+      "col": 2,
+      "row": 0,
+      "label": "CTSW",
+      "sub": "클러스터 학습 스위치",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fsw",
+      "to": "rsw",
+      "label": "입력 데이터"
+    },
+    {
+      "from": "rsw",
+      "to": "host1",
+      "label": "수집"
+    },
+    {
+      "from": "rsw",
+      "to": "host2",
+      "label": "수집"
+    },
+    {
+      "from": "host1",
+      "to": "rtsw",
+      "label": "400G"
+    },
+    {
+      "from": "host2",
+      "to": "rtsw",
+      "label": "400G"
+    },
+    {
+      "from": "rtsw",
+      "to": "ctsw",
+      "label": "학습 통신"
+    }
+  ]
+}

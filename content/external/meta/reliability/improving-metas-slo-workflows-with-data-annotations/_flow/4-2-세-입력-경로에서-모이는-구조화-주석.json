@@ -1,0 +1,76 @@
+{
+  "caption": "SLICK은 CLI·웹 UI·Workplace 봇에서 주석 스키마에 맞는 추가 메타데이터를 받습니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "온콜 담당자",
+      "kind": "src"
+    },
+    {
+      "id": "cli",
+      "col": 1,
+      "row": 0,
+      "label": "SLICK CLI",
+      "sub": "터미널 대화형 입력",
+      "kind": "proc"
+    },
+    {
+      "id": "web",
+      "col": 1,
+      "row": 1,
+      "label": "SLICK 웹 UI",
+      "sub": "선택에 따른 필드 표시",
+      "kind": "proc"
+    },
+    {
+      "id": "bot",
+      "col": 1,
+      "row": 2,
+      "label": "Workplace 봇",
+      "sub": "알림 게시물에서 입력",
+      "kind": "proc"
+    },
+    {
+      "id": "annotation",
+      "col": 2,
+      "row": 1,
+      "label": "구조화된 주석",
+      "sub": "스키마에 맞는 메타데이터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "cli",
+      "label": "입력"
+    },
+    {
+      "from": "user",
+      "to": "web",
+      "label": "입력"
+    },
+    {
+      "from": "user",
+      "to": "bot",
+      "label": "입력"
+    },
+    {
+      "from": "cli",
+      "to": "annotation",
+      "label": "생성"
+    },
+    {
+      "from": "web",
+      "to": "annotation",
+      "label": "생성"
+    },
+    {
+      "from": "bot",
+      "to": "annotation",
+      "label": "생성"
+    }
+  ]
+}

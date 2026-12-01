@@ -1,0 +1,95 @@
+{
+  "caption": "ZR 도입 뒤에는 라우터 내부의 플러그가 독립형 트랜스폰더를 대신하면서 광 채널이 IP 장비에서 종단됩니다.",
+  "groups": [
+    {
+      "id": "ip",
+      "label": "IP 장비 · 라우터 내부",
+      "members": [
+        "router",
+        "zr-1",
+        "zr-2",
+        "zr-3"
+      ]
+    },
+    {
+      "id": "optical",
+      "label": "광 장비",
+      "members": [
+        "ols"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "router",
+      "col": 0,
+      "row": 1,
+      "label": "8슬롯 라우터",
+      "sub": "약 300 × 400G",
+      "kind": "proc"
+    },
+    {
+      "id": "zr-1",
+      "col": 1,
+      "row": 0,
+      "label": "ZR 플러그 1",
+      "sub": "추가 10~15W",
+      "kind": "proc"
+    },
+    {
+      "id": "zr-2",
+      "col": 1,
+      "row": 1,
+      "label": "ZR 플러그 2",
+      "sub": "추가 10~15W",
+      "kind": "proc"
+    },
+    {
+      "id": "zr-3",
+      "col": 1,
+      "row": 2,
+      "label": "ZR 플러그 3",
+      "sub": "추가 10~15W",
+      "kind": "proc"
+    },
+    {
+      "id": "ols",
+      "col": 2,
+      "row": 1,
+      "label": "광 회선 시스템",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "router",
+      "to": "zr-1",
+      "label": "전송"
+    },
+    {
+      "from": "router",
+      "to": "zr-2",
+      "label": "전송"
+    },
+    {
+      "from": "router",
+      "to": "zr-3",
+      "label": "전송"
+    },
+    {
+      "from": "zr-1",
+      "to": "ols",
+      "label": "광 신호"
+    },
+    {
+      "from": "zr-2",
+      "to": "ols",
+      "label": "광 신호"
+    },
+    {
+      "from": "zr-3",
+      "to": "ols",
+      "label": "광 신호"
+    }
+  ]
+}

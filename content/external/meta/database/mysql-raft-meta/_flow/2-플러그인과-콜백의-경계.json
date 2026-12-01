@@ -1,0 +1,70 @@
+{
+  "caption": "MySQL은 플러그인 API로 MyRaft를 호출하고, Kudu 기반 라이브러리를 사용하는 MyRaft는 콜백으로 MySQL 서버의 동작을 바꿉니다.",
+  "groups": [
+    {
+      "id": "mysql-server",
+      "label": "MySQL",
+      "members": [
+        "mysql",
+        "listener"
+      ]
+    },
+    {
+      "id": "myraft-plugin",
+      "label": "MyRaft 플러그인",
+      "members": [
+        "myraft",
+        "library"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mysql",
+      "col": 0,
+      "row": 0,
+      "label": "MySQL 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "listener",
+      "col": 0,
+      "row": 1,
+      "label": "Raft listener",
+      "kind": "proc"
+    },
+    {
+      "id": "myraft",
+      "col": 1,
+      "row": 0,
+      "label": "MyRaft",
+      "kind": "proc"
+    },
+    {
+      "id": "library",
+      "col": 1,
+      "row": 1,
+      "label": "kuduraft",
+      "sub": "Apache Kudu 기반",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mysql",
+      "to": "myraft",
+      "label": "API 호출"
+    },
+    {
+      "from": "myraft",
+      "to": "listener",
+      "label": "콜백",
+      "dashed": true
+    },
+    {
+      "from": "myraft",
+      "to": "library",
+      "label": "호출"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "caption": "클라이언트는 리전 내 ZGateway에 고정 연결 풀을 유지하고, ZServer는 운영자가 규모를 정하는 프록시 서버군의 연결만 받습니다.",
+  "groups": [
+    {
+      "id": "clients",
+      "label": "클라이언트 서버군",
+      "members": [
+        "client1",
+        "client2",
+        "clientN"
+      ]
+    },
+    {
+      "id": "proxies",
+      "label": "리전별 프록시 서버군",
+      "members": [
+        "gateway"
+      ]
+    },
+    {
+      "id": "database",
+      "label": "데이터베이스 서버군",
+      "members": [
+        "server1",
+        "server2",
+        "serverM"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client1",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트 1",
+      "kind": "src"
+    },
+    {
+      "id": "client2",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트 2",
+      "kind": "src"
+    },
+    {
+      "id": "clientN",
+      "col": 0,
+      "row": 2,
+      "label": "클라이언트 N",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "ZGateway",
+      "sub": "무상태 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "server1",
+      "col": 2,
+      "row": 0,
+      "label": "ZServer 1",
+      "kind": "store"
+    },
+    {
+      "id": "server2",
+      "col": 2,
+      "row": 1,
+      "label": "ZServer 2",
+      "kind": "store"
+    },
+    {
+      "id": "serverM",
+      "col": 2,
+      "row": 2,
+      "label": "ZServer M",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client1",
+      "to": "gateway",
+      "label": "연결"
+    },
+    {
+      "from": "client2",
+      "to": "gateway",
+      "label": "연결"
+    },
+    {
+      "from": "clientN",
+      "to": "gateway",
+      "label": "연결"
+    },
+    {
+      "from": "gateway",
+      "to": "server1",
+      "label": "연결"
+    },
+    {
+      "from": "gateway",
+      "to": "server2",
+      "label": "연결"
+    },
+    {
+      "from": "gateway",
+      "to": "serverM",
+      "label": "연결"
+    }
+  ]
+}

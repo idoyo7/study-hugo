@@ -1,0 +1,79 @@
+{
+  "caption": "시간 서버의 추정 분산과 클라이언트 오프셋에서 얻은 분산을 합쳐 종단 간 표준편차를 구하고, 필요한 신뢰 수준에 맞춰 오차 구간을 계산합니다.",
+  "nodes": [
+    {
+      "id": "history",
+      "col": 0,
+      "row": 1,
+      "label": "오프셋 이력",
+      "sub": "히스토그램",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 1,
+      "label": "클라이언트 분산",
+      "sub": "가우스 분포 적합",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 1,
+      "row": 0,
+      "label": "시간 서버 분산",
+      "sub": "상류 오차 추정",
+      "kind": "src"
+    },
+    {
+      "id": "sum",
+      "col": 2,
+      "row": 1,
+      "label": "종단 간 분산",
+      "sub": "분산 합산",
+      "kind": "proc"
+    },
+    {
+      "id": "std",
+      "col": 2,
+      "row": 2,
+      "label": "표준편차",
+      "kind": "proc"
+    },
+    {
+      "id": "window",
+      "col": 2,
+      "row": 3,
+      "label": "오차 구간",
+      "sub": "요구 신뢰도 >99.9999%",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "history",
+      "to": "client",
+      "label": "적합"
+    },
+    {
+      "from": "client",
+      "to": "sum",
+      "label": "합산"
+    },
+    {
+      "from": "server",
+      "to": "sum",
+      "label": "합산"
+    },
+    {
+      "from": "sum",
+      "to": "std",
+      "label": "제곱근"
+    },
+    {
+      "from": "std",
+      "to": "window",
+      "label": "신뢰 계수 적용"
+    }
+  ]
+}

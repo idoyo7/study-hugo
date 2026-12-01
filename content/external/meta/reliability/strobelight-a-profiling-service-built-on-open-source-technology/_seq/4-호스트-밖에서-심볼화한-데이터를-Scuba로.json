@@ -1,0 +1,59 @@
+{
+  "caption": "각 호스트의 Strobelight는 프로파일링을 마친 뒤 호스트 밖의 심볼화 서비스에서 주소 스택을 변환하고 프로파일 데이터를 Scuba로 보냅니다.",
+  "participants": [
+    {
+      "id": "strobe",
+      "label": "Strobelight"
+    },
+    {
+      "id": "symbols",
+      "label": "심볼화 서비스"
+    },
+    {
+      "id": "scuba",
+      "label": "Scuba"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "symbols"
+      ],
+      "lines": [
+        "호스트 밖에서 DWARF 사전 처리",
+        "필요한 정보는 DB에 저장"
+      ]
+    },
+    {
+      "note": [
+        "strobe"
+      ],
+      "lines": [
+        "각 운영 호스트에서 실행",
+        "프로파일링 종료 후 심볼화"
+      ]
+    },
+    {
+      "msg": [
+        "strobe",
+        "symbols"
+      ],
+      "label": "1. 바이너리 주소 스택"
+    },
+    {
+      "msg": [
+        "symbols",
+        "strobe"
+      ],
+      "label": "2. 심볼화된 스택",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "strobe",
+        "scuba"
+      ],
+      "label": "3. 프로파일 데이터"
+    }
+  ]
+}

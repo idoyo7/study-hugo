@@ -1,0 +1,80 @@
+{
+  "caption": "서버 2와 완벽히 동기화해도 다른 서버 다수와 오프셋 차이가 크면 fbclock은 선택한 서버를 이상치로 판단합니다.",
+  "nodes": [
+    {
+      "id": "server1",
+      "col": 0,
+      "row": 0,
+      "label": "시간 서버 1",
+      "sub": "데이터센터 기준 시각",
+      "kind": "src"
+    },
+    {
+      "id": "server2",
+      "col": 0,
+      "row": 1,
+      "label": "시간 서버 2",
+      "sub": "잘못된 기준 시각",
+      "kind": "src"
+    },
+    {
+      "id": "server3",
+      "col": 0,
+      "row": 2,
+      "label": "시간 서버 3",
+      "sub": "데이터센터 기준 시각",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 1,
+      "label": "클라이언트",
+      "sub": "서버 2에 동기화",
+      "kind": "proc"
+    },
+    {
+      "id": "check",
+      "col": 2,
+      "row": 1,
+      "label": "fbclock 검사",
+      "sub": "다수 서버와 비교",
+      "kind": "query"
+    },
+    {
+      "id": "result",
+      "col": 2,
+      "row": 2,
+      "label": "서버 2 이상치",
+      "sub": "선형성 미충족",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "server1",
+      "to": "client",
+      "label": "비교값"
+    },
+    {
+      "from": "server2",
+      "to": "client",
+      "label": "선택시각"
+    },
+    {
+      "from": "server3",
+      "to": "client",
+      "label": "비교값"
+    },
+    {
+      "from": "client",
+      "to": "check",
+      "label": "오프셋"
+    },
+    {
+      "from": "check",
+      "to": "result",
+      "label": "다수와 큰 차이"
+    }
+  ]
+}

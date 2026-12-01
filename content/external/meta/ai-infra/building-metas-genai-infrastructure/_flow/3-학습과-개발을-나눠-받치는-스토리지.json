@@ -1,0 +1,89 @@
+{
+  "caption": "학습 데이터·체크포인트는 FUSE와 Tectonic, 개발용 파일 접근은 Hammerspace가 맡으며, 두 스토리지는 YV3 Sierra Point와 고용량 E1.S SSD를 기반으로 합니다.",
+  "groups": [
+    {
+      "id": "storage",
+      "label": "스토리지",
+      "members": [
+        "fuse",
+        "tectonic",
+        "hammerspace",
+        "server"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cluster",
+      "col": 0,
+      "row": 1,
+      "label": "AI 클러스터",
+      "sub": "학습·개발 작업",
+      "kind": "proc"
+    },
+    {
+      "id": "fuse",
+      "col": 1,
+      "row": 0,
+      "label": "FUSE API",
+      "sub": "Meta 자체 개발",
+      "kind": "proc"
+    },
+    {
+      "id": "tectonic",
+      "col": 2,
+      "row": 0,
+      "label": "Tectonic",
+      "sub": "학습 데이터·체크포인트",
+      "kind": "store"
+    },
+    {
+      "id": "hammerspace",
+      "col": 1,
+      "row": 2,
+      "label": "Hammerspace",
+      "sub": "개발용 병렬 NFS",
+      "kind": "store"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 2,
+      "label": "YV3 Sierra Point",
+      "sub": "고용량 E1.S SSD",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cluster",
+      "to": "fuse",
+      "label": "접근",
+      "dashed": true
+    },
+    {
+      "from": "fuse",
+      "to": "tectonic",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "cluster",
+      "to": "hammerspace",
+      "label": "NFS",
+      "dashed": true
+    },
+    {
+      "from": "tectonic",
+      "to": "server",
+      "label": "서버 기반",
+      "dashed": true
+    },
+    {
+      "from": "hammerspace",
+      "to": "server",
+      "label": "서버 기반",
+      "dashed": true
+    }
+  ]
+}

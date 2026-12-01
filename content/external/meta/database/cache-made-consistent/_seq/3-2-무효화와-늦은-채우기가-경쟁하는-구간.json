@@ -1,0 +1,77 @@
+{
+  "caption": "무효화 뒤 도착한 채우기 응답은 캐시를 오래된 값으로 되돌릴 수 있으므로, 추적은 두 변경이 경쟁하는 짧은 구간에 집중합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "cache",
+      "label": "캐시"
+    },
+    {
+      "id": "database",
+      "label": "데이터베이스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "cache"
+      ],
+      "label": "1. x 읽기"
+    },
+    {
+      "msg": [
+        "cache",
+        "database"
+      ],
+      "label": "2. 조회 · 당시 x=42"
+    },
+    {
+      "msg": [
+        "client",
+        "database"
+      ],
+      "label": "3. x=43 쓰기"
+    },
+    {
+      "note": [
+        "cache",
+        "database"
+      ],
+      "lines": [
+        "무효화와 채우기의 경쟁 구간",
+        "상태 변경·축출 추적"
+      ]
+    },
+    {
+      "msg": [
+        "database",
+        "cache"
+      ],
+      "label": "4. 무효화 · x=43",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "database",
+        "cache"
+      ],
+      "label": "5. 지연된 응답 · x=42",
+      "dashed": true
+    },
+    {
+      "note": [
+        "cache",
+        "database"
+      ],
+      "lines": [
+        "이후 쓰기 없는 안정 상태",
+        "채우기는 계속 발생 가능",
+        "이 예시의 잔류 상태: 캐시 42 / DB 43"
+      ]
+    }
+  ]
+}

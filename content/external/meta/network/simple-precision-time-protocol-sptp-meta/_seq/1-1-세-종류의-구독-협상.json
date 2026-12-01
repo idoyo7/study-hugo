@@ -1,0 +1,70 @@
+{
+  "caption": "원문의 PTP 교환 예시에서는 announce·sync·delay request의 구독 요청과 허가에 먼저 여섯 번의 메시지가 오갑니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "시간 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "1. Announce 허가 요청"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "2. Announce 허가",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "3. Sync 허가 요청"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "4. Sync 허가",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "5. 지연 요청 허가 요청"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "6. 지연 요청 허가",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "지연 요청: Delay Request",
+        "양쪽 모두 구독 상태 보존"
+      ]
+    }
+  ]
+}

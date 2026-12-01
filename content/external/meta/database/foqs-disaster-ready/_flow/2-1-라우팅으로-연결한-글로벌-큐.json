@@ -1,0 +1,97 @@
+{
+  "caption": "글로벌 설치에서는 클라이언트와 통합 큐 계층 사이의 라우팅 서비스가 요청을 받을 큐 서비스의 물리적 위치를 선택합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "routing-tier",
+      "label": "글로벌 라우팅 계층",
+      "members": [
+        "router"
+      ]
+    },
+    {
+      "id": "queue-tier",
+      "label": "글로벌 큐 계층",
+      "members": [
+        "queue-x",
+        "queue-y",
+        "mysql-x",
+        "mysql-y"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "FOQS 클라이언트",
+      "sub": "논리적 리전 선호도",
+      "kind": "src"
+    },
+    {
+      "id": "router",
+      "col": 1,
+      "row": 1,
+      "label": "라우팅 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-x",
+      "col": 2,
+      "row": 0,
+      "label": "큐 서비스 X",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-y",
+      "col": 2,
+      "row": 2,
+      "label": "큐 서비스 Y",
+      "kind": "proc"
+    },
+    {
+      "id": "mysql-x",
+      "col": 3,
+      "row": 0,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 X",
+      "kind": "store"
+    },
+    {
+      "id": "mysql-y",
+      "col": 3,
+      "row": 2,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 Y",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "router",
+      "label": "요청"
+    },
+    {
+      "from": "router",
+      "to": "queue-x",
+      "label": "전달"
+    },
+    {
+      "from": "router",
+      "to": "queue-y",
+      "label": "전달"
+    },
+    {
+      "from": "queue-x",
+      "to": "mysql-x",
+      "label": "쿼리"
+    },
+    {
+      "from": "queue-y",
+      "to": "mysql-y",
+      "label": "쿼리"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "caption": "DDA의 기준 대비 성능 향상은 메시지 크기 1MB에서 약 55%이며, 메시지가 커질수록 줄어 30MB에서는 약 0%에 이릅니다.",
+  "note": "메시지 크기별 대표 지점 발췌 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 75,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1MB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "약 55%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "5MB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "약 34%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "10MB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15MB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11,
+          "label": "약 11%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20MB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "25MB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "30MB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "caption": "복합 장애 예시에서 Cluster X-1의 FDSW0은 RDSW0 연결 장애로 입력도 줄어 있으므로, SDSW1의 광고 중단을 반영한 뒤 추가 전파 없이 균형을 이룹니다.",
+  "participants": [
+    {
+      "id": "local-r",
+      "label": "X의 RDSW2"
+    },
+    {
+      "id": "local-f",
+      "label": "X의 FDSW1"
+    },
+    {
+      "id": "spine",
+      "label": "SDSW1"
+    },
+    {
+      "id": "remote-f",
+      "label": "X-1의 FDSW0"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "local-r",
+        "remote-f"
+      ],
+      "lines": [
+        "Cluster X: SDSW1–FDSW1 링크 장애",
+        "Cluster X-1: FDSW0–RDSW0 링크 장애",
+        "아래 링크 선택은 원문의 예시"
+      ]
+    },
+    {
+      "msg": [
+        "local-f",
+        "local-r"
+      ],
+      "label": "X-1 목적지 광고 중단"
+    },
+    {
+      "msg": [
+        "spine",
+        "remote-f"
+      ],
+      "label": "X 목적지 광고 중단"
+    },
+    {
+      "note": [
+        "remote-f"
+      ],
+      "lines": [
+        "기존 RDSW0 링크 장애",
+        "입력·출력 균형",
+        "추가 전파 없음"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "caption": "Meta는 운영 애플리케이션의 핫 함수·오케스트레이션 비용, 시스템 통계, 마이크로아키텍처와 전력 프로파일을 분석해 DCPerf 설계에 반영합니다.",
+  "nodes": [
+    {
+      "id": "applications",
+      "col": 0,
+      "row": 1,
+      "label": "운영 애플리케이션",
+      "sub": "Meta 데이터센터 서버군",
+      "kind": "src"
+    },
+    {
+      "id": "functions",
+      "col": 1,
+      "row": 0,
+      "label": "핫 함수·조율 비용",
+      "sub": "라이브러리·함수·커널",
+      "kind": "proc"
+    },
+    {
+      "id": "system",
+      "col": 1,
+      "row": 1,
+      "label": "시스템 통계",
+      "sub": "CPU·시스템 호출·스레딩",
+      "kind": "proc"
+    },
+    {
+      "id": "microarchitecture",
+      "col": 1,
+      "row": 2,
+      "label": "마이크로아키텍처",
+      "sub": "IPC·캐시 미스·실행 정체",
+      "kind": "proc"
+    },
+    {
+      "id": "power",
+      "col": 1,
+      "row": 3,
+      "label": "전력 프로파일",
+      "sub": "주파수·소비전력·부하",
+      "kind": "proc"
+    },
+    {
+      "id": "dcperf",
+      "col": 2,
+      "row": 1,
+      "label": "DCPerf",
+      "sub": "벤치마크 모음",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "applications",
+      "to": "functions",
+      "label": "분석"
+    },
+    {
+      "from": "applications",
+      "to": "system",
+      "label": "분석"
+    },
+    {
+      "from": "applications",
+      "to": "microarchitecture",
+      "label": "분석"
+    },
+    {
+      "from": "applications",
+      "to": "power",
+      "label": "분석"
+    },
+    {
+      "from": "functions",
+      "to": "dcperf",
+      "label": "설계 반영"
+    },
+    {
+      "from": "system",
+      "to": "dcperf",
+      "label": "설계 반영"
+    },
+    {
+      "from": "microarchitecture",
+      "to": "dcperf",
+      "label": "설계 반영"
+    },
+    {
+      "from": "power",
+      "to": "dcperf",
+      "label": "설계 반영"
+    }
+  ]
+}

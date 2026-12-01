@@ -1,0 +1,73 @@
+{
+  "caption": "Meta의 HDD 측정 그래프에서 22~30TB 구간의 TB당 지속 처리량도 계속 줄어들어 30TB에서는 약 5.2MB/s/TB에 이릅니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 20,
+    "unit": " MB/s/TB",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "lanes": [
+    {
+      "label": "22TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.2,
+          "label": "약 7.2MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "24TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.6,
+          "label": "약 6.6MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "26TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.1,
+          "label": "약 6.1MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "28TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.7,
+          "label": "약 5.7MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "30TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.2,
+          "label": "약 5.2MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

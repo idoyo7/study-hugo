@@ -1,0 +1,113 @@
+{
+  "caption": "Zoomer는 GPU·CPU 호스트와 프로파일링 도구의 데이터를 인프라·플랫폼 계층에서 수집하고, 분석·인사이트 계층을 거쳐 시각화·UI 계층에서 제공합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "infrastructure",
+      "label": "인프라·플랫폼",
+      "members": [
+        "platform"
+      ]
+    },
+    {
+      "id": "analytics",
+      "label": "분석·인사이트",
+      "members": [
+        "analyzers"
+      ]
+    },
+    {
+      "id": "visualization",
+      "label": "시각화·UI",
+      "members": [
+        "interfaces"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gpu",
+      "col": 0,
+      "row": 0,
+      "label": "GPU 호스트",
+      "kind": "src"
+    },
+    {
+      "id": "strobelight",
+      "col": 0,
+      "row": 1,
+      "label": "StrobeLight",
+      "kind": "src"
+    },
+    {
+      "id": "cpu",
+      "col": 0,
+      "row": 2,
+      "label": "CPU 호스트",
+      "kind": "src"
+    },
+    {
+      "id": "dcgm",
+      "col": 0,
+      "row": 3,
+      "label": "DCGM",
+      "kind": "src"
+    },
+    {
+      "id": "platform",
+      "col": 1,
+      "row": 1,
+      "label": "서비스·스토리지",
+      "sub": "네트워킹·상태 점검",
+      "kind": "proc"
+    },
+    {
+      "id": "analyzers",
+      "col": 2,
+      "row": 1,
+      "label": "트레이스·지표 분석",
+      "sub": "GPU·호스트 · 인사이트·권고",
+      "kind": "proc"
+    },
+    {
+      "id": "interfaces",
+      "col": 3,
+      "row": 1,
+      "label": "인사이트·프로파일",
+      "sub": "비교·트레이스 시각화",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gpu",
+      "to": "infrastructure",
+      "label": "수집"
+    },
+    {
+      "from": "strobelight",
+      "to": "infrastructure",
+      "label": "수집"
+    },
+    {
+      "from": "cpu",
+      "to": "infrastructure",
+      "label": "수집"
+    },
+    {
+      "from": "dcgm",
+      "to": "infrastructure",
+      "label": "수집"
+    },
+    {
+      "from": "infrastructure",
+      "to": "analytics",
+      "label": "데이터"
+    },
+    {
+      "from": "analytics",
+      "to": "visualization",
+      "label": "분석 결과"
+    }
+  ]
+}

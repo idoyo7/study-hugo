@@ -1,0 +1,125 @@
+{
+  "caption": "Dequeue distributor는 논리 큐의 항목을 꺼낼 위치를 찾기 위해 여러 리전의 큐 노드에서 처리 준비가 된 항목의 정보를 수집합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "routing-tier",
+      "label": "글로벌 라우팅 계층",
+      "members": [
+        "router"
+      ]
+    },
+    {
+      "id": "queue-tier",
+      "label": "글로벌 큐 계층",
+      "members": [
+        "queue-x",
+        "queue-y",
+        "queue-z",
+        "mysql-x",
+        "mysql-y",
+        "mysql-z"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "FOQS 클라이언트",
+      "sub": "토픽·리전 선호도",
+      "kind": "src"
+    },
+    {
+      "id": "router",
+      "col": 1,
+      "row": 1,
+      "label": "라우팅 서비스",
+      "sub": "Dequeue distributor",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-x",
+      "col": 2,
+      "row": 0,
+      "label": "큐 서비스 X",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-y",
+      "col": 2,
+      "row": 1,
+      "label": "큐 서비스 Y",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-z",
+      "col": 2,
+      "row": 2,
+      "label": "큐 서비스 Z",
+      "kind": "proc"
+    },
+    {
+      "id": "mysql-x",
+      "col": 3,
+      "row": 0,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 X",
+      "kind": "store"
+    },
+    {
+      "id": "mysql-y",
+      "col": 3,
+      "row": 1,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 Y",
+      "kind": "store"
+    },
+    {
+      "id": "mysql-z",
+      "col": 3,
+      "row": 2,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 Z",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "router",
+      "label": "꺼내기"
+    },
+    {
+      "from": "router",
+      "to": "queue-x",
+      "label": "탐색"
+    },
+    {
+      "from": "router",
+      "to": "queue-y",
+      "label": "탐색"
+    },
+    {
+      "from": "router",
+      "to": "queue-z",
+      "label": "탐색"
+    },
+    {
+      "from": "queue-x",
+      "to": "mysql-x",
+      "label": "조회"
+    },
+    {
+      "from": "queue-y",
+      "to": "mysql-y",
+      "label": "조회"
+    },
+    {
+      "from": "queue-z",
+      "to": "mysql-z",
+      "label": "조회"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "caption": "KernelEvolve는 검색한 지식과 후보 이력으로 커널을 생성하고, 실행 평가에서 얻은 진단을 다음 후보의 생성 문맥으로 되돌립니다.",
+  "participants": [
+    {
+      "id": "search",
+      "label": "탐색 엔진"
+    },
+    {
+      "id": "knowledge",
+      "label": "지식 기반"
+    },
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "evaluation",
+      "label": "작업 실행 프레임워크"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "search",
+        "knowledge"
+      ],
+      "label": "1. 관련 지식 검색"
+    },
+    {
+      "msg": [
+        "knowledge",
+        "search"
+      ],
+      "label": "2. 하드웨어 문서·지침",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "search",
+        "llm"
+      ],
+      "label": "3. 작업·지식·후보 이력"
+    },
+    {
+      "msg": [
+        "llm",
+        "search"
+      ],
+      "label": "4. 커널 후보",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "search",
+        "evaluation"
+      ],
+      "label": "5. 후보 컴파일·평가"
+    },
+    {
+      "note": [
+        "llm",
+        "evaluation"
+      ],
+      "lines": [
+        "수치 정확성·성능·프로파일링 평가",
+        "NVIDIA GPU·AMD GPU·MTIA·CPU"
+      ]
+    },
+    {
+      "msg": [
+        "evaluation",
+        "search"
+      ],
+      "label": "6. 분석 보고서·적합도 점수",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "search",
+        "llm"
+      ],
+      "label": "7. 진단·이력을 반영한 문맥"
+    },
+    {
+      "note": [
+        "search",
+        "evaluation"
+      ],
+      "lines": [
+        "평가 결과를 바탕으로 발전시킬 후보 선택",
+        "후보 생성·실행 평가·피드백 반복"
+      ]
+    }
+  ]
+}

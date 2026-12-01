@@ -1,0 +1,97 @@
+{
+  "caption": "축소 예시에서 Cluster X-1의 RDSW는 FDSW와 두 SDSW를 거치는 병렬 경로로 Cluster X의 RDSW에 도달합니다.",
+  "groups": [
+    {
+      "id": "previous",
+      "label": "Cluster X-1",
+      "members": [
+        "previous-f",
+        "previous-r"
+      ]
+    },
+    {
+      "id": "current",
+      "label": "Cluster X",
+      "members": [
+        "current-f",
+        "current-r"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "previous-r",
+      "col": 0,
+      "row": 3,
+      "label": "RDSW0…3",
+      "kind": "proc"
+    },
+    {
+      "id": "previous-f",
+      "col": 0,
+      "row": 1,
+      "label": "FDSW0·1",
+      "kind": "proc"
+    },
+    {
+      "id": "s0",
+      "col": 1,
+      "row": 0,
+      "label": "SDSW0",
+      "kind": "proc"
+    },
+    {
+      "id": "s1",
+      "col": 1,
+      "row": 2,
+      "label": "SDSW1",
+      "kind": "proc"
+    },
+    {
+      "id": "current-f",
+      "col": 2,
+      "row": 1,
+      "label": "FDSW0·1",
+      "kind": "proc"
+    },
+    {
+      "id": "current-r",
+      "col": 2,
+      "row": 3,
+      "label": "RDSW0…3",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "previous-r",
+      "to": "previous-f",
+      "label": "셀 전송"
+    },
+    {
+      "from": "previous-f",
+      "to": "s0",
+      "label": "셀 전송"
+    },
+    {
+      "from": "previous-f",
+      "to": "s1",
+      "label": "셀 전송"
+    },
+    {
+      "from": "s0",
+      "to": "current-f",
+      "label": "셀 전송"
+    },
+    {
+      "from": "s1",
+      "to": "current-f",
+      "label": "셀 전송"
+    },
+    {
+      "from": "current-f",
+      "to": "current-r",
+      "label": "셀 전송"
+    }
+  ]
+}

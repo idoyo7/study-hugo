@@ -1,0 +1,89 @@
+{
+  "caption": "KernelEvolve의 탐색 경험은 지식 기반의 문맥 재사용과 실행 이력을 이용한 모델 후학습이라는 별개 경로로 다음 탐색을 개선합니다.",
+  "nodes": [
+    {
+      "id": "knowledge",
+      "col": 0,
+      "row": 0,
+      "label": "지식 기반",
+      "sub": "재사용 가능한 경험",
+      "kind": "store"
+    },
+    {
+      "id": "patterns",
+      "col": 0,
+      "row": 1,
+      "label": "최적화 패턴",
+      "sub": "디버깅 지침",
+      "kind": "proc"
+    },
+    {
+      "id": "session",
+      "col": 1,
+      "row": 1,
+      "label": "최적화 세션",
+      "sub": "커널 탐색·평가",
+      "kind": "proc"
+    },
+    {
+      "id": "trajectories",
+      "col": 2,
+      "row": 1,
+      "label": "실행 이력",
+      "sub": "추론·코드 변환·평가",
+      "kind": "store"
+    },
+    {
+      "id": "training",
+      "col": 2,
+      "row": 2,
+      "label": "강화학습 후학습",
+      "sub": "보상: 실측 커널 성능",
+      "kind": "proc"
+    },
+    {
+      "id": "model",
+      "col": 1,
+      "row": 2,
+      "label": "작은 전문 모델",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "session",
+      "to": "patterns",
+      "label": "추출"
+    },
+    {
+      "from": "patterns",
+      "to": "knowledge",
+      "label": "저장"
+    },
+    {
+      "from": "knowledge",
+      "to": "session",
+      "label": "문맥 제공"
+    },
+    {
+      "from": "session",
+      "to": "trajectories",
+      "label": "기록"
+    },
+    {
+      "from": "trajectories",
+      "to": "training",
+      "label": "학습"
+    },
+    {
+      "from": "training",
+      "to": "model",
+      "label": "갱신"
+    },
+    {
+      "from": "model",
+      "to": "session",
+      "label": "커널 생성"
+    }
+  ]
+}

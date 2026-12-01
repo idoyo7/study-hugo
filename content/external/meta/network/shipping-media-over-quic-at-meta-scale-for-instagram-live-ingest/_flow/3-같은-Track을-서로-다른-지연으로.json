@@ -1,0 +1,54 @@
+{
+  "caption": "MoQ는 릴레이로 같은 Track을 여러 구독자에게 전달하면서 구독별 지연을 조절하며, 약 100ms와 수 초는 원문이 제시한 활용 예시입니다.",
+  "nodes": [
+    {
+      "id": "publisher",
+      "col": 0,
+      "row": 0,
+      "label": "게시자",
+      "sub": "하나의 Track",
+      "kind": "src"
+    },
+    {
+      "id": "relay",
+      "col": 1,
+      "row": 0,
+      "label": "MoQ 릴레이",
+      "sub": "캐시·팬아웃",
+      "kind": "proc"
+    },
+    {
+      "id": "interactive",
+      "col": 2,
+      "row": 0,
+      "label": "상호작용 참여자",
+      "sub": "약 100ms 지연",
+      "kind": "sink"
+    },
+    {
+      "id": "buffered",
+      "col": 2,
+      "row": 1,
+      "label": "보관·버퍼링 서비스",
+      "sub": "수 초 지연",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "publisher",
+      "to": "relay",
+      "label": "객체 전송"
+    },
+    {
+      "from": "relay",
+      "to": "interactive",
+      "label": "객체 전달"
+    },
+    {
+      "from": "relay",
+      "to": "buffered",
+      "label": "객체 전달"
+    }
+  ]
+}

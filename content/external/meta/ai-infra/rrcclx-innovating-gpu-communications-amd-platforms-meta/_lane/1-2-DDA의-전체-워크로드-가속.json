@@ -1,0 +1,41 @@
+{
+  "caption": "DDA의 전체 워크로드 가속은 prefill에서 약 4%, decoding에서 약 10%로, decoding에서 더 큽니다.",
+  "note": "E2E 워크로드 가속률 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "unit": "%",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "prefill",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "decoding",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

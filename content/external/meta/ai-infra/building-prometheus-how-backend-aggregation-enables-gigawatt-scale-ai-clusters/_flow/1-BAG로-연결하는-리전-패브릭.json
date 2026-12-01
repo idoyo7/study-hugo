@@ -1,0 +1,94 @@
+{
+  "caption": "BAG 집선 계층은 DSF와 NSF를 사용하는 여러 리전의 패브릭을 서로 연결해 큰 클러스터 안에서 자원을 공유하도록 합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "left-dsf",
+      "col": 0,
+      "row": 0,
+      "label": "리전 1",
+      "sub": "DSF",
+      "kind": "proc"
+    },
+    {
+      "id": "left-nsf-2",
+      "col": 0,
+      "row": 1,
+      "label": "리전 2",
+      "sub": "NSF",
+      "kind": "proc"
+    },
+    {
+      "id": "left-nsf-n",
+      "col": 0,
+      "row": 2,
+      "label": "리전 N",
+      "sub": "NSF",
+      "kind": "proc"
+    },
+    {
+      "id": "bag-left",
+      "col": 1,
+      "row": 1,
+      "label": "BAG",
+      "sub": "집선 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "bag-right",
+      "col": 2,
+      "row": 1,
+      "label": "BAG",
+      "sub": "집선 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "right-nsf-1",
+      "col": 3,
+      "row": 0,
+      "label": "리전 1",
+      "sub": "NSF",
+      "kind": "proc"
+    },
+    {
+      "id": "right-nsf-m",
+      "col": 3,
+      "row": 2,
+      "label": "리전 M",
+      "sub": "NSF",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "left-dsf",
+      "to": "bag-left",
+      "label": "전송"
+    },
+    {
+      "from": "left-nsf-2",
+      "to": "bag-left",
+      "label": "전송"
+    },
+    {
+      "from": "left-nsf-n",
+      "to": "bag-left",
+      "label": "전송"
+    },
+    {
+      "from": "bag-left",
+      "to": "bag-right",
+      "label": "전송"
+    },
+    {
+      "from": "bag-right",
+      "to": "right-nsf-1",
+      "label": "전송"
+    },
+    {
+      "from": "bag-right",
+      "to": "right-nsf-m",
+      "label": "전송"
+    }
+  ]
+}

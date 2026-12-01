@@ -1,0 +1,59 @@
+{
+  "caption": "읽기를 받은 중간 노드는 tail에서 객체 O의 최신 clean 버전 V1을 확인한 뒤, 아직 dirty인 V2 대신 V1을 반환합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "reader",
+      "label": "중간 노드"
+    },
+    {
+      "id": "tail",
+      "label": "tail"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "reader",
+        "tail"
+      ],
+      "lines": [
+        "객체 O의 V1은 체인 전체에 커밋된 clean 버전",
+        "중간 노드에는 아직 dirty인 V2도 존재"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "reader"
+      ],
+      "label": "1. 객체 O 읽기 요청"
+    },
+    {
+      "msg": [
+        "reader",
+        "tail"
+      ],
+      "label": "2. clean 버전 확인"
+    },
+    {
+      "msg": [
+        "tail",
+        "reader"
+      ],
+      "label": "3. 커밋 버전 V1",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "reader",
+        "client"
+      ],
+      "label": "4. 객체 O의 V1 반환",
+      "dashed": true
+    }
+  ]
+}

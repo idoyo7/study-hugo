@@ -1,0 +1,73 @@
+{
+  "caption": "Meta의 SDC 대응은 2016년 장비군 관찰에서 2018년 서비스 전반의 탐지와 2020년 가속기 탐지로 확대됐습니다.",
+  "note": "막대는 2016년부터 사건까지의 경과 연수입니다. 연도는 첨부 타임라인 기준이며, 2021년 논문 발표는 본문 연대 서술과 다릅니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 9,
+    "unit": "년",
+    "ticks": [
+      0,
+      3,
+      6,
+      9
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2016년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0년 · 장비군에서 빈번한 관찰",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2018년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2년 · 서비스 전반의 대규모 탐지",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2019년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3년 · 기회 활용·주기 탐지 체계",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2020년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4년 · 가속기 SDC 탐지",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2021년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5년 · 대규모 SDC 연구 발표",
+          "sub": "Silent Data Corruptions at Scale",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

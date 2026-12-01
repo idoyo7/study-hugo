@@ -1,0 +1,93 @@
+{
+  "caption": "데이터센터와 POP는 두 광섬유 링에 연결되며, 각 링은 장거리 광섬유와 이어져 메트로망과 장거리망을 분리합니다.",
+  "groups": [
+    {
+      "id": "metro-fiber",
+      "label": "메트로 광섬유망",
+      "members": [
+        "ring-1",
+        "ring-2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dc",
+      "col": 0,
+      "row": 1,
+      "label": "데이터센터",
+      "sub": "원문 그림의 2곳",
+      "kind": "src"
+    },
+    {
+      "id": "ring-1",
+      "col": 1,
+      "row": 0,
+      "label": "광섬유 링 1",
+      "kind": "proc"
+    },
+    {
+      "id": "ring-2",
+      "col": 1,
+      "row": 2,
+      "label": "광섬유 링 2",
+      "kind": "proc"
+    },
+    {
+      "id": "pop",
+      "col": 2,
+      "row": 1,
+      "label": "POP",
+      "sub": "2개 거점",
+      "kind": "proc"
+    },
+    {
+      "id": "longhaul-1",
+      "col": 2,
+      "row": 0,
+      "label": "장거리 광섬유",
+      "sub": "원문 그림의 2방향",
+      "kind": "proc"
+    },
+    {
+      "id": "longhaul-2",
+      "col": 2,
+      "row": 2,
+      "label": "장거리 광섬유",
+      "sub": "원문 그림의 2방향",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dc",
+      "to": "ring-1",
+      "label": "전송"
+    },
+    {
+      "from": "dc",
+      "to": "ring-2",
+      "label": "전송"
+    },
+    {
+      "from": "ring-1",
+      "to": "pop",
+      "label": "전송"
+    },
+    {
+      "from": "ring-2",
+      "to": "pop",
+      "label": "전송"
+    },
+    {
+      "from": "ring-1",
+      "to": "longhaul-1",
+      "label": "전송"
+    },
+    {
+      "from": "ring-2",
+      "to": "longhaul-2",
+      "label": "전송"
+    }
+  ]
+}

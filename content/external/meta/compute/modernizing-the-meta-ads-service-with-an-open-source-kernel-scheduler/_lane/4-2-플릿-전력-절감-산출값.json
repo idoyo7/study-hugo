@@ -1,0 +1,29 @@
+{
+  "caption": "weighted-ads-ranked 1.1% 증가와 CPU 사용률 1.6% 감소를 근거로 산출한 플릿 전체 전력 절감치는 3.28MW입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "MW",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "플릿 전체",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.28,
+          "label": "3.28MW 절감",
+          "sub": "산출값",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

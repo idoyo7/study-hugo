@@ -1,0 +1,78 @@
+{
+  "caption": "별도 후처리 계층은 큐로 전달된 분석 결과를 바탕으로 변경 작업, 알림, Thrift RPC 후속 조치를 수행합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "execution",
+      "col": 0,
+      "row": 1,
+      "label": "실행 계층",
+      "sub": "DrP 분석기",
+      "kind": "proc"
+    },
+    {
+      "id": "postqueue",
+      "col": 1,
+      "row": 1,
+      "label": "후처리 큐",
+      "kind": "store"
+    },
+    {
+      "id": "processor",
+      "col": 2,
+      "row": 1,
+      "label": "후처리 계층",
+      "sub": "후처리 프로세서",
+      "kind": "proc"
+    },
+    {
+      "id": "mutation",
+      "col": 3,
+      "row": 0,
+      "label": "변경 작업",
+      "kind": "sink"
+    },
+    {
+      "id": "alerts",
+      "col": 3,
+      "row": 1,
+      "label": "알림",
+      "kind": "sink"
+    },
+    {
+      "id": "rpc",
+      "col": 3,
+      "row": 2,
+      "label": "기타 후속 조치",
+      "sub": "Thrift RPC",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "execution",
+      "to": "postqueue",
+      "label": "전달"
+    },
+    {
+      "from": "postqueue",
+      "to": "processor",
+      "label": "전달"
+    },
+    {
+      "from": "processor",
+      "to": "mutation",
+      "label": "변경"
+    },
+    {
+      "from": "processor",
+      "to": "alerts",
+      "label": "결과 첨부"
+    },
+    {
+      "from": "processor",
+      "to": "rpc",
+      "label": "실행"
+    }
+  ]
+}

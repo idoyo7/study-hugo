@@ -1,0 +1,102 @@
+{
+  "caption": "Instagram의 원인 분석 모형에서는 서비스 의존성이 전체의 47%로 가장 크며, 그중 db 관련 문제가 전체의 31%를 차지합니다.",
+  "note": "설명용 모형입니다. 원문의 총시간 ‘한 시간’은 항목별 시간 합계 100분과 불일치합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "서비스 의존성",
+      "segments": [
+        {
+          "start": 0,
+          "end": 47,
+          "label": "47.00% · 47분",
+          "sub": "service-dependency",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "잘못된 코드 변경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "24.00% · 24분",
+          "sub": "bad-code-change",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "용량 부족",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "23.00% · 23분",
+          "sub": "capacity-insufficient",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "용량 테스트",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "6.00% · 6분",
+          "sub": "capacity-test",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100.00%",
+          "sub": "총시간 원문 표기: 한 시간",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "의존성 상세: db",
+      "segments": [
+        {
+          "start": 0,
+          "end": 31,
+          "label": "전체의 31.00% · 31분",
+          "sub": "서비스 의존성 내 65.96%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "의존성 상세: www",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "전체의 16.00% · 16분",
+          "sub": "서비스 의존성 내 34.04%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

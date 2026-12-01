@@ -1,0 +1,82 @@
+{
+  "caption": "지속적인 SDC는 순전파와 역전파를 손상시켜 학습을 발산시키며, 양자화에 따른 비트당 정보량 증가는 손상의 영향을 키웁니다.",
+  "nodes": [
+    {
+      "id": "sdc",
+      "col": 0,
+      "row": 1,
+      "label": "지속적인 SDC",
+      "sub": "반복·재시작 뒤에도 잔존",
+      "kind": "src"
+    },
+    {
+      "id": "forward",
+      "col": 1,
+      "row": 0,
+      "label": "순전파 계산",
+      "kind": "proc"
+    },
+    {
+      "id": "backward",
+      "col": 1,
+      "row": 2,
+      "label": "역전파 계산",
+      "kind": "proc"
+    },
+    {
+      "id": "divergence",
+      "col": 2,
+      "row": 1,
+      "label": "학습 발산",
+      "sub": "의도한 학습 경로 이탈",
+      "kind": "sink"
+    },
+    {
+      "id": "quantization",
+      "col": 0,
+      "row": 3,
+      "label": "양자화",
+      "kind": "src"
+    },
+    {
+      "id": "information",
+      "col": 1,
+      "row": 3,
+      "label": "비트당 정보량",
+      "sub": "더 적은 비트에 정보 집중",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sdc",
+      "to": "forward",
+      "label": "손상"
+    },
+    {
+      "from": "sdc",
+      "to": "backward",
+      "label": "손상"
+    },
+    {
+      "from": "forward",
+      "to": "divergence",
+      "label": "유발"
+    },
+    {
+      "from": "backward",
+      "to": "divergence",
+      "label": "유발"
+    },
+    {
+      "from": "quantization",
+      "to": "information",
+      "label": "증가"
+    },
+    {
+      "from": "information",
+      "to": "divergence",
+      "label": "악화"
+    }
+  ]
+}

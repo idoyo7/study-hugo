@@ -1,0 +1,60 @@
+{
+  "caption": "초기 섀도 검증에서 이관 기준을 충족하지 못하면 문제를 수정해 재검증하고, 통과한 작업만 옮겨 실행 안정성을 다시 확인합니다.",
+  "nodes": [
+    {
+      "id": "initial-shadow",
+      "col": 0,
+      "row": 0,
+      "label": "섀도 검증",
+      "sub": "초기 검증",
+      "kind": "proc"
+    },
+    {
+      "id": "criteria",
+      "col": 1,
+      "row": 0,
+      "label": "이관 기준 판정",
+      "kind": "query"
+    },
+    {
+      "id": "relocated-shadow",
+      "col": 2,
+      "row": 0,
+      "label": "섀도 검증",
+      "sub": "이동 후 안정성 확인",
+      "kind": "proc"
+    },
+    {
+      "id": "fix",
+      "col": 1,
+      "row": 1,
+      "label": "문제 수정",
+      "sub": "초기 검증의 불일치",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "initial-shadow",
+      "to": "criteria",
+      "label": "검증"
+    },
+    {
+      "from": "criteria",
+      "to": "relocated-shadow",
+      "label": "충족"
+    },
+    {
+      "from": "criteria",
+      "to": "fix",
+      "label": "미충족",
+      "dashed": true
+    },
+    {
+      "from": "fix",
+      "to": "initial-shadow",
+      "label": "재검증",
+      "dashed": true
+    }
+  ]
+}

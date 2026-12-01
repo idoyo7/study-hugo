@@ -1,0 +1,118 @@
+{
+  "caption": "CDC는 MySQL의 전체 덤프와 지속적인 변경분으로 대상 파티션을 만들고, 이전 대상 파티션을 다음 결과의 입력으로 재사용합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "target-table",
+      "label": "대상 테이블",
+      "members": [
+        "target-first",
+        "target-next",
+        "target-later"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mysql",
+      "col": 0,
+      "row": 0,
+      "label": "MySQL",
+      "kind": "src"
+    },
+    {
+      "id": "full-dump",
+      "col": 1,
+      "row": 0,
+      "label": "덤프 파티션",
+      "sub": "전체 덤프 테이블",
+      "kind": "store"
+    },
+    {
+      "id": "delta-table",
+      "col": 1,
+      "row": 2,
+      "label": "delta 테이블",
+      "sub": "변경분 파티션",
+      "kind": "store"
+    },
+    {
+      "id": "target-first",
+      "col": 2,
+      "row": 0,
+      "label": "대상 파티션",
+      "sub": "첫 결과",
+      "kind": "store"
+    },
+    {
+      "id": "target-next",
+      "col": 2,
+      "row": 1,
+      "label": "대상 파티션",
+      "sub": "다음 결과",
+      "kind": "store"
+    },
+    {
+      "id": "target-later",
+      "col": 2,
+      "row": 2,
+      "label": "대상 파티션",
+      "sub": "이후 결과",
+      "kind": "store"
+    },
+    {
+      "id": "consumer",
+      "col": 3,
+      "row": 2,
+      "label": "데이터 소비자",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mysql",
+      "to": "full-dump",
+      "label": "일회 덤프"
+    },
+    {
+      "from": "mysql",
+      "to": "delta-table",
+      "label": "변경 로그"
+    },
+    {
+      "from": "full-dump",
+      "to": "target-first",
+      "label": "초기 입력"
+    },
+    {
+      "from": "delta-table",
+      "to": "target-first",
+      "label": "병합"
+    },
+    {
+      "from": "target-first",
+      "to": "target-next",
+      "label": "이전 결과 재사용"
+    },
+    {
+      "from": "delta-table",
+      "to": "target-next",
+      "label": "병합"
+    },
+    {
+      "from": "target-next",
+      "to": "target-later",
+      "label": "이전 결과 재사용"
+    },
+    {
+      "from": "delta-table",
+      "to": "target-later",
+      "label": "병합"
+    },
+    {
+      "from": "target-later",
+      "to": "consumer",
+      "label": "공급"
+    }
+  ]
+}

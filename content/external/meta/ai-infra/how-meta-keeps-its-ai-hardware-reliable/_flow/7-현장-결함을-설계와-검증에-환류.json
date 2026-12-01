@@ -1,0 +1,114 @@
+{
+  "caption": "MTIA의 factory-to-fleet 접근은 장비군에서 발견한 결함 특징을 설계와 출하 전 검증에 반영해 결함을 더 일찍 찾는 것을 목표로 합니다.",
+  "nodes": [
+    {
+      "id": "design",
+      "col": 0,
+      "row": 0,
+      "label": "설계·아키텍처",
+      "sub": "RAS·디버그 훅",
+      "kind": "proc"
+    },
+    {
+      "id": "implementation",
+      "col": 1,
+      "row": 0,
+      "label": "구현",
+      "kind": "proc"
+    },
+    {
+      "id": "validation",
+      "col": 2,
+      "row": 0,
+      "label": "검증",
+      "sub": "수율 분석·제조 진단",
+      "kind": "query"
+    },
+    {
+      "id": "manufacturing",
+      "col": 2,
+      "row": 1,
+      "label": "제조·통합·실험실",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 2,
+      "label": "ASIC 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "fleet",
+      "col": 1,
+      "row": 2,
+      "label": "AI 실리콘 장비군",
+      "sub": "진단·FW·실리콘 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "analysis",
+      "col": 0,
+      "row": 2,
+      "label": "디버그·결함 분석",
+      "sub": "마모·데이터 손상",
+      "kind": "query"
+    },
+    {
+      "id": "lifecycle",
+      "col": 1,
+      "row": 3,
+      "label": "수명 관리·폐기",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "design",
+      "to": "implementation",
+      "label": "구현"
+    },
+    {
+      "from": "implementation",
+      "to": "validation",
+      "label": "검증"
+    },
+    {
+      "from": "validation",
+      "to": "manufacturing",
+      "label": "제조·통합"
+    },
+    {
+      "from": "manufacturing",
+      "to": "server",
+      "label": "배치"
+    },
+    {
+      "from": "server",
+      "to": "fleet",
+      "label": "운영"
+    },
+    {
+      "from": "fleet",
+      "to": "analysis",
+      "label": "진단"
+    },
+    {
+      "from": "analysis",
+      "to": "design",
+      "label": "설계 반영",
+      "dashed": true
+    },
+    {
+      "from": "analysis",
+      "to": "validation",
+      "label": "결함 특징",
+      "dashed": true
+    },
+    {
+      "from": "analysis",
+      "to": "lifecycle",
+      "label": "수명 관리"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "caption": "원문 주파수 비교에서 SPEC CPU2006의 perlbench부터 sjeng까지 7개 항목은 1.95~2.30으로 표시됩니다.",
+  "note": "평균 코어 주파수 · 원문 그림의 표기값 · 단위 미표기",
+  "axis": {
+    "kind": "linear",
+    "max": 2.5,
+    "unit": "",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "400.perlbench",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.95,
+          "label": "평균 코어 주파수 1.95",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "401.bzip2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.1,
+          "label": "평균 코어 주파수 2.10",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "403.gcc",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.0,
+          "label": "평균 코어 주파수 2.00",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "429.mcf",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.3,
+          "label": "평균 코어 주파수 2.30",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "445.gobmk",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.05,
+          "label": "평균 코어 주파수 2.05",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "456.hmmer",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.95,
+          "label": "평균 코어 주파수 1.95",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "458.sjeng",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.98,
+          "label": "평균 코어 주파수 1.98",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

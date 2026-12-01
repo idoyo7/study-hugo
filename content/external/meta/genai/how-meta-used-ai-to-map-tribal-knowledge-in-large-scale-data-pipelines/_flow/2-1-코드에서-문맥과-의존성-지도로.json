@@ -1,0 +1,54 @@
+{
+  "caption": "사전 계산 엔진은 네 저장소의 코드를 읽어 짧은 문맥 파일 59개와 저장소 간 의존성 지도로 정리합니다.",
+  "nodes": [
+    {
+      "id": "repos",
+      "col": 0,
+      "row": 1,
+      "label": "네 저장소",
+      "sub": "3개 언어·4,100+ 파일",
+      "kind": "src"
+    },
+    {
+      "id": "engine",
+      "col": 1,
+      "row": 1,
+      "label": "사전 계산 엔진",
+      "sub": "전문 에이전트 50개 이상",
+      "kind": "proc"
+    },
+    {
+      "id": "context",
+      "col": 2,
+      "row": 0,
+      "label": "문맥 파일 59개",
+      "sub": "25~35줄·약 1,000토큰",
+      "kind": "store"
+    },
+    {
+      "id": "maps",
+      "col": 2,
+      "row": 2,
+      "label": "의존성 지도",
+      "sub": "저장소 간 색인·데이터 흐름",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "repos",
+      "to": "engine",
+      "label": "코드 입력"
+    },
+    {
+      "from": "engine",
+      "to": "context",
+      "label": "문맥 정리"
+    },
+    {
+      "from": "engine",
+      "to": "maps",
+      "label": "관계 정리"
+    }
+  ]
+}

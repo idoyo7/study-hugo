@@ -1,0 +1,53 @@
+{
+  "caption": "24시간 관측 그래프에서 PTP와 PPS는 0ns 부근에 머물지만 NTP는 대체로 음의 수천 ns 오프셋을 보입니다.",
+  "note": "각 신호의 관측 최대 절대 오프셋을 표시했으며 NTP의 부호는 음수입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 9000,
+    "unit": "ns",
+    "ticks": [
+      0,
+      2000,
+      4000,
+      6000,
+      8000,
+      9000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "PPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "절댓값 최대 약 100ns",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "PTP",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "절댓값 최대 약 100ns",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "NTP",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8200,
+          "label": "절댓값 최대 약 8,200ns",
+          "sub": "원래 오프셋 약 -8,200ns",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

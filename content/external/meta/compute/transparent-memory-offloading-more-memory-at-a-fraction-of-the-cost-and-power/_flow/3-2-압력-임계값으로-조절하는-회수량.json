@@ -1,0 +1,54 @@
+{
+  "caption": "Senpai는 PSI 압력이 임계값보다 낮을수록 회수량을 늘리고, 임계값 이상에서는 회수량을 0으로 둡니다.",
+  "nodes": [
+    {
+      "id": "pressure",
+      "col": 0,
+      "row": 1,
+      "label": "PSI 메모리 압력",
+      "sub": "psi_some",
+      "kind": "src"
+    },
+    {
+      "id": "senpai",
+      "col": 1,
+      "row": 1,
+      "label": "Senpai",
+      "sub": "압력 임계값 비교",
+      "kind": "query"
+    },
+    {
+      "id": "positive",
+      "col": 2,
+      "row": 0,
+      "label": "양의 회수량",
+      "sub": "압력이 낮을수록 증가",
+      "kind": "sink"
+    },
+    {
+      "id": "zero",
+      "col": 2,
+      "row": 2,
+      "label": "회수량 0",
+      "sub": "임계값 이상",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pressure",
+      "to": "senpai",
+      "label": "입력"
+    },
+    {
+      "from": "senpai",
+      "to": "positive",
+      "label": "미만"
+    },
+    {
+      "from": "senpai",
+      "to": "zero",
+      "label": "이상"
+    }
+  ]
+}

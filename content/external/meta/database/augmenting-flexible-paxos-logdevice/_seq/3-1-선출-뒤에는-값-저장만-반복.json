@@ -1,0 +1,80 @@
+{
+  "caption": "기본 Paxos는 선출과 값 저장에 각각 과반의 동의를 요구하며, Multi-Paxos는 선출된 리더가 다음 슬롯에서도 값 저장 단계만 반복합니다.",
+  "participants": [
+    {
+      "id": "proposer",
+      "label": "proposer"
+    },
+    {
+      "id": "acceptors",
+      "label": "acceptor 집합"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "proposer",
+        "acceptors"
+      ],
+      "lines": [
+        "1단계 · 리더 선출",
+        "제안 번호 n 선택"
+      ]
+    },
+    {
+      "msg": [
+        "proposer",
+        "acceptors"
+      ],
+      "label": "Prepare(n)"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "proposer"
+      ],
+      "label": "Promise · 과반 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "proposer",
+        "acceptors"
+      ],
+      "lines": [
+        "2단계 · 슬롯별 값 저장",
+        "새 리더 선출 시도 전까지 반복"
+      ]
+    },
+    {
+      "msg": [
+        "proposer",
+        "acceptors"
+      ],
+      "label": "Propose · 슬롯 v"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "proposer"
+      ],
+      "label": "Accept · 과반 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "proposer",
+        "acceptors"
+      ],
+      "label": "Propose · 슬롯 v+1"
+    },
+    {
+      "msg": [
+        "acceptors",
+        "proposer"
+      ],
+      "label": "Accept · 과반 응답",
+      "dashed": true
+    }
+  ]
+}

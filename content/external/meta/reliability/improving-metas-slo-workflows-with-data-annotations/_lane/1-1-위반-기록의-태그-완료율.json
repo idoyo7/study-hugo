@@ -1,0 +1,62 @@
+{
+  "caption": "Instagram의 주석 집계 모형에서는 위반 16건 모두에 설명과 태그가 붙어 있습니다.",
+  "note": "원문의 설명용 모형이며 실제 운영 성과를 나타내는 수치가 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 16,
+    "unit": "건",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "lanes": [
+    {
+      "label": "미작성",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0건 · 0.00%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "설명만 작성",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0건 · 0.00%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "설명과 태그",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "16건 · 100.00%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "16건 · 100.00%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

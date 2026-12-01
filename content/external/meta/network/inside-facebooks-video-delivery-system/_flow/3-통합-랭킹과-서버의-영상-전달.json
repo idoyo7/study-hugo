@@ -1,0 +1,52 @@
+{
+  "caption": "통합 랭킹과 서버가 iOS·Android·FB Lite·웹의 통합 영상 경험에 추천을 전달합니다.",
+  "nodes": [
+    {
+      "id": "unified-ranking",
+      "col": 0,
+      "row": 0,
+      "label": "통합 랭킹",
+      "kind": "src"
+    },
+    {
+      "id": "unified-server",
+      "col": 1,
+      "row": 0,
+      "label": "통합 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "unified-mobile",
+      "col": 2,
+      "row": 0,
+      "label": "iOS · Android",
+      "sub": "통합 영상",
+      "kind": "sink"
+    },
+    {
+      "id": "unified-lite-web",
+      "col": 2,
+      "row": 1,
+      "label": "FB Lite · 웹",
+      "sub": "통합 영상",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "unified-ranking",
+      "to": "unified-server",
+      "label": "추천"
+    },
+    {
+      "from": "unified-server",
+      "to": "unified-mobile",
+      "label": "전달"
+    },
+    {
+      "from": "unified-server",
+      "to": "unified-lite-web",
+      "label": "전달"
+    }
+  ]
+}

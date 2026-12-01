@@ -1,0 +1,126 @@
+{
+  "caption": "2026년 9월 마지막 표본의 하루 GPU 8,000개당 중단은 GB200 약 2.2건, GB300 약 1.7건, Cloud 약 14건이며, 신뢰성 목표는 2건입니다.",
+  "note": "GPU 8,000개당 하루 중단 건수·2건은 목표치. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "건",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "markers": [
+    {
+      "at": 2,
+      "label": "목표 2건",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "GB300",
+      "sub": "온프레미스",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "약 25건",
+          "sub": "2026년 1월 첫 표본",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GB300",
+      "sub": "온프레미스",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35건",
+          "sub": "2026년 3월 고점",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GB300",
+      "sub": "온프레미스",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.8,
+          "label": "⑦ 약 5.8건",
+          "sub": "2026년 7월 펌웨어·드라이버 메모리 오류 임계값 조정",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GB200",
+      "sub": "온프레미스",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.2,
+          "label": "약 2.2건",
+          "sub": "2026년 9월 마지막 표본",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GB300",
+      "sub": "온프레미스",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.7,
+          "label": "약 1.7건",
+          "sub": "2026년 9월 마지막 표본",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloud",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30건",
+          "sub": "2026년 9월 첫 표본",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloud",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "약 19건",
+          "sub": "2026년 9월 중간 표본",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloud",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "약 14건",
+          "sub": "2026년 9월 마지막 표본",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

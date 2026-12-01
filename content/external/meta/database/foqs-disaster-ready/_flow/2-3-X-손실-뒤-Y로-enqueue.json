@@ -1,0 +1,112 @@
+{
+  "caption": "물리 리전 X가 중단되고 기존 X 샤드가 Y로 장애 조치되면, X를 선호하는 enqueue 요청도 Y의 큐 서비스를 통해 계속 저장됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "routing-tier",
+      "label": "글로벌 라우팅 계층",
+      "members": [
+        "router"
+      ]
+    },
+    {
+      "id": "queue-tier",
+      "label": "글로벌 큐 계층 · X 중단",
+      "members": [
+        "queue-y",
+        "queue-z",
+        "mysql-x",
+        "mysql-y",
+        "mysql-z"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "FOQS 클라이언트",
+      "sub": "논리적 리전 선호도",
+      "kind": "src"
+    },
+    {
+      "id": "router",
+      "col": 1,
+      "row": 1,
+      "label": "라우팅 서비스",
+      "sub": "Enqueue distributor",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-y",
+      "col": 2,
+      "row": 1,
+      "label": "큐 서비스 Y",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-z",
+      "col": 2,
+      "row": 2,
+      "label": "큐 서비스 Z",
+      "kind": "proc"
+    },
+    {
+      "id": "mysql-x",
+      "col": 3,
+      "row": 0,
+      "label": "기존 X 샤드",
+      "sub": "새 프라이머리 · Y",
+      "kind": "store"
+    },
+    {
+      "id": "mysql-y",
+      "col": 3,
+      "row": 1,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 Y",
+      "kind": "store"
+    },
+    {
+      "id": "mysql-z",
+      "col": 3,
+      "row": 2,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 Z",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "router",
+      "label": "넣기"
+    },
+    {
+      "from": "router",
+      "to": "queue-y",
+      "label": "X·Y 선호"
+    },
+    {
+      "from": "router",
+      "to": "queue-z",
+      "label": "Z 선호"
+    },
+    {
+      "from": "queue-y",
+      "to": "mysql-x",
+      "label": "저장"
+    },
+    {
+      "from": "queue-y",
+      "to": "mysql-y",
+      "label": "저장"
+    },
+    {
+      "from": "queue-z",
+      "to": "mysql-z",
+      "label": "저장"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "caption": "T1 Readers와 T5/T8 Storage는 모든 MSB에 분산되지만, 두 256-GPU 학습 클러스터는 각각 하나의 MSB 안에 배치됩니다.",
+  "groups": [
+    {
+      "id": "msb-left",
+      "label": "왼쪽 MSB",
+      "members": [
+        "readers-left",
+        "storage-left",
+        "training-left"
+      ]
+    },
+    {
+      "id": "msb-middle",
+      "label": "가운데 MSB",
+      "members": [
+        "readers-middle",
+        "storage-middle",
+        "ai-middle"
+      ]
+    },
+    {
+      "id": "msb-right",
+      "label": "오른쪽 MSB",
+      "members": [
+        "readers-right",
+        "storage-right",
+        "training-right"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "readers-left",
+      "col": 0,
+      "row": 0,
+      "label": "T1 Readers",
+      "kind": "proc"
+    },
+    {
+      "id": "storage-left",
+      "col": 0,
+      "row": 1,
+      "label": "T5/T8 Storage",
+      "kind": "store"
+    },
+    {
+      "id": "training-left",
+      "col": 0,
+      "row": 2,
+      "label": "학습 클러스터",
+      "sub": "GPU 256개 · AI 랙",
+      "kind": "proc"
+    },
+    {
+      "id": "readers-middle",
+      "col": 1,
+      "row": 0,
+      "label": "T1 Readers",
+      "kind": "proc"
+    },
+    {
+      "id": "storage-middle",
+      "col": 1,
+      "row": 1,
+      "label": "T5/T8 Storage",
+      "kind": "store"
+    },
+    {
+      "id": "ai-middle",
+      "col": 1,
+      "row": 2,
+      "label": "AI 랙",
+      "kind": "proc"
+    },
+    {
+      "id": "readers-right",
+      "col": 2,
+      "row": 0,
+      "label": "T1 Readers",
+      "kind": "proc"
+    },
+    {
+      "id": "storage-right",
+      "col": 2,
+      "row": 1,
+      "label": "T5/T8 Storage",
+      "kind": "store"
+    },
+    {
+      "id": "training-right",
+      "col": 2,
+      "row": 2,
+      "label": "학습 클러스터",
+      "sub": "GPU 256개 · AI 랙",
+      "kind": "proc"
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,66 @@
+{
+  "caption": "SLICK 분석 화면의 예시에서는 bad-diff가 주석 8건으로 전체의 53.33%를 차지해 가장 큰 원인 분류로 나타납니다.",
+  "note": "원문 화면의 설명용 예시이며 실제 개선 성과를 나타내는 수치가 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "잘못된 코드 변경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53.33,
+          "label": "53.33% · 8건",
+          "sub": "bad-diff",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "SEV",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "20% · 3건",
+          "sub": "sev",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "any 분류",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.33,
+          "label": "13.33% · 2건",
+          "sub": "any",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서비스 의존성",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.33,
+          "label": "13.33% · 2건",
+          "sub": "service-dependency",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "caption": "클라이언트가 물리 리전을 선택하면 해당 리전의 큐 서비스가 샤드를 고르며, 각 설치의 큐 관리 범위는 서로 분리됩니다.",
+  "groups": [
+    {
+      "id": "installation-x",
+      "label": "X 설치",
+      "members": [
+        "queue-x",
+        "mysql-x"
+      ]
+    },
+    {
+      "id": "installation-y",
+      "label": "Y 설치",
+      "members": [
+        "queue-y",
+        "mysql-y"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "FOQS 클라이언트",
+      "sub": "물리 리전 선택",
+      "kind": "src"
+    },
+    {
+      "id": "queue-x",
+      "col": 1,
+      "row": 0,
+      "label": "큐 서비스 X",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-y",
+      "col": 1,
+      "row": 2,
+      "label": "큐 서비스 Y",
+      "kind": "proc"
+    },
+    {
+      "id": "mysql-x",
+      "col": 2,
+      "row": 0,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 X",
+      "kind": "store"
+    },
+    {
+      "id": "mysql-y",
+      "col": 2,
+      "row": 2,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 Y",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "queue-x",
+      "label": "X 선택"
+    },
+    {
+      "from": "client",
+      "to": "queue-y",
+      "label": "Y 선택"
+    },
+    {
+      "from": "queue-x",
+      "to": "mysql-x",
+      "label": "저장"
+    },
+    {
+      "from": "queue-y",
+      "to": "mysql-y",
+      "label": "저장"
+    }
+  ]
+}

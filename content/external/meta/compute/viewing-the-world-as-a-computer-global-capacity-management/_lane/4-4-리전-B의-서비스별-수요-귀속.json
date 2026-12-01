@@ -1,0 +1,114 @@
+{
+  "caption": "별도의 서비스 의존성 예시에서 리전 B의 Facebook 비중은 WEB 70%·FEED 75%·Bar 30%이며, IG와 Foo의 부하는 모두 Instagram에서 비롯됩니다.",
+  "note": "서비스 의존성 그림의 값이며, 수요 이동 예시의 첫째 서비스 비중과는 별개입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "WEB",
+      "sub": "Facebook",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "70%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "WEB",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "30%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "FEED",
+      "sub": "Facebook",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "75%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "FEED",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "25%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "IG",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Foo",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Bar",
+      "sub": "Facebook",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "30%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Bar",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "70%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

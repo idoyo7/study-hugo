@@ -1,0 +1,91 @@
+{
+  "caption": "이동 후 섀도 검증과 역방향 섀도의 검증 기준을 통과해야 기존 작업을 제거하며, 기준에 미달하면 문제를 수정해 이동 후 섀도 검증으로 돌아갑니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "relocated-shadow",
+      "col": 0,
+      "row": 1,
+      "label": "섀도 검증",
+      "sub": "이동 후 안정성 확인",
+      "kind": "proc"
+    },
+    {
+      "id": "shadow-criteria",
+      "col": 1,
+      "row": 1,
+      "label": "이관 기준 판정",
+      "kind": "query"
+    },
+    {
+      "id": "reverse-shadow",
+      "col": 2,
+      "row": 1,
+      "label": "역방향 섀도",
+      "sub": "새 작업의 실제 공급",
+      "kind": "proc"
+    },
+    {
+      "id": "reverse-criteria",
+      "col": 2,
+      "row": 2,
+      "label": "이관 기준 판정",
+      "kind": "query"
+    },
+    {
+      "id": "fix",
+      "col": 1,
+      "row": 0,
+      "label": "문제 수정",
+      "kind": "proc"
+    },
+    {
+      "id": "cleanup",
+      "col": 3,
+      "row": 2,
+      "label": "섀도 작업 정리",
+      "sub": "기존 작업 제거",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "relocated-shadow",
+      "to": "shadow-criteria",
+      "label": "검증"
+    },
+    {
+      "from": "shadow-criteria",
+      "to": "reverse-shadow",
+      "label": "충족"
+    },
+    {
+      "from": "shadow-criteria",
+      "to": "fix",
+      "label": "미충족",
+      "dashed": true
+    },
+    {
+      "from": "reverse-shadow",
+      "to": "reverse-criteria",
+      "label": "검증"
+    },
+    {
+      "from": "reverse-criteria",
+      "to": "cleanup",
+      "label": "충족"
+    },
+    {
+      "from": "reverse-criteria",
+      "to": "fix",
+      "label": "미충족",
+      "dashed": true
+    },
+    {
+      "from": "fix",
+      "to": "relocated-shadow",
+      "label": "재검증",
+      "dashed": true
+    }
+  ]
+}

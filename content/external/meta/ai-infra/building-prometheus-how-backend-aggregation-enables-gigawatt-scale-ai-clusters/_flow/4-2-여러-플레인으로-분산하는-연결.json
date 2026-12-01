@@ -1,0 +1,89 @@
+{
+  "caption": "Spread 연결 예시의 소형 스포크는 여러 플레인을 허브의 여러 BAG 플레인에 연결해 경로를 분산합니다.",
+  "groups": [
+    {
+      "id": "spoke",
+      "label": "소형 BAG 스포크 · 대표 연결",
+      "members": [
+        "spoke-1",
+        "spoke-2",
+        "spoke-m"
+      ]
+    },
+    {
+      "id": "hub",
+      "label": "BAG 허브",
+      "members": [
+        "hub-1",
+        "hub-2",
+        "hub-n"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "spoke-1",
+      "col": 0,
+      "row": 0,
+      "label": "플레인 1",
+      "kind": "proc"
+    },
+    {
+      "id": "spoke-2",
+      "col": 0,
+      "row": 1,
+      "label": "플레인 2",
+      "kind": "proc"
+    },
+    {
+      "id": "spoke-m",
+      "col": 0,
+      "row": 2,
+      "label": "플레인 M",
+      "kind": "proc"
+    },
+    {
+      "id": "hub-1",
+      "col": 1,
+      "row": 0,
+      "label": "플레인 1",
+      "kind": "proc"
+    },
+    {
+      "id": "hub-2",
+      "col": 1,
+      "row": 1,
+      "label": "플레인 2",
+      "kind": "proc"
+    },
+    {
+      "id": "hub-n",
+      "col": 1,
+      "row": 2,
+      "label": "플레인 N",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "spoke-1",
+      "to": "hub-1",
+      "label": "전송"
+    },
+    {
+      "from": "spoke-2",
+      "to": "hub-1",
+      "label": "전송"
+    },
+    {
+      "from": "spoke-m",
+      "to": "hub-2",
+      "label": "전송"
+    },
+    {
+      "from": "spoke-m",
+      "to": "hub-n",
+      "label": "전송"
+    }
+  ]
+}

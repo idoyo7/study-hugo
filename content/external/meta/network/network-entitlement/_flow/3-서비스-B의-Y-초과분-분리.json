@@ -1,0 +1,107 @@
+{
+  "caption": "서비스 A와 B의 예약 준수 트래픽은 해당 등급의 큐로 전달되고, B의 Y 등급 초과분은 엔드 호스트에서 재표시되어 별도의 낮은 우선순위 큐로 전달됩니다.",
+  "groups": [
+    {
+      "id": "hosts",
+      "label": "엔드 호스트 · QoS 표시",
+      "members": [
+        "ax",
+        "bx",
+        "ay",
+        "by"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "네트워크 장비",
+      "members": [
+        "qx",
+        "qy",
+        "excess"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ax",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 A · X",
+      "sub": "예약 준수",
+      "kind": "src"
+    },
+    {
+      "id": "bx",
+      "col": 0,
+      "row": 1,
+      "label": "서비스 B · X",
+      "sub": "예약 준수",
+      "kind": "src"
+    },
+    {
+      "id": "ay",
+      "col": 0,
+      "row": 2,
+      "label": "서비스 A · Y",
+      "sub": "예약 준수",
+      "kind": "src"
+    },
+    {
+      "id": "by",
+      "col": 0,
+      "row": 3,
+      "label": "서비스 B · Y",
+      "sub": "예약 초과분 발생",
+      "kind": "src"
+    },
+    {
+      "id": "qx",
+      "col": 1,
+      "row": 0,
+      "label": "X 등급 큐",
+      "kind": "store"
+    },
+    {
+      "id": "qy",
+      "col": 1,
+      "row": 2,
+      "label": "Y 등급 큐",
+      "kind": "store"
+    },
+    {
+      "id": "excess",
+      "col": 1,
+      "row": 3,
+      "label": "초과 트래픽 큐",
+      "sub": "낮은 우선순위",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ax",
+      "to": "qx",
+      "label": "전달"
+    },
+    {
+      "from": "bx",
+      "to": "qx",
+      "label": "전달"
+    },
+    {
+      "from": "ay",
+      "to": "qy",
+      "label": "전달"
+    },
+    {
+      "from": "by",
+      "to": "qy",
+      "label": "준수분"
+    },
+    {
+      "from": "by",
+      "to": "excess",
+      "label": "재표시"
+    }
+  ]
+}

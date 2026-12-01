@@ -1,0 +1,99 @@
+{
+  "caption": "DSF L1 존은 GPU 랙을 연결하는 동일한 네트워크 평면 두 개로 구성되며, 각 평면의 RDSW들은 공통 FDSW 계층으로 연결됩니다.",
+  "groups": [
+    {
+      "id": "l1",
+      "label": "DSF L1 존",
+      "members": [
+        "gpu",
+        "r0",
+        "f0",
+        "r1",
+        "f1"
+      ],
+      "pad": 36
+    },
+    {
+      "id": "plane0",
+      "label": "평면 0",
+      "members": [
+        "r0",
+        "f0"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "plane1",
+      "label": "평면 1",
+      "members": [
+        "r1",
+        "f1"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gpu",
+      "col": 0,
+      "row": 1,
+      "label": "GPU 랙",
+      "sub": "SU01…SU07",
+      "kind": "src"
+    },
+    {
+      "id": "r0",
+      "col": 1,
+      "row": 0,
+      "label": "RDSW",
+      "sub": "SU별 1…18",
+      "kind": "proc"
+    },
+    {
+      "id": "f0",
+      "col": 2,
+      "row": 0,
+      "label": "FDSW",
+      "sub": "1…40",
+      "kind": "proc"
+    },
+    {
+      "id": "r1",
+      "col": 1,
+      "row": 2,
+      "label": "RDSW",
+      "sub": "SU별 1…18",
+      "kind": "proc"
+    },
+    {
+      "id": "f1",
+      "col": 2,
+      "row": 2,
+      "label": "FDSW",
+      "sub": "1…40",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gpu",
+      "to": "r0",
+      "label": "rail 연결"
+    },
+    {
+      "from": "gpu",
+      "to": "r1",
+      "label": "rail 연결"
+    },
+    {
+      "from": "r0",
+      "to": "f0",
+      "label": "셀 전송"
+    },
+    {
+      "from": "r1",
+      "to": "f1",
+      "label": "셀 전송"
+    }
+  ]
+}

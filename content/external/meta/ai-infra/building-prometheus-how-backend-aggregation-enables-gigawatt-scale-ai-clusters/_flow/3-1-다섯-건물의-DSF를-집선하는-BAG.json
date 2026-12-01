@@ -1,0 +1,117 @@
+{
+  "caption": "DSF 연결 예시에서는 다섯 건물의 DSF L2 존이 건물별 전용 백엔드 에지 포드를 거쳐 BAG L3 슈퍼 스파인에 연결됩니다.",
+  "groups": [
+    {
+      "id": "building-1",
+      "label": "건물 1",
+      "members": [
+        "edge-1"
+      ]
+    },
+    {
+      "id": "building-2",
+      "label": "건물 2",
+      "members": [
+        "edge-2"
+      ]
+    },
+    {
+      "id": "building-3",
+      "label": "건물 3",
+      "members": [
+        "edge-3"
+      ]
+    },
+    {
+      "id": "building-4",
+      "label": "건물 4",
+      "members": [
+        "edge-4"
+      ]
+    },
+    {
+      "id": "building-5",
+      "label": "건물 5",
+      "members": [
+        "edge-5"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "edge-1",
+      "col": 0,
+      "row": 0,
+      "label": "백엔드 에지 포드",
+      "sub": "DSF L2 존 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "edge-2",
+      "col": 2,
+      "row": 0,
+      "label": "백엔드 에지 포드",
+      "sub": "DSF L2 존 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "bag",
+      "col": 1,
+      "row": 1,
+      "label": "BAG L3",
+      "sub": "슈퍼 스파인",
+      "kind": "proc"
+    },
+    {
+      "id": "edge-3",
+      "col": 0,
+      "row": 2,
+      "label": "백엔드 에지 포드",
+      "sub": "DSF L2 존 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "edge-4",
+      "col": 2,
+      "row": 2,
+      "label": "백엔드 에지 포드",
+      "sub": "DSF L2 존 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "edge-5",
+      "col": 1,
+      "row": 3,
+      "label": "백엔드 에지 포드",
+      "sub": "DSF L2 존 연결",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "edge-1",
+      "to": "bag",
+      "label": "eBGP"
+    },
+    {
+      "from": "edge-2",
+      "to": "bag",
+      "label": "eBGP"
+    },
+    {
+      "from": "edge-3",
+      "to": "bag",
+      "label": "eBGP"
+    },
+    {
+      "from": "edge-4",
+      "to": "bag",
+      "label": "eBGP"
+    },
+    {
+      "from": "edge-5",
+      "to": "bag",
+      "label": "eBGP"
+    }
+  ]
+}

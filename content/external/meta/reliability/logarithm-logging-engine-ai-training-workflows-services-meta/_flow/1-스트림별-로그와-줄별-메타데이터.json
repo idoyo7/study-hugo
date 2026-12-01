@@ -1,0 +1,67 @@
+{
+  "caption": "한 프로세스는 stdout과 stderr를 별도 로그 스트림으로 내보내며, 각 로그 줄에는 rank 같은 메타데이터를 붙일 수 있습니다.",
+  "nodes": [
+    {
+      "id": "process",
+      "col": 0,
+      "row": 0,
+      "label": "프로세스",
+      "sub": "서비스·런타임",
+      "kind": "src"
+    },
+    {
+      "id": "stdout",
+      "col": 1,
+      "row": 0,
+      "label": "stdout",
+      "sub": "로그 스트림",
+      "kind": "proc"
+    },
+    {
+      "id": "stderr",
+      "col": 1,
+      "row": 1,
+      "label": "stderr",
+      "sub": "로그 스트림",
+      "kind": "proc"
+    },
+    {
+      "id": "stdout-line",
+      "col": 2,
+      "row": 0,
+      "label": "불변 로그 본문",
+      "sub": "rank=100 · req=get",
+      "kind": "sink"
+    },
+    {
+      "id": "stderr-line",
+      "col": 2,
+      "row": 1,
+      "label": "불변 로그 본문",
+      "sub": "rank=100",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "process",
+      "to": "stdout",
+      "label": "출력"
+    },
+    {
+      "from": "process",
+      "to": "stderr",
+      "label": "출력"
+    },
+    {
+      "from": "stdout",
+      "to": "stdout-line",
+      "label": "기록"
+    },
+    {
+      "from": "stderr",
+      "to": "stderr-line",
+      "label": "기록"
+    }
+  ]
+}

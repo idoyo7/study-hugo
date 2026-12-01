@@ -1,0 +1,96 @@
+{
+  "caption": "전문가 교정으로 만든 최소 변경은 재실행·회귀 평가에 실패하면 컴파일로 돌아가고, 통과해 전문가가 승인하면 파일과 회귀 테스트에 함께 남습니다.",
+  "participants": [
+    {
+      "id": "expert",
+      "label": "전문가"
+    },
+    {
+      "id": "compiler",
+      "label": "진단·컴파일"
+    },
+    {
+      "id": "evaluation",
+      "label": "평가"
+    },
+    {
+      "id": "files",
+      "label": "지식·레시피"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "expert",
+        "compiler"
+      ],
+      "label": "대화 기록·교정 전달"
+    },
+    {
+      "note": [
+        "compiler"
+      ],
+      "lines": [
+        "대화 분석·원인 분류",
+        "빈도·심각도 가중",
+        "최소 파일 변경 생성",
+        "상호 참조·토큰 예산 확인",
+        "독립 검토·린터 검사"
+      ]
+    },
+    {
+      "msg": [
+        "compiler",
+        "evaluation"
+      ],
+      "label": "변경안 전달"
+    },
+    {
+      "note": [
+        "evaluation"
+      ],
+      "lines": [
+        "원래 실패 시나리오 재실행",
+        "도메인 회귀 테스트"
+      ]
+    },
+    {
+      "alt": "재실행 실패 또는 회귀 발견",
+      "steps": [
+        {
+          "msg": [
+            "evaluation",
+            "compiler"
+          ],
+          "label": "실패 정보·재컴파일 요청",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "평가 통과",
+      "elseSteps": [
+        {
+          "msg": [
+            "evaluation",
+            "expert"
+          ],
+          "label": "감사 이력·검증된 PR"
+        },
+        {
+          "msg": [
+            "expert",
+            "files"
+          ],
+          "label": "검토·승인 후 변경 반영"
+        },
+        {
+          "msg": [
+            "files",
+            "evaluation"
+          ],
+          "label": "원래 사례·정답 추가",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "caption": "Llama 2 7B는 승인된 내부 자료로 지속 사전학습을 거친 뒤, 기존 SFT·내부 질의응답·RCA 데이터를 섞은 지도 미세 조정으로 RCA 모델이 됩니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "base",
+      "col": 0,
+      "row": 0,
+      "label": "Llama 2 7B",
+      "sub": "사전학습 체크포인트",
+      "kind": "src"
+    },
+    {
+      "id": "cpt",
+      "col": 1,
+      "row": 0,
+      "label": "지속 사전학습",
+      "sub": "CPT",
+      "kind": "proc"
+    },
+    {
+      "id": "internal-model",
+      "col": 2,
+      "row": 0,
+      "label": "Llama 2 7B",
+      "sub": "내부 맥락 학습",
+      "kind": "store"
+    },
+    {
+      "id": "approved-data",
+      "col": 1,
+      "row": 1,
+      "label": "승인된 내부 자료",
+      "sub": "코드·Q&A·위키",
+      "kind": "src"
+    },
+    {
+      "id": "sft",
+      "col": 2,
+      "row": 1,
+      "label": "지도 미세 조정",
+      "sub": "SFT",
+      "kind": "proc"
+    },
+    {
+      "id": "rca-model",
+      "col": 3,
+      "row": 1,
+      "label": "Llama 2 7B",
+      "sub": "RCA 모델",
+      "kind": "sink"
+    },
+    {
+      "id": "sft-data",
+      "col": 1,
+      "row": 2,
+      "label": "SFT 학습 자료",
+      "sub": "기존 SFT·내부 Q&A\nRCA SFT",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "base",
+      "to": "cpt",
+      "label": "학습"
+    },
+    {
+      "from": "approved-data",
+      "to": "cpt",
+      "label": "자료 제공"
+    },
+    {
+      "from": "cpt",
+      "to": "internal-model",
+      "label": "생성"
+    },
+    {
+      "from": "internal-model",
+      "to": "sft",
+      "label": "미세 조정"
+    },
+    {
+      "from": "sft-data",
+      "to": "sft",
+      "label": "혼합"
+    },
+    {
+      "from": "sft",
+      "to": "rca-model",
+      "label": "생성"
+    }
+  ]
+}

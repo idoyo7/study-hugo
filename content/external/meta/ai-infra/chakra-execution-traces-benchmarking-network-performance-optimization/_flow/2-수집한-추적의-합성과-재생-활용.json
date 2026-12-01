@@ -1,0 +1,110 @@
+{
+  "caption": "실행 추적과 프로파일러 추적을 모아 분석·합성한 실행 추적은 재생기를 통해 벤치마크 생성·축소 시뮬레이션·부분 추적 재생에 활용됩니다.",
+  "nodes": [
+    {
+      "id": "execution-trace",
+      "col": 0,
+      "row": 0,
+      "label": "실행 추적",
+      "kind": "src"
+    },
+    {
+      "id": "profiler-trace",
+      "col": 0,
+      "row": 1,
+      "label": "프로파일러 추적",
+      "kind": "src"
+    },
+    {
+      "id": "database",
+      "col": 1,
+      "row": 0,
+      "label": "추적 데이터베이스",
+      "kind": "store"
+    },
+    {
+      "id": "analyzer",
+      "col": 1,
+      "row": 1,
+      "label": "추적 분석기",
+      "kind": "proc"
+    },
+    {
+      "id": "builder",
+      "col": 1,
+      "row": 2,
+      "label": "추적 생성기",
+      "kind": "proc"
+    },
+    {
+      "id": "replayer",
+      "col": 1,
+      "row": 3,
+      "label": "추적 재생기",
+      "kind": "proc"
+    },
+    {
+      "id": "benchmark",
+      "col": 2,
+      "row": 1,
+      "label": "벤치마크 생성",
+      "kind": "sink"
+    },
+    {
+      "id": "simulation",
+      "col": 2,
+      "row": 2,
+      "label": "축소 시뮬레이션",
+      "kind": "sink"
+    },
+    {
+      "id": "subtrace",
+      "col": 2,
+      "row": 3,
+      "label": "부분 추적 재생",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "execution-trace",
+      "to": "database",
+      "label": "수집"
+    },
+    {
+      "from": "profiler-trace",
+      "to": "database",
+      "label": "수집"
+    },
+    {
+      "from": "database",
+      "to": "analyzer",
+      "label": "입력"
+    },
+    {
+      "from": "analyzer",
+      "to": "builder",
+      "label": "분석 결과"
+    },
+    {
+      "from": "builder",
+      "to": "replayer",
+      "label": "합성 추적"
+    },
+    {
+      "from": "replayer",
+      "to": "benchmark",
+      "label": "활용"
+    },
+    {
+      "from": "replayer",
+      "to": "simulation",
+      "label": "활용"
+    },
+    {
+      "from": "replayer",
+      "to": "subtrace",
+      "label": "활용"
+    }
+  ]
+}

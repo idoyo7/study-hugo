@@ -1,0 +1,117 @@
+{
+  "caption": "Chakra 공통 실행 추적은 변환·생성 도구의 출력을 시각화·벤치마크·시뮬레이션 도구에 연결하며, 생성형 ML 연계는 향후 계획입니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "framework-traces",
+      "col": 0,
+      "row": 0,
+      "label": "프레임워크별 추적",
+      "kind": "src"
+    },
+    {
+      "id": "converter",
+      "col": 1,
+      "row": 0,
+      "label": "추적 변환기",
+      "kind": "proc"
+    },
+    {
+      "id": "test-generator",
+      "col": 1,
+      "row": 1,
+      "label": "테스트 생성기",
+      "kind": "src"
+    },
+    {
+      "id": "generative-ml",
+      "col": 1,
+      "row": 3,
+      "label": "생성형 ML",
+      "sub": "향후 계획",
+      "kind": "src",
+      "ghost": true
+    },
+    {
+      "id": "chakra",
+      "col": 2,
+      "row": 1,
+      "label": "Chakra 실행 추적",
+      "kind": "store"
+    },
+    {
+      "id": "visualizer",
+      "col": 3,
+      "row": 0,
+      "label": "추적 시각화",
+      "kind": "sink"
+    },
+    {
+      "id": "benchmarks",
+      "col": 3,
+      "row": 1,
+      "label": "벤치마크",
+      "sub": "PARAM",
+      "kind": "sink"
+    },
+    {
+      "id": "open-simulator",
+      "col": 3,
+      "row": 2,
+      "label": "공개 시뮬레이터",
+      "sub": "ASTRA-sim",
+      "kind": "sink"
+    },
+    {
+      "id": "proprietary-simulator",
+      "col": 3,
+      "row": 3,
+      "label": "독점 시뮬레이터",
+      "sub": "Ixia DISE",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "framework-traces",
+      "to": "converter",
+      "label": "입력"
+    },
+    {
+      "from": "converter",
+      "to": "chakra",
+      "label": "변환"
+    },
+    {
+      "from": "test-generator",
+      "to": "chakra",
+      "label": "생성"
+    },
+    {
+      "from": "generative-ml",
+      "to": "chakra",
+      "label": "생성",
+      "dashed": true
+    },
+    {
+      "from": "chakra",
+      "to": "visualizer",
+      "label": "입력"
+    },
+    {
+      "from": "chakra",
+      "to": "benchmarks",
+      "label": "입력"
+    },
+    {
+      "from": "chakra",
+      "to": "open-simulator",
+      "label": "입력"
+    },
+    {
+      "from": "chakra",
+      "to": "proprietary-simulator",
+      "label": "입력"
+    }
+  ]
+}

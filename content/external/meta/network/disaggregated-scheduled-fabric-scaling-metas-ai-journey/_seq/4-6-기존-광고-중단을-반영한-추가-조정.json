@@ -1,0 +1,81 @@
+{
+  "caption": "복합 장애에서는 기존 광고 중단도 계산에 포함하므로, Cluster X의 FDSW1은 필요한 세 링크 중 이미 조정한 RDSW2를 제외한 두 링크만 새로 선택합니다.",
+  "participants": [
+    {
+      "id": "remote-f",
+      "label": "X-1의 FDSW0"
+    },
+    {
+      "id": "spines",
+      "label": "SDSW0·1"
+    },
+    {
+      "id": "local-f",
+      "label": "X의 FDSW0·1"
+    },
+    {
+      "id": "local-r",
+      "label": "X의 RDSW0…3"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "remote-f",
+        "local-r"
+      ],
+      "lines": [
+        "対象 목적지: Cluster X-1의 RDSW0",
+        "X-1의 FDSW0–RDSW0, X의 FDSW1–SDSW1 링크 장애",
+        "메시지는 선택 링크의 도달 가능성 광고 중단"
+      ]
+    },
+    {
+      "msg": [
+        "remote-f",
+        "spines"
+      ],
+      "label": "RDSW0 광고 중단"
+    },
+    {
+      "msg": [
+        "spines",
+        "local-f"
+      ],
+      "label": "SDSW0: 2개 중단"
+    },
+    {
+      "msg": [
+        "spines",
+        "local-f"
+      ],
+      "label": "SDSW1: 추가 1개 중단"
+    },
+    {
+      "note": [
+        "spines",
+        "local-r"
+      ],
+      "lines": [
+        "SDSW0 선택: FDSW0·1 연결 각 1개",
+        "SDSW1 선택: FDSW1의 다른 연결 1개",
+        "X의 FDSW1: 출력 1·입력 링크 3개 조정 필요",
+        "RDSW2 쪽은 이미 X-1 광고 중단"
+      ]
+    },
+    {
+      "msg": [
+        "local-f",
+        "local-r"
+      ],
+      "label": "FDSW0: RDSW0 중단"
+    },
+    {
+      "msg": [
+        "local-f",
+        "local-r"
+      ],
+      "label": "FDSW1: RDSW0·1 중단"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "caption": "annotation_config 예시에서는 reason의 선택값에 따라 rev_id, sev_id, service_name 중 필요한 후속 필드가 달라집니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "config",
+      "col": 0,
+      "row": 1,
+      "label": "SLI 주석 설정",
+      "sub": "annotation_config",
+      "kind": "store"
+    },
+    {
+      "id": "reason",
+      "col": 1,
+      "row": 1,
+      "label": "reason",
+      "sub": "상위 matcher",
+      "kind": "query"
+    },
+    {
+      "id": "revision",
+      "col": 2,
+      "row": 0,
+      "label": "bad_revision",
+      "sub": "코드 변경 원인",
+      "kind": "query"
+    },
+    {
+      "id": "sev",
+      "col": 2,
+      "row": 1,
+      "label": "sev",
+      "sub": "SEV 원인",
+      "kind": "query"
+    },
+    {
+      "id": "dependency",
+      "col": 2,
+      "row": 2,
+      "label": "dep",
+      "sub": "서비스 의존성",
+      "kind": "query"
+    },
+    {
+      "id": "revision-id",
+      "col": 3,
+      "row": 0,
+      "label": "rev_id",
+      "sub": "추가 필수 필드",
+      "kind": "sink"
+    },
+    {
+      "id": "sev-id",
+      "col": 3,
+      "row": 1,
+      "label": "sev_id",
+      "sub": "추가 필수 필드",
+      "kind": "sink"
+    },
+    {
+      "id": "service-name",
+      "col": 3,
+      "row": 2,
+      "label": "service_name",
+      "sub": "추가 필수 필드",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "reason",
+      "label": "정의",
+      "dashed": true
+    },
+    {
+      "from": "reason",
+      "to": "revision",
+      "label": "선택",
+      "dashed": true
+    },
+    {
+      "from": "reason",
+      "to": "sev",
+      "label": "선택",
+      "dashed": true
+    },
+    {
+      "from": "reason",
+      "to": "dependency",
+      "label": "선택",
+      "dashed": true
+    },
+    {
+      "from": "revision",
+      "to": "revision-id",
+      "label": "요구",
+      "dashed": true
+    },
+    {
+      "from": "sev",
+      "to": "sev-id",
+      "label": "요구",
+      "dashed": true
+    },
+    {
+      "from": "dependency",
+      "to": "service-name",
+      "label": "요구",
+      "dashed": true
+    }
+  ]
+}

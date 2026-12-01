@@ -1,0 +1,80 @@
+{
+  "caption": "일반화된 예시에서 입장 1은 depends_on으로 의존할 입장을, referenced_by로 자신을 참조하는 파일을 명시해 변경의 영향을 추적합니다.",
+  "nodes": [
+    {
+      "id": "routing",
+      "col": 0,
+      "row": 0,
+      "label": "입장 라우팅 인덱스",
+      "kind": "store"
+    },
+    {
+      "id": "scoring",
+      "col": 0,
+      "row": 1,
+      "label": "점수 산정 기준",
+      "kind": "store"
+    },
+    {
+      "id": "requirements",
+      "col": 0,
+      "row": 2,
+      "label": "요건 목록",
+      "kind": "store"
+    },
+    {
+      "id": "position",
+      "col": 1,
+      "row": 1,
+      "label": "입장 1",
+      "sub": "YAML 프런트매터",
+      "kind": "store"
+    },
+    {
+      "id": "dependency-5",
+      "col": 2,
+      "row": 0,
+      "label": "입장 5",
+      "kind": "store"
+    },
+    {
+      "id": "dependency-8",
+      "col": 2,
+      "row": 2,
+      "label": "입장 8",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "routing",
+      "to": "position",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "scoring",
+      "to": "position",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "requirements",
+      "to": "position",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "position",
+      "to": "dependency-5",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "position",
+      "to": "dependency-8",
+      "label": "의존",
+      "dashed": true
+    }
+  ]
+}

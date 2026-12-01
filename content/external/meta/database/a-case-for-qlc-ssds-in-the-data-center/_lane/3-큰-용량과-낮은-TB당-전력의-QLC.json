@@ -1,0 +1,56 @@
+{
+  "caption": "원문 비교표에서 QLC SSD는 64~150TB의 용량과 낮은 TB당 전력을 갖추며, TB당 도입 비용과 성능은 HDD와 TLC SSD 사이에 놓입니다.",
+  "note": "막대 길이는 용량 범위의 상한입니다. 비용·성능·전력의 높낮이는 원문 표의 상대 평가입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 150,
+    "unit": " TB",
+    "ticks": [
+      0,
+      50,
+      100,
+      150
+    ]
+  },
+  "lanes": [
+    {
+      "label": "HDD",
+      "sub": "대용량 저장",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "20~30TB",
+          "sub": "도입 비용($/TB) 낮음 · 성능(BW/TB) 낮음 · 전력(W/TB) 높음",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "QLC SSD",
+      "sub": "용량 계층",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "64~150TB",
+          "sub": "도입 비용($/TB) 중간 · 성능(BW/TB) 중간 · 전력(W/TB) 낮음",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "TLC SSD",
+      "sub": "성능 계층",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "8~16TB",
+          "sub": "도입 비용($/TB) 높음 · 성능(BW/TB) 높음 · 전력(W/TB) 높음",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

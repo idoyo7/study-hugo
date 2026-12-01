@@ -1,0 +1,80 @@
+{
+  "caption": "SSD 오프로딩을 사용한 Ads B와 ML Reader에서는 익명 메모리가 절감분의 대부분을 차지합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 그림의 수치는 본문의 10~19% 범위와 일치하지 않아 그림 기준으로 옮겼습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 24,
+    "unit": "%",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Ads B",
+      "sub": "합계 약 20.8%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20.3,
+          "label": "익명",
+          "sub": "약 20.3%",
+          "kind": "store"
+        },
+        {
+          "start": 20.3,
+          "end": 20.8,
+          "label": "파일 기반",
+          "sub": "약 0.5%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "RE",
+      "sub": "합계 약 3.5%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.3,
+          "label": "익명",
+          "sub": "약 2.3%",
+          "kind": "store"
+        },
+        {
+          "start": 2.3,
+          "end": 3.5,
+          "label": "파일 기반",
+          "sub": "약 1.2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "ML Reader",
+      "sub": "합계 약 20.3%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20.3,
+          "label": "익명",
+          "sub": "약 20.3%",
+          "kind": "store"
+        },
+        {
+          "start": 20.3,
+          "end": 20.3,
+          "label": "파일 기반",
+          "sub": "약 0%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

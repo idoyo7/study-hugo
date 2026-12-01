@@ -1,0 +1,74 @@
+{
+  "caption": "X의 연결이 끊기면 다른 리전으로 장애 조치된 샤드도 X 설치의 관리 범위에 남아, Y의 큐 서비스가 해당 항목에 접근할 수 없습니다.",
+  "groups": [
+    {
+      "id": "installation-x",
+      "label": "X 설치의 관리 범위",
+      "members": [
+        "queue-x",
+        "mysql-x"
+      ]
+    },
+    {
+      "id": "installation-y",
+      "label": "Y 설치의 관리 범위",
+      "members": [
+        "queue-y",
+        "mysql-y"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "FOQS 클라이언트",
+      "sub": "Y로 트래픽 이동",
+      "kind": "src"
+    },
+    {
+      "id": "queue-x",
+      "col": 1,
+      "row": 0,
+      "label": "큐 서비스 X",
+      "sub": "네트워크 연결 단절",
+      "kind": "proc"
+    },
+    {
+      "id": "queue-y",
+      "col": 1,
+      "row": 2,
+      "label": "큐 서비스 Y",
+      "kind": "proc"
+    },
+    {
+      "id": "mysql-x",
+      "col": 2,
+      "row": 0,
+      "label": "기존 X 샤드",
+      "sub": "다른 리전의 새 프라이머리",
+      "kind": "store"
+    },
+    {
+      "id": "mysql-y",
+      "col": 2,
+      "row": 2,
+      "label": "MySQL 샤드",
+      "sub": "프라이머리 · 리전 Y",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "queue-y",
+      "label": "요청"
+    },
+    {
+      "from": "queue-y",
+      "to": "mysql-y",
+      "label": "조회"
+    }
+  ]
+}

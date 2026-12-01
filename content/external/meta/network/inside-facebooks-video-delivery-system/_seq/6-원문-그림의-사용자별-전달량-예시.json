@@ -1,0 +1,107 @@
+{
+  "caption": "원문 그림의 예시에서는 서버 캐시 없이 사용자 1에게 5개, 사용자 2에게 20개를 랭킹에서 기기까지 전달합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "모바일 클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    },
+    {
+      "id": "ranking",
+      "label": "랭킹"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "server"
+      ],
+      "lines": [
+        "두 예시 모두",
+        "캐시된 영상 없음"
+      ]
+    },
+    {
+      "alt": "사용자 1",
+      "steps": [
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "1. 영상 요청"
+        },
+        {
+          "msg": [
+            "server",
+            "ranking"
+          ],
+          "label": "2. 영상 요청"
+        },
+        {
+          "msg": [
+            "ranking",
+            "server"
+          ],
+          "label": "3. 영상 5개",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. 영상 5개",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "사용자 2",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "1. 영상 요청"
+        },
+        {
+          "msg": [
+            "server",
+            "ranking"
+          ],
+          "label": "2. 영상 요청"
+        },
+        {
+          "msg": [
+            "ranking",
+            "server"
+          ],
+          "label": "3. 영상 20개",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. 영상 20개",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "client",
+        "server",
+        "ranking"
+      ],
+      "lines": [
+        "그림은 기기 전달량도 5·20개로 다르게 표시하지만,",
+        "원문 본문은 서버–기기 간 고정 크기를 규정하며 그 값은 제시하지 않음"
+      ]
+    }
+  ]
+}

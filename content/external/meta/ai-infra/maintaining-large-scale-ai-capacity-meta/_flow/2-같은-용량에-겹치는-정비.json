@@ -1,0 +1,80 @@
+{
+  "caption": "상시 갱신·정리 작업과 RTSW·드라이버·BMC 배포는 같은 용량에서 기간이 겹쳐 진행됩니다.",
+  "nodes": [
+    {
+      "id": "refresh",
+      "col": 0,
+      "row": 0,
+      "label": "갱신·정리 작업",
+      "sub": "지속 적용",
+      "kind": "proc"
+    },
+    {
+      "id": "rtsw",
+      "col": 0,
+      "row": 1,
+      "label": "RTSW 트래픽 관리",
+      "sub": "업데이트",
+      "kind": "proc"
+    },
+    {
+      "id": "bmc",
+      "col": 0,
+      "row": 2,
+      "label": "BMC 배포",
+      "sub": "고장률 감소",
+      "kind": "proc"
+    },
+    {
+      "id": "capacity",
+      "col": 1,
+      "row": 1,
+      "label": "Meta 용량",
+      "sub": "여러 변경의 적용 대상",
+      "kind": "sink"
+    },
+    {
+      "id": "driver-domain",
+      "col": 2,
+      "row": 0,
+      "label": "드라이버 배포",
+      "sub": "도메인 하나",
+      "kind": "proc"
+    },
+    {
+      "id": "driver-full",
+      "col": 2,
+      "row": 1,
+      "label": "드라이버 배포",
+      "sub": "전체 범위",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "refresh",
+      "to": "capacity",
+      "label": "적용"
+    },
+    {
+      "from": "rtsw",
+      "to": "capacity",
+      "label": "적용"
+    },
+    {
+      "from": "bmc",
+      "to": "capacity",
+      "label": "적용"
+    },
+    {
+      "from": "driver-domain",
+      "to": "driver-full",
+      "label": "범위 확대"
+    },
+    {
+      "from": "driver-full",
+      "to": "capacity",
+      "label": "적용"
+    }
+  ]
+}

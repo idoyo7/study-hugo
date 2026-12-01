@@ -1,0 +1,79 @@
+{
+  "caption": "Cluster X의 RDSW3 링크 장애는 SDSW와 원격 FDSW의 광고 중단으로 전파되며, 원문의 링크 선택 예시에서 Cluster X-1의 해당 목적지 송신 용량은 50%로 줄어듭니다.",
+  "participants": [
+    {
+      "id": "failed-f",
+      "label": "X의 FDSW1"
+    },
+    {
+      "id": "spines",
+      "label": "SDSW0·1"
+    },
+    {
+      "id": "remote-f",
+      "label": "X-1의 FDSW0·1"
+    },
+    {
+      "id": "remote-r",
+      "label": "X-1의 RDSW0…3"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "failed-f",
+        "remote-r"
+      ],
+      "lines": [
+        "Cluster X의 FDSW1–RDSW3 링크 장애",
+        "중단 대상은 Cluster X의 RDSW3 도달 가능성 광고"
+      ]
+    },
+    {
+      "msg": [
+        "failed-f",
+        "spines"
+      ],
+      "label": "RDSW3 광고 중단"
+    },
+    {
+      "note": [
+        "spines",
+        "remote-r"
+      ],
+      "lines": [
+        "각 SDSW와 원격 FDSW: 입력 4·출력 2",
+        "각 장비가 입력 링크 2개를 무작위 선택",
+        "아래는 원문에서 가정한 선택 결과"
+      ]
+    },
+    {
+      "msg": [
+        "spines",
+        "remote-f"
+      ],
+      "label": "SDSW0: FDSW0 쪽 중단"
+    },
+    {
+      "msg": [
+        "spines",
+        "remote-f"
+      ],
+      "label": "SDSW1: FDSW1 쪽 중단"
+    },
+    {
+      "msg": [
+        "remote-f",
+        "remote-r"
+      ],
+      "label": "FDSW0: RDSW0·1 중단"
+    },
+    {
+      "msg": [
+        "remote-f",
+        "remote-r"
+      ],
+      "label": "FDSW1: RDSW2·3 중단"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "caption": "네 L1 존은 공통 SDSW 계층을 통해 하나의 DSF L2 존으로 묶이며, 이 구성은 18K×800G GPU를 논블로킹으로 연결합니다.",
+  "groups": [
+    {
+      "id": "l2",
+      "label": "DSF L2 존 · 건물",
+      "members": [
+        "z1",
+        "z2",
+        "z3",
+        "z4",
+        "spines"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "z1",
+      "col": 0,
+      "row": 0,
+      "label": "L1 존 1",
+      "sub": "평면 2개",
+      "kind": "proc"
+    },
+    {
+      "id": "z2",
+      "col": 0,
+      "row": 1,
+      "label": "L1 존 2",
+      "sub": "평면 2개",
+      "kind": "proc"
+    },
+    {
+      "id": "z3",
+      "col": 0,
+      "row": 2,
+      "label": "L1 존 3",
+      "sub": "평면 2개",
+      "kind": "proc"
+    },
+    {
+      "id": "z4",
+      "col": 0,
+      "row": 3,
+      "label": "L1 존 4",
+      "sub": "평면 2개",
+      "kind": "proc"
+    },
+    {
+      "id": "spines",
+      "col": 1,
+      "row": 1,
+      "label": "SDSW 계층",
+      "sub": "평면별 1…128",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "z1",
+      "to": "spines",
+      "label": "셀 전송"
+    },
+    {
+      "from": "z2",
+      "to": "spines",
+      "label": "셀 전송"
+    },
+    {
+      "from": "z3",
+      "to": "spines",
+      "label": "셀 전송"
+    },
+    {
+      "from": "z4",
+      "to": "spines",
+      "label": "셀 전송"
+    }
+  ]
+}

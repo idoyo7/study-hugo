@@ -1,0 +1,73 @@
+{
+  "caption": "학습 중단 원인에서 결함 GPU가 35.3%, GPU HBM3가 17.2%를 차지하며, 두 항목 모두 소프트웨어 버그의 12.9%보다 높습니다.",
+  "note": "Llama 3 운영 경험의 학습 중단 원인 비율이며, SDC만의 비율이 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "결함 GPU",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35.3,
+          "label": "35.3%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GPU HBM3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 17.2,
+          "label": "17.2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "소프트웨어 버그",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12.9,
+          "label": "12.9%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "스위치·케이블",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.4,
+          "label": "8.4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "호스트 유지보수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.6,
+          "label": "7.6%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

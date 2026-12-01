@@ -1,0 +1,122 @@
+{
+  "caption": "GNSS에서 얻은 시간 기준은 Time Appliance와 TC 네트워크를 거쳐 호스트의 PHC에 전달되고, 애플리케이션은 fbclock으로 시간을 소비합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "rack",
+      "label": "PTP 랙",
+      "members": [
+        "appliance"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "네트워크",
+      "members": [
+        "tc"
+      ]
+    },
+    {
+      "id": "host1",
+      "label": "호스트 1",
+      "members": [
+        "clock1",
+        "backend"
+      ]
+    },
+    {
+      "id": "host2",
+      "label": "호스트 2",
+      "members": [
+        "clock2",
+        "replica"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gnss",
+      "col": 0,
+      "row": 0,
+      "label": "GNSS 안테나",
+      "kind": "src"
+    },
+    {
+      "id": "appliance",
+      "col": 1,
+      "row": 0,
+      "label": "Time Appliance",
+      "sub": "Time Card · NIC",
+      "kind": "proc"
+    },
+    {
+      "id": "tc",
+      "col": 2,
+      "row": 0,
+      "label": "TC 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "clock1",
+      "col": 3,
+      "row": 0,
+      "label": "NIC PHC",
+      "sub": "ptp4l 동기화",
+      "kind": "store"
+    },
+    {
+      "id": "backend",
+      "col": 4,
+      "row": 0,
+      "label": "백엔드",
+      "kind": "sink"
+    },
+    {
+      "id": "clock2",
+      "col": 3,
+      "row": 2,
+      "label": "NIC PHC",
+      "sub": "ptp4l 동기화",
+      "kind": "store"
+    },
+    {
+      "id": "replica",
+      "col": 4,
+      "row": 2,
+      "label": "복제본",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gnss",
+      "to": "appliance",
+      "label": "GNSS"
+    },
+    {
+      "from": "appliance",
+      "to": "tc",
+      "label": "PTP"
+    },
+    {
+      "from": "tc",
+      "to": "clock1",
+      "label": "PTP"
+    },
+    {
+      "from": "tc",
+      "to": "clock2",
+      "label": "PTP"
+    },
+    {
+      "from": "clock1",
+      "to": "backend",
+      "label": "fbclock"
+    },
+    {
+      "from": "clock2",
+      "to": "replica",
+      "label": "fbclock"
+    }
+  ]
+}

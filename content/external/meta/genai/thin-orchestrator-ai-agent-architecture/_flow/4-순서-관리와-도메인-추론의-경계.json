@@ -1,0 +1,105 @@
+{
+  "caption": "Thin Orchestrator는 템플릿으로 작업 순서를 관리하고, 도메인 추론은 격리된 컨텍스트 안의 전문가에게 위임합니다.",
+  "groups": [
+    {
+      "id": "orchestration",
+      "label": "결정적 절차",
+      "members": [
+        "manager",
+        "templates"
+      ]
+    },
+    {
+      "id": "domain",
+      "label": "워크플로 상세 · 격리된 도메인 추론",
+      "members": [
+        "schema",
+        "validation",
+        "onboarding",
+        "testing",
+        "storage"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "manager",
+      "col": 0,
+      "row": 1,
+      "label": "워크플로 관리",
+      "sub": "무상태·도메인 작업 없음",
+      "kind": "proc"
+    },
+    {
+      "id": "templates",
+      "col": 0,
+      "row": 3,
+      "label": "워크플로 템플릿",
+      "sub": "고정된 단계 순서",
+      "kind": "store"
+    },
+    {
+      "id": "schema",
+      "col": 1,
+      "row": 0,
+      "label": "스키마 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "validation",
+      "col": 1,
+      "row": 1,
+      "label": "검증",
+      "kind": "query"
+    },
+    {
+      "id": "onboarding",
+      "col": 1,
+      "row": 2,
+      "label": "온보딩",
+      "kind": "proc"
+    },
+    {
+      "id": "testing",
+      "col": 1,
+      "row": 3,
+      "label": "테스트",
+      "kind": "query"
+    },
+    {
+      "id": "storage",
+      "col": 2,
+      "row": 3,
+      "label": "스토리지",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "templates",
+      "to": "manager",
+      "label": "순서 지정",
+      "dashed": true
+    },
+    {
+      "from": "manager",
+      "to": "schema",
+      "label": "위임"
+    },
+    {
+      "from": "schema",
+      "to": "validation",
+      "label": "다음 단계"
+    },
+    {
+      "from": "validation",
+      "to": "onboarding",
+      "label": "다음 단계"
+    },
+    {
+      "from": "onboarding",
+      "to": "testing",
+      "label": "다음 단계"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "caption": "NTPD의 커널 윤초 보정 그래프는 오프셋이 약 +1초에서 음수로 내려갔다가 작은 진동을 거쳐 0초 부근으로 돌아오는 모습을 보여 줍니다.",
+  "note": "대표 시점의 오프셋 절댓값, 부호는 라벨에 표시; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1,
+    "unit": "초",
+    "ticks": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "lanes": [
+    {
+      "label": "첫 16:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 +1초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "첫 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.25,
+          "label": "약 +0.25초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "첫 08:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "label": "약 −0.30초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "최저점",
+      "sub": "첫 08:00 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.32,
+          "label": "약 −0.32초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "두 번째 저점",
+      "sub": "다음 16:00 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.09,
+          "label": "약 −0.09초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "양수 반등",
+      "sub": "두 번째 00:00 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.01,
+          "label": "약 +0.01초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "두 번째 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.03,
+          "label": "약 −0.03초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

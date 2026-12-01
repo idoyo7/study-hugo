@@ -1,0 +1,95 @@
+{
+  "caption": "통합 오케스트레이션은 Twine이 조정하는 Windows·Android 엣지 실행 환경의 게임을 함께 관리하며, 각 환경은 자체 세션 컨트롤러와 컨테이너를 둡니다.",
+  "groups": [
+    {
+      "id": "management",
+      "label": "Meta 데이터센터",
+      "members": [
+        "orchestration"
+      ]
+    },
+    {
+      "id": "windows",
+      "label": "Windows ECS · Twine · EDGE_OS",
+      "members": [
+        "windows-controller",
+        "windows-game"
+      ]
+    },
+    {
+      "id": "android",
+      "label": "Android ECS · Twine · EDGE_OS",
+      "members": [
+        "android-controller",
+        "android-game"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "orchestration",
+      "col": 0,
+      "row": 1,
+      "label": "통합 오케스트레이션",
+      "kind": "proc"
+    },
+    {
+      "id": "windows-controller",
+      "col": 1,
+      "row": 0,
+      "label": "세션 컨트롤러",
+      "sub": "Windows",
+      "kind": "proc"
+    },
+    {
+      "id": "windows-game",
+      "col": 2,
+      "row": 0,
+      "label": "Windows 게임",
+      "sub": "컨테이너·SDK·Sandbox",
+      "kind": "sink"
+    },
+    {
+      "id": "android-controller",
+      "col": 1,
+      "row": 2,
+      "label": "세션 컨트롤러",
+      "sub": "Android",
+      "kind": "proc"
+    },
+    {
+      "id": "android-game",
+      "col": 2,
+      "row": 2,
+      "label": "Android 게임",
+      "sub": "컨테이너·SDK",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "orchestration",
+      "to": "windows-controller",
+      "label": "관리",
+      "dashed": true
+    },
+    {
+      "from": "orchestration",
+      "to": "android-controller",
+      "label": "관리",
+      "dashed": true
+    },
+    {
+      "from": "windows-controller",
+      "to": "windows-game",
+      "label": "실행",
+      "dashed": true
+    },
+    {
+      "from": "android-controller",
+      "to": "android-game",
+      "label": "실행",
+      "dashed": true
+    }
+  ]
+}

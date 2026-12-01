@@ -1,0 +1,97 @@
+{
+  "caption": "Watch와 Reels는 각각 별도 랭킹과 서버를 거쳐 iOS·Android·FB Lite·웹에 영상을 전달하며, Watch에는 탭과 연속 재생 경험도 나뉘어 있습니다.",
+  "nodes": [
+    {
+      "id": "watch-ranking",
+      "col": 0,
+      "row": 0,
+      "label": "Watch 랭킹",
+      "kind": "src"
+    },
+    {
+      "id": "watch-server",
+      "col": 1,
+      "row": 0,
+      "label": "Watch 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "watch-mobile",
+      "col": 2,
+      "row": 0,
+      "label": "iOS · Android",
+      "sub": "Watch 탭 · 연속 재생",
+      "kind": "sink"
+    },
+    {
+      "id": "watch-lite-web",
+      "col": 2,
+      "row": 1,
+      "label": "FB Lite · 웹",
+      "sub": "Watch 탭 · 연속 재생",
+      "kind": "sink"
+    },
+    {
+      "id": "reels-ranking",
+      "col": 0,
+      "row": 2,
+      "label": "Reels 랭킹",
+      "kind": "src"
+    },
+    {
+      "id": "reels-server",
+      "col": 1,
+      "row": 2,
+      "label": "Reels 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "reels-mobile",
+      "col": 2,
+      "row": 2,
+      "label": "iOS · Android",
+      "sub": "Reels",
+      "kind": "sink"
+    },
+    {
+      "id": "reels-lite-web",
+      "col": 2,
+      "row": 3,
+      "label": "FB Lite · 웹",
+      "sub": "Reels",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "watch-ranking",
+      "to": "watch-server",
+      "label": "추천"
+    },
+    {
+      "from": "watch-server",
+      "to": "watch-mobile",
+      "label": "전달"
+    },
+    {
+      "from": "watch-server",
+      "to": "watch-lite-web",
+      "label": "전달"
+    },
+    {
+      "from": "reels-ranking",
+      "to": "reels-server",
+      "label": "추천"
+    },
+    {
+      "from": "reels-server",
+      "to": "reels-mobile",
+      "label": "전달"
+    },
+    {
+      "from": "reels-server",
+      "to": "reels-lite-web",
+      "label": "전달"
+    }
+  ]
+}

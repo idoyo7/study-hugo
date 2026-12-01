@@ -1,0 +1,66 @@
+{
+  "caption": "Rebalancer는 문제 명세를 공통 표현식 그래프로 바꾸고, 지역 탐색에서 직접 사용하거나 MIP 모델로 변환해 솔버에 전달합니다.",
+  "nodes": [
+    {
+      "id": "spec",
+      "col": 0,
+      "row": 0,
+      "label": "문제 명세",
+      "sub": "객체·빈·목표·제약",
+      "kind": "src"
+    },
+    {
+      "id": "graph",
+      "col": 1,
+      "row": 0,
+      "label": "표현식 그래프",
+      "sub": "방향성 비순환 그래프",
+      "kind": "proc"
+    },
+    {
+      "id": "local",
+      "col": 2,
+      "row": 0,
+      "label": "지역 탐색",
+      "sub": "그래프에서 직접 탐색",
+      "kind": "sink"
+    },
+    {
+      "id": "mip",
+      "col": 1,
+      "row": 2,
+      "label": "MIP 모델",
+      "kind": "proc"
+    },
+    {
+      "id": "solvers",
+      "col": 2,
+      "row": 2,
+      "label": "MIP 솔버",
+      "sub": "FICO Xpress · Gurobi · HiGHS",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "spec",
+      "to": "graph",
+      "label": "변환"
+    },
+    {
+      "from": "graph",
+      "to": "local",
+      "label": "직접 사용"
+    },
+    {
+      "from": "graph",
+      "to": "mip",
+      "label": "모델 변환"
+    },
+    {
+      "from": "mip",
+      "to": "solvers",
+      "label": "전달"
+    }
+  ]
+}

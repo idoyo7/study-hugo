@@ -1,0 +1,117 @@
+{
+  "caption": "DRAM과 같은 용량으로 비교하면 네 서버 세대 모두 SSD의 인프라 비용 비중이 압축 DRAM보다 낮습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 압축 DRAM은 3배 압축률 가정이며, 본문은 동일 용량 SSD 비용을 1% 미만으로 설명합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 35,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Gen 1",
+      "sub": "압축 DRAM",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.2,
+          "label": "약 5.2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Gen 1",
+      "sub": "SSD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8,
+          "label": "약 0.8%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Gen 2",
+      "sub": "압축 DRAM",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.1,
+          "label": "약 7.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Gen 2",
+      "sub": "SSD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8,
+          "label": "약 0.8%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Gen 3",
+      "sub": "압축 DRAM",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.7,
+          "label": "약 9.7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Gen 3",
+      "sub": "SSD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Gen 4",
+      "sub": "압축 DRAM",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11.2,
+          "label": "약 11.2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Gen 4",
+      "sub": "SSD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.7,
+          "label": "약 0.7%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

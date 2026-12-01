@@ -1,0 +1,110 @@
+{
+  "caption": "리전 A에서는 Instagram 수요가 IG에서 WEB·FEED·Foo로 이어지며, Facebook 수요와 함께 Bar의 부하에도 기여합니다.",
+  "groups": [
+    {
+      "id": "regionA",
+      "label": "리전 A",
+      "members": [
+        "web",
+        "ig",
+        "feed",
+        "foo",
+        "bar"
+      ],
+      "pad": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "facebook",
+      "col": 0,
+      "row": 0,
+      "label": "Facebook",
+      "kind": "src"
+    },
+    {
+      "id": "instagram",
+      "col": 2,
+      "row": 0,
+      "label": "Instagram",
+      "kind": "src"
+    },
+    {
+      "id": "web",
+      "col": 0,
+      "row": 1,
+      "label": "WEB",
+      "kind": "proc"
+    },
+    {
+      "id": "ig",
+      "col": 2,
+      "row": 1,
+      "label": "IG",
+      "kind": "proc"
+    },
+    {
+      "id": "feed",
+      "col": 0,
+      "row": 2,
+      "label": "FEED",
+      "kind": "proc"
+    },
+    {
+      "id": "foo",
+      "col": 2,
+      "row": 2,
+      "label": "Foo",
+      "kind": "proc"
+    },
+    {
+      "id": "bar",
+      "col": 1,
+      "row": 3,
+      "label": "Bar",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "facebook",
+      "to": "web",
+      "label": "요청"
+    },
+    {
+      "from": "instagram",
+      "to": "ig",
+      "label": "요청"
+    },
+    {
+      "from": "ig",
+      "to": "web",
+      "label": "호출"
+    },
+    {
+      "from": "ig",
+      "to": "feed",
+      "label": "호출"
+    },
+    {
+      "from": "ig",
+      "to": "foo",
+      "label": "호출"
+    },
+    {
+      "from": "web",
+      "to": "feed",
+      "label": "호출"
+    },
+    {
+      "from": "feed",
+      "to": "bar",
+      "label": "호출"
+    },
+    {
+      "from": "foo",
+      "to": "bar",
+      "label": "호출"
+    }
+  ]
+}

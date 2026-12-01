@@ -1,0 +1,127 @@
+{
+  "caption": "반복 개발과 코드 리뷰를 거친 분석기는 그룹별로 분리된 CI/CD에서 빌드되어 DrP 백엔드에서 요청 시 실행됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cicd",
+      "label": "그룹별 CI/CD",
+      "members": [
+        "binary",
+        "backend"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "onboarding",
+      "col": 0,
+      "row": 0,
+      "label": "온보딩",
+      "kind": "src"
+    },
+    {
+      "id": "bootstrap",
+      "col": 1,
+      "row": 0,
+      "label": "분석기 템플릿",
+      "sub": "DrP SDK",
+      "kind": "proc"
+    },
+    {
+      "id": "update",
+      "col": 1,
+      "row": 1,
+      "label": "분석기 수정",
+      "kind": "proc"
+    },
+    {
+      "id": "build",
+      "col": 1,
+      "row": 2,
+      "label": "개발 빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "test",
+      "col": 2,
+      "row": 2,
+      "label": "분석기 테스트",
+      "kind": "proc"
+    },
+    {
+      "id": "review",
+      "col": 2,
+      "row": 1,
+      "label": "코드 리뷰",
+      "sub": "자동 백테스트",
+      "kind": "proc"
+    },
+    {
+      "id": "binary",
+      "col": 3,
+      "row": 1,
+      "label": "바이너리 빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "backend",
+      "col": 3,
+      "row": 2,
+      "label": "DrP 백엔드",
+      "sub": "최신 바이너리 수신",
+      "kind": "proc"
+    },
+    {
+      "id": "usage",
+      "col": 3,
+      "row": 3,
+      "label": "분석기 실행",
+      "sub": "CLI·UI·Thrift",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "onboarding",
+      "to": "bootstrap",
+      "label": "초기화"
+    },
+    {
+      "from": "bootstrap",
+      "to": "update"
+    },
+    {
+      "from": "update",
+      "to": "build"
+    },
+    {
+      "from": "build",
+      "to": "test"
+    },
+    {
+      "from": "test",
+      "to": "update",
+      "label": "반복"
+    },
+    {
+      "from": "test",
+      "to": "review",
+      "label": "검토 요청"
+    },
+    {
+      "from": "review",
+      "to": "binary",
+      "label": "병합"
+    },
+    {
+      "from": "binary",
+      "to": "backend",
+      "label": "바이너리 전달"
+    },
+    {
+      "from": "backend",
+      "to": "usage",
+      "label": "요청 시 실행"
+    }
+  ]
+}

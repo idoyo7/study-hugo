@@ -1,0 +1,39 @@
+{
+  "caption": "원문 예시의 Flexible Paxos는 acceptor 12개 중 리더 선출에 9개, 값 저장에 4개의 동의를 요구해 두 단계의 쿼럼 크기를 다르게 둡니다.",
+  "note": "원문 그림의 쿼럼 구성 예시이며, LogDevice의 일반적인 복제 계수와는 구별됩니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 12,
+    "unit": "개",
+    "ticks": [
+      0,
+      4,
+      9,
+      12
+    ]
+  },
+  "lanes": [
+    {
+      "label": "리더 선출",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "12개 중 9개",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "값 저장",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "12개 중 4개",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

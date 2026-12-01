@@ -1,0 +1,151 @@
+{
+  "caption": "Delta 버킷의 각 체인은 데이터와 트래픽 일부를 맡는 논리 샤드이며, 그림의 각 체인은 같은 데이터를 보관하는 서버 네 대로 구성됩니다.",
+  "groups": [
+    {
+      "id": "bucket",
+      "label": "Delta 버킷",
+      "members": [
+        "h0",
+        "m0",
+        "t0",
+        "h1",
+        "m1",
+        "t1",
+        "hn",
+        "mn",
+        "tn"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "chain0",
+      "label": "체인 0",
+      "members": [
+        "h0",
+        "m0",
+        "t0"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "chain1",
+      "label": "체인 1",
+      "members": [
+        "h1",
+        "m1",
+        "t1"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "chainN",
+      "label": "체인 N",
+      "members": [
+        "hn",
+        "mn",
+        "tn"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "h0",
+      "col": 0,
+      "row": 0,
+      "label": "head",
+      "kind": "store"
+    },
+    {
+      "id": "m0",
+      "col": 0,
+      "row": 1,
+      "label": "중간 서버 2대",
+      "sub": "Link 2 · Link 3",
+      "kind": "store"
+    },
+    {
+      "id": "t0",
+      "col": 0,
+      "row": 2,
+      "label": "tail",
+      "kind": "store"
+    },
+    {
+      "id": "h1",
+      "col": 1,
+      "row": 0,
+      "label": "head",
+      "kind": "store"
+    },
+    {
+      "id": "m1",
+      "col": 1,
+      "row": 1,
+      "label": "중간 서버 2대",
+      "sub": "Link 2 · Link 3",
+      "kind": "store"
+    },
+    {
+      "id": "t1",
+      "col": 1,
+      "row": 2,
+      "label": "tail",
+      "kind": "store"
+    },
+    {
+      "id": "hn",
+      "col": 2,
+      "row": 0,
+      "label": "head",
+      "kind": "store"
+    },
+    {
+      "id": "mn",
+      "col": 2,
+      "row": 1,
+      "label": "중간 서버 2대",
+      "sub": "Link 2 · Link 3",
+      "kind": "store"
+    },
+    {
+      "id": "tn",
+      "col": 2,
+      "row": 2,
+      "label": "tail",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "h0",
+      "to": "m0",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "m0",
+      "to": "t0",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "h1",
+      "to": "m1",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "m1",
+      "to": "t1",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "hn",
+      "to": "mn",
+      "label": "갱신 전달"
+    },
+    {
+      "from": "mn",
+      "to": "tn",
+      "label": "갱신 전달"
+    }
+  ]
+}

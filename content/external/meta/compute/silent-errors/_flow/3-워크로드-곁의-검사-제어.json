@@ -1,0 +1,108 @@
+{
+  "caption": "ripple은 스케줄러와 통계 모델로 검사를 제어해 운영 워크로드 곁에서 실행하고, 검사 결과를 통계 모델에 다시 반영합니다.",
+  "groups": [
+    {
+      "id": "ripple",
+      "label": "ripple",
+      "members": [
+        "repository",
+        "scheduler",
+        "controller",
+        "models",
+        "results"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "repository",
+      "col": 0,
+      "row": 0,
+      "label": "검사 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "scheduler",
+      "col": 1,
+      "row": 0,
+      "label": "스케줄러",
+      "sub": "워크로드별 예약",
+      "kind": "proc"
+    },
+    {
+      "id": "controller",
+      "col": 1,
+      "row": 1,
+      "label": "검사 제어기",
+      "sub": "간격·시간·장치 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "models",
+      "col": 0,
+      "row": 2,
+      "label": "통계 모델",
+      "kind": "proc"
+    },
+    {
+      "id": "results",
+      "col": 1,
+      "row": 2,
+      "label": "결과 DB",
+      "kind": "store"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 1,
+      "label": "운영 중 서버",
+      "sub": "워크로드·검사 병행",
+      "kind": "query"
+    },
+    {
+      "id": "analytics",
+      "col": 2,
+      "row": 2,
+      "label": "장기 분석",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "repository",
+      "to": "controller",
+      "label": "검사 제공"
+    },
+    {
+      "from": "scheduler",
+      "to": "controller",
+      "label": "실행 제어",
+      "dashed": true
+    },
+    {
+      "from": "models",
+      "to": "controller",
+      "label": "모델 반영"
+    },
+    {
+      "from": "controller",
+      "to": "server",
+      "label": "검사 전달"
+    },
+    {
+      "from": "server",
+      "to": "results",
+      "label": "검사 결과"
+    },
+    {
+      "from": "results",
+      "to": "models",
+      "label": "결과 입력"
+    },
+    {
+      "from": "results",
+      "to": "analytics",
+      "label": "결과 제공"
+    }
+  ]
+}

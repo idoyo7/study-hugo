@@ -1,0 +1,100 @@
+{
+  "caption": "진행·설계 중인 확장안에서는 capacity regionalizer가 글로벌 요구를 리전별 용량으로 나누고 capacity orchestrator가 각 리전의 변경을 조율합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "reservation",
+      "col": 0,
+      "row": 0,
+      "label": "글로벌 예약",
+      "kind": "src"
+    },
+    {
+      "id": "job",
+      "col": 0,
+      "row": 1,
+      "label": "글로벌 Twine 작업",
+      "kind": "src"
+    },
+    {
+      "id": "requirements",
+      "col": 0,
+      "row": 2,
+      "label": "배치 요구",
+      "sub": "지연·샤딩 제약",
+      "kind": "src"
+    },
+    {
+      "id": "regionalizer",
+      "col": 1,
+      "row": 1,
+      "label": "capacity regionalizer",
+      "kind": "proc"
+    },
+    {
+      "id": "allocation",
+      "col": 2,
+      "row": 1,
+      "label": "리전별 용량",
+      "kind": "store"
+    },
+    {
+      "id": "orchestrator",
+      "col": 3,
+      "row": 1,
+      "label": "capacity orchestrator",
+      "kind": "proc"
+    },
+    {
+      "id": "region1",
+      "col": 4,
+      "row": 0,
+      "label": "리전 1",
+      "kind": "sink"
+    },
+    {
+      "id": "regionN",
+      "col": 4,
+      "row": 2,
+      "label": "리전 N",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "reservation",
+      "to": "regionalizer",
+      "label": "예약"
+    },
+    {
+      "from": "job",
+      "to": "regionalizer",
+      "label": "작업"
+    },
+    {
+      "from": "requirements",
+      "to": "regionalizer",
+      "label": "제약"
+    },
+    {
+      "from": "regionalizer",
+      "to": "allocation",
+      "label": "배정"
+    },
+    {
+      "from": "allocation",
+      "to": "orchestrator",
+      "label": "계획"
+    },
+    {
+      "from": "orchestrator",
+      "to": "region1",
+      "label": "조율"
+    },
+    {
+      "from": "orchestrator",
+      "to": "regionN",
+      "label": "조율"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "caption": "예시 배정표에서 글로벌 예약 0에 배정된 머신 0·2·101은 리전 1의 2대와 리전 2의 1대로 집계됩니다.",
+  "groups": [
+    {
+      "id": "region1",
+      "label": "리전 1",
+      "members": [
+        "m0",
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "id": "region2",
+      "label": "리전 2",
+      "members": [
+        "m100",
+        "m101",
+        "m102"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m0",
+      "col": 0,
+      "row": 0,
+      "label": "머신 0",
+      "sub": "예약 0 배정값: 1",
+      "kind": "src"
+    },
+    {
+      "id": "m1",
+      "col": 0,
+      "row": 1,
+      "label": "머신 1",
+      "sub": "예약 0·1·2 배정값: 0",
+      "kind": "src"
+    },
+    {
+      "id": "m2",
+      "col": 0,
+      "row": 2,
+      "label": "머신 2",
+      "sub": "예약 0 배정값: 1",
+      "kind": "src"
+    },
+    {
+      "id": "reservation0",
+      "col": 1,
+      "row": 1,
+      "label": "글로벌 예약 0",
+      "sub": "리전 1: 2대 · 리전 2: 1대",
+      "kind": "sink"
+    },
+    {
+      "id": "m100",
+      "col": 2,
+      "row": 0,
+      "label": "머신 100",
+      "sub": "예약 0 배정값: 0",
+      "kind": "src"
+    },
+    {
+      "id": "m101",
+      "col": 2,
+      "row": 1,
+      "label": "머신 101",
+      "sub": "예약 0 배정값: 1",
+      "kind": "src"
+    },
+    {
+      "id": "m102",
+      "col": 2,
+      "row": 2,
+      "label": "머신 102",
+      "sub": "예약 0 배정값: 0",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "m0",
+      "to": "reservation0",
+      "label": "배정"
+    },
+    {
+      "from": "m2",
+      "to": "reservation0",
+      "label": "배정"
+    },
+    {
+      "from": "m101",
+      "to": "reservation0",
+      "label": "배정"
+    }
+  ]
+}

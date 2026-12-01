@@ -1,0 +1,54 @@
+{
+  "caption": "SDSW1 연결을 잃은 Cluster X의 FDSW1은 선택한 RDSW2 링크에서 외부 목적지 광고만 중단하므로, 같은 링크를 통한 클러스터 내부 트래픽은 유지됩니다.",
+  "participants": [
+    {
+      "id": "spine",
+      "label": "SDSW1"
+    },
+    {
+      "id": "fabric",
+      "label": "X의 FDSW1"
+    },
+    {
+      "id": "rack",
+      "label": "X의 RDSW2"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "spine",
+        "fabric"
+      ],
+      "lines": [
+        "SDSW1–FDSW1 링크 장애",
+        "FDSW1 입력 4·남은 출력 3"
+      ]
+    },
+    {
+      "msg": [
+        "fabric",
+        "rack"
+      ],
+      "label": "외부 목적지 광고 중단"
+    },
+    {
+      "note": [
+        "fabric",
+        "rack"
+      ],
+      "lines": [
+        "무작위 선택 예시: RDSW2 연결 1개",
+        "중단 범위: Cluster X-1의 모든 RDSW",
+        "Cluster X 내부의 도달 가능성은 유지"
+      ]
+    },
+    {
+      "msg": [
+        "rack",
+        "fabric"
+      ],
+      "label": "내부 트래픽 전송"
+    }
+  ]
+}

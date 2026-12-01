@@ -1,0 +1,76 @@
+{
+  "caption": "Fleetscanner의 기회적 검사는 워크로드를 옮긴 뒤 진행하며, 통과한 서버는 운영으로 돌아가고 실패한 서버는 격리 풀로 이동합니다.",
+  "nodes": [
+    {
+      "id": "server",
+      "col": 0,
+      "row": 0,
+      "label": "운영 중 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "drained",
+      "col": 0,
+      "row": 1,
+      "label": "드레인된 서버",
+      "sub": "워크로드 이동 완료",
+      "kind": "proc"
+    },
+    {
+      "id": "testing",
+      "col": 1,
+      "row": 1,
+      "label": "운영 밖 검사",
+      "sub": "Fleetscanner",
+      "kind": "query"
+    },
+    {
+      "id": "undrained",
+      "col": 1,
+      "row": 0,
+      "label": "드레인 해제 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "quarantine",
+      "col": 2,
+      "row": 1,
+      "label": "서버 격리 풀",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "server",
+      "to": "drained",
+      "label": "워크로드 이동"
+    },
+    {
+      "from": "drained",
+      "to": "testing",
+      "label": "검사 진입"
+    },
+    {
+      "from": "testing",
+      "to": "undrained",
+      "label": "통과"
+    },
+    {
+      "from": "undrained",
+      "to": "server",
+      "label": "운영 복귀"
+    },
+    {
+      "from": "testing",
+      "to": "quarantine",
+      "label": "실패",
+      "dashed": true
+    },
+    {
+      "from": "server",
+      "to": "testing",
+      "label": "수시 검사",
+      "dashed": true
+    }
+  ]
+}

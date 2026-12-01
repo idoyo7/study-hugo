@@ -1,0 +1,100 @@
+{
+  "caption": "Logarithm은 수집과 쿼리 클러스터를 분리하고, 수집 노드의 최신 로그와 Manifold에 저장한 블록·인덱스를 쿼리 계층에 제공합니다.",
+  "groups": [
+    {
+      "id": "ingestion-cluster",
+      "label": "수집 클러스터",
+      "members": [
+        "ingestion"
+      ]
+    },
+    {
+      "id": "query-cluster",
+      "label": "쿼리 클러스터",
+      "members": [
+        "query"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "host",
+      "col": 0,
+      "row": 0,
+      "label": "호스트 에이전트",
+      "sub": "공통 필드 파싱·버퍼",
+      "kind": "src"
+    },
+    {
+      "id": "scribe",
+      "col": 1,
+      "row": 0,
+      "label": "Scribe",
+      "sub": "스트림별 분산 큐",
+      "kind": "store"
+    },
+    {
+      "id": "ingestion",
+      "col": 2,
+      "row": 0,
+      "label": "수집 노드",
+      "sub": "추가 파싱·memtable",
+      "kind": "proc"
+    },
+    {
+      "id": "manifold",
+      "col": 1,
+      "row": 2,
+      "label": "Manifold",
+      "sub": "데이터 블록·보조 인덱스",
+      "kind": "store"
+    },
+    {
+      "id": "query",
+      "col": 2,
+      "row": 2,
+      "label": "쿼리 노드",
+      "sub": "분산 캐시·집계",
+      "kind": "query"
+    },
+    {
+      "id": "ui",
+      "col": 2,
+      "row": 3,
+      "label": "UI·애플리케이션",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "scribe",
+      "label": "기록"
+    },
+    {
+      "from": "scribe",
+      "to": "ingestion",
+      "label": "읽기"
+    },
+    {
+      "from": "ingestion",
+      "to": "manifold",
+      "label": "저장"
+    },
+    {
+      "from": "ingestion",
+      "to": "query",
+      "label": "최신 로그"
+    },
+    {
+      "from": "manifold",
+      "to": "query",
+      "label": "적재"
+    },
+    {
+      "from": "query",
+      "to": "ui",
+      "label": "결과"
+    }
+  ]
+}

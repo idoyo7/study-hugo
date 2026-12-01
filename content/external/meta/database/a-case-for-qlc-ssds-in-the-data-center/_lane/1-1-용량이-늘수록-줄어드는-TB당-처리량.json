@@ -1,0 +1,84 @@
+{
+  "caption": "Meta가 측정한 HDD의 TB당 지속 처리량은 용량이 10TB에서 20TB로 늘어날 때 약 16MB/s/TB에서 약 7.9MB/s/TB로 감소합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 20,
+    "unit": " MB/s/TB",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "lanes": [
+    {
+      "label": "10TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "약 16MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.7,
+          "label": "약 13.7MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11.4,
+          "label": "약 11.4MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.8,
+          "label": "약 8.8MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20TB HDD",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.9,
+          "label": "약 7.9MB/s/TB",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

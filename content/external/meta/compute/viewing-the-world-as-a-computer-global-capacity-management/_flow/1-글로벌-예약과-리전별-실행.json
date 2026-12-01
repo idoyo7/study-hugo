@@ -1,0 +1,101 @@
+{
+  "caption": "Global Reservations Service는 수요와 공급으로 리전별 예약을 정하고, 리전의 RAS와 글로벌 범위의 Twine이 서버 확보와 컨테이너 할당을 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "region",
+      "label": "리전 내부",
+      "members": [
+        "allowances",
+        "ras",
+        "materialization"
+      ],
+      "pad": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "reservation",
+      "col": 0,
+      "row": 0,
+      "label": "글로벌 예약",
+      "sub": "필요한 용량",
+      "kind": "src"
+    },
+    {
+      "id": "supply",
+      "col": 0,
+      "row": 2,
+      "label": "가용 용량",
+      "kind": "src"
+    },
+    {
+      "id": "grs",
+      "col": 1,
+      "row": 1,
+      "label": "글로벌 예약 서비스",
+      "kind": "proc"
+    },
+    {
+      "id": "twine",
+      "col": 1,
+      "row": 2,
+      "label": "Twine",
+      "kind": "proc"
+    },
+    {
+      "id": "allowances",
+      "col": 2,
+      "row": 0,
+      "label": "Allowances",
+      "sub": "용량 공급",
+      "kind": "src"
+    },
+    {
+      "id": "ras",
+      "col": 2,
+      "row": 1,
+      "label": "RAS",
+      "kind": "proc"
+    },
+    {
+      "id": "materialization",
+      "col": 3,
+      "row": 2,
+      "label": "Materialization",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "reservation",
+      "to": "grs",
+      "label": "수요"
+    },
+    {
+      "from": "supply",
+      "to": "grs",
+      "label": "공급"
+    },
+    {
+      "from": "grs",
+      "to": "ras",
+      "label": "리전예약"
+    },
+    {
+      "from": "allowances",
+      "to": "ras",
+      "label": "공급"
+    },
+    {
+      "from": "ras",
+      "to": "materialization",
+      "label": "서버"
+    },
+    {
+      "from": "twine",
+      "to": "materialization",
+      "label": "컨테이너"
+    }
+  ]
+}

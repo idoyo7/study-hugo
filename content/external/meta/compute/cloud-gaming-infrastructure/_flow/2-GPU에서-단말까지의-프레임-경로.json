@@ -1,0 +1,117 @@
+{
+  "caption": "클릭에 따른 게임 프레임은 GPU 메모리에서 인코딩까지 마친 뒤 네트워크를 건너 이용자 기기의 지터 버퍼와 하드웨어 디코더를 거쳐 화면에 표시됩니다.",
+  "groups": [
+    {
+      "id": "cloud",
+      "label": "클라우드 호스팅·스트리밍",
+      "members": [
+        "frame",
+        "encoding",
+        "packet"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "네트워크",
+      "members": [
+        "access"
+      ]
+    },
+    {
+      "id": "client",
+      "label": "이용자 기기",
+      "members": [
+        "jitter",
+        "decoder",
+        "display"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "frame",
+      "col": 0,
+      "row": 0,
+      "label": "게임 프레임",
+      "sub": "클릭에 따른 GPU 렌더링",
+      "kind": "src"
+    },
+    {
+      "id": "encoding",
+      "col": 0,
+      "row": 1,
+      "label": "GPU 인코딩",
+      "sub": "캡처·전처리·H.264/5",
+      "kind": "proc"
+    },
+    {
+      "id": "packet",
+      "col": 0,
+      "row": 2,
+      "label": "패킷화",
+      "sub": "FEC·소켓 쓰기",
+      "kind": "proc"
+    },
+    {
+      "id": "access",
+      "col": 1,
+      "row": 1,
+      "label": "접속망",
+      "sub": "라스트 마일",
+      "kind": "proc"
+    },
+    {
+      "id": "jitter",
+      "col": 2,
+      "row": 0,
+      "label": "지터 버퍼",
+      "kind": "proc"
+    },
+    {
+      "id": "decoder",
+      "col": 2,
+      "row": 1,
+      "label": "하드웨어 디코더",
+      "kind": "proc"
+    },
+    {
+      "id": "display",
+      "col": 2,
+      "row": 2,
+      "label": "화면",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "frame",
+      "to": "encoding",
+      "label": "GPU 메모리 유지"
+    },
+    {
+      "from": "encoding",
+      "to": "packet",
+      "label": "인코딩 결과"
+    },
+    {
+      "from": "packet",
+      "to": "access",
+      "label": "전송"
+    },
+    {
+      "from": "access",
+      "to": "jitter",
+      "label": "수신"
+    },
+    {
+      "from": "jitter",
+      "to": "decoder",
+      "label": "패킷 전달"
+    },
+    {
+      "from": "decoder",
+      "to": "display",
+      "label": "프레임 표시"
+    }
+  ]
+}

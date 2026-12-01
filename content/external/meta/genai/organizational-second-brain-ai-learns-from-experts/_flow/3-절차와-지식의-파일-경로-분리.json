@@ -1,0 +1,99 @@
+{
+  "caption": "일반화된 파일 체계는 조사·위험 평가 절차를 담은 레시피와 조직 입장·외부 자료를 담은 지식을 별도 경로로 나눕니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 1,
+      "label": "지식 파일 체계",
+      "sub": "knowledge_system/",
+      "kind": "store"
+    },
+    {
+      "id": "recipes",
+      "col": 1,
+      "row": 0,
+      "label": "레시피",
+      "sub": "references/recipe/",
+      "kind": "store"
+    },
+    {
+      "id": "knowledge",
+      "col": 1,
+      "row": 2,
+      "label": "지식 파일",
+      "sub": "references/knowledge/",
+      "kind": "store"
+    },
+    {
+      "id": "investigation",
+      "col": 2,
+      "row": 0,
+      "label": "조사 절차",
+      "sub": "단계·판단·검증 규칙",
+      "kind": "store"
+    },
+    {
+      "id": "risk",
+      "col": 2,
+      "row": 1,
+      "label": "위험 평가 절차",
+      "sub": "파이프라인",
+      "kind": "store"
+    },
+    {
+      "id": "positions",
+      "col": 2,
+      "row": 2,
+      "label": "조직 입장",
+      "sub": "공식 해석",
+      "kind": "store"
+    },
+    {
+      "id": "external",
+      "col": 2,
+      "row": 3,
+      "label": "외부 자료",
+      "sub": "판례·규제·표준",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "recipes",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "root",
+      "to": "knowledge",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "recipes",
+      "to": "investigation",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "recipes",
+      "to": "risk",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "knowledge",
+      "to": "positions",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "knowledge",
+      "to": "external",
+      "label": "포함",
+      "dashed": true
+    }
+  ]
+}

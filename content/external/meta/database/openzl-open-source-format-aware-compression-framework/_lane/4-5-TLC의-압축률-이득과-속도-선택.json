@@ -1,0 +1,121 @@
+{
+  "caption": "TLC Green Trip에서 OpenZL의 높은 압축률 구성은 약 14.5배에 이르며, 압축 속도를 최대로 높인 구성과 압축률 차이가 큽니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 도구별 압축률 상단·압축속도 우측 끝의 구성 발췌이며 전체 곡선은 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 15,
+    "unit": "배",
+    "ticks": [
+      0,
+      5,
+      10,
+      15
+    ]
+  },
+  "lanes": [
+    {
+      "label": "OpenZL",
+      "sub": "높은 압축률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14.5,
+          "label": "약 14.5배",
+          "sub": "압축 약 270 · 해제 약 1,400 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "OpenZL",
+      "sub": "빠른 압축",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.05,
+          "label": "약 1.05배",
+          "sub": "압축 약 1,300 · 해제 약 2,200 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "zstd",
+      "sub": "높은 압축률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.4,
+          "label": "약 8.4배",
+          "sub": "압축 약 3.2 · 해제 약 1,900 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "zstd",
+      "sub": "빠른 압축",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.9,
+          "label": "약 5.9배",
+          "sub": "압축 약 530 · 해제 약 1,300 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "xz",
+      "sub": "높은 압축률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.4,
+          "label": "약 9.4배",
+          "sub": "압축 약 4.3 · 해제 약 190 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "xz",
+      "sub": "빠른 압축",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.3,
+          "label": "약 8.3배",
+          "sub": "압축 약 30 · 해제 약 160 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "zlib",
+      "sub": "높은 압축률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.4,
+          "label": "약 7.4배",
+          "sub": "압축 약 2.8 · 해제 약 640 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "zlib",
+      "sub": "빠른 압축",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.9,
+          "label": "약 5.9배",
+          "sub": "압축 약 160 · 해제 약 550 MiB/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "caption": "MTIA 300은 연산 그리드와 별도인 ME의 통신 요청을 패키지 안의 두 네트워크 칩렛으로 전달하며, NIC 12개의 설계 I/O 대역폭은 PCIe를 거치지 않는 총 1.2TB/s입니다.",
+  "groups": [
+    {
+      "id": "package",
+      "label": "칩 패키지",
+      "members": [
+        "pe",
+        "me",
+        "noc1",
+        "nic1",
+        "noc2",
+        "nic2"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "main-chip",
+      "label": "MTIA 300",
+      "members": [
+        "pe",
+        "me"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "network-chiplet-1",
+      "label": "네트워크 칩렛 1",
+      "members": [
+        "noc1",
+        "nic1"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "network-chiplet-2",
+      "label": "네트워크 칩렛 2",
+      "members": [
+        "noc2",
+        "nic2"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pe",
+      "col": 0,
+      "row": 0,
+      "label": "PE 그리드",
+      "sub": "12×6 · 학습 연산",
+      "kind": "proc"
+    },
+    {
+      "id": "me",
+      "col": 0,
+      "row": 1,
+      "label": "메시지 엔진",
+      "sub": "ME 16개 · 통신",
+      "kind": "proc"
+    },
+    {
+      "id": "noc1",
+      "col": 1,
+      "row": 0,
+      "label": "NoC",
+      "kind": "proc"
+    },
+    {
+      "id": "nic1",
+      "col": 2,
+      "row": 0,
+      "label": "RDMA NIC 6개",
+      "sub": "각 800Gbps",
+      "kind": "proc"
+    },
+    {
+      "id": "noc2",
+      "col": 1,
+      "row": 2,
+      "label": "NoC",
+      "kind": "proc"
+    },
+    {
+      "id": "nic2",
+      "col": 2,
+      "row": 2,
+      "label": "RDMA NIC 6개",
+      "sub": "각 800Gbps",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "me",
+      "to": "noc1",
+      "label": "요청"
+    },
+    {
+      "from": "me",
+      "to": "noc2",
+      "label": "요청"
+    },
+    {
+      "from": "noc1",
+      "to": "nic1",
+      "label": "전달"
+    },
+    {
+      "from": "noc2",
+      "to": "nic2",
+      "label": "전달"
+    }
+  ]
+}

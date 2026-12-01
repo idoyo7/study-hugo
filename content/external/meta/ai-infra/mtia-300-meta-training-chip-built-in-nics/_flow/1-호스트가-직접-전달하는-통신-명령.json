@@ -1,0 +1,61 @@
+{
+  "caption": "기존 HPC/AI 시스템에서는 호스트 CPU가 가속기에 연산 커널을 전달하고 NIC에 통신 명령을 직접 전달합니다.",
+  "groups": [
+    {
+      "id": "accelerator",
+      "label": "기존 가속기",
+      "members": [
+        "compute",
+        "hbm",
+        "nic"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "host",
+      "col": 0,
+      "row": 1,
+      "label": "호스트 CPU",
+      "kind": "src"
+    },
+    {
+      "id": "compute",
+      "col": 1,
+      "row": 0,
+      "label": "연산부",
+      "kind": "proc"
+    },
+    {
+      "id": "hbm",
+      "col": 1,
+      "row": 1,
+      "label": "HBM",
+      "kind": "store"
+    },
+    {
+      "id": "nic",
+      "col": 1,
+      "row": 2,
+      "label": "NIC",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "compute",
+      "label": "연산 커널"
+    },
+    {
+      "from": "host",
+      "to": "nic",
+      "label": "통신 명령"
+    },
+    {
+      "from": "hbm",
+      "to": "nic",
+      "label": "데이터"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "caption": "설계 중인 샤딩 확장안은 새 리전의 Twine 증설과 샤드 복제를 마친 뒤 트래픽을 옮기고, 기존 리전에서는 샤드 제거 뒤 Twine과 예약을 축소합니다.",
+  "participants": [
+    {
+      "id": "orchestrator",
+      "label": "capacity orchestrator"
+    },
+    {
+      "id": "capacity",
+      "label": "용량·Twine 관리"
+    },
+    {
+      "id": "shards",
+      "label": "글로벌 샤드 관리"
+    },
+    {
+      "id": "traffic",
+      "label": "트래픽 제어"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "orchestrator",
+        "traffic"
+      ],
+      "lines": [
+        "진행 중이거나 설계 단계인 확장안",
+        "용량 변경에는 예약·allowance 조정 포함"
+      ]
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "1. 새 리전 용량 증설"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "2. 새 리전 Twine 증설"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "shards"
+      ],
+      "label": "3. 새 리전 샤드 복제"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "traffic"
+      ],
+      "label": "4. 새 리전으로 수요 이동"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "shards"
+      ],
+      "label": "5. 기존 리전 샤드 제거"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "6. 기존 리전 Twine 축소"
+    },
+    {
+      "msg": [
+        "orchestrator",
+        "capacity"
+      ],
+      "label": "7. 기존 리전 용량 축소"
+    }
+  ]
+}

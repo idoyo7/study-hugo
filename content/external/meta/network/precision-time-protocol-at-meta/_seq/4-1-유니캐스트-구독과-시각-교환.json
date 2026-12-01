@@ -1,0 +1,110 @@
+{
+  "caption": "클라이언트는 세 구독을 독립적으로 요청하고, 서버는 Sync의 실제 송신 시각을 Follow-Up에 담고 Delay Request의 수신 시각을 응답합니다.",
+  "participants": [
+    {
+      "id": "server",
+      "label": "PTP 서버"
+    },
+    {
+      "id": "client",
+      "label": "PTP 클라이언트"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "1. Announce 구독"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "2. 구독 승인",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "3. Sync 구독"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "4. 구독 승인",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "5. 지연 응답 구독"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "6. 구독 승인",
+      "dashed": true
+    },
+    {
+      "note": [
+        "server",
+        "client"
+      ],
+      "lines": [
+        "세 구독은 독립적이며 주기적으로 갱신",
+        "서버는 Announce 전송 주기와 구독 만료 관리"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "7. Sync · T1/T2"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "8. Follow-Up · T1",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "9. Delay Request"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "10. 지연 응답 · T4",
+      "dashed": true
+    },
+    {
+      "note": [
+        "server",
+        "client"
+      ],
+      "lines": [
+        "T1/T2: Sync의 송신/수신 시각",
+        "T3/T4: Delay Request의 송신/수신 시각"
+      ]
+    }
+  ]
+}

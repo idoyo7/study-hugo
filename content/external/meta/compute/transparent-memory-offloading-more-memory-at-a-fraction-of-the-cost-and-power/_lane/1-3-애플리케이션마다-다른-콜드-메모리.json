@@ -1,0 +1,107 @@
+{
+  "caption": "최근 5분간 접근하지 않은 콜드 메모리의 비중은 애플리케이션마다 크게 다르며, 원문 그림의 평균은 34%입니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 그림의 평균 34%를 그대로 옮겼으며, 본문의 서버군 평균은 약 35%입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Ads A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "약 26%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Ads B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Analytics",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "50%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Feed",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Cache A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "약 21%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Cache B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "약 19%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Web",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62,
+          "label": "62%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "34%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

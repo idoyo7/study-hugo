@@ -1,0 +1,95 @@
+{
+  "caption": "원문의 미국 엣지 배치 최적화안에서는 추가 사이트가 0곳에서 6곳으로 늘어날 때 p50 지연이 약 59ms에서 약 47ms로 낮아집니다.",
+  "note": "미국 이용자 대상 엣지 배치 최적화안 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 80,
+    "unit": "ms",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "lanes": [
+    {
+      "label": "추가 0곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 59,
+          "label": "p50 약 59ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추가 1곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 54,
+          "label": "p50 약 54ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추가 2곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 51,
+          "label": "p50 약 51ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추가 3곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "p50 약 50ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추가 4곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "label": "p50 약 48ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추가 5곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "label": "p50 약 48ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추가 6곳",
+      "segments": [
+        {
+          "start": 0,
+          "end": 47,
+          "label": "p50 약 47ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

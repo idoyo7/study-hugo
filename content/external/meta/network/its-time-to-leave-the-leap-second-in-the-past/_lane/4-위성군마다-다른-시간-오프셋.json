@@ -1,0 +1,85 @@
+{
+  "caption": "원문 그림의 2022년 위치에서 TAI와의 오프셋은 UTC·GLONASS, BeiDou, GPS·Galileo 사이에 서로 다르게 나타납니다.",
+  "note": "원문 그림의 2022년 위치를 비교; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "초",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "TAI",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0초",
+          "sub": "비교 기준",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38,
+          "label": "약 38초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GLONASS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38,
+          "label": "약 38초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "약 19초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Galileo",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "약 19초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "BeiDou",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "약 34초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

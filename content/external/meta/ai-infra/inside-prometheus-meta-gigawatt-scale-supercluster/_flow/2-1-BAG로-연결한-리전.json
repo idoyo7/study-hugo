@@ -1,0 +1,157 @@
+{
+  "caption": "BAG는 각 5km 범위의 리전들을 집선하고, 원문 구성도에서 두 BAG 사이를 10km 링크로 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "left-area",
+      "label": "5km 범위",
+      "members": [
+        "region-a",
+        "region-b",
+        "region-c",
+        "region-d",
+        "bag-left"
+      ]
+    },
+    {
+      "id": "right-area",
+      "label": "5km 범위",
+      "members": [
+        "bag-right",
+        "region-w",
+        "region-x",
+        "region-y",
+        "region-z"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "region-a",
+      "col": 0,
+      "row": 0,
+      "label": "Region A",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    },
+    {
+      "id": "region-b",
+      "col": 0,
+      "row": 1,
+      "label": "Region B",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    },
+    {
+      "id": "region-c",
+      "col": 0,
+      "row": 2,
+      "label": "Region C",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    },
+    {
+      "id": "region-d",
+      "col": 0,
+      "row": 3,
+      "label": "Region D",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    },
+    {
+      "id": "bag-left",
+      "col": 1,
+      "row": 1,
+      "label": "BAG",
+      "sub": "백엔드 집선",
+      "kind": "proc"
+    },
+    {
+      "id": "bag-right",
+      "col": 2,
+      "row": 1,
+      "label": "BAG",
+      "sub": "백엔드 집선",
+      "kind": "proc"
+    },
+    {
+      "id": "region-w",
+      "col": 3,
+      "row": 0,
+      "label": "Region W",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    },
+    {
+      "id": "region-x",
+      "col": 3,
+      "row": 1,
+      "label": "Region X",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    },
+    {
+      "id": "region-y",
+      "col": 3,
+      "row": 2,
+      "label": "Region Y",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    },
+    {
+      "id": "region-z",
+      "col": 3,
+      "row": 3,
+      "label": "Region Z",
+      "sub": "GPU 2만 × 4",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "region-a",
+      "to": "bag-left",
+      "label": "집선"
+    },
+    {
+      "from": "region-b",
+      "to": "bag-left",
+      "label": "집선"
+    },
+    {
+      "from": "region-c",
+      "to": "bag-left",
+      "label": "집선"
+    },
+    {
+      "from": "region-d",
+      "to": "bag-left",
+      "label": "집선"
+    },
+    {
+      "from": "bag-left",
+      "to": "bag-right",
+      "label": "10km"
+    },
+    {
+      "from": "bag-right",
+      "to": "region-w",
+      "label": "전달"
+    },
+    {
+      "from": "bag-right",
+      "to": "region-x",
+      "label": "전달"
+    },
+    {
+      "from": "bag-right",
+      "to": "region-y",
+      "label": "전달"
+    },
+    {
+      "from": "bag-right",
+      "to": "region-z",
+      "label": "전달"
+    }
+  ]
+}

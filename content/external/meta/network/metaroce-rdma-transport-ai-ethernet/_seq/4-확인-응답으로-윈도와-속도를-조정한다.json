@@ -1,0 +1,81 @@
+{
+  "caption": "MetaRoCE의 송신자는 ACK·혼잡·손실 신호로 윈도를 조정하고, ACK에 담긴 수신자의 대역폭 배분 정보를 전송 속도에 반영합니다.",
+  "participants": [
+    {
+      "id": "sender",
+      "label": "송신자"
+    },
+    {
+      "id": "fabric",
+      "label": "ECMP 패브릭"
+    },
+    {
+      "id": "receiver",
+      "label": "수신자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "sender",
+        "fabric"
+      ],
+      "label": "경로별 패킷 분산"
+    },
+    {
+      "msg": [
+        "fabric",
+        "receiver"
+      ],
+      "label": "패킷 전달"
+    },
+    {
+      "msg": [
+        "receiver",
+        "sender"
+      ],
+      "label": "ACK·배정 수신 대역폭",
+      "dashed": true
+    },
+    {
+      "alt": "혼잡 또는 패킷 손실 신호",
+      "steps": [
+        {
+          "note": [
+            "sender"
+          ],
+          "lines": [
+            "윈도의 곱셈 감소",
+            "ECN 표시 경로의 윈도 감소"
+          ]
+        }
+      ],
+      "elseLabel": "윈도 증가를 위한 ACK",
+      "elseSteps": [
+        {
+          "note": [
+            "sender"
+          ],
+          "lines": [
+            "연결 윈도의 덧셈 증가",
+            "ACK는 어느 경로로든 전달"
+          ]
+        }
+      ]
+    },
+    {
+      "msg": [
+        "sender",
+        "fabric"
+      ],
+      "label": "조정된 패킷 전송"
+    },
+    {
+      "msg": [
+        "fabric",
+        "receiver"
+      ],
+      "label": "패킷 전달"
+    }
+  ]
+}

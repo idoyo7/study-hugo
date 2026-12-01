@@ -1,0 +1,78 @@
+{
+  "caption": "미국 백엔드에서 쓰기가 완료되어도 EU 복제본의 갱신이 진행 중이면 뒤이은 읽기는 예전 값을 반환합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "us",
+      "label": "미국 백엔드 1"
+    },
+    {
+      "id": "eu",
+      "label": "EU 백엔드 2"
+    },
+    {
+      "id": "replica",
+      "label": "EU 복제본 3"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "us"
+      ],
+      "label": "1. 쓰기 요청"
+    },
+    {
+      "note": [
+        "us",
+        "replica"
+      ],
+      "lines": [
+        "미국 복제본 1·2의 쓰기 완료",
+        "EU 복제본 3의 갱신은 진행 중"
+      ]
+    },
+    {
+      "msg": [
+        "us",
+        "user"
+      ],
+      "label": "2. 쓰기 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "eu"
+      ],
+      "label": "3. 뒤이은 읽기"
+    },
+    {
+      "msg": [
+        "eu",
+        "replica"
+      ],
+      "label": "4. 읽기 요청"
+    },
+    {
+      "msg": [
+        "replica",
+        "eu"
+      ],
+      "label": "5. 예전 값",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "eu",
+        "user"
+      ],
+      "label": "6. 예전 값 반환",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "caption": "SPTP는 클라이언트의 delay request에 서버가 sync와 followup/announce로 응답하여, 구독 상태를 남기지 않고 세 패킷으로 교환을 마칩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "시간 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "1. Delay Request"
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "클라이언트 송신 T3 · 서버 수신 T4",
+        "CF1 전달",
+        "PTP profile Specific 1 플래그 설정"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "2. Sync",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "3. Followup/Announce",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "Sync: 서버 송신 T1 · 클라이언트 수신 T2",
+        "Sync에 T4 포함 · 이동 중 CF2 기록",
+        "Followup/Announce에 T1 · CF1 포함",
+        "양쪽 모두 구독 상태 보존 없음"
+      ]
+    }
+  ]
+}

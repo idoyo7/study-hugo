@@ -1,0 +1,85 @@
+{
+  "caption": "Polaris는 무효화 이벤트를 기준으로 모든 캐시 복제본을 조회하고, 같은 호스트의 불일치가 보고 시간까지 지속되는지 재검사합니다.",
+  "participants": [
+    {
+      "id": "database",
+      "label": "데이터베이스"
+    },
+    {
+      "id": "polaris",
+      "label": "Polaris"
+    },
+    {
+      "id": "replicas",
+      "label": "캐시 복제본들"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "database",
+        "replicas"
+      ],
+      "label": "무효화 · x=4 @version 4",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "database",
+        "polaris"
+      ],
+      "label": "무효화 · x=4 @version 4",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "polaris",
+        "replicas"
+      ],
+      "label": "모든 복제본 조회"
+    },
+    {
+      "msg": [
+        "replicas",
+        "polaris"
+      ],
+      "label": "한 복제본: x=3 @version 3",
+      "dashed": true
+    },
+    {
+      "note": [
+        "polaris"
+      ],
+      "lines": [
+        "동일 호스트 재검사 큐",
+        "보고 시간 예시: 1분"
+      ]
+    },
+    {
+      "msg": [
+        "polaris",
+        "replicas"
+      ],
+      "label": "해당 호스트 재검사"
+    },
+    {
+      "msg": [
+        "replicas",
+        "polaris"
+      ],
+      "label": "1분 뒤에도 불일치",
+      "dashed": true
+    },
+    {
+      "note": [
+        "database",
+        "polaris",
+        "replicas"
+      ],
+      "lines": [
+        "예시 샘플: 1분 기준 불일치 보고",
+        "집계 지표: 캐시 쓰기의 N나인이 M분 안에 일치"
+      ]
+    }
+  ]
+}

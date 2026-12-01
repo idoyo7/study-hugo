@@ -1,0 +1,67 @@
+{
+  "caption": "휴리스틱 검색은 소유 관계·과거 장애·런타임 코드 그래프를 단서로 후보를 줄이고, Llama는 남은 변경에서 상위 5개를 추립니다.",
+  "nodes": [
+    {
+      "id": "changes",
+      "col": 0,
+      "row": 0,
+      "label": "코드 변경",
+      "sub": "수천 개",
+      "kind": "src"
+    },
+    {
+      "id": "signals",
+      "col": 0,
+      "row": 1,
+      "label": "검색 단서",
+      "sub": "소유 관계·과거 장애\n런타임 코드 그래프",
+      "kind": "src"
+    },
+    {
+      "id": "retriever",
+      "col": 1,
+      "row": 0,
+      "label": "휴리스틱 검색기",
+      "sub": "그림 표기: 100배 축소",
+      "kind": "proc"
+    },
+    {
+      "id": "ranker",
+      "col": 2,
+      "row": 0,
+      "label": "Llama",
+      "sub": "본문의 입력 규모: 수백 개",
+      "kind": "proc"
+    },
+    {
+      "id": "recommendations",
+      "col": 2,
+      "row": 1,
+      "label": "최종 추천",
+      "sub": "상위 5개 변경",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "changes",
+      "to": "retriever",
+      "label": "검색"
+    },
+    {
+      "from": "signals",
+      "to": "retriever",
+      "label": "활용"
+    },
+    {
+      "from": "retriever",
+      "to": "ranker",
+      "label": "전달"
+    },
+    {
+      "from": "ranker",
+      "to": "recommendations",
+      "label": "순위화"
+    }
+  ]
+}

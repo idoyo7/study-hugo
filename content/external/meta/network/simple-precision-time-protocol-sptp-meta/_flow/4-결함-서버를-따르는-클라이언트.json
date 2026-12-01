@@ -1,0 +1,54 @@
+{
+  "caption": "세 서버가 announce를 보내더라도 클라이언트가 그 정보만으로 시간원을 선택하면, 데이터센터 시간과 어긋난 Time Server 2를 따를 수 있습니다.",
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트",
+      "sub": "Time Server 2 추종",
+      "kind": "sink"
+    },
+    {
+      "id": "server1",
+      "col": 1,
+      "row": 0,
+      "label": "Time Server 1",
+      "sub": "데이터센터 시간과 일치",
+      "kind": "src"
+    },
+    {
+      "id": "server2",
+      "col": 1,
+      "row": 1,
+      "label": "Time Server 2",
+      "sub": "데이터센터 시간과 불일치",
+      "kind": "src"
+    },
+    {
+      "id": "server3",
+      "col": 1,
+      "row": 2,
+      "label": "Time Server 3",
+      "sub": "데이터센터 시간과 일치",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "server1",
+      "to": "client",
+      "label": "announce"
+    },
+    {
+      "from": "server2",
+      "to": "client",
+      "label": "announce"
+    },
+    {
+      "from": "server3",
+      "to": "client",
+      "label": "announce"
+    }
+  ]
+}

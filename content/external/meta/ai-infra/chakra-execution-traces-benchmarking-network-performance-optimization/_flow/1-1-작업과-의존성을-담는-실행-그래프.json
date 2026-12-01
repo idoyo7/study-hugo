@@ -1,0 +1,97 @@
+{
+  "caption": "Chakra 실행 추적은 메모리·연산·통신 작업 사이의 분기된 의존성과 작업별 메타데이터를 함께 표현합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "special",
+      "col": 0,
+      "row": 0,
+      "label": "특수 작업",
+      "sub": "통신 그룹 정보",
+      "kind": "src"
+    },
+    {
+      "id": "load",
+      "col": 1,
+      "row": 0,
+      "label": "메모리 읽기",
+      "sub": "텐서 4MiB",
+      "kind": "proc"
+    },
+    {
+      "id": "compute-left",
+      "col": 2,
+      "row": 0,
+      "label": "연산",
+      "sub": "연산 시간·연산 수",
+      "kind": "proc"
+    },
+    {
+      "id": "compute-right",
+      "col": 2,
+      "row": 2,
+      "label": "연산",
+      "kind": "proc"
+    },
+    {
+      "id": "comm-left",
+      "col": 3,
+      "row": 0,
+      "label": "통신",
+      "kind": "sink"
+    },
+    {
+      "id": "memory",
+      "col": 3,
+      "row": 1,
+      "label": "메모리 작업",
+      "kind": "sink"
+    },
+    {
+      "id": "comm-right",
+      "col": 3,
+      "row": 3,
+      "label": "집합 통신",
+      "sub": "AllGather · 8MiB",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "special",
+      "to": "load",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "load",
+      "to": "compute-left",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "load",
+      "to": "compute-right",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "compute-left",
+      "to": "comm-left",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "compute-right",
+      "to": "memory",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "compute-right",
+      "to": "comm-right",
+      "label": "의존",
+      "dashed": true
+    }
+  ]
+}

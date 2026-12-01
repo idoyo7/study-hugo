@@ -1,0 +1,95 @@
+{
+  "caption": "NCCL의 GPU 간 데이터는 송신 HBM의 채널 버퍼와 RDMA NIC를 거쳐 수신 HBM의 채널 버퍼에 도착한 뒤 계산 버퍼로 복사됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "sender-hbm",
+      "label": "송신 GPU HBM",
+      "members": [
+        "sender-compute",
+        "sender-channel"
+      ]
+    },
+    {
+      "id": "receiver-hbm",
+      "label": "수신 GPU HBM",
+      "members": [
+        "receiver-channel",
+        "receiver-compute"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sender-compute",
+      "col": 0,
+      "row": 0,
+      "label": "계산 버퍼",
+      "kind": "store"
+    },
+    {
+      "id": "sender-channel",
+      "col": 0,
+      "row": 1,
+      "label": "채널 버퍼",
+      "sub": "여러 채널",
+      "kind": "store"
+    },
+    {
+      "id": "sender-nic",
+      "col": 1,
+      "row": 1,
+      "label": "송신 RDMA NIC",
+      "kind": "proc"
+    },
+    {
+      "id": "receiver-nic",
+      "col": 2,
+      "row": 1,
+      "label": "수신 RDMA NIC",
+      "kind": "proc"
+    },
+    {
+      "id": "receiver-channel",
+      "col": 3,
+      "row": 1,
+      "label": "채널 버퍼",
+      "sub": "여러 채널",
+      "kind": "store"
+    },
+    {
+      "id": "receiver-compute",
+      "col": 3,
+      "row": 0,
+      "label": "계산 버퍼",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sender-compute",
+      "to": "sender-channel",
+      "label": "복사"
+    },
+    {
+      "from": "sender-channel",
+      "to": "sender-nic",
+      "label": "DMA"
+    },
+    {
+      "from": "sender-nic",
+      "to": "receiver-nic",
+      "label": "RDMA"
+    },
+    {
+      "from": "receiver-nic",
+      "to": "receiver-channel",
+      "label": "DMA"
+    },
+    {
+      "from": "receiver-channel",
+      "to": "receiver-compute",
+      "label": "복사"
+    }
+  ]
+}

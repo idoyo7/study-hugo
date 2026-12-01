@@ -1,0 +1,94 @@
+{
+  "caption": "NSF 연결 예시의 BAG 52개 플레인은 S001~S008의 대응 STSW에 연결되며, 이 구성의 유효 초과 구독 비율은 4.98:1입니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "nsf-l2",
+      "label": "NSF L2 · L1 96개",
+      "members": [
+        "stsw-bag",
+        "stsw-local",
+        "ftsw",
+        "rtsw",
+        "gb300"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bag",
+      "col": 0,
+      "row": 0,
+      "label": "BAG 플레인",
+      "sub": "1~52 · 각 10대",
+      "kind": "proc"
+    },
+    {
+      "id": "stsw-bag",
+      "col": 1,
+      "row": 0,
+      "label": "STSW 1~52",
+      "sub": "S001~S008",
+      "kind": "proc"
+    },
+    {
+      "id": "stsw-local",
+      "col": 1,
+      "row": 2,
+      "label": "STSW 53·54",
+      "sub": "L2 내부 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "ftsw",
+      "col": 2,
+      "row": 1,
+      "label": "FTSW",
+      "sub": "L1당 8대",
+      "kind": "proc"
+    },
+    {
+      "id": "rtsw",
+      "col": 3,
+      "row": 0,
+      "label": "RTSW",
+      "sub": "L1당 9대",
+      "kind": "proc"
+    },
+    {
+      "id": "gb300",
+      "col": 3,
+      "row": 2,
+      "label": "GB300",
+      "sub": "L1당 3대",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bag",
+      "to": "stsw-bag",
+      "label": "800G"
+    },
+    {
+      "from": "stsw-bag",
+      "to": "ftsw",
+      "label": "400G"
+    },
+    {
+      "from": "stsw-local",
+      "to": "ftsw",
+      "label": "400G"
+    },
+    {
+      "from": "ftsw",
+      "to": "rtsw",
+      "label": "400G"
+    },
+    {
+      "from": "rtsw",
+      "to": "gb300",
+      "label": "400G"
+    }
+  ]
+}

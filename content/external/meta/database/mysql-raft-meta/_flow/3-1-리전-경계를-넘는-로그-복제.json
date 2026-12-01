@@ -1,0 +1,120 @@
+{
+  "caption": "원문 그림의 4개 리전 예시에서 MySQL 리더는 같은 리전의 logtailer와 다른 리전의 MySQL·logtailer에 AppendEntries RPC로 로그를 복제합니다.",
+  "groups": [
+    {
+      "id": "region-1",
+      "label": "리전 1 · 리더 리전",
+      "members": [
+        "leader",
+        "witnesses-1"
+      ]
+    },
+    {
+      "id": "region-2",
+      "label": "리전 2",
+      "members": [
+        "follower-2",
+        "witnesses-2"
+      ]
+    },
+    {
+      "id": "region-3",
+      "label": "리전 3",
+      "members": [
+        "follower-3",
+        "witnesses-3"
+      ]
+    },
+    {
+      "id": "region-4",
+      "label": "리전 4",
+      "members": [
+        "learner"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "leader",
+      "col": 1,
+      "row": 1,
+      "label": "MySQL 리더",
+      "kind": "store"
+    },
+    {
+      "id": "witnesses-1",
+      "col": 1,
+      "row": 0,
+      "label": "logtailer 2개",
+      "kind": "store"
+    },
+    {
+      "id": "follower-2",
+      "col": 0,
+      "row": 2,
+      "label": "MySQL 팔로워",
+      "kind": "store"
+    },
+    {
+      "id": "witnesses-2",
+      "col": 0,
+      "row": 3,
+      "label": "logtailer 2개",
+      "kind": "store"
+    },
+    {
+      "id": "follower-3",
+      "col": 2,
+      "row": 2,
+      "label": "MySQL 팔로워",
+      "kind": "store"
+    },
+    {
+      "id": "witnesses-3",
+      "col": 2,
+      "row": 3,
+      "label": "logtailer 2개",
+      "kind": "store"
+    },
+    {
+      "id": "learner",
+      "col": 1,
+      "row": 3,
+      "label": "MySQL learner",
+      "sub": "투표권 없음",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "leader",
+      "to": "witnesses-1",
+      "label": "로그 복제"
+    },
+    {
+      "from": "leader",
+      "to": "follower-2",
+      "label": "복제"
+    },
+    {
+      "from": "leader",
+      "to": "witnesses-2",
+      "label": "복제"
+    },
+    {
+      "from": "leader",
+      "to": "follower-3",
+      "label": "복제"
+    },
+    {
+      "from": "leader",
+      "to": "witnesses-3",
+      "label": "복제"
+    },
+    {
+      "from": "leader",
+      "to": "learner",
+      "label": "로그 복제"
+    }
+  ]
+}

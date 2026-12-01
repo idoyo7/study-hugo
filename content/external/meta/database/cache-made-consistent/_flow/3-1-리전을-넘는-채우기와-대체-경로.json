@@ -1,0 +1,121 @@
+{
+  "caption": "캐시를 채우는 데이터는 여러 리전의 상위 소스에서 전달되며, 장애 시 읽기와 무효화는 대체 경로를 탑니다.",
+  "groups": [
+    {
+      "id": "region1",
+      "label": "리전 1",
+      "members": [
+        "web",
+        "l1",
+        "l2-local"
+      ]
+    },
+    {
+      "id": "region2",
+      "label": "리전 2",
+      "members": [
+        "l2-primary",
+        "primary"
+      ]
+    },
+    {
+      "id": "region3",
+      "label": "리전 3",
+      "members": [
+        "l2-replica",
+        "replica"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "col": 0,
+      "row": 0,
+      "label": "웹 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "l1",
+      "col": 0,
+      "row": 1,
+      "label": "L1 캐시",
+      "sub": "복제본들",
+      "kind": "store"
+    },
+    {
+      "id": "l2-local",
+      "col": 0,
+      "row": 2,
+      "label": "L2 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "l2-primary",
+      "col": 1,
+      "row": 2,
+      "label": "L2 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "primary",
+      "col": 2,
+      "row": 2,
+      "label": "주 DB",
+      "kind": "store"
+    },
+    {
+      "id": "l2-replica",
+      "col": 1,
+      "row": 0,
+      "label": "L2 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "replica",
+      "col": 2,
+      "row": 0,
+      "label": "복제 DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "primary",
+      "to": "l2-primary",
+      "label": "채우기"
+    },
+    {
+      "from": "l2-primary",
+      "to": "l2-local",
+      "label": "채우기"
+    },
+    {
+      "from": "l2-local",
+      "to": "l1",
+      "label": "채우기"
+    },
+    {
+      "from": "l1",
+      "to": "web",
+      "label": "응답"
+    },
+    {
+      "from": "replica",
+      "to": "l2-replica",
+      "label": "값·무효화"
+    },
+    {
+      "from": "l2-replica",
+      "to": "l1",
+      "label": "읽기 대체",
+      "dashed": true
+    },
+    {
+      "from": "primary",
+      "to": "l2-replica",
+      "label": "무효화",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "caption": "MetaRoCE는 네트워크를 세밀한 논리 경로로 나누고, NIC가 각 경로의 RTT·ECN·사용률을 바탕으로 전송을 제어합니다.",
+  "groups": [
+    {
+      "id": "endpoint",
+      "label": "송신 종단",
+      "members": [
+        "app",
+        "nic"
+      ]
+    },
+    {
+      "id": "fabric",
+      "label": "네트워크 패브릭",
+      "members": [
+        "path1",
+        "path2",
+        "path3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "col": 0,
+      "row": 1,
+      "label": "애플리케이션",
+      "kind": "src"
+    },
+    {
+      "id": "nic",
+      "col": 1,
+      "row": 1,
+      "label": "NIC",
+      "sub": "경로별 전송 제어",
+      "kind": "proc"
+    },
+    {
+      "id": "path1",
+      "col": 2,
+      "row": 0,
+      "label": "논리 경로",
+      "sub": "RTT·ECN·사용률",
+      "kind": "proc"
+    },
+    {
+      "id": "path2",
+      "col": 2,
+      "row": 1,
+      "label": "논리 경로",
+      "sub": "RTT·ECN·사용률",
+      "kind": "proc"
+    },
+    {
+      "id": "path3",
+      "col": 2,
+      "row": 2,
+      "label": "논리 경로",
+      "sub": "RTT·ECN·사용률",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "nic",
+      "label": "메시지"
+    },
+    {
+      "from": "nic",
+      "to": "path1",
+      "label": "패킷"
+    },
+    {
+      "from": "nic",
+      "to": "path2",
+      "label": "패킷"
+    },
+    {
+      "from": "nic",
+      "to": "path3",
+      "label": "패킷"
+    }
+  ]
+}

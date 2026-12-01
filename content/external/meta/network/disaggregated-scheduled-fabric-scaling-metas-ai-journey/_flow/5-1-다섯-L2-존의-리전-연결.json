@@ -1,0 +1,94 @@
+{
+  "caption": "L3 통과 트래픽이 적을 것이라는 모델 샤딩상의 예상에 따라, 다섯 건물의 DSF L2 존을 잇는 슈퍼스파인 연결에는 4.5:1 오버서브스크립션을 적용합니다.",
+  "groups": [
+    {
+      "id": "region",
+      "label": "DSF 리전 · 건물 5개",
+      "members": [
+        "z1",
+        "z2",
+        "z3",
+        "spine",
+        "z4",
+        "z5"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "z1",
+      "col": 0,
+      "row": 0,
+      "label": "DSF L2 존 1",
+      "sub": "건물 1",
+      "kind": "proc"
+    },
+    {
+      "id": "z2",
+      "col": 0,
+      "row": 1,
+      "label": "DSF L2 존 2",
+      "sub": "건물 2",
+      "kind": "proc"
+    },
+    {
+      "id": "z3",
+      "col": 0,
+      "row": 2,
+      "label": "DSF L2 존 3",
+      "sub": "건물 3",
+      "kind": "proc"
+    },
+    {
+      "id": "spine",
+      "col": 1,
+      "row": 1,
+      "label": "L3 슈퍼스파인",
+      "sub": "512대 · 4.5:1",
+      "kind": "proc"
+    },
+    {
+      "id": "z4",
+      "col": 2,
+      "row": 0,
+      "label": "DSF L2 존 4",
+      "sub": "건물 4",
+      "kind": "proc"
+    },
+    {
+      "id": "z5",
+      "col": 2,
+      "row": 2,
+      "label": "DSF L2 존 5",
+      "sub": "건물 5",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "z1",
+      "to": "spine",
+      "label": "L3 전송"
+    },
+    {
+      "from": "z2",
+      "to": "spine",
+      "label": "L3 전송"
+    },
+    {
+      "from": "z3",
+      "to": "spine",
+      "label": "L3 전송"
+    },
+    {
+      "from": "spine",
+      "to": "z4",
+      "label": "L3 전송"
+    },
+    {
+      "from": "spine",
+      "to": "z5",
+      "label": "L3 전송"
+    }
+  ]
+}

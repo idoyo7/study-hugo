@@ -1,0 +1,90 @@
+{
+  "caption": "목표 간격은 1초로 유지되지만 스미어링을 적용한 간격은 기준에서 점차 벗어나 60초 뒤 약 1밀리초의 차이를 보입니다.",
+  "note": "막대는 1초 기준 초과분입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1,
+    "unit": "ms",
+    "ticks": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "lanes": [
+    {
+      "label": "0초 · 목표",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0ms",
+          "sub": "간격 약 1.0000초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "0초 · 보정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0ms",
+          "sub": "간격 약 1.0000초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "30초 · 목표",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0ms",
+          "sub": "간격 약 1.0000초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "30초 · 보정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.5,
+          "label": "약 0.5ms",
+          "sub": "간격 약 1.0005초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "60초 · 목표",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0ms",
+          "sub": "간격 약 1.0000초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "60초 · 보정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1ms",
+          "sub": "간격 약 1.0010초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

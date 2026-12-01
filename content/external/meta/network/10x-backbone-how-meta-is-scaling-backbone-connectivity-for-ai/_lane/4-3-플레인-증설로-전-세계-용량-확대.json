@@ -1,0 +1,41 @@
+{
+  "caption": "Backbone 플레인을 4개에서 8개로 늘리면 전 세계 용량이 두 배가 됩니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 8,
+    "unit": "개",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "lanes": [
+    {
+      "label": "증설 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "플레인 4개",
+          "sub": "기준 용량 1배",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "증설 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "플레인 8개",
+          "sub": "용량 2배 · 100% 증가",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

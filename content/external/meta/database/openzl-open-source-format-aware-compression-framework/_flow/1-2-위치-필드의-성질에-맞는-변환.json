@@ -1,0 +1,71 @@
+{
+  "caption": "대체로 정렬된 SRA0에는 delta를, 값의 범위가 제한된 SDEC0에는 transpose를 적용해 압축하기 쉬운 스트림을 만듭니다.",
+  "nodes": [
+    {
+      "id": "sra",
+      "col": 0,
+      "row": 0,
+      "label": "SRA0",
+      "sub": "대체로 정렬된 U64",
+      "kind": "src"
+    },
+    {
+      "id": "sdec",
+      "col": 0,
+      "row": 1,
+      "label": "SDEC0",
+      "sub": "범위 내 8바이트 토큰",
+      "kind": "src"
+    },
+    {
+      "id": "delta",
+      "col": 1,
+      "row": 0,
+      "label": "delta",
+      "kind": "proc"
+    },
+    {
+      "id": "transpose",
+      "col": 1,
+      "row": 1,
+      "label": "transpose",
+      "kind": "proc"
+    },
+    {
+      "id": "compress-sra",
+      "col": 2,
+      "row": 0,
+      "label": "compress",
+      "kind": "sink"
+    },
+    {
+      "id": "compress-sdec",
+      "col": 2,
+      "row": 1,
+      "label": "compress",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sra",
+      "to": "delta",
+      "label": "변환"
+    },
+    {
+      "from": "delta",
+      "to": "compress-sra",
+      "label": "I64"
+    },
+    {
+      "from": "sdec",
+      "to": "transpose",
+      "label": "변환"
+    },
+    {
+      "from": "transpose",
+      "to": "compress-sdec",
+      "label": "압축"
+    }
+  ]
+}

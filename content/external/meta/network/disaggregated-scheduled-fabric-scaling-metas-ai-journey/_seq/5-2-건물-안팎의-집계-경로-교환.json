@@ -1,0 +1,72 @@
+{
+  "caption": "건물의 RDSW는 iBGP add-path로 2K개 넥스트 홉의 집계 경로를 학습하고, EDSW는 L3 슈퍼스파인과 eBGP로 집계 경로를 교환합니다.",
+  "participants": [
+    {
+      "id": "racks",
+      "label": "건물 내 RDSW"
+    },
+    {
+      "id": "edge",
+      "label": "Edge PoD의 EDSW"
+    },
+    {
+      "id": "spine",
+      "label": "L3 슈퍼스파인"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "racks",
+        "edge"
+      ],
+      "lines": [
+        "Edge PoD: FDSW 40대·EDSW 128대",
+        "모든 RDSW–EDSW 사이 iBGP · add-path 활성화",
+        "아래는 경로 교환 관계이며 세션 수립 순서가 아님"
+      ]
+    },
+    {
+      "msg": [
+        "racks",
+        "edge"
+      ],
+      "label": "iBGP 집계 경로",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "edge",
+        "racks"
+      ],
+      "label": "2K 넥스트 홉 집계 경로",
+      "dashed": true
+    },
+    {
+      "note": [
+        "edge",
+        "spine"
+      ],
+      "lines": [
+        "EDSW마다 슈퍼스파인 4대 연결",
+        "4×800G 링크 · Edge PoD당 2K×800G 포트"
+      ]
+    },
+    {
+      "msg": [
+        "edge",
+        "spine"
+      ],
+      "label": "eBGP 집계 경로",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "spine",
+        "edge"
+      ],
+      "label": "eBGP 집계 경로",
+      "dashed": true
+    }
+  ]
+}

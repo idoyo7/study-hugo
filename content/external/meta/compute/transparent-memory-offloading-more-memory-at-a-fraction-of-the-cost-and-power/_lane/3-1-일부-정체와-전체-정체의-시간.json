@@ -1,0 +1,140 @@
+{
+  "caption": "PSI의 some은 하나 이상의 스레드가 멈춘 시간을, full은 모든 비유휴 스레드가 함께 멈춘 시간을 셉니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 가로축은 관측 구간의 경과 비율이며, 막대는 정체가 발생한 시간 구간입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "프로세스 A",
+      "sub": "정체 구간",
+      "segments": [
+        {
+          "start": 6,
+          "end": 13,
+          "label": "약 6~13%",
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 32,
+          "end": 44,
+          "label": "약 32~44%",
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "label": "약 56~69%",
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 84,
+          "end": 90,
+          "label": "약 84~90%",
+          "kind": "store",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "프로세스 B",
+      "sub": "정체 구간",
+      "segments": [
+        {
+          "start": 13,
+          "end": 20,
+          "label": "약 13~20%",
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 38,
+          "end": 50,
+          "label": "약 38~50%",
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "label": "약 56~69%",
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 81,
+          "end": 94,
+          "label": "약 81~94%",
+          "kind": "store",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "some",
+      "sub": "하나 이상 정체",
+      "segments": [
+        {
+          "start": 6,
+          "end": 20,
+          "label": "약 6~20%",
+          "kind": "src"
+        },
+        {
+          "start": 32,
+          "end": 50,
+          "label": "약 32~50%",
+          "kind": "src"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "label": "약 56~69%",
+          "kind": "src"
+        },
+        {
+          "start": 81,
+          "end": 94,
+          "label": "약 81~94%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "full",
+      "sub": "모두 함께 정체",
+      "segments": [
+        {
+          "start": 38,
+          "end": 44,
+          "label": "약 38~44%",
+          "kind": "sink"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "label": "약 56~69%",
+          "kind": "sink"
+        },
+        {
+          "start": 84,
+          "end": 90,
+          "label": "약 84~90%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

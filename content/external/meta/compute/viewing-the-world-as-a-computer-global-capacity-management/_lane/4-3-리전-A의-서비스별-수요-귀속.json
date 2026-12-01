@@ -1,0 +1,114 @@
+{
+  "caption": "리전 A의 수요 귀속 예시에서 Facebook 비중은 WEB 80%·FEED 85%·Bar 40%이며, IG와 Foo의 부하는 모두 Instagram에서 비롯됩니다.",
+  "note": "원문의 서비스 의존성 그림에 제시된 예시 비중입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "WEB",
+      "sub": "Facebook",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "80%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "WEB",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "20%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "FEED",
+      "sub": "Facebook",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "85%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "FEED",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "15%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "IG",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Foo",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Bar",
+      "sub": "Facebook",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "40%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Bar",
+      "sub": "Instagram",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

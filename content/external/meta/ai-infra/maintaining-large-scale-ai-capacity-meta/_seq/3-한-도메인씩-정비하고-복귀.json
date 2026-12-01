@@ -1,0 +1,72 @@
+{
+  "caption": "유지보수 열차는 한 도메인을 정비하고 복귀시킨 뒤 다음 도메인으로 이동하며, 정비 중인 도메인을 제외한 용량의 상시 가동을 보장합니다.",
+  "participants": [
+    {
+      "id": "train",
+      "label": "유지보수 열차"
+    },
+    {
+      "id": "current",
+      "label": "이번 도메인"
+    },
+    {
+      "id": "next",
+      "label": "다음 도메인"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "train",
+        "current",
+        "next"
+      ],
+      "lines": [
+        "정비 중인 도메인 외 용량은",
+        "하루 24시간·주 7일 가동 보장"
+      ]
+    },
+    {
+      "msg": [
+        "train",
+        "current"
+      ],
+      "label": "1. 서비스 제외"
+    },
+    {
+      "msg": [
+        "train",
+        "current"
+      ],
+      "label": "2. 적용 가능한 업그레이드"
+    },
+    {
+      "msg": [
+        "train",
+        "current"
+      ],
+      "label": "3. 서비스 복귀"
+    },
+    {
+      "msg": [
+        "train",
+        "next"
+      ],
+      "label": "4. 서비스 제외"
+    },
+    {
+      "msg": [
+        "train",
+        "next"
+      ],
+      "label": "5. 적용 가능한 업그레이드"
+    },
+    {
+      "msg": [
+        "train",
+        "next"
+      ],
+      "label": "6. 서비스 복귀"
+    }
+  ]
+}

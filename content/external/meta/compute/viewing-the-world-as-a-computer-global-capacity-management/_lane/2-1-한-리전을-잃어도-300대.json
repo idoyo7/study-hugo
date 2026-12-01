@@ -1,0 +1,94 @@
+{
+  "caption": "북미 300대 요청을 세 리전에 150대씩 배치하는 가정에서는 추가한 150대가 버퍼가 되어, 어느 한 리전을 잃어도 300대가 남습니다.",
+  "note": "배치 원리를 설명하는 가정이며 실측값이 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 450,
+    "unit": "대",
+    "ticks": [
+      0,
+      150,
+      300,
+      450
+    ]
+  },
+  "lanes": [
+    {
+      "label": "글로벌 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 300,
+          "label": "요청량 300대",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "리전 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "배정량 150대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "리전 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "배정량 150대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "리전 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "배정량 150대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 배정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 450,
+          "label": "합계 450대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "재해 대비 버퍼",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "추가분 150대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "단일 리전 장애",
+      "segments": [
+        {
+          "start": 0,
+          "end": 300,
+          "label": "잔여량 300대",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

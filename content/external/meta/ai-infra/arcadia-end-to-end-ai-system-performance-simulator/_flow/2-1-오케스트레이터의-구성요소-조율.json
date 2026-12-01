@@ -1,0 +1,83 @@
+{
+  "caption": "Arcadia는 워크로드 합성기와 연산·메모리, 작업 스케줄링, 비용, 네트워크 모델을 오케스트레이터로 연결합니다.",
+  "nodes": [
+    {
+      "id": "synthesizer",
+      "col": 0,
+      "row": 0,
+      "label": "AI 워크로드 합성기",
+      "sub": "운영 분포에서 학습",
+      "kind": "src"
+    },
+    {
+      "id": "orchestrator",
+      "col": 1,
+      "row": 1,
+      "label": "Arcadia",
+      "sub": "오케스트레이터",
+      "kind": "proc"
+    },
+    {
+      "id": "compute",
+      "col": 2,
+      "row": 0,
+      "label": "연산·메모리",
+      "sub": "지연 시간 모델",
+      "kind": "proc"
+    },
+    {
+      "id": "scheduler",
+      "col": 0,
+      "row": 2,
+      "label": "작업 스케줄링",
+      "sub": "시뮬레이션",
+      "kind": "proc"
+    },
+    {
+      "id": "cost",
+      "col": 1,
+      "row": 3,
+      "label": "비용 모델",
+      "kind": "proc"
+    },
+    {
+      "id": "network",
+      "col": 2,
+      "row": 2,
+      "label": "네트워크 시뮬레이션",
+      "sub": "집합 통신·플로·패킷",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "synthesizer",
+      "to": "orchestrator",
+      "label": "입력"
+    },
+    {
+      "from": "orchestrator",
+      "to": "compute",
+      "label": "조율",
+      "dashed": true
+    },
+    {
+      "from": "orchestrator",
+      "to": "scheduler",
+      "label": "조율",
+      "dashed": true
+    },
+    {
+      "from": "orchestrator",
+      "to": "cost",
+      "label": "조율",
+      "dashed": true
+    },
+    {
+      "from": "orchestrator",
+      "to": "network",
+      "label": "조율",
+      "dashed": true
+    }
+  ]
+}

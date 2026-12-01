@@ -1,0 +1,59 @@
+{
+  "caption": "OpsPlanner는 계획된 정비 시간이 끝나도 수리나 필요한 업그레이드가 남은 호스트의 작업을 마친 뒤 서비스로 복귀시킵니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "host",
+      "col": 0,
+      "row": 1,
+      "label": "정비 호스트",
+      "sub": "계획된 정비 시간 종료",
+      "kind": "src"
+    },
+    {
+      "id": "planner",
+      "col": 1,
+      "row": 1,
+      "label": "OpsPlanner",
+      "sub": "남은 정비·수리 작업",
+      "kind": "query"
+    },
+    {
+      "id": "return",
+      "col": 2,
+      "row": 0,
+      "label": "서비스 복귀",
+      "kind": "sink"
+    },
+    {
+      "id": "remaining",
+      "col": 2,
+      "row": 2,
+      "label": "수리·업그레이드",
+      "sub": "남은 작업",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "planner",
+      "label": "조율"
+    },
+    {
+      "from": "planner",
+      "to": "return",
+      "label": "없음"
+    },
+    {
+      "from": "planner",
+      "to": "remaining",
+      "label": "있음"
+    },
+    {
+      "from": "remaining",
+      "to": "return",
+      "label": "완료 후"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "caption": "DCPerf 5개 항목의 평균 코어 주파수는 1.80~2.01이며, 원문에 표시된 집계 평균은 1.92입니다.",
+  "note": "수치는 원문 그림의 표기값 · 주파수 단위 미표기 · 성능 향상률이 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 2.5,
+    "unit": "",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "MediaWiki",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.91,
+          "label": "평균 코어 주파수 1.91",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "FeedSim",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.01,
+          "label": "평균 코어 주파수 2.01",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "TAOBench",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.0,
+          "label": "평균 코어 주파수 2.00",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "Spark-Bench",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.8,
+          "label": "평균 코어 주파수 1.80",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "Djangobench",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.9,
+          "label": "평균 코어 주파수 1.90",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "DCPerf 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.92,
+          "label": "평균 코어 주파수 1.92",
+          "sub": "원문의 붉은 원 표시",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}
