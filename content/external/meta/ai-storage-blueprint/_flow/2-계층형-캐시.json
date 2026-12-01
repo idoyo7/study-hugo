@@ -1,0 +1,114 @@
+{
+  "caption": "학습 데이터가 GPU까지 가는 계층입니다. HDD가 받치는 전역 BLOB 패브릭이 원본이고, prefetch()가 몇 분 뒤에 쓸 데이터를 리전의 분리형 flash 계층(L3)으로 미리 가져옵니다. GPU 호스트의 flash(L2)와 메모리(L1)가 그 앞에 있고, dataloader는 다음 배치를 메모리에 미리 올립니다. 각 계층의 용량과 flash 종류는 원문에 없습니다.",
+  "font": 1.1,
+  "nodes": [
+    {
+      "id": "HDD",
+      "col": 0,
+      "row": 1,
+      "label": "전역 BLOB 패브릭",
+      "sub": "HDD · 최종 원본 · 클러스터당 EB급",
+      "kind": "store"
+    },
+    {
+      "id": "L3",
+      "col": 1,
+      "row": 1,
+      "label": "L3 리전 flash 계층",
+      "sub": "분리형 · TTL·LRU로 유지",
+      "kind": "store"
+    },
+    {
+      "id": "L2",
+      "col": 2,
+      "row": 1,
+      "label": "L2 GPU 호스트 flash",
+      "sub": "로컬 flash",
+      "kind": "proc"
+    },
+    {
+      "id": "L1",
+      "col": 3,
+      "row": 1,
+      "label": "L1 GPU 호스트 메모리",
+      "sub": "분산 데이터 캐시 · 평균 적중률 80%",
+      "kind": "proc"
+    },
+    {
+      "id": "DL",
+      "col": 4,
+      "row": 1,
+      "label": "dataloader → GPU",
+      "sub": "BLOB SDK로 읽기 · GPU 수십만 개 규모",
+      "kind": "sink"
+    },
+    {
+      "id": "RP",
+      "col": 2,
+      "row": 0,
+      "label": "read-plan 캐시",
+      "sub": "메타데이터 접근 1~2ms",
+      "kind": "query"
+    },
+    {
+      "id": "MD",
+      "col": 1,
+      "row": 0,
+      "label": "메타데이터 저장소",
+      "sub": "ZippyDB 단일 평면 스키마",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "HDD",
+      "to": "L3",
+      "label": "prefetch()",
+      "rate": 600
+    },
+    {
+      "from": "L3",
+      "to": "L2",
+      "rate": 450
+    },
+    {
+      "from": "L2",
+      "to": "L1",
+      "rate": 350
+    },
+    {
+      "from": "L1",
+      "to": "DL",
+      "label": "다음 배치 미리 적재",
+      "rate": 300
+    },
+    {
+      "from": "MD",
+      "to": "RP",
+      "label": "path→블록",
+      "rate": 900,
+      "kind": "query"
+    },
+    {
+      "from": "RP",
+      "to": "DL",
+      "label": "read plan",
+      "rate": 900,
+      "kind": "query"
+    }
+  ],
+  "groups": [
+    {
+      "id": "region",
+      "label": "학습 리전",
+      "members": [
+        "L3",
+        "L2",
+        "L1",
+        "DL",
+        "RP",
+        "MD"
+      ]
+    }
+  ]
+}

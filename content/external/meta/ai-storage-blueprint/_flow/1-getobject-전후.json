@@ -1,0 +1,26 @@
+{
+  "caption": "위는 예전 getObject 경로입니다. API 서버가 namelayer·volumeslayer·containerlayer를 차례로 조회해 블록 위치를 얻은 뒤 Tectonic 데이터를 클라이언트에 대신 전달합니다. 일부 조회는 리전을 넘었습니다. 아래는 새 경로입니다. SDK는 API 서버에서 read plan만 받고, 블록은 Tectonic 스토리지 서버에서 직접 받습니다.",
+  "font": 1.1,
+  "nodes": [
+    { "id": "B_C", "col": 0, "row": 0, "label": "클라이언트", "sub": "getObject", "kind": "src" },
+    { "id": "B_API", "col": 1, "row": 0, "label": "API 서버", "sub": "데이터를 대신 전달(proxy)", "kind": "proc" },
+    { "id": "B_MD", "col": 2, "row": 0, "label": "계층별 메타데이터", "sub": "namelayer·volumeslayer·containerlayer", "kind": "query" },
+    { "id": "B_T", "col": 2, "row": 1, "label": "Tectonic", "sub": "블록 저장", "kind": "store" },
+    { "id": "A_C", "col": 0, "row": 3, "label": "fat client SDK", "sub": "BlockClient 내장", "kind": "src" },
+    { "id": "A_API", "col": 1, "row": 3, "label": "API 서버", "sub": "read plan만 반환", "kind": "proc" },
+    { "id": "A_MD", "col": 2, "row": 3, "label": "통합 메타데이터", "sub": "ZippyDB 단일 평면 스키마", "kind": "query" },
+    { "id": "A_T", "col": 2, "row": 4, "label": "Tectonic", "sub": "스토리지 서버", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "B_C", "to": "B_API", "rate": 600 },
+    { "from": "B_API", "to": "B_MD", "label": "여러 번 조회 · 일부 리전 간", "rate": 500, "kind": "query" },
+    { "from": "B_API", "to": "B_T", "label": "데이터 읽기", "rate": 600 },
+    { "from": "A_C", "to": "A_API", "label": "getReadPlan", "rate": 900 },
+    { "from": "A_API", "to": "A_MD", "label": "청크당 O(1)", "rate": 900, "kind": "query" },
+    { "from": "A_C", "to": "A_T", "label": "블록 직접 스트리밍", "rate": 400 }
+  ],
+  "groups": [
+    { "id": "before", "label": "예전 경로", "members": ["B_C", "B_API", "B_MD", "B_T"] },
+    { "id": "after", "label": "새 경로", "members": ["A_C", "A_API", "A_MD", "A_T"] }
+  ]
+}
