@@ -1,0 +1,81 @@
+{
+  "caption": "0~MAX의 32비트 해시 공간에서 요청은 왼쪽의 가장 가까운 서버에 배정되며, 왼쪽에 서버가 없는 u는 끝의 서버 C에 배정됩니다.",
+  "nodes": [
+    {
+      "id": "requests-a",
+      "col": 0,
+      "row": 0,
+      "label": "요청 t·z·x",
+      "sub": "A와 B 사이",
+      "kind": "src"
+    },
+    {
+      "id": "server-a",
+      "col": 1,
+      "row": 0,
+      "label": "서버 A",
+      "kind": "sink"
+    },
+    {
+      "id": "requests-b",
+      "col": 0,
+      "row": 1,
+      "label": "요청 v·w",
+      "sub": "B와 C 사이",
+      "kind": "src"
+    },
+    {
+      "id": "server-b",
+      "col": 1,
+      "row": 1,
+      "label": "서버 B",
+      "kind": "sink"
+    },
+    {
+      "id": "request-u",
+      "col": 0,
+      "row": 2,
+      "label": "요청 u",
+      "sub": "0과 A 사이",
+      "kind": "src"
+    },
+    {
+      "id": "server-c",
+      "col": 1,
+      "row": 2,
+      "label": "서버 C",
+      "sub": "끝 구간의 서버",
+      "kind": "sink"
+    },
+    {
+      "id": "request-y",
+      "col": 0,
+      "row": 3,
+      "label": "요청 y",
+      "sub": "C와 MAX 사이",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "requests-a",
+      "to": "server-a",
+      "label": "배정"
+    },
+    {
+      "from": "requests-b",
+      "to": "server-b",
+      "label": "배정"
+    },
+    {
+      "from": "request-u",
+      "to": "server-c",
+      "label": "끝 배정"
+    },
+    {
+      "from": "request-y",
+      "to": "server-c",
+      "label": "배정"
+    }
+  ]
+}

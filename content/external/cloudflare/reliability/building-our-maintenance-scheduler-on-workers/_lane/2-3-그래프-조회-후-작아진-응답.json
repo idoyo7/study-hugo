@@ -1,0 +1,91 @@
+{
+  "caption": "응답 크기 차트에서 전환 전 수 MiB까지 올라가던 계열들은 전환 후 모두 0에 가까운 눈금으로 내려갑니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 약 0은 눈금상 구분이 어려운 작은 값",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "MiB",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "전환 전 p50",
+      "sub": "09/19~09/21 상단값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "눈금상 약 0MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "전환 전 p75",
+      "sub": "09/19~09/21 상단값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.7,
+          "label": "약 0.7MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "전환 전 p90",
+      "sub": "09/19~09/21 상단값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.7,
+          "label": "약 3.7MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "전환 전 p99",
+      "sub": "09/19~09/21 상단값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.7,
+          "label": "약 3.7MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "전환 전 p999",
+      "sub": "09/19~09/21 상단값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.7,
+          "label": "약 3.7MiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "전환 후",
+      "sub": "09/23 00:00 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "전체 계열 눈금상 약 0MiB",
+          "sub": "p50 · p75 · p90 · p99 · p999",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

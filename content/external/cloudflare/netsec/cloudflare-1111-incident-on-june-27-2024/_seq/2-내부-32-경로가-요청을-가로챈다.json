@@ -1,0 +1,63 @@
+{
+  "caption": "가상의 FooBar Networks에서는 Cloudflare의 /24보다 내부 /32 경로가 우선되어 DNS 요청이 내부 장비로 향하고 정상 응답을 받지 못합니다.",
+  "participants": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare"
+    },
+    {
+      "id": "internet",
+      "label": "인터넷"
+    },
+    {
+      "id": "foobar",
+      "label": "FooBar Networks"
+    },
+    {
+      "id": "user",
+      "label": "사용자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "cloudflare",
+        "internet"
+      ],
+      "label": "1. /24 경로 광고"
+    },
+    {
+      "msg": [
+        "internet",
+        "foobar"
+      ],
+      "label": "2. /24 경로 전달"
+    },
+    {
+      "note": [
+        "foobar"
+      ],
+      "lines": [
+        "내부 라우터에 /32 할당",
+        "내부 네트워크에 경로 공유"
+      ]
+    },
+    {
+      "msg": [
+        "user",
+        "foobar"
+      ],
+      "label": "3. DNS 요청"
+    },
+    {
+      "note": [
+        "foobar",
+        "user"
+      ],
+      "lines": [
+        "최장 프리픽스 매칭으로 /32 선택",
+        "내부 장비에 도착 · 정상 응답 없음"
+      ]
+    }
+  ]
+}

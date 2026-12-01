@@ -1,0 +1,74 @@
+{
+  "caption": "2026년 5월 6일 15:30 UTC까지 24시간 동안 Cloudflare Radar의 .de 쿼리는 NOERROR 76%, SERVFAIL 12%로 집계됐습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 미표기 구간의 코드 구분과 REFUSED·NOTIMP 개별 값은 판독 불가",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "NOERROR",
+      "segments": [
+        {
+          "start": 0,
+          "end": 76,
+          "label": "76%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "SERVFAIL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "12%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "NXDOMAIN",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.1,
+          "label": "8.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "미표기 구간",
+      "sub": "하단 요약의 잔여 부분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "REFUSED",
+      "sub": "범례만 표시 · 값 불명",
+      "segments": []
+    },
+    {
+      "label": "NOTIMP",
+      "sub": "범례만 표시 · 값 불명",
+      "segments": []
+    }
+  ]
+}

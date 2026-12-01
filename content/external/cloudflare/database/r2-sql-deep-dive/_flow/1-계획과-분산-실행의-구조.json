@@ -1,0 +1,80 @@
+{
+  "caption": "R2 SQL의 Query Planner는 카탈로그와 R2를 조회해 작업을 배분하고, 여러 Query Worker는 R2의 데이터를 읽어 실행합니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "edge",
+      "col": 1,
+      "row": 0,
+      "label": "Edge Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "catalog",
+      "col": 0,
+      "row": 1,
+      "label": "R2 Data Catalog",
+      "kind": "store"
+    },
+    {
+      "id": "planner",
+      "col": 1,
+      "row": 1,
+      "label": "Query Planner",
+      "kind": "query"
+    },
+    {
+      "id": "workers",
+      "col": 2,
+      "row": 1,
+      "label": "Query Worker",
+      "sub": "여러 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "r2",
+      "col": 1,
+      "row": 2,
+      "label": "R2",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "edge",
+      "label": "요청"
+    },
+    {
+      "from": "edge",
+      "to": "planner",
+      "label": "전달"
+    },
+    {
+      "from": "planner",
+      "to": "catalog",
+      "label": "조회"
+    },
+    {
+      "from": "planner",
+      "to": "workers",
+      "label": "배분"
+    },
+    {
+      "from": "planner",
+      "to": "r2",
+      "label": "읽기"
+    },
+    {
+      "from": "workers",
+      "to": "r2",
+      "label": "읽기"
+    }
+  ]
+}

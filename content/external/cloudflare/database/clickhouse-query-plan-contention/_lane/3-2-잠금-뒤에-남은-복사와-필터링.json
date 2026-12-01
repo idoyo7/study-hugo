@@ -1,0 +1,42 @@
+{
+  "caption": "공유 잠금 적용 후에도 전체 파트 목록 복사와 읽을 범위 선택이 각각 Real 트레이스 샘플의 약 4분의 1을 차지했습니다.",
+  "note": "동일한 leaf SELECT Real flame graph에 표시된 두 경로의 샘플 비중",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "전체 목록 복사",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27.2,
+          "label": "27.2%",
+          "sub": "getStorageSnapshot",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "읽을 범위 선택",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26.5,
+          "label": "26.5%",
+          "sub": "selectRangesToRead · 추가 복사 포함",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

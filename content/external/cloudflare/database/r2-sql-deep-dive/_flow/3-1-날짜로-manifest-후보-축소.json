@@ -1,0 +1,105 @@
+{
+  "caption": "원문 예시에서 최신 스냅샷의 manifest list를 따라가면 ts가 2025-09-25 이상인 후보는 9월 25~27일 manifest로 좁혀집니다.",
+  "nodes": [
+    {
+      "id": "catalog",
+      "col": 0,
+      "row": 0,
+      "label": "R2 Data Catalog",
+      "kind": "store"
+    },
+    {
+      "id": "snapshot",
+      "col": 1,
+      "row": 0,
+      "label": "최신 스냅샷",
+      "sub": "day(ts) 파티션",
+      "kind": "store"
+    },
+    {
+      "id": "list",
+      "col": 1,
+      "row": 1,
+      "label": "Manifest List",
+      "sub": "날짜 범위 판정",
+      "kind": "query"
+    },
+    {
+      "id": "m23",
+      "col": 0,
+      "row": 2,
+      "label": "9월 23일",
+      "sub": "제외할 manifest",
+      "kind": "sink"
+    },
+    {
+      "id": "m24",
+      "col": 0,
+      "row": 3,
+      "label": "9월 24일",
+      "sub": "제외할 manifest",
+      "kind": "sink"
+    },
+    {
+      "id": "m25",
+      "col": 2,
+      "row": 1,
+      "label": "9월 25일",
+      "sub": "검사할 manifest",
+      "kind": "proc"
+    },
+    {
+      "id": "m26",
+      "col": 2,
+      "row": 2,
+      "label": "9월 26일",
+      "sub": "검사할 manifest",
+      "kind": "proc"
+    },
+    {
+      "id": "m27",
+      "col": 2,
+      "row": 3,
+      "label": "9월 27일",
+      "sub": "검사할 manifest",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "catalog",
+      "to": "snapshot",
+      "label": "참조"
+    },
+    {
+      "from": "snapshot",
+      "to": "list",
+      "label": "참조"
+    },
+    {
+      "from": "list",
+      "to": "m23",
+      "label": "이전"
+    },
+    {
+      "from": "list",
+      "to": "m24",
+      "label": "이전"
+    },
+    {
+      "from": "list",
+      "to": "m25",
+      "label": "일치"
+    },
+    {
+      "from": "list",
+      "to": "m26",
+      "label": "일치"
+    },
+    {
+      "from": "list",
+      "to": "m27",
+      "label": "일치"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "caption": "원문 배치 예시의 디스크 사용률은 v1의 두 서버에서 각각 78%, v1.5의 두 서버에서 41%와 36%로 표시됩니다.",
+  "note": "원문 구성도의 표시값이며 실측으로 명시되지 않음; 본문의 최대 50% 절약은 이론상 기대치",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "v1 왼쪽 서버",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "label": "사용률 78%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "v1 오른쪽 서버",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "label": "사용률 78%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "v1.5 왼쪽 서버",
+      "segments": [
+        {
+          "start": 0,
+          "end": 41,
+          "label": "사용률 41%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "v1.5 오른쪽 서버",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "label": "사용률 36%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

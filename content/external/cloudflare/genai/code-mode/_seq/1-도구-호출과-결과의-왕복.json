@@ -1,0 +1,63 @@
+{
+  "caption": "일반적인 MCP에서는 LLM이 특수 토큰으로 도구 호출을 출력하면 에이전트가 서버를 호출하고 결과를 다시 LLM에 전달합니다.",
+  "participants": [
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "agent",
+      "label": "에이전트 Worker"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "mcp",
+        "agent"
+      ],
+      "label": "1. 도구 스키마 제공"
+    },
+    {
+      "msg": [
+        "agent",
+        "llm"
+      ],
+      "label": "2. 도구 함수 정의"
+    },
+    {
+      "msg": [
+        "llm",
+        "agent"
+      ],
+      "label": "3. 특수 토큰 호출"
+    },
+    {
+      "msg": [
+        "agent",
+        "mcp"
+      ],
+      "label": "4. MCP 도구 호출"
+    },
+    {
+      "msg": [
+        "mcp",
+        "agent"
+      ],
+      "label": "5. 도구 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "agent",
+        "llm"
+      ],
+      "label": "6. 결과 입력",
+      "dashed": true
+    }
+  ]
+}

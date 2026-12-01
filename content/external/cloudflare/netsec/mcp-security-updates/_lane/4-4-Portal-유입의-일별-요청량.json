@@ -1,0 +1,108 @@
+{
+  "caption": "연결 경로 차트의 전체 625건 중 MCP Portal 유입은 216건이며, 일별 막대는 8월 2일과 3일에 나타납니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 450,
+    "unit": "건",
+    "ticks": [
+      0,
+      90,
+      180,
+      270,
+      360,
+      450
+    ]
+  },
+  "lanes": [
+    {
+      "label": "MCP Portal 합계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 216,
+          "label": "216건",
+          "sub": "화면의 증가 표시: 216건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 2일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 170,
+          "label": "약 170건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 3일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 4일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 5일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 6일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 7일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 8일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

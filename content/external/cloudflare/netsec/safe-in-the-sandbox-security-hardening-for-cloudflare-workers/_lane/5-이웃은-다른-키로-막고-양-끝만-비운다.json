@@ -1,0 +1,75 @@
+{
+  "caption": "기준 샌드박스 밖 32 GiB는 다른 보호 키의 이웃 샌드박스가 가드 역할을 맡고, 큰 예약 영역의 시작과 끝에만 각각 32 GiB의 별도 가드를 둡니다.",
+  "note": "설계 배치의 양 끝을 각각 발췌했으며, 각 행의 축은 해당 구간 시작점부터의 상대 위치입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 72,
+    "unit": " GiB",
+    "ticks": [
+      0,
+      16,
+      32,
+      40,
+      56,
+      72
+    ]
+  },
+  "lanes": [
+    {
+      "label": "예약 영역 시작",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "별도 가드 32 GiB",
+          "sub": "물리 메모리 매핑 없음",
+          "kind": "query",
+          "empty": true,
+          "style": "hatch"
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "label": "기준 샌드박스",
+          "sub": "8 GiB",
+          "kind": "src"
+        },
+        {
+          "start": 40,
+          "end": 72,
+          "label": "이웃 샌드박스 32 GiB",
+          "sub": "각 8 GiB · 기준과 다른 키",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "예약 영역 끝",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "이웃 샌드박스 32 GiB",
+          "sub": "각 8 GiB · 기준과 다른 키",
+          "kind": "store"
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "label": "기준 샌드박스",
+          "sub": "8 GiB",
+          "kind": "src"
+        },
+        {
+          "start": 40,
+          "end": 72,
+          "label": "별도 가드 32 GiB",
+          "sub": "물리 메모리 매핑 없음",
+          "kind": "query",
+          "empty": true,
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "caption": "약 12시간의 p99 관측값은 KVSP 내부에서 약 4.940~4.968ms인 반면, 서드파티 캐시 미스 읽기는 약 90ms부터 500ms 이상까지 변합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 외부는 전송 5~10ms 포함 · 상단 잘림은 500ms 이상",
+  "axis": {
+    "kind": "linear",
+    "max": 500,
+    "unit": "ms",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ]
+  },
+  "lanes": [
+    {
+      "label": "KVSP 최저",
+      "sub": "내부 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.94,
+          "label": "약 4.940ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "KVSP 최고",
+      "sub": "내부 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.968,
+          "label": "약 4.968ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서드파티 최저",
+      "sub": "캐시 미스 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "약 90ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서드파티 최고",
+      "sub": "캐시 미스 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 500,
+          "label": "500ms 이상",
+          "sub": "원문 그래프의 표시 상한 도달",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

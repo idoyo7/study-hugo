@@ -1,0 +1,129 @@
+{
+  "caption": "GitLab MR로 시작한 CI 작업은 세 플러그인 단계의 구성을 모아 OpenCode를 실행하고 JSONL 출력을 처리합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "ci",
+      "label": "CI 작업",
+      "members": [
+        "plugins",
+        "bootstrap",
+        "configure",
+        "post",
+        "config",
+        "opencode",
+        "output"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mr",
+      "col": 0,
+      "row": 1,
+      "label": "GitLab MR",
+      "kind": "src"
+    },
+    {
+      "id": "plugins",
+      "col": 1,
+      "row": 1,
+      "label": "플러그인",
+      "kind": "proc"
+    },
+    {
+      "id": "bootstrap",
+      "col": 2,
+      "row": 0,
+      "label": "bootstrap",
+      "sub": "저장소·템플릿",
+      "kind": "proc"
+    },
+    {
+      "id": "configure",
+      "col": 2,
+      "row": 1,
+      "label": "configure",
+      "sub": "VCS·AI 제공자",
+      "kind": "proc"
+    },
+    {
+      "id": "post",
+      "col": 2,
+      "row": 2,
+      "label": "postConfigure",
+      "sub": "원격 설정·위험 평가",
+      "kind": "proc"
+    },
+    {
+      "id": "config",
+      "col": 3,
+      "row": 1,
+      "label": "설정 조립기",
+      "sub": "opencode.json",
+      "kind": "proc"
+    },
+    {
+      "id": "opencode",
+      "col": 4,
+      "row": 1,
+      "label": "OpenCode",
+      "kind": "proc"
+    },
+    {
+      "id": "output",
+      "col": 4,
+      "row": 2,
+      "label": "출력 처리",
+      "sub": "JSONL",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mr",
+      "to": "plugins",
+      "label": "시작"
+    },
+    {
+      "from": "plugins",
+      "to": "bootstrap",
+      "label": "① 준비"
+    },
+    {
+      "from": "plugins",
+      "to": "configure",
+      "label": "② 구성"
+    },
+    {
+      "from": "plugins",
+      "to": "post",
+      "label": "③ 후처리"
+    },
+    {
+      "from": "bootstrap",
+      "to": "config",
+      "label": "기여"
+    },
+    {
+      "from": "configure",
+      "to": "config",
+      "label": "기여"
+    },
+    {
+      "from": "post",
+      "to": "config",
+      "label": "기여"
+    },
+    {
+      "from": "config",
+      "to": "opencode",
+      "label": "실행"
+    },
+    {
+      "from": "opencode",
+      "to": "output",
+      "label": "출력"
+    }
+  ]
+}

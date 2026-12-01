@@ -1,0 +1,90 @@
+{
+  "caption": "전통적인 배포의 애플리케이션 서버·프록시·인증서는 Workers·Cloudflare CDN·자동 TLS로 대응되며, 포스트 퀀텀 TLS가 추가됩니다.",
+  "nodes": [
+    {
+      "id": "app-server",
+      "col": 0,
+      "row": 0,
+      "label": "애플리케이션 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "workers",
+      "col": 1,
+      "row": 0,
+      "label": "Workers",
+      "sub": "Wasm",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy",
+      "col": 0,
+      "row": 1,
+      "label": "Nginx/HAProxy",
+      "kind": "proc"
+    },
+    {
+      "id": "cdn",
+      "col": 1,
+      "row": 1,
+      "label": "Cloudflare CDN",
+      "kind": "proc"
+    },
+    {
+      "id": "certificate",
+      "col": 0,
+      "row": 2,
+      "label": "Let's Encrypt",
+      "kind": "proc"
+    },
+    {
+      "id": "tls",
+      "col": 1,
+      "row": 2,
+      "label": "자동 TLS",
+      "kind": "proc"
+    },
+    {
+      "id": "none",
+      "col": 0,
+      "row": 3,
+      "label": "없음",
+      "kind": "proc",
+      "ghost": true
+    },
+    {
+      "id": "pq-tls",
+      "col": 1,
+      "row": 3,
+      "label": "포스트 퀀텀 TLS",
+      "sub": "X25519MLKEM768",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app-server",
+      "to": "workers",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "proxy",
+      "to": "cdn",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "certificate",
+      "to": "tls",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "none",
+      "to": "pq-tls",
+      "label": "추가",
+      "dashed": true
+    }
+  ]
+}

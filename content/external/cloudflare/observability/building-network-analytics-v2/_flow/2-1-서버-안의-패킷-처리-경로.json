@@ -1,0 +1,111 @@
+{
+  "caption": "Cloudflare 서버 안에서 패킷은 DDoS 완화와 Unimog를 거쳐 CDN/WAF, Spectrum, Magic Transit 경로로 나뉘고 오리진으로 전달됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "server",
+      "label": "Cloudflare 서버",
+      "members": [
+        "ddos",
+        "unimog",
+        "cdn",
+        "spectrum",
+        "transit"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "packets",
+      "col": 0,
+      "row": 1,
+      "label": "패킷",
+      "kind": "src"
+    },
+    {
+      "id": "ddos",
+      "col": 1,
+      "row": 1,
+      "label": "DDoS 완화",
+      "kind": "proc"
+    },
+    {
+      "id": "unimog",
+      "col": 2,
+      "row": 1,
+      "label": "Unimog",
+      "sub": "로드 밸런서",
+      "kind": "proc"
+    },
+    {
+      "id": "cdn",
+      "col": 3,
+      "row": 0,
+      "label": "CDN/WAF",
+      "kind": "proc"
+    },
+    {
+      "id": "spectrum",
+      "col": 3,
+      "row": 1,
+      "label": "Spectrum",
+      "kind": "proc"
+    },
+    {
+      "id": "transit",
+      "col": 3,
+      "row": 2,
+      "label": "Magic Transit",
+      "kind": "proc"
+    },
+    {
+      "id": "origins",
+      "col": 4,
+      "row": 1,
+      "label": "오리진",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "packets",
+      "to": "ddos",
+      "label": "유입"
+    },
+    {
+      "from": "ddos",
+      "to": "unimog",
+      "label": "전달"
+    },
+    {
+      "from": "unimog",
+      "to": "cdn",
+      "label": "분배"
+    },
+    {
+      "from": "unimog",
+      "to": "spectrum",
+      "label": "분배"
+    },
+    {
+      "from": "unimog",
+      "to": "transit",
+      "label": "분배"
+    },
+    {
+      "from": "cdn",
+      "to": "origins",
+      "label": "전달"
+    },
+    {
+      "from": "spectrum",
+      "to": "origins",
+      "label": "전달"
+    },
+    {
+      "from": "transit",
+      "to": "origins",
+      "label": "전달"
+    }
+  ]
+}

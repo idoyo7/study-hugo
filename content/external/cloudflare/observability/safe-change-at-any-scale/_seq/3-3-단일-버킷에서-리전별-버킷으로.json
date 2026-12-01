@@ -1,0 +1,61 @@
+{
+  "caption": "전 세계 Thanos의 쓰기를 단일 R2 버킷으로 모으던 구성에서 리전별 버킷으로 분산하고, 위치 힌트로 주 접근 리전을 지정해 데이터 이동 경로를 줄입니다.",
+  "participants": [
+    {
+      "id": "thanos",
+      "label": "전 세계 Thanos"
+    },
+    {
+      "id": "single",
+      "label": "단일 R2 버킷"
+    },
+    {
+      "id": "sharded",
+      "label": "리전별 R2 버킷"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "기존 · 단일 버킷",
+      "steps": [
+        {
+          "msg": [
+            "thanos",
+            "single"
+          ],
+          "label": "데이터 기록"
+        },
+        {
+          "note": [
+            "thanos",
+            "single"
+          ],
+          "lines": [
+            "각 지역의 쓰기가",
+            "같은 버킷으로 집중"
+          ]
+        }
+      ],
+      "elseLabel": "변경 · 리전별 버킷",
+      "elseSteps": [
+        {
+          "msg": [
+            "thanos",
+            "sharded"
+          ],
+          "label": "데이터 기록"
+        },
+        {
+          "note": [
+            "thanos",
+            "sharded"
+          ],
+          "lines": [
+            "지역별로 버킷 분산",
+            "위치 힌트로 주 접근 리전 지정"
+          ]
+        }
+      ]
+    }
+  ]
+}

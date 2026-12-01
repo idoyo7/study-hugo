@@ -1,0 +1,89 @@
+{
+  "caption": "MCP server portal은 같은 물리 머신의 원격 MCP 서버·Cloudflare Access와 함께 내부 자원 접근을 제공하며 외부 SaaS MCP 서버도 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare · 동일 물리 머신",
+      "members": [
+        "portal",
+        "remote",
+        "access"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 2,
+      "label": "MCP client",
+      "kind": "src"
+    },
+    {
+      "id": "portal",
+      "col": 1,
+      "row": 2,
+      "label": "MCP server portal",
+      "kind": "proc"
+    },
+    {
+      "id": "remote",
+      "col": 2,
+      "row": 0,
+      "label": "원격 MCP 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "access",
+      "col": 2,
+      "row": 1,
+      "label": "Cloudflare Access",
+      "sub": "OAuth provider",
+      "kind": "query"
+    },
+    {
+      "id": "internal",
+      "col": 3,
+      "row": 0,
+      "label": "내부 서비스",
+      "sub": "ClickHouse·Snowflake",
+      "kind": "store"
+    },
+    {
+      "id": "saas",
+      "col": 3,
+      "row": 2,
+      "label": "SaaS MCP 서버",
+      "sub": "외부 호스팅",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "portal",
+      "label": "도구 호출"
+    },
+    {
+      "from": "portal",
+      "to": "remote",
+      "label": "도구 호출"
+    },
+    {
+      "from": "remote",
+      "to": "access",
+      "label": "인증"
+    },
+    {
+      "from": "remote",
+      "to": "internal",
+      "label": "API 호출"
+    },
+    {
+      "from": "portal",
+      "to": "saas",
+      "label": "도구 호출"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "caption": "Qwen3-8B의 검색 반복 실험에서 정확도는 1회 9.1%에서 5회 27.3%로 높아졌지만, 4회에서는 13.6%로 떨어졌습니다.",
+  "note": "Qwen3-8B · 반복당 검색 결과 3개 · 원문에 표시된 정확도",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "반복 1회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.1,
+          "label": "정확도 9.1%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "반복 2회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18.2,
+          "label": "정확도 18.2%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "반복 3회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22.7,
+          "label": "정확도 22.7%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "반복 4회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.6,
+          "label": "정확도 13.6%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "반복 5회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27.3,
+          "label": "정확도 27.3%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

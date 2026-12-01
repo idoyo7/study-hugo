@@ -1,0 +1,71 @@
+{
+  "caption": "릴레이는 replica에서 해결한 캐시 미스의 key-value를 같은 데이터 센터의 모든 프록시에 발행해 다음 조회에 앞서 캐시를 채웁니다.",
+  "participants": [
+    {
+      "id": "proxy",
+      "label": "요청 프록시"
+    },
+    {
+      "id": "relay",
+      "label": "릴레이"
+    },
+    {
+      "id": "replica",
+      "label": "저장 서버 replica"
+    },
+    {
+      "id": "others",
+      "label": "다른 모든 프록시"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "proxy",
+        "relay"
+      ],
+      "label": "1. 캐시 미스 조회"
+    },
+    {
+      "msg": [
+        "relay",
+        "replica"
+      ],
+      "label": "2. 조회 중계"
+    },
+    {
+      "msg": [
+        "replica",
+        "relay"
+      ],
+      "label": "3. key-value",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "relay",
+        "proxy"
+      ],
+      "label": "4. key-value 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "relay",
+        "others"
+      ],
+      "label": "5. 스트림 발행",
+      "dashed": true
+    },
+    {
+      "note": [
+        "proxy",
+        "others"
+      ],
+      "lines": [
+        "같은 데이터 센터의 모든 프록시가 스트림 구독",
+        "전달받은 key-value를 로컬 캐시에 저장"
+      ]
+    }
+  ]
+}

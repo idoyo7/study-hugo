@@ -1,0 +1,102 @@
+{
+  "caption": "지연 SLI는 장애 중 SLO 목표인 90%를 크게 밑돌았고, 원문 차트의 20:30 UTC 표본에서는 약 96%로 회복됐습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · UTC 시점 표본 · 90%는 SLO 목표치",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "markers": [
+    {
+      "at": 90,
+      "label": "SLO 목표 90%",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "16:15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 94,
+          "label": "지연 SLI 약 94%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "label": "지연 SLI 약 43%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "17:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "지연 SLI 약 2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "지연 SLI 약 10%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "19:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "지연 SLI 약 6%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "label": "지연 SLI 약 78%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 96,
+          "label": "지연 SLI 약 96%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

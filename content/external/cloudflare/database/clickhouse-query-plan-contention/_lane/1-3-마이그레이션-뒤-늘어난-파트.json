@@ -1,0 +1,84 @@
+{
+  "caption": "새 파티셔닝 도입 뒤 테이블 replica당 파트 수는 2025년 1월 말 약 10,000개에서 4월 중순 약 34,000개까지 꾸준히 늘었습니다.",
+  "note": "대표 시점 6개 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 35000,
+    "unit": "개",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000,
+      35000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "01/31",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10000,
+          "label": "약 10,000개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "02/15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15500,
+          "label": "약 15,500개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "03/02",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21000,
+          "label": "약 21,000개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "03/17",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25500,
+          "label": "약 25,500개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "04/01",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30500,
+          "label": "약 30,500개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "04/11",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34000,
+          "label": "약 34,000개",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

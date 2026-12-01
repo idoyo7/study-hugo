@@ -1,0 +1,66 @@
+{
+  "caption": "V2의 Config는 생성과 존재 확인을 해당 Engine으로 보내며, 워크플로 정보는 캐시에 없을 때만 Account에서 조회합니다.",
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "API",
+      "kind": "src"
+    },
+    {
+      "id": "binding",
+      "col": 0,
+      "row": 2,
+      "label": "Binding",
+      "kind": "src"
+    },
+    {
+      "id": "config",
+      "col": 1,
+      "row": 1,
+      "label": "Config",
+      "sub": "버전·캐시 확인",
+      "kind": "proc"
+    },
+    {
+      "id": "account",
+      "col": 1,
+      "row": 3,
+      "label": "Account",
+      "sub": "워크플로 정보",
+      "kind": "store"
+    },
+    {
+      "id": "engine",
+      "col": 2,
+      "row": 1,
+      "label": "Engine",
+      "sub": "인스턴스 존재 기준",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "config",
+      "label": "요청"
+    },
+    {
+      "from": "binding",
+      "to": "config",
+      "label": "요청"
+    },
+    {
+      "from": "config",
+      "to": "account",
+      "label": "캐시 누락 시 조회",
+      "dashed": true
+    },
+    {
+      "from": "config",
+      "to": "engine",
+      "label": "생성·확인"
+    }
+  ]
+}

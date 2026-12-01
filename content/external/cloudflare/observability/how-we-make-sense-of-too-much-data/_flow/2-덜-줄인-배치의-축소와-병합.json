@@ -1,0 +1,59 @@
+{
+  "caption": "배치 a·b·c는 유지하고 덜 다운샘플링된 d·e를 줄여 합치면, 배치 크기와 개수의 증가를 억제할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "unchanged",
+      "col": 0,
+      "row": 0,
+      "label": "배치 a·b·c",
+      "kind": "store"
+    },
+    {
+      "id": "retained",
+      "col": 1,
+      "row": 0,
+      "label": "배치 a·b·c",
+      "sub": "기존 표본 유지",
+      "kind": "store"
+    },
+    {
+      "id": "d",
+      "col": 0,
+      "row": 1,
+      "label": "배치 d",
+      "kind": "store"
+    },
+    {
+      "id": "e",
+      "col": 0,
+      "row": 2,
+      "label": "배치 e",
+      "kind": "store"
+    },
+    {
+      "id": "merged",
+      "col": 1,
+      "row": 2,
+      "label": "병합 배치 d+e",
+      "sub": "더 줄인 표본",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "unchanged",
+      "to": "retained",
+      "label": "유지"
+    },
+    {
+      "from": "d",
+      "to": "merged",
+      "label": "축소·병합"
+    },
+    {
+      "from": "e",
+      "to": "merged",
+      "label": "축소·병합"
+    }
+  ]
+}

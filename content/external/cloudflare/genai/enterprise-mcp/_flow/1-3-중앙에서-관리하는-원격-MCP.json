@@ -1,0 +1,43 @@
+{
+  "caption": "원격 MCP 구성에서는 직원 기기의 MCP client가 인터넷을 통해 Cloudflare의 서버에 연결하며, 중앙 팀이 서버를 관리합니다.",
+  "groups": [
+    {
+      "id": "device",
+      "label": "직원 기기",
+      "members": [
+        "client"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "server"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "MCP client",
+      "kind": "src"
+    },
+    {
+      "id": "server",
+      "col": 1,
+      "row": 0,
+      "label": "원격 MCP 서버",
+      "sub": "중앙 팀 관리",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "server",
+      "label": "인터넷"
+    }
+  ]
+}

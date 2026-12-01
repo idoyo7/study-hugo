@@ -1,0 +1,109 @@
+{
+  "caption": "윈도 스케일 계수 8 시험에서도 패치 후에는 약 262KB의 상한 안에서 수신을 제어합니다.",
+  "note": "MB는 10⁶B; 패치 전 2,200초와 패치 후 600초의 관측값이며 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 9,
+    "unit": "MB",
+    "ticks": [
+      0,
+      3,
+      6,
+      9
+    ]
+  },
+  "lanes": [
+    {
+      "label": "패치 전 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.2,
+          "label": "recvq 약 7.2MB",
+          "sub": "L7 읽기 약 10B/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.39,
+          "label": "skmem_r 약 8.39MB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.39,
+          "label": "skmem_rb 약 8.39MB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.129,
+          "label": "윈도 약 129KB",
+          "sub": "해당 시점 처리량 약 0B/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.075,
+          "label": "recvq 약 75KB",
+          "sub": "L7 읽기 약 10B/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.245,
+          "label": "skmem_r 약 245KB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.262,
+          "label": "skmem_rb 약 262KB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "윈도 0B",
+          "sub": "해당 시점 처리량 약 0B/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

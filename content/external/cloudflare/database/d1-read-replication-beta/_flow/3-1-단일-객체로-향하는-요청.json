@@ -1,0 +1,76 @@
+{
+  "caption": "읽기 복제 이전에는 고객 Worker의 요청이 무상태 D1 Worker와 Durable Objects 라우팅을 거쳐 primary 런타임의 단일 Durable Object에서 처리됩니다.",
+  "groups": [
+    {
+      "id": "primary-runtime",
+      "label": "primary 런타임",
+      "members": [
+        "primary-do",
+        "sqlite"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "worker",
+      "col": 0,
+      "row": 0,
+      "label": "고객 Worker",
+      "kind": "src"
+    },
+    {
+      "id": "d1-worker",
+      "col": 0,
+      "row": 1,
+      "label": "D1 Worker",
+      "sub": "무상태",
+      "kind": "proc"
+    },
+    {
+      "id": "routing",
+      "col": 1,
+      "row": 1,
+      "label": "Durable Objects",
+      "sub": "라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "primary-do",
+      "col": 2,
+      "row": 1,
+      "label": "D1 Durable Object",
+      "sub": "데이터베이스당 하나",
+      "kind": "proc"
+    },
+    {
+      "id": "sqlite",
+      "col": 2,
+      "row": 2,
+      "label": "SQLite",
+      "sub": "로컬 디스크",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "worker",
+      "to": "d1-worker",
+      "label": "바인딩 호출"
+    },
+    {
+      "from": "d1-worker",
+      "to": "routing",
+      "label": "객체 지정"
+    },
+    {
+      "from": "routing",
+      "to": "primary-do",
+      "label": "RPC"
+    },
+    {
+      "from": "primary-do",
+      "to": "sqlite",
+      "label": "SQL 실행"
+    }
+  ]
+}

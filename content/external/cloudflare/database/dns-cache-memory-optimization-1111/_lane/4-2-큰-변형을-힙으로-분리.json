@@ -1,0 +1,68 @@
+{
+  "caption": "큰 변형을 별도 힙으로 옮기면 enum은 24바이트로 줄고, A와 AAAA는 내부에 남으며 NAPTR 데이터 136바이트만 별도로 할당됩니다.",
+  "note": "모든 enum에 태그 8B가 포함되며, 별도 힙의 할당자 오버헤드는 표시한 데이터 크기에 포함되지 않습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 144,
+    "unit": "B",
+    "ticks": [
+      0,
+      24,
+      48,
+      72,
+      96,
+      120,
+      144
+    ]
+  },
+  "lanes": [
+    {
+      "label": "A enum",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "24B",
+          "sub": "데이터 4B · 빈 공간 12B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "AAAA enum",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "24B",
+          "sub": "데이터 16B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "NAPTR enum",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "24B",
+          "sub": "포인터 8B · 빈 공간 8B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "NAPTR 힙",
+      "segments": [
+        {
+          "start": 0,
+          "end": 136,
+          "label": "데이터 136B",
+          "sub": "enum 밖의 별도 할당",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

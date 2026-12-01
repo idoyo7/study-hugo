@@ -1,0 +1,91 @@
+{
+  "caption": "IAD02의 Duomog 전달 비율은 장애 구간에서 약 95%까지 올라갔다가 마지막 표시값인 56.9%로 낮아집니다.",
+  "note": "마지막 값은 원문 범례의 Current 값; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "IAD02",
+      "sub": "장애 구간 상단",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "IAD02",
+      "sub": "마지막 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 56.9,
+          "label": "56.9%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "IAD03",
+      "sub": "마지막 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48.1,
+          "label": "48.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "IAD09",
+      "sub": "마지막 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 67.1,
+          "label": "67.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "IAD10",
+      "sub": "마지막 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49.5,
+          "label": "49.5%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "나머지 5개 구역",
+      "sub": "마지막 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "IAD05·07·08·11·12",
+          "sub": "각 0%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

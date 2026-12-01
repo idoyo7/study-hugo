@@ -1,0 +1,89 @@
+{
+  "caption": "primary는 정족수 확인 전에 WAL을 읽기 복제본에도 전송하지만, 복제본 SQLite는 primary의 확정 통지가 올 때까지 해당 쓰기를 읽기에 노출하지 않습니다.",
+  "participants": [
+    {
+      "id": "primary",
+      "label": "primary leader"
+    },
+    {
+      "id": "followers",
+      "label": "durability followers"
+    },
+    {
+      "id": "replica",
+      "label": "복제본 leader"
+    },
+    {
+      "id": "sqlite",
+      "label": "복제본 SQLite"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "primary",
+        "followers",
+        "replica"
+      ],
+      "lines": [
+        "WAL은 followers와 읽기 복제본에 동시 전송",
+        "아래 두 전송 사이에 정족수 대기 없음"
+      ]
+    },
+    {
+      "msg": [
+        "primary",
+        "followers"
+      ],
+      "label": "1. WAL 복제"
+    },
+    {
+      "msg": [
+        "primary",
+        "replica"
+      ],
+      "label": "1. 미확정 WAL",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "replica",
+        "sqlite"
+      ],
+      "label": "2. 미확정 WAL 기록"
+    },
+    {
+      "note": [
+        "replica",
+        "sqlite"
+      ],
+      "lines": [
+        "WAL-index 프로토콜로 미확정 상태 유지",
+        "SQLite 읽기에서는 해당 쓰기 무시"
+      ]
+    },
+    {
+      "msg": [
+        "followers",
+        "primary"
+      ],
+      "label": "3. 5개 중 최소 3개 확인",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "primary",
+        "replica"
+      ],
+      "label": "4. 커밋 확정 통지",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "replica",
+        "sqlite"
+      ],
+      "label": "5. 복제본 커밋"
+    }
+  ]
+}

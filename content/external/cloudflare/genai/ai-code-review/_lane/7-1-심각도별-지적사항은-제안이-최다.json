@@ -1,0 +1,56 @@
+{
+  "caption": "원문 그림의 심각도별 지적사항은 제안 84,674건이 가장 많고, 경고 65,739건과 심각한 문제 8,728건이 뒤를 잇습니다.",
+  "note": "그림 표기값 기준 · 건수 합계는 본문의 전체 건수와 불일치",
+  "axis": {
+    "kind": "linear",
+    "max": 90000,
+    "unit": "건",
+    "ticks": [
+      0,
+      30000,
+      60000,
+      90000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "suggestion",
+      "sub": "제안",
+      "segments": [
+        {
+          "start": 0,
+          "end": 84674,
+          "label": "84,674건",
+          "sub": "그림 표기 비중 53%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "warning",
+      "sub": "경고",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65739,
+          "label": "65,739건",
+          "sub": "그림 표기 비중 41%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "critical",
+      "sub": "심각한 문제",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8728,
+          "label": "8,728건",
+          "sub": "그림 표기 비중 5%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

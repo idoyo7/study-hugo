@@ -1,0 +1,124 @@
+{
+  "caption": "D1은 사용량을 큐로 비동기 보고하고 하트비트에서는 계정별 Hyperdrive 캐시를 활용해 중앙 Postgres의 쓰기와 읽기 부하를 줄입니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "core",
+      "label": "Core",
+      "members": [
+        "queue",
+        "consumer",
+        "postgres",
+        "replica"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "do",
+      "col": 0,
+      "row": 0,
+      "label": "D1 DO",
+      "sub": "엣지의 데이터베이스",
+      "kind": "src"
+    },
+    {
+      "id": "queue",
+      "col": 3,
+      "row": 0,
+      "label": "사용량 큐",
+      "sub": "Kafka 유사 큐",
+      "kind": "store"
+    },
+    {
+      "id": "consumer",
+      "col": 3,
+      "row": 1,
+      "label": "컨슈머",
+      "sub": "비동기 일괄 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "postgres",
+      "col": 3,
+      "row": 2,
+      "label": "Postgres",
+      "sub": "사용량 저장·집계",
+      "kind": "store"
+    },
+    {
+      "id": "replica",
+      "col": 3,
+      "row": 3,
+      "label": "Postgres 복제본",
+      "kind": "store"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 2,
+      "label": "Edge API Worker",
+      "sub": "내부 엔드포인트",
+      "kind": "proc"
+    },
+    {
+      "id": "hyperdrive",
+      "col": 2,
+      "row": 2,
+      "label": "Hyperdrive",
+      "sub": "계정별 공유 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "kv",
+      "col": 0,
+      "row": 3,
+      "label": "Workers KV",
+      "sub": "데이터베이스 상태",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "do",
+      "to": "queue",
+      "label": "사용량"
+    },
+    {
+      "from": "queue",
+      "to": "consumer",
+      "label": "일괄 전달"
+    },
+    {
+      "from": "consumer",
+      "to": "postgres",
+      "label": "사용량 갱신"
+    },
+    {
+      "from": "postgres",
+      "to": "replica",
+      "label": "복제"
+    },
+    {
+      "from": "do",
+      "to": "api",
+      "label": "하트비트"
+    },
+    {
+      "from": "api",
+      "to": "hyperdrive",
+      "label": "조회"
+    },
+    {
+      "from": "hyperdrive",
+      "to": "replica",
+      "label": "미적중",
+      "dashed": true
+    },
+    {
+      "from": "do",
+      "to": "kv",
+      "label": "메타데이터 갱신"
+    }
+  ]
+}

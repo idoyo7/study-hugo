@@ -1,0 +1,95 @@
+{
+  "caption": "Cloudflare Access 요청 성공률은 18:20 UTC 무렵 약 1%로 떨어진 뒤 20:20까지 낮은 수준에 머물렀으며, 20:30 무렵 약 100%로 회복됩니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 각 막대는 해당 시점의 요청 성공률입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "17:50 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "성공률 약 100%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "18:10 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "성공률 약 25%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "18:20 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "성공률 약 1%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "19:30 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "성공률 약 1%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "20:10 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "성공률 약 1%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "20:20 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "성공률 약 15%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "20:30 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "성공률 약 100%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

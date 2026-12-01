@@ -1,0 +1,86 @@
+{
+  "caption": "공유 잠금 적용 구간에서 평균 SELECT 쿼리 시간은 약 258ms에서 약 85ms까지 줄었습니다.",
+  "note": "날짜별 00시와 차트 끝 지점 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "ms",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "05/13",
+      "segments": [
+        {
+          "start": 0,
+          "end": 258,
+          "label": "약 258ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "05/14",
+      "segments": [
+        {
+          "start": 0,
+          "end": 240,
+          "label": "약 240ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "05/15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 220,
+          "label": "약 220ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "05/16",
+      "segments": [
+        {
+          "start": 0,
+          "end": 170,
+          "label": "약 170ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "05/17",
+      "segments": [
+        {
+          "start": 0,
+          "end": 108,
+          "label": "약 108ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "차트 끝",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "약 85ms",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

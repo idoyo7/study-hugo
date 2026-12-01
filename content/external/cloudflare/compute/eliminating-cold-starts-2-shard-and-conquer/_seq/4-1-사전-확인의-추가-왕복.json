@@ -1,0 +1,73 @@
+{
+  "caption": "처리 가능 여부를 먼저 확인하는 방식은 원격 실행이 가능한 경우에도 실제 요청 전에 왕복 한 번을 추가합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "shard client"
+    },
+    {
+      "id": "server",
+      "label": "shard server"
+    },
+    {
+      "id": "local",
+      "label": "로컬 Worker"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "처리 가능 여부 조회"
+    },
+    {
+      "alt": "처리 가능",
+      "steps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "수락",
+          "dashed": true
+        },
+        {
+          "note": [
+            "client",
+            "server"
+          ],
+          "lines": [
+            "실제 요청 전에 추가 왕복 1회"
+          ]
+        },
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "원격 실행 요청"
+        }
+      ],
+      "elseLabel": "과부하",
+      "elseSteps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "거절",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "client",
+            "local"
+          ],
+          "label": "로컬 실행 요청"
+        }
+      ]
+    }
+  ]
+}

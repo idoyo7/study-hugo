@@ -1,0 +1,70 @@
+{
+  "caption": "기존 방식은 전체 BF16 행렬을 HBM에 복원해 쓴 뒤 계산용으로 다시 읽으므로, 복원된 전체 데이터가 메모리 버스를 두 번 지납니다.",
+  "groups": [
+    {
+      "id": "hbm",
+      "label": "HBM · 80 GB",
+      "members": [
+        "compressed",
+        "restored"
+      ]
+    },
+    {
+      "id": "smem",
+      "label": "SMEM · SM당 228 KB",
+      "members": [
+        "staged"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "compressed",
+      "col": 0,
+      "row": 0,
+      "label": "압축 가중치",
+      "kind": "store"
+    },
+    {
+      "id": "restored",
+      "col": 0,
+      "row": 1,
+      "label": "BF16 가중치",
+      "sub": "전체 행렬",
+      "kind": "store"
+    },
+    {
+      "id": "staged",
+      "col": 1,
+      "row": 1,
+      "label": "BF16 가중치",
+      "sub": "계산용 임시 저장",
+      "kind": "store"
+    },
+    {
+      "id": "tensor",
+      "col": 2,
+      "row": 1,
+      "label": "텐서 코어",
+      "sub": "행렬 곱셈",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "compressed",
+      "to": "restored",
+      "label": "전체 복원·쓰기"
+    },
+    {
+      "from": "restored",
+      "to": "staged",
+      "label": "재읽기"
+    },
+    {
+      "from": "staged",
+      "to": "tensor",
+      "label": "계산"
+    }
+  ]
+}

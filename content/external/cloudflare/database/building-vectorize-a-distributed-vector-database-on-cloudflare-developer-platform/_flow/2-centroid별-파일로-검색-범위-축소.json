@@ -1,0 +1,84 @@
+{
+  "caption": "IVF는 가까운 벡터를 centroid별 파일로 나누며, 네 군집을 보여 주는 원문 예시의 질의는 가장 가까운 centroid 3의 파일에 검색을 집중합니다.",
+  "nodes": [
+    {
+      "id": "index",
+      "col": 0,
+      "row": 1,
+      "label": "IVF 색인",
+      "sub": "가까운 벡터별 군집",
+      "kind": "store"
+    },
+    {
+      "id": "file1",
+      "col": 1,
+      "row": 0,
+      "label": "centroid 1 파일",
+      "sub": "군집 1의 벡터",
+      "kind": "store"
+    },
+    {
+      "id": "file2",
+      "col": 1,
+      "row": 1,
+      "label": "centroid 2 파일",
+      "sub": "군집 2의 벡터",
+      "kind": "store"
+    },
+    {
+      "id": "file3",
+      "col": 1,
+      "row": 2,
+      "label": "centroid 3 파일",
+      "sub": "군집 3의 벡터",
+      "kind": "store"
+    },
+    {
+      "id": "file4",
+      "col": 1,
+      "row": 3,
+      "label": "centroid 4 파일",
+      "sub": "군집 4의 벡터",
+      "kind": "store"
+    },
+    {
+      "id": "query",
+      "col": 2,
+      "row": 2,
+      "label": "질의",
+      "sub": "centroid 3과 최근접",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "index",
+      "to": "file1",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "index",
+      "to": "file2",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "index",
+      "to": "file3",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "index",
+      "to": "file4",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "query",
+      "to": "file3",
+      "label": "조회"
+    }
+  ]
+}

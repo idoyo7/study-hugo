@@ -1,0 +1,80 @@
+{
+  "caption": "VPN 클라이언트는 사설 IP 패킷을 서버로 향하는 공인 IP 패킷 안에 담고, VPN 서버는 내부 패킷을 꺼냅니다.",
+  "groups": [
+    {
+      "id": "encapsulation",
+      "label": "서버로 향하는 공인 IP 패킷",
+      "members": [
+        "outer",
+        "tunnel",
+        "inner"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "browser",
+      "col": 0,
+      "row": 0,
+      "label": "브라우저",
+      "sub": "GET /index.html HTTP/1.1",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 0,
+      "row": 2,
+      "label": "VPN 클라이언트",
+      "kind": "proc"
+    },
+    {
+      "id": "outer",
+      "col": 1,
+      "row": 0,
+      "label": "외부 IP 헤더",
+      "sub": "출발 192.0.2.3\n목적 198.51.100.10",
+      "kind": "proc"
+    },
+    {
+      "id": "tunnel",
+      "col": 1,
+      "row": 1,
+      "label": "터널 4 · 세션 1",
+      "sub": "출발 포트 26615\n목적 포트 1701",
+      "kind": "proc"
+    },
+    {
+      "id": "inner",
+      "col": 1,
+      "row": 2,
+      "label": "내부 사설 패킷",
+      "sub": "출발 10.0.0.2:9000\n목적 203.0.113.1:443",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 2,
+      "label": "VPN 서버",
+      "sub": "역캡슐화",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "browser",
+      "to": "client",
+      "label": "패킷 전달"
+    },
+    {
+      "from": "client",
+      "to": "inner",
+      "label": "캡슐화"
+    },
+    {
+      "from": "inner",
+      "to": "server",
+      "label": "터널 전송"
+    }
+  ]
+}

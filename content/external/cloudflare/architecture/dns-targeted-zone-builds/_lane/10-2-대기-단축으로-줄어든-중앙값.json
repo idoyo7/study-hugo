@@ -1,0 +1,110 @@
+{
+  "caption": "Aggregator 대기와 재빌드 간격을 줄이자 빌드 완료 지연의 중앙값은 단계적으로 절반 이하가 됐지만, 거친 히스토그램의 p99 표시는 약 27초에 머물렀습니다.",
+  "note": "1·5·10·30초 버킷의 추정 백분위이며 마지막 값은 차트 표시값; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "초",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "p50 조정 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.7,
+          "label": "약 7.7초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "p50 첫 하락",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.4,
+          "label": "약 6.4초",
+          "sub": "Aggregator 조정",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p50 배포 중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.1,
+          "label": "약 4.1초",
+          "sub": "재빌드 간격 단축",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p50 마지막",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.3,
+          "label": "3.30초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "p90 조정 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "p90 마지막",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.35,
+          "label": "7.35초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "p99 조정 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27.5,
+          "label": "약 27.5초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "p99 마지막",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27.4,
+          "label": "27.4초",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

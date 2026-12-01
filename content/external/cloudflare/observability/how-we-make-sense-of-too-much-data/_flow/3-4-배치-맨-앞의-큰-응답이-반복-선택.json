@@ -1,0 +1,67 @@
+{
+  "caption": "Logreceiver가 배치를 이어 붙인 뒤 첫 이벤트부터 계통추출하면, 큰 첫 응답이 거듭 뽑혀 총합 추정값을 실제 값보다 높입니다.",
+  "nodes": [
+    {
+      "id": "batch1",
+      "col": 0,
+      "row": 0,
+      "label": "Logfwdr 배치",
+      "sub": "큰 응답 뒤 작은 응답들",
+      "kind": "src"
+    },
+    {
+      "id": "batch2",
+      "col": 0,
+      "row": 2,
+      "label": "Logfwdr 배치",
+      "sub": "큰 응답 뒤 작은 응답들",
+      "kind": "src"
+    },
+    {
+      "id": "joined",
+      "col": 1,
+      "row": 1,
+      "label": "연결된 배치",
+      "sub": "Logreceiver",
+      "kind": "proc"
+    },
+    {
+      "id": "selected",
+      "col": 2,
+      "row": 1,
+      "label": "큰 첫 응답",
+      "sub": "반복 선택된 표본",
+      "kind": "proc"
+    },
+    {
+      "id": "estimate",
+      "col": 2,
+      "row": 2,
+      "label": "총합 추정값",
+      "sub": "실제 값보다 높음",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "batch1",
+      "to": "joined",
+      "label": "연결"
+    },
+    {
+      "from": "batch2",
+      "to": "joined",
+      "label": "연결"
+    },
+    {
+      "from": "joined",
+      "to": "selected",
+      "label": "계통추출"
+    },
+    {
+      "from": "selected",
+      "to": "estimate",
+      "label": "가중 집계"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "caption": "영향 지역의 업스트림 DNS 쿼리 실패율은 첫 알림 당시 약 0.5%에서 장애 중 10~15%로 높아졌고, IPv4·IPv6 우회 뒤 0%가 됐습니다.",
+  "note": "원문 차트에 세로축 수치가 없어 초당 요청·오류 건수 대신 본문의 업스트림 쿼리 실패율로 재구성했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 15,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15
+    ]
+  },
+  "lanes": [
+    {
+      "label": "첫 알림",
+      "sub": "7월 8일 22:16 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.5,
+          "label": "약 0.5%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "몇 시간 뒤",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "약 13%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "장애 중 하한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10%",
+          "sub": "변동 범위의 하한",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "장애 중 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "15%",
+          "sub": "변동 범위의 상한",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "우회 완료",
+      "sub": "7월 9일 07:06 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0%",
+          "sub": "IPv4·IPv6 우회",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "caption": "대부분의 서버에 패치를 적용한 뒤 메모리 제약에 따른 패킷 폐기인 RcvPruned는 대체로 0에 머뭅니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 적용 후에도 그림에는 드문 작은 스파이크가 남음",
+  "axis": {
+    "kind": "linear",
+    "max": 3000,
+    "unit": "건/s",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "적용 전",
+      "sub": "5월 1일 00시 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000,
+          "label": "RcvPruned 약 2,000건/s",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "적용 후",
+      "sub": "5월 2일 안정 구간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "RcvPruned 약 0건/s",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

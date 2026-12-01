@@ -1,0 +1,108 @@
+{
+  "caption": "Workers VPC Services는 Cloudflare에서 실행되는 Workers를 외부 사설망의 Tunnel과 연결해 데이터베이스·가상 머신·컨테이너·서버리스 함수 등의 서비스로 요청을 전달합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "worker"
+      ]
+    },
+    {
+      "id": "external-vpc",
+      "label": "외부 VPC",
+      "members": [
+        "tunnel",
+        "database",
+        "vm",
+        "container",
+        "function"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "worker",
+      "col": 1,
+      "row": 1,
+      "label": "Workers",
+      "sub": "VPC Services 바인딩",
+      "kind": "proc"
+    },
+    {
+      "id": "tunnel",
+      "col": 2,
+      "row": 1,
+      "label": "Cloudflare Tunnel",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 3,
+      "row": 0,
+      "label": "데이터베이스",
+      "kind": "store"
+    },
+    {
+      "id": "vm",
+      "col": 3,
+      "row": 1,
+      "label": "가상 머신",
+      "kind": "sink"
+    },
+    {
+      "id": "container",
+      "col": 3,
+      "row": 2,
+      "label": "컨테이너",
+      "kind": "sink"
+    },
+    {
+      "id": "function",
+      "col": 3,
+      "row": 3,
+      "label": "서버리스 함수",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "worker",
+      "label": "요청"
+    },
+    {
+      "from": "worker",
+      "to": "tunnel",
+      "label": "전달"
+    },
+    {
+      "from": "tunnel",
+      "to": "database",
+      "label": "요청"
+    },
+    {
+      "from": "tunnel",
+      "to": "vm",
+      "label": "요청"
+    },
+    {
+      "from": "tunnel",
+      "to": "container",
+      "label": "요청"
+    },
+    {
+      "from": "tunnel",
+      "to": "function",
+      "label": "요청"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "Reaper는 매시간 실패한 신고의 중단 지점을 추론해 재처리를 시작할 큐에 신고를 다시 제출합니다.",
+  "nodes": [
+    {
+      "id": "reaper",
+      "col": 0,
+      "row": 1,
+      "label": "Reaper",
+      "sub": "매시간 실행",
+      "kind": "query"
+    },
+    {
+      "id": "gather",
+      "col": 1,
+      "row": 0,
+      "label": "파일 수집 큐",
+      "kind": "store"
+    },
+    {
+      "id": "upload",
+      "col": 1,
+      "row": 1,
+      "label": "파일 업로드 큐",
+      "kind": "store"
+    },
+    {
+      "id": "metadata",
+      "col": 1,
+      "row": 2,
+      "label": "파일 정보 큐",
+      "kind": "store"
+    },
+    {
+      "id": "finalize",
+      "col": 1,
+      "row": 3,
+      "label": "완료 큐",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "reaper",
+      "to": "gather",
+      "label": "재제출",
+      "dashed": true
+    },
+    {
+      "from": "reaper",
+      "to": "upload",
+      "label": "재제출",
+      "dashed": true
+    },
+    {
+      "from": "reaper",
+      "to": "metadata",
+      "label": "재제출",
+      "dashed": true
+    },
+    {
+      "from": "reaper",
+      "to": "finalize",
+      "label": "재제출",
+      "dashed": true
+    }
+  ]
+}

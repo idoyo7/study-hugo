@@ -1,0 +1,111 @@
+{
+  "caption": "대시보드 예시의 14:30과 20:00 전달량 추정치는 각각 약 620 GiB/s와 590 GiB/s이며, 폐기량은 두 시점 모두 눈금상 약 0 GiB/s입니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 768,
+    "unit": " GiB/s",
+    "ticks": [
+      0,
+      256,
+      512,
+      768
+    ]
+  },
+  "lanes": [
+    {
+      "label": "14:30 전달",
+      "sub": "추정값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 620,
+          "label": "약 620 GiB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "14:30 하한",
+      "sub": "전달량 95% 구간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 580,
+          "label": "약 580 GiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:30 상한",
+      "sub": "전달량 95% 구간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 670,
+          "label": "약 670 GiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:30 폐기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 GiB/s",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "20:00 전달",
+      "sub": "추정값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 590,
+          "label": "약 590 GiB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "20:00 하한",
+      "sub": "전달량 95% 구간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 550,
+          "label": "약 550 GiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20:00 상한",
+      "sub": "전달량 95% 구간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 640,
+          "label": "약 640 GiB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20:00 폐기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 GiB/s",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

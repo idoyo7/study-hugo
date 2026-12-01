@@ -1,0 +1,101 @@
+{
+  "caption": "2021년 말의 Flame 프로토타입은 TLS 인그레스에서 첫 FL을 건너뛰고 Workers로 요청을 보냈으며, Workers 이후의 FL 경로는 유지했습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "network",
+      "label": "Cloudflare 네트워크",
+      "members": [
+        "ingress",
+        "workers",
+        "fl-after",
+        "cache",
+        "egress"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "ingress",
+      "col": 1,
+      "row": 0,
+      "label": "TLS 인그레스",
+      "sub": "TLS 종료",
+      "kind": "proc"
+    },
+    {
+      "id": "workers",
+      "col": 3,
+      "row": 0,
+      "label": "Workers",
+      "kind": "proc"
+    },
+    {
+      "id": "fl-after",
+      "col": 3,
+      "row": 1,
+      "label": "FL",
+      "kind": "proc"
+    },
+    {
+      "id": "cache",
+      "col": 3,
+      "row": 2,
+      "label": "캐시",
+      "kind": "store"
+    },
+    {
+      "id": "egress",
+      "col": 3,
+      "row": 3,
+      "label": "오리진 egress",
+      "kind": "proc"
+    },
+    {
+      "id": "origin",
+      "col": 4,
+      "row": 3,
+      "label": "오리진",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "ingress",
+      "label": "요청"
+    },
+    {
+      "from": "ingress",
+      "to": "workers",
+      "label": "직접 전달"
+    },
+    {
+      "from": "workers",
+      "to": "fl-after",
+      "label": "HTTP"
+    },
+    {
+      "from": "fl-after",
+      "to": "cache",
+      "label": "HTTP"
+    },
+    {
+      "from": "cache",
+      "to": "egress",
+      "label": "HTTP"
+    },
+    {
+      "from": "egress",
+      "to": "origin",
+      "label": "요청"
+    }
+  ]
+}

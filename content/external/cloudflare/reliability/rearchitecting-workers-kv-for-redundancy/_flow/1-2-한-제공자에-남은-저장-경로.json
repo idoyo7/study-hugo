@@ -1,0 +1,85 @@
+{
+  "caption": "2025년 초의 임시 구성에서는 캐시 계층 뒤의 원본 저장소가 제공자 A 하나에 의존했습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "downstream",
+      "label": "다운스트림 리전",
+      "members": [
+        "workers",
+        "sgw",
+        "down-a"
+      ]
+    },
+    {
+      "id": "upstream-a",
+      "label": "업스트림 리전 A",
+      "members": [
+        "up-a"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "workers",
+      "col": 0,
+      "row": 0,
+      "label": "고객 Workers",
+      "kind": "src"
+    },
+    {
+      "id": "sgw",
+      "col": 0,
+      "row": 1,
+      "label": "SGW",
+      "sub": "휘발성 캐시·클라이언트",
+      "kind": "proc"
+    },
+    {
+      "id": "down-a",
+      "col": 1,
+      "row": 0,
+      "label": "다운스트림 캐시",
+      "sub": "제공자 A 경로",
+      "kind": "store"
+    },
+    {
+      "id": "up-a",
+      "col": 2,
+      "row": 0,
+      "label": "업스트림 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "store-a",
+      "col": 3,
+      "row": 0,
+      "label": "제공자 A",
+      "sub": "오브젝트 스토리지",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workers",
+      "to": "sgw",
+      "label": "요청"
+    },
+    {
+      "from": "sgw",
+      "to": "down-a",
+      "label": "요청"
+    },
+    {
+      "from": "down-a",
+      "to": "up-a",
+      "label": "조회"
+    },
+    {
+      "from": "up-a",
+      "to": "store-a",
+      "label": "조회"
+    }
+  ]
+}

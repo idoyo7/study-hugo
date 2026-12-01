@@ -1,0 +1,74 @@
+{
+  "caption": "리더가 중단된 5대 구성에서 두 후보가 자기 표와 다른 복제본의 표를 하나씩 얻어도, 필요한 3표에 못 미쳐 선거가 실패합니다.",
+  "nodes": [
+    {
+      "id": "vacant",
+      "col": 1,
+      "row": 0,
+      "label": "리더 공석",
+      "sub": "기존 리더 중단",
+      "kind": "src",
+      "ghost": true
+    },
+    {
+      "id": "a",
+      "col": 0,
+      "row": 1,
+      "label": "후보 A",
+      "sub": "자기 표 1표",
+      "kind": "query"
+    },
+    {
+      "id": "b",
+      "col": 2,
+      "row": 1,
+      "label": "후보 B",
+      "sub": "자기 표 1표",
+      "kind": "query"
+    },
+    {
+      "id": "ra",
+      "col": 0,
+      "row": 2,
+      "label": "복제본 A",
+      "kind": "src"
+    },
+    {
+      "id": "rb",
+      "col": 2,
+      "row": 2,
+      "label": "복제본 B",
+      "kind": "src"
+    },
+    {
+      "id": "failure",
+      "col": 1,
+      "row": 3,
+      "label": "선거 실패",
+      "sub": "과반수 기준 3표",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ra",
+      "to": "a",
+      "label": "1표"
+    },
+    {
+      "from": "rb",
+      "to": "b",
+      "label": "1표"
+    },
+    {
+      "from": "a",
+      "to": "failure",
+      "label": "총 2표"
+    },
+    {
+      "from": "b",
+      "to": "failure",
+      "label": "총 2표"
+    }
+  ]
+}

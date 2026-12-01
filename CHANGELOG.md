@@ -7,7 +7,7 @@
 - Engineering at Meta(engineering.fb.com) 1150편 가운데 2022년 이후 인프라 글 63편을 골라 `content/external/meta/` 아래 여섯 분류(스토리지·데이터베이스, AI 클러스터·하드웨어, 네트워크·시간 동기화, 컴퓨트·용량·런타임, 신뢰성·관측성, 사내 AI 에이전트)로 정리했습니다. 본문이 영상·팟캐스트뿐인 2편(MTIA 발표, Trust But Canary)은 분류 색인에 원문 링크만 둡니다. 광고·추천 모델링과 ML 학습·서빙 플랫폼, 보안·프라이버시, 모바일·웹·영상, 개발 도구, 문화·지속가능성 글은 저자 요청으로 뺐습니다. 기존 `ai-storage-blueprint` 글은 위치와 URL을 그대로 두고 스토리지 색인에서 잇습니다.
 - 원문 전문을 WordPress REST API로 받아 codex `gpt-6.1-sol`(high)로 초안을 쓰고, Astra(`gpt-6-astra`, xhigh, `--sandbox read-only`, 영어 원문 첨부)로 전면 재작성했습니다. callout·근거 표·frontmatter는 기계 검사로 보존을 확인했습니다.
 - 원문 그림 297장을 받아 Astra(high)에 이미지로 넘기고 flow·seq·lane 도식으로 다시 그렸습니다. 55편에 251장이 들어갔습니다. 막대그래프는 lane으로 옮기고, 눈금에서 읽은 근삿값은 note에 밝혔습니다. 사진·장식·선형 체인 72장은 건너뛰었고, lint를 통과하지 못한 12장은 넣지 않았습니다. 도식이 들어간 글은 page bundle로 바뀌었고 URL은 같습니다.
-- 다른 타사 블로그 요약에도 같은 방식으로 도식을 채울 예정입니다. 실행 기록은 로컬 `_workspace/structure-2026-12-02-meta-blog/`와 `_workspace/diagram-backfill/`에 있습니다.
+- 같은 방식으로 다른 타사 블로그 요약에도 도식을 채웁니다. Cloudflare는 146편의 원문 그림 780장에서 472장을 그려 넣었습니다(건너뜀 260, lint 실패로 미적용 62). 나머지 블로그는 Uber, LY, Netflix, 카카오, 우아한형제들, 당근, 토스, 쏘카, 티맵, 쿠팡, 네이버 순으로 이어 갑니다. 실행 기록은 로컬 `_workspace/structure-2026-12-02-meta-blog/`와 `_workspace/diagram-backfill/`에 있습니다.
 
 ## 2026-11-22 — 스터디에 합의 알고리즘 2부작(Raft, QuePaxa) 추가
 

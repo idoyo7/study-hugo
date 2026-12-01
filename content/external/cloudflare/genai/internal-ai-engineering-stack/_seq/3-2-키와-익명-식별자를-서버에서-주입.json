@@ -1,0 +1,87 @@
+{
+  "caption": "프록시 Worker가 JWT를 검증하고 실제 API 키와 익명 UUID를 주입하므로, AI Gateway는 이메일 없이 사용자별 사용량을 집계합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "OpenCode"
+    },
+    {
+      "id": "worker",
+      "label": "프록시 Worker"
+    },
+    {
+      "id": "identity",
+      "label": "D1·KV"
+    },
+    {
+      "id": "gateway",
+      "label": "AI Gateway"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "worker"
+      ],
+      "label": "1. JWT 포함 모델 요청"
+    },
+    {
+      "note": [
+        "worker"
+      ],
+      "lines": [
+        "Access JWT 검증",
+        "기존 인증·host 헤더 제거"
+      ]
+    },
+    {
+      "msg": [
+        "worker",
+        "identity"
+      ],
+      "label": "2. 이메일 기반 UUID 조회"
+    },
+    {
+      "msg": [
+        "identity",
+        "worker"
+      ],
+      "label": "3. 익명 UUID",
+      "dashed": true
+    },
+    {
+      "note": [
+        "worker",
+        "identity"
+      ],
+      "lines": [
+        "D1에 이메일·UUID 대응 저장",
+        "KV를 읽기 캐시로 사용"
+      ]
+    },
+    {
+      "msg": [
+        "worker",
+        "gateway"
+      ],
+      "label": "4. 실제 API 키·UUID"
+    },
+    {
+      "msg": [
+        "gateway",
+        "worker"
+      ],
+      "label": "5. 모델 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "worker",
+        "client"
+      ],
+      "label": "6. 버퍼링 없는 응답",
+      "dashed": true
+    }
+  ]
+}

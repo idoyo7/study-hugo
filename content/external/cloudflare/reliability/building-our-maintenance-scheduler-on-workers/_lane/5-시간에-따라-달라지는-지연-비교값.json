@@ -1,0 +1,107 @@
+{
+  "caption": "기존 백엔드와 Parquet의 지연 비교 그래프는 선택한 시점에서 약 2부터 약 20까지 변동하여, 부하 테스트 중 차이가 일정하지 않음을 보여 줍니다.",
+  "note": "원문 세로축 단위 미표기 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 22,
+    "unit": "",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      22
+    ]
+  },
+  "lanes": [
+    {
+      "label": "14:10 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "비교값 약 2",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:30 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "비교값 약 4",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:45 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "비교값 약 13",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:55 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "비교값 약 2",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:06 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "비교값 약 20",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:10 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "비교값 약 6",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:22 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "비교값 약 16",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 표본",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "비교값 약 5",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

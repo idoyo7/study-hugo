@@ -1,0 +1,98 @@
+{
+  "caption": "전역 쿼리 count(node_uname_info)의 중앙 실행 시간과 분산 실행 시간의 비율은 원문 그래프에서 뽑은 여섯 시점 모두 1배를 넘습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 중앙 실행 시간 ÷ 분산 실행 시간",
+  "axis": {
+    "kind": "linear",
+    "max": 5,
+    "unit": "배",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "markers": [
+    {
+      "at": 1,
+      "label": "동일한 시간",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "3월 10일",
+      "sub": "00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4.0배",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "3월 10일",
+      "sub": "08:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.4,
+          "label": "약 3.4배",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "3월 11일",
+      "sub": "00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3.0배",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "3월 11일",
+      "sub": "08:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.6,
+          "label": "약 4.6배",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "3월 12일",
+      "sub": "00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.6,
+          "label": "약 2.6배",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "3월 12일",
+      "sub": "08:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.9,
+          "label": "약 3.9배",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

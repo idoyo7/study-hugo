@@ -1,0 +1,115 @@
+{
+  "caption": "2025년 9월 22일 19:30 UTC 기준 최근 7일 동안 사람이 생성한 HTTPS 요청 트래픽의 포스트 양자 암호화 비중은 43.2%였습니다.",
+  "note": "일별 00:00 UTC 시점 표본과 7일 집계. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2025-09-16",
+      "sub": "00:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "포스트 양자 약 40%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-09-17",
+      "sub": "00:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39,
+          "label": "포스트 양자 약 39%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-09-18",
+      "sub": "00:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 41,
+          "label": "포스트 양자 약 41%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-09-19",
+      "sub": "00:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42,
+          "label": "포스트 양자 약 42%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-09-20",
+      "sub": "00:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "포스트 양자 약 40%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-09-21",
+      "sub": "00:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 41,
+          "label": "포스트 양자 약 41%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-09-22",
+      "sub": "00:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "포스트 양자 약 44%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "최근 7일",
+      "sub": "그림의 집계값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43.2,
+          "label": "포스트 양자 43.2%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

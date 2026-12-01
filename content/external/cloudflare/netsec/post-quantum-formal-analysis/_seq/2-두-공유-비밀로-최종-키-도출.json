@@ -1,0 +1,72 @@
+{
+  "caption": "KEMTLS는 임시 키 교환과 서버 인증서의 KEM 공개키로 얻은 두 공유 비밀을 결합해 애플리케이션 데이터를 암호화할 최종 키를 만듭니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "1. 임시 공개키"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "2. 암호문 1·서버 인증서",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "서버: 임시 공개키로 공유 비밀 1 캡슐화",
+        "클라이언트: 임시 개인키로 디캡슐화",
+        "클라이언트: 서버 공개키로 공유 비밀 2 캡슐화"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "3. 암호문 2"
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "서버: 서버 개인키로 공유 비밀 2 디캡슐화",
+        "양쪽: 공유 비밀 1·2로 최종 키 도출"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "4. 암호화된 앱 데이터"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "5. 암호화된 앱 데이터"
+    }
+  ]
+}

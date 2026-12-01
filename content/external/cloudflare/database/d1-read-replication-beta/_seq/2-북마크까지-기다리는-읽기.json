@@ -1,0 +1,58 @@
+{
+  "caption": "Sessions API를 사용하면 복제본은 쓰기 응답의 Bookmark 100까지 반영한 뒤 조회하며, 그사이 다른 쓰기가 반영됐다면 Bookmark 104를 반환할 수 있습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "primary",
+      "label": "primary"
+    },
+    {
+      "id": "replica",
+      "label": "읽기 복제본"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "primary"
+      ],
+      "label": "1. 주문 저장"
+    },
+    {
+      "msg": [
+        "primary",
+        "client"
+      ],
+      "label": "2. 확인 · Bookmark 100",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "replica"
+      ],
+      "label": "3. 조회 · Bookmark 100"
+    },
+    {
+      "note": [
+        "replica"
+      ],
+      "lines": [
+        "Bookmark 100 이상까지 대기",
+        "반영 뒤 조회 실행"
+      ]
+    },
+    {
+      "msg": [
+        "replica",
+        "client"
+      ],
+      "label": "4. 주문 목록 · Bookmark 104",
+      "dashed": true
+    }
+  ]
+}

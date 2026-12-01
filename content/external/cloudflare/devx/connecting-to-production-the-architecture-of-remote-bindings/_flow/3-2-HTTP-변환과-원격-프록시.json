@@ -1,0 +1,84 @@
+{
+  "caption": "로컬 workerd는 KV 호출을 HTTP 요청으로 바꾸고, 원격 프록시 클라이언트와 서버를 거쳐 Cloudflare 네트워크의 KV 리소스에 연결합니다.",
+  "groups": [
+    {
+      "id": "runtime",
+      "label": "로컬 workerd",
+      "members": [
+        "kv-api",
+        "proxy-client"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare 네트워크",
+      "members": [
+        "proxy-server",
+        "remote-kv"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "config",
+      "col": 0,
+      "row": 0,
+      "label": "wrangler.jsonc",
+      "sub": "remote: true",
+      "kind": "src"
+    },
+    {
+      "id": "kv-api",
+      "col": 1,
+      "row": 0,
+      "label": "KV API · kv.c++",
+      "sub": "env.KV.get()",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-client",
+      "col": 1,
+      "row": 1,
+      "label": "원격 프록시 클라이언트",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-server",
+      "col": 2,
+      "row": 1,
+      "label": "원격 프록시 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "remote-kv",
+      "col": 2,
+      "row": 2,
+      "label": "KV_2",
+      "sub": "원격 KV 리소스",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "kv-api",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "kv-api",
+      "to": "proxy-client",
+      "label": "HTTP 요청"
+    },
+    {
+      "from": "proxy-client",
+      "to": "proxy-server",
+      "label": "전달"
+    },
+    {
+      "from": "proxy-server",
+      "to": "remote-kv",
+      "label": "조회"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "caption": "수백만 항목 구간의 대표 지점에서 dTLB 미스율은 약 65~73%로, 약 6~8%인 L1 데이터 캐시 미스율보다 높게 나타납니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 80,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "lanes": [
+    {
+      "label": "200만 · L1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "약 8%",
+          "sub": "L1 데이터 캐시 미스율",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "200만 · dTLB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "약 65%",
+          "sub": "dTLB 미스율",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "600만 · L1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "sub": "L1 데이터 캐시 미스율",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "600만 · dTLB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "label": "약 71%",
+          "sub": "dTLB 미스율",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "1,000만 · L1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "약 6%",
+          "sub": "L1 데이터 캐시 미스율",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "1,000만 · dTLB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 73,
+          "label": "약 73%",
+          "sub": "dTLB 미스율",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

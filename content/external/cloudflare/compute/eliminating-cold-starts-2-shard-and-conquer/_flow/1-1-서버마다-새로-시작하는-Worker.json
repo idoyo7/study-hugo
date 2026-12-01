@@ -1,0 +1,114 @@
+{
+  "caption": "기존 방식은 수신 서버에 인스턴스가 없으면 다른 서버의 Worker를 재사용하지 않고 새 Worker를 시작했습니다.",
+  "nodes": [
+    {
+      "id": "users",
+      "col": 0,
+      "row": 1,
+      "label": "사용자 요청",
+      "kind": "src"
+    },
+    {
+      "id": "server1",
+      "col": 1,
+      "row": 0,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "server2",
+      "col": 1,
+      "row": 1,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "server3",
+      "col": 1,
+      "row": 2,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "server4",
+      "col": 1,
+      "row": 3,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "worker1",
+      "col": 2,
+      "row": 0,
+      "label": "새 Worker",
+      "sub": "서버별 인스턴스",
+      "kind": "sink"
+    },
+    {
+      "id": "worker2",
+      "col": 2,
+      "row": 1,
+      "label": "새 Worker",
+      "sub": "서버별 인스턴스",
+      "kind": "sink"
+    },
+    {
+      "id": "worker3",
+      "col": 2,
+      "row": 2,
+      "label": "새 Worker",
+      "sub": "서버별 인스턴스",
+      "kind": "sink"
+    },
+    {
+      "id": "worker4",
+      "col": 2,
+      "row": 3,
+      "label": "새 Worker",
+      "sub": "서버별 인스턴스",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "users",
+      "to": "server1",
+      "label": "요청"
+    },
+    {
+      "from": "users",
+      "to": "server2",
+      "label": "요청"
+    },
+    {
+      "from": "users",
+      "to": "server3",
+      "label": "요청"
+    },
+    {
+      "from": "users",
+      "to": "server4",
+      "label": "요청"
+    },
+    {
+      "from": "server1",
+      "to": "worker1",
+      "label": "시작"
+    },
+    {
+      "from": "server2",
+      "to": "worker2",
+      "label": "시작"
+    },
+    {
+      "from": "server3",
+      "to": "worker3",
+      "label": "시작"
+    },
+    {
+      "from": "server4",
+      "to": "worker4",
+      "label": "시작"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "caption": "Workers KV 스토리지 요청의 오류율은 19:00 UTC 무렵 약 95%에 달했다가 20:30 무렵 거의 0%로 내려갑니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. Success는 누적 상단 100%에서 ERROR를 뺀 비중입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "17:30 오류",
+      "sub": "UTC · ERROR",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "17:30 성공",
+      "sub": "UTC · Success",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "19:00 오류",
+      "sub": "UTC · ERROR",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "19:00 성공",
+      "sub": "UTC · Success",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "20:00 오류",
+      "sub": "UTC · ERROR",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "약 65%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "20:00 성공",
+      "sub": "UTC · Success",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "20:30 오류",
+      "sub": "UTC · ERROR",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "20:30 성공",
+      "sub": "UTC · Success",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

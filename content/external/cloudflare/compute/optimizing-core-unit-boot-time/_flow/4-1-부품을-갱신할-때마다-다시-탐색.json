@@ -1,0 +1,75 @@
+{
+  "caption": "기존 흐름은 UEFI·OBMC·HROT를 순서대로 확인하며 각 부품을 갱신할 때마다 네트워크 탐색을 반복하고, 부팅 순서 설정은 마지막에 처리합니다.",
+  "nodes": [
+    {
+      "id": "boot",
+      "col": 0,
+      "row": 0,
+      "label": "네트워크 탐색",
+      "sub": "IPv4 시도 후 IPv6",
+      "kind": "query"
+    },
+    {
+      "id": "firmware",
+      "col": 1,
+      "row": 0,
+      "label": "부품별 업그레이드",
+      "sub": "UEFI·OBMC·HROT 순",
+      "kind": "query"
+    },
+    {
+      "id": "settings",
+      "col": 1,
+      "row": 2,
+      "label": "UEFI 설정",
+      "sub": "부팅 순서 변경",
+      "kind": "query"
+    },
+    {
+      "id": "reboot",
+      "col": 0,
+      "row": 3,
+      "label": "서버 재부팅",
+      "kind": "proc"
+    },
+    {
+      "id": "started",
+      "col": 2,
+      "row": 2,
+      "label": "시스템 시작",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "boot",
+      "to": "firmware",
+      "label": "부팅 성공"
+    },
+    {
+      "from": "firmware",
+      "to": "reboot",
+      "label": "부품 갱신"
+    },
+    {
+      "from": "firmware",
+      "to": "settings",
+      "label": "갱신할 부품 없음"
+    },
+    {
+      "from": "settings",
+      "to": "reboot",
+      "label": "설정 변경"
+    },
+    {
+      "from": "settings",
+      "to": "started",
+      "label": "변경 없음"
+    },
+    {
+      "from": "reboot",
+      "to": "boot",
+      "label": "다시 탐색"
+    }
+  ]
+}

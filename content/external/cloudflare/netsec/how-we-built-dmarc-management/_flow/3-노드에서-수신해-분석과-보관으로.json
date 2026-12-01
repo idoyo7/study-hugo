@@ -1,0 +1,84 @@
+{
+  "caption": "각 데이터센터의 노드에서 Email Routing이 Workers Runtime으로 메일을 전달하고, Worker는 분석 데이터를 Workers Analytics Engine으로 보내고 원본 리포트를 R2에 보관합니다.",
+  "groups": [
+    {
+      "id": "datacenter",
+      "label": "Cloudflare 데이터센터",
+      "members": [
+        "routing",
+        "runtime"
+      ],
+      "pad": 34
+    },
+    {
+      "id": "node",
+      "label": "노드",
+      "members": [
+        "routing",
+        "runtime"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "report",
+      "col": 0,
+      "row": 0,
+      "label": "DMARC 리포트 메일",
+      "kind": "src"
+    },
+    {
+      "id": "routing",
+      "col": 1,
+      "row": 0,
+      "label": "Email Routing",
+      "kind": "proc"
+    },
+    {
+      "id": "runtime",
+      "col": 1,
+      "row": 1,
+      "label": "Workers Runtime",
+      "kind": "proc"
+    },
+    {
+      "id": "analytics",
+      "col": 2,
+      "row": 1,
+      "label": "Workers Analytics Engine",
+      "sub": "분석 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 2,
+      "row": 2,
+      "label": "R2",
+      "sub": "원본 리포트",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "report",
+      "to": "routing",
+      "label": "수신"
+    },
+    {
+      "from": "routing",
+      "to": "runtime",
+      "label": "Capnproto RPC"
+    },
+    {
+      "from": "runtime",
+      "to": "analytics",
+      "label": "전송"
+    },
+    {
+      "from": "runtime",
+      "to": "r2",
+      "label": "보관"
+    }
+  ]
+}

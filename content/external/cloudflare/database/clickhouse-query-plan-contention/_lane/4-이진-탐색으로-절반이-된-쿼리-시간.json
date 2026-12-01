@@ -1,0 +1,84 @@
+{
+  "caption": "2026년 3월 이진 탐색 패치 배포 구간에서 평균 SELECT 쿼리 시간은 약 142ms에서 약 70ms로 줄어 절반 수준이 됐습니다.",
+  "note": "날짜별 00시와 차트 끝 지점 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 160,
+    "unit": "ms",
+    "ticks": [
+      0,
+      40,
+      80,
+      120,
+      160
+    ]
+  },
+  "lanes": [
+    {
+      "label": "03/01",
+      "segments": [
+        {
+          "start": 0,
+          "end": 142,
+          "label": "약 142ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "03/02",
+      "segments": [
+        {
+          "start": 0,
+          "end": 142,
+          "label": "약 142ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "03/03",
+      "segments": [
+        {
+          "start": 0,
+          "end": 123,
+          "label": "약 123ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "03/04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 91,
+          "label": "약 91ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "03/05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "약 70ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "차트 끝",
+      "segments": [
+        {
+          "start": 0,
+          "end": 69,
+          "label": "약 69ms",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

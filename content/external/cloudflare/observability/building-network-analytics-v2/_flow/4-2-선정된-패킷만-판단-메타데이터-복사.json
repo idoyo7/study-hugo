@@ -1,0 +1,109 @@
+{
+  "caption": "l4drop은 앞에서 샘플링 여부를 정하고 선택된 패킷만 판단 메타데이터를 복사하며, 뒤쪽 샘플러가 결과를 담은 샘플을 내보낸 뒤 패킷을 통과시키거나 폐기합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "l4drop",
+      "label": "l4drop",
+      "members": [
+        "front",
+        "rules",
+        "back"
+      ]
+    },
+    {
+      "id": "l4lb",
+      "label": "L4LB",
+      "members": [
+        "lb"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "front",
+      "col": 0,
+      "row": 0,
+      "label": "샘플러 앞부분",
+      "sub": "샘플링 여부 결정",
+      "kind": "proc"
+    },
+    {
+      "id": "rules",
+      "col": 1,
+      "row": 0,
+      "label": "완화 규칙",
+      "sub": "TCP · UDP · IP",
+      "kind": "query"
+    },
+    {
+      "id": "back",
+      "col": 1,
+      "row": 1,
+      "label": "샘플러 뒷부분",
+      "sub": "샘플 생성·최종 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "lb",
+      "col": 2,
+      "row": 0,
+      "label": "4계층 분산",
+      "kind": "proc"
+    },
+    {
+      "id": "cloudflare",
+      "col": 3,
+      "row": 0,
+      "label": "Cloudflare",
+      "kind": "sink"
+    },
+    {
+      "id": "sample",
+      "col": 0,
+      "row": 3,
+      "label": "패킷 샘플",
+      "sub": "완화 결과·이유",
+      "kind": "sink"
+    },
+    {
+      "id": "drop",
+      "col": 1,
+      "row": 3,
+      "label": "패킷 폐기",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "front",
+      "to": "rules",
+      "label": "선정 표시"
+    },
+    {
+      "from": "rules",
+      "to": "back",
+      "label": "DROP/PASS 표시"
+    },
+    {
+      "from": "back",
+      "to": "sample",
+      "label": "샘플 방출"
+    },
+    {
+      "from": "back",
+      "to": "lb",
+      "label": "PASS"
+    },
+    {
+      "from": "back",
+      "to": "drop",
+      "label": "DROP"
+    },
+    {
+      "from": "lb",
+      "to": "cloudflare",
+      "label": "전달"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "V1.5는 서버마다 인스턴스 절반을 프록시로 바꾸고, 캐시 미스는 다른 서버에 남겨 둔 같은 인스턴스의 replica에서 조회합니다.",
+  "groups": [
+    {
+      "id": "even",
+      "label": "짝수 서버",
+      "members": [
+        "even-a",
+        "even-b"
+      ]
+    },
+    {
+      "id": "odd",
+      "label": "홀수 서버",
+      "members": [
+        "odd-a",
+        "odd-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "even-a",
+      "col": 0,
+      "row": 0,
+      "label": "인스턴스 A",
+      "sub": "프록시 · 캐시",
+      "kind": "proc"
+    },
+    {
+      "id": "odd-a",
+      "col": 1,
+      "row": 0,
+      "label": "인스턴스 A",
+      "sub": "replica · 전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "even-b",
+      "col": 0,
+      "row": 1,
+      "label": "인스턴스 B",
+      "sub": "replica · 전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "odd-b",
+      "col": 1,
+      "row": 1,
+      "label": "인스턴스 B",
+      "sub": "프록시 · 캐시",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "even-a",
+      "to": "odd-a",
+      "label": "미스 조회"
+    },
+    {
+      "from": "odd-b",
+      "to": "even-b",
+      "label": "미스 조회"
+    }
+  ]
+}

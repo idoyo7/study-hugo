@@ -1,0 +1,115 @@
+{
+  "caption": "새 TypeScript 제품 스키마는 제품 API와 각 인터페이스를 생성하며, OpenAPI를 거쳐 SDK·Terraform Provider·Code Mode MCP 서버까지 자동 생성합니다.",
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "제품별 API",
+      "sub": "Cloudflare",
+      "kind": "sink"
+    },
+    {
+      "id": "schema",
+      "col": 0,
+      "row": 1,
+      "label": "제품 스키마",
+      "sub": "TypeScript",
+      "kind": "src"
+    },
+    {
+      "id": "commands",
+      "col": 1,
+      "row": 0,
+      "label": "CLI · Workers Bindings",
+      "sub": "Bindings의 RPC API",
+      "kind": "sink"
+    },
+    {
+      "id": "configuration",
+      "col": 1,
+      "row": 1,
+      "label": "설정 · Agent Skills",
+      "sub": "wrangler.jsonc",
+      "kind": "sink"
+    },
+    {
+      "id": "documentation",
+      "col": 1,
+      "row": 2,
+      "label": "대시보드 · 개발자 문서",
+      "kind": "sink"
+    },
+    {
+      "id": "openapi",
+      "col": 1,
+      "row": 3,
+      "label": "OpenAPI 스키마",
+      "kind": "proc"
+    },
+    {
+      "id": "sdk",
+      "col": 2,
+      "row": 1,
+      "label": "API SDK",
+      "sub": "TypeScript · Go · Python",
+      "kind": "sink"
+    },
+    {
+      "id": "terraform",
+      "col": 2,
+      "row": 2,
+      "label": "Terraform Provider",
+      "kind": "sink"
+    },
+    {
+      "id": "mcp",
+      "col": 2,
+      "row": 3,
+      "label": "Code Mode MCP 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "schema",
+      "to": "api",
+      "label": "자동 생성"
+    },
+    {
+      "from": "schema",
+      "to": "commands",
+      "label": "자동 생성"
+    },
+    {
+      "from": "schema",
+      "to": "configuration",
+      "label": "자동 생성"
+    },
+    {
+      "from": "schema",
+      "to": "documentation",
+      "label": "자동 생성"
+    },
+    {
+      "from": "schema",
+      "to": "openapi",
+      "label": "자동 생성"
+    },
+    {
+      "from": "openapi",
+      "to": "sdk",
+      "label": "자동 생성"
+    },
+    {
+      "from": "openapi",
+      "to": "terraform",
+      "label": "자동 생성"
+    },
+    {
+      "from": "openapi",
+      "to": "mcp",
+      "label": "자동 생성"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "caption": "에이전트와 세션 상태를 Durable Object에 두면 Container의 Linux 작업 공간이 잠들어도 사용자와 통신하고 모델을 호출할 수 있습니다.",
+  "groups": [
+    {
+      "id": "workspace",
+      "label": "Linux 작업 공간",
+      "members": [
+        "container"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "controller",
+      "col": 1,
+      "row": 0,
+      "label": "Durable Object",
+      "sub": "에이전트·세션 상태",
+      "kind": "store"
+    },
+    {
+      "id": "model",
+      "col": 2,
+      "row": 0,
+      "label": "모델",
+      "kind": "proc"
+    },
+    {
+      "id": "container",
+      "col": 1,
+      "row": 2,
+      "label": "Container",
+      "sub": "휴면 가능한 컴퓨트",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "controller",
+      "label": "통신"
+    },
+    {
+      "from": "controller",
+      "to": "model",
+      "label": "모델 호출"
+    },
+    {
+      "from": "controller",
+      "to": "container",
+      "label": "시작·중지",
+      "dashed": true
+    }
+  ]
+}

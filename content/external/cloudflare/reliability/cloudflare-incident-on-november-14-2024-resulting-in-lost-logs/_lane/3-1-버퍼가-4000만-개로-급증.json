@@ -1,0 +1,63 @@
+{
+  "caption": "평소 약 120만 개 수준이던 Buftee 버퍼는 장애 영향 직전 약 4,000만 개까지 급증했습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 주요 시점 발췌이며 시각의 시간대는 미표기",
+  "axis": {
+    "kind": "linear",
+    "max": 45,
+    "unit": "백만 개",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      45
+    ]
+  },
+  "lanes": [
+    {
+      "label": "09:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.18,
+          "label": "약 118만 개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "12:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.16,
+          "label": "약 116만 개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "14:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.19,
+          "label": "약 119만 개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "15:20 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "약 4,000만 개",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

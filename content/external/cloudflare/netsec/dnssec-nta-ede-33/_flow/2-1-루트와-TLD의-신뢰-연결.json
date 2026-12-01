@@ -1,0 +1,60 @@
+{
+  "caption": "장애 전에는 루트 존의 DS와 TLD 존의 DNSKEY가 일치해 하위 도메인의 서명까지 신뢰 사슬이 이어졌습니다.",
+  "groups": [
+    {
+      "id": "root",
+      "label": "루트 존",
+      "members": [
+        "ds"
+      ]
+    },
+    {
+      "id": "tld",
+      "label": "TLD 존",
+      "members": [
+        "key",
+        "domains"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ds",
+      "col": 0,
+      "row": 0,
+      "label": "DS 레코드",
+      "sub": "ID 26319의 지문",
+      "kind": "store"
+    },
+    {
+      "id": "key",
+      "col": 1,
+      "row": 0,
+      "label": "DNSKEY",
+      "sub": "ID 26319",
+      "kind": "store"
+    },
+    {
+      "id": "domains",
+      "col": 1,
+      "row": 1,
+      "label": "하위 도메인",
+      "sub": "서명된 레코드",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ds",
+      "to": "key",
+      "label": "지문 일치",
+      "dashed": true
+    },
+    {
+      "from": "key",
+      "to": "domains",
+      "label": "서명",
+      "dashed": true
+    }
+  ]
+}

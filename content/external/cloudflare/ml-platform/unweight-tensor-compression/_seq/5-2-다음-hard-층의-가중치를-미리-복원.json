@@ -1,0 +1,86 @@
+{
+  "caption": "별도 CUDA stream은 bootstrap·easy 층·attention 계산과 다음 hard 층의 복원을 겹쳐, L2·L4·L6의 MLP 실행 전에 가중치를 준비합니다.",
+  "participants": [
+    {
+      "id": "compute",
+      "label": "계산 stream"
+    },
+    {
+      "id": "decode",
+      "label": "복원 stream"
+    },
+    {
+      "id": "buffer",
+      "label": "전처리 이중 버퍼"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "compute",
+        "decode",
+        "buffer"
+      ],
+      "lines": [
+        "L0 bootstrap·L1 easy·L2 attention 계산 중",
+        "L2 가중치 복원"
+      ]
+    },
+    {
+      "msg": [
+        "decode",
+        "buffer"
+      ],
+      "label": "L2 복원 출력",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "buffer",
+        "compute"
+      ],
+      "label": "L2 hard MLP 가중치"
+    },
+    {
+      "note": [
+        "compute",
+        "decode",
+        "buffer"
+      ],
+      "lines": [
+        "이후 L3 easy·L4 attention 중 L4 복원",
+        "L5 easy·L6 attention 중 L6 복원"
+      ]
+    },
+    {
+      "msg": [
+        "decode",
+        "buffer"
+      ],
+      "label": "L4 복원 출력",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "buffer",
+        "compute"
+      ],
+      "label": "L4 hard MLP 가중치"
+    },
+    {
+      "msg": [
+        "decode",
+        "buffer"
+      ],
+      "label": "L6 복원 출력",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "buffer",
+        "compute"
+      ],
+      "label": "L6 hard MLP 가중치"
+    }
+  ]
+}

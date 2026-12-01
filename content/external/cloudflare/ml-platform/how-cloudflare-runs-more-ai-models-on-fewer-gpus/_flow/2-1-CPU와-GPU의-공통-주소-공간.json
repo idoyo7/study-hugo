@@ -1,0 +1,75 @@
+{
+  "caption": "Unified memory에서는 여러 GPU와 CPU가 같은 메모리 주소 공간에 접근합니다.",
+  "nodes": [
+    {
+      "id": "gpu-a",
+      "col": 0,
+      "row": 0,
+      "label": "GPU",
+      "kind": "proc"
+    },
+    {
+      "id": "gpu-b",
+      "col": 0,
+      "row": 1,
+      "label": "GPU",
+      "kind": "proc"
+    },
+    {
+      "id": "gpu-c",
+      "col": 0,
+      "row": 2,
+      "label": "GPU",
+      "kind": "proc"
+    },
+    {
+      "id": "memory",
+      "col": 1,
+      "row": 1,
+      "label": "Unified memory",
+      "sub": "공통 메모리 주소 공간",
+      "kind": "store"
+    },
+    {
+      "id": "cpu-a",
+      "col": 2,
+      "row": 0,
+      "label": "CPU",
+      "kind": "proc"
+    },
+    {
+      "id": "cpu-b",
+      "col": 2,
+      "row": 2,
+      "label": "CPU",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gpu-a",
+      "to": "memory",
+      "label": "접근"
+    },
+    {
+      "from": "gpu-b",
+      "to": "memory",
+      "label": "접근"
+    },
+    {
+      "from": "gpu-c",
+      "to": "memory",
+      "label": "접근"
+    },
+    {
+      "from": "cpu-a",
+      "to": "memory",
+      "label": "접근"
+    },
+    {
+      "from": "cpu-b",
+      "to": "memory",
+      "label": "접근"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "caption": "약 19:15 UTC에 루트의 DS가 제거되면서 이름 해석은 복구됐지만 해당 TLD 전체는 DNSSEC 보호가 없는 상태가 됐습니다.",
+  "groups": [
+    {
+      "id": "root",
+      "label": "루트 존",
+      "members": [
+        "ds",
+        "nsec"
+      ]
+    },
+    {
+      "id": "tld",
+      "label": "TLD 존",
+      "members": [
+        "domains"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ds",
+      "col": 0,
+      "row": 0,
+      "label": "DS 레코드",
+      "sub": "루트에서 제거",
+      "kind": "store",
+      "ghost": true
+    },
+    {
+      "id": "nsec",
+      "col": 0,
+      "row": 1,
+      "label": "NSEC 레코드",
+      "sub": "DS 부재의 증거",
+      "kind": "store"
+    },
+    {
+      "id": "domains",
+      "col": 1,
+      "row": 1,
+      "label": "하위 도메인",
+      "sub": "서명 없음 · 해석 복구",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "nsec",
+      "to": "ds",
+      "label": "부재 증명",
+      "dashed": true
+    },
+    {
+      "from": "nsec",
+      "to": "domains",
+      "label": "위임",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "caption": "RunInstance의 하위 단위인 Partition은 행 값으로 재시도 범위를 결정하고, 그 안의 Batch는 스트리밍과 병렬 처리를 위한 비결정적 묶음입니다.",
+  "nodes": [
+    {
+      "id": "run",
+      "col": 0,
+      "row": 1,
+      "label": "RunInstance",
+      "sub": "한 번의 실행 범위",
+      "kind": "proc"
+    },
+    {
+      "id": "partition-a",
+      "col": 1,
+      "row": 0,
+      "label": "Partition",
+      "sub": "행 값으로 결정",
+      "kind": "proc"
+    },
+    {
+      "id": "partition-b",
+      "col": 1,
+      "row": 2,
+      "label": "Partition",
+      "sub": "행 값으로 결정",
+      "kind": "proc"
+    },
+    {
+      "id": "batch-a",
+      "col": 2,
+      "row": 0,
+      "label": "Batch",
+      "sub": "비결정적 묶음",
+      "kind": "proc"
+    },
+    {
+      "id": "batch-b",
+      "col": 2,
+      "row": 1,
+      "label": "Batch",
+      "sub": "비결정적 묶음",
+      "kind": "proc"
+    },
+    {
+      "id": "batch-c",
+      "col": 2,
+      "row": 2,
+      "label": "Batch",
+      "sub": "비결정적 묶음",
+      "kind": "proc"
+    },
+    {
+      "id": "batch-d",
+      "col": 2,
+      "row": 3,
+      "label": "Batch",
+      "sub": "비결정적 묶음",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "partition-a",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "run",
+      "to": "partition-b",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition-a",
+      "to": "batch-a",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition-a",
+      "to": "batch-b",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition-b",
+      "to": "batch-c",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition-b",
+      "to": "batch-d",
+      "label": "포함",
+      "dashed": true
+    }
+  ]
+}

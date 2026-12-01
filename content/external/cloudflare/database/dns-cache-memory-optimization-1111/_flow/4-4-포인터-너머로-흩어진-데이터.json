@@ -1,0 +1,84 @@
+{
+  "caption": "연속된 레코드 리스트에서도 boxing한 TXT·MX·NAPTR 데이터는 별도 힙 영역에 놓여, 포인터를 따라갈 때 새 CPU 캐시 라인이 필요할 수 있습니다.",
+  "groups": [
+    {
+      "id": "records",
+      "label": "연속된 레코드 리스트",
+      "members": [
+        "record0",
+        "record1",
+        "record2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "record0",
+      "col": 0,
+      "row": 0,
+      "label": "Record[0]",
+      "sub": "TXT 포인터",
+      "kind": "store"
+    },
+    {
+      "id": "record1",
+      "col": 0,
+      "row": 1,
+      "label": "Record[1]",
+      "sub": "MX 포인터",
+      "kind": "store"
+    },
+    {
+      "id": "record2",
+      "col": 0,
+      "row": 2,
+      "label": "Record[2]",
+      "sub": "NAPTR 포인터",
+      "kind": "store"
+    },
+    {
+      "id": "txt",
+      "col": 1,
+      "row": 0,
+      "label": "TXT 데이터",
+      "sub": "별도 힙 영역",
+      "kind": "store"
+    },
+    {
+      "id": "mx",
+      "col": 1,
+      "row": 1,
+      "label": "MX 데이터",
+      "sub": "별도 힙 영역",
+      "kind": "store"
+    },
+    {
+      "id": "naptr",
+      "col": 1,
+      "row": 2,
+      "label": "NAPTR 데이터",
+      "sub": "별도 힙 영역",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "record0",
+      "to": "txt",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "record1",
+      "to": "mx",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "record2",
+      "to": "naptr",
+      "label": "참조",
+      "dashed": true
+    }
+  ]
+}

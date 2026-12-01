@@ -1,0 +1,64 @@
+{
+  "caption": "16바이트 버퍼에 들어온 24바이트 입력은 뒤의 8바이트 포인터까지 덮어써 일반 데이터로 향하던 참조를 민감한 데이터로 바꿉니다.",
+  "participants": [
+    {
+      "id": "program",
+      "label": "프로그램"
+    },
+    {
+      "id": "memory",
+      "label": "버퍼·포인터"
+    },
+    {
+      "id": "normal",
+      "label": "일반 데이터"
+    },
+    {
+      "id": "sensitive",
+      "label": "민감한 데이터"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "program",
+        "memory"
+      ],
+      "lines": [
+        "16바이트 버퍼 바로 뒤에",
+        "8바이트 포인터 배치"
+      ]
+    },
+    {
+      "msg": [
+        "memory",
+        "normal"
+      ],
+      "label": "공격 전 정상 참조"
+    },
+    {
+      "msg": [
+        "program",
+        "memory"
+      ],
+      "label": "24바이트 입력 기록"
+    },
+    {
+      "note": [
+        "program",
+        "memory"
+      ],
+      "lines": [
+        "앞의 16바이트는 버퍼에 기록",
+        "나머지 8바이트는 포인터 덮어쓰기"
+      ]
+    },
+    {
+      "msg": [
+        "memory",
+        "sensitive"
+      ],
+      "label": "공격 후 변조된 참조"
+    }
+  ]
+}

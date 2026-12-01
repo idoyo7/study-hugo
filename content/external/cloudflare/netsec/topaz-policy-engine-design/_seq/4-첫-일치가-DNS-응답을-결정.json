@@ -1,0 +1,68 @@
+{
+  "caption": "네임서버는 같은 서버의 Topaz에 질의를 전달하고, Topaz가 처음 일치한 프로그램에서 얻은 주소와 TTL을 DNS 응답으로 돌려줍니다.",
+  "participants": [
+    {
+      "id": "resolver",
+      "label": "재귀 DNS 리졸버"
+    },
+    {
+      "id": "dns",
+      "label": "권한 네임서버"
+    },
+    {
+      "id": "topaz",
+      "label": "Topaz"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "dns",
+        "topaz"
+      ],
+      "lines": [
+        "같은 Cloudflare 서버의 두 서비스"
+      ]
+    },
+    {
+      "msg": [
+        "resolver",
+        "dns"
+      ],
+      "label": "1. DNS 질의"
+    },
+    {
+      "msg": [
+        "dns",
+        "topaz"
+      ],
+      "label": "2. 질의·메타데이터 (IPC)"
+    },
+    {
+      "note": [
+        "topaz"
+      ],
+      "lines": [
+        "match를 순서대로 평가",
+        "첫 true의 response 실행",
+        "이후 프로그램 평가 종료"
+      ]
+    },
+    {
+      "msg": [
+        "topaz",
+        "dns"
+      ],
+      "label": "3. IPv4·IPv6 목록과 TTL",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "dns",
+        "resolver"
+      ],
+      "label": "4. DNS 응답",
+      "dashed": true
+    }
+  ]
+}

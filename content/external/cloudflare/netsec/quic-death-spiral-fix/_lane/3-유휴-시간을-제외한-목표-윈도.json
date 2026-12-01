@@ -1,0 +1,75 @@
+{
+  "caption": "5~8초의 유휴 시간을 epoch 이동으로 제외하면, CUBIC의 목표 윈도는 쉬는 동안 부풀지 않고 멈췄던 크기에서 성장을 이어갑니다.",
+  "note": "설명용 곡선의 W 값이며 바이트 실측값이 아님; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 275,
+    "unit": " W",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      275
+    ]
+  },
+  "lanes": [
+    {
+      "label": "보정 없음",
+      "sub": "8초 · 유휴 종료",
+      "segments": [
+        {
+          "start": 0,
+          "end": 122,
+          "label": "약 122 W",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "epoch 이동",
+      "sub": "8초 · 유휴 종료",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100 W",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "보정 없음",
+      "sub": "약 11.5초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 255,
+          "label": "약 255 W",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "epoch 이동",
+      "sub": "약 11.5초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 132,
+          "label": "약 132 W",
+          "kind": "sink"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "at": 100,
+      "label": "W_max",
+      "kind": "store"
+    }
+  ]
+}

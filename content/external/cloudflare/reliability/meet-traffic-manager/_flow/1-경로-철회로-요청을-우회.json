@@ -1,0 +1,54 @@
+{
+  "caption": "Traffic Manager가 장애가 난 Philadelphia의 프리픽스 광고를 철회하면 해당 요청은 Anycast 경로를 따라 Ashburn으로 우회합니다.",
+  "nodes": [
+    {
+      "id": "manager",
+      "col": 0,
+      "row": 0,
+      "label": "Traffic Manager",
+      "kind": "proc"
+    },
+    {
+      "id": "users",
+      "col": 0,
+      "row": 2,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "philadelphia",
+      "col": 1,
+      "row": 1,
+      "label": "Philadelphia",
+      "sub": "장비 문제로 처리 부족",
+      "kind": "proc"
+    },
+    {
+      "id": "ashburn",
+      "col": 2,
+      "row": 2,
+      "label": "Ashburn",
+      "sub": "우회 요청 처리",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "users",
+      "to": "philadelphia",
+      "label": "기존 요청"
+    },
+    {
+      "from": "manager",
+      "to": "philadelphia",
+      "label": "광고 철회",
+      "dashed": true
+    },
+    {
+      "from": "users",
+      "to": "ashburn",
+      "label": "철회 후",
+      "dashed": true
+    }
+  ]
+}

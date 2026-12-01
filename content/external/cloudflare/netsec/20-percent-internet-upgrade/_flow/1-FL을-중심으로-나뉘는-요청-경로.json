@@ -1,0 +1,89 @@
+{
+  "caption": "Cloudflare 내부에서 FL은 HTTP·TLS 종단과 Pingora 사이에 놓여 보안 기능을 적용하고 Developer Platform으로도 트래픽을 보냅니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "termination",
+        "fl",
+        "pingora",
+        "developer"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "termination",
+      "col": 1,
+      "row": 1,
+      "label": "HTTP·TLS 종단",
+      "kind": "proc"
+    },
+    {
+      "id": "fl",
+      "col": 2,
+      "row": 1,
+      "label": "FL",
+      "sub": "WAF·속도 제한·봇",
+      "kind": "proc"
+    },
+    {
+      "id": "developer",
+      "col": 2,
+      "row": 0,
+      "label": "Developer Platform",
+      "kind": "proc"
+    },
+    {
+      "id": "pingora",
+      "col": 3,
+      "row": 1,
+      "label": "Pingora",
+      "sub": "캐시 조회·원본 요청",
+      "kind": "proc"
+    },
+    {
+      "id": "origin",
+      "col": 4,
+      "row": 1,
+      "label": "고객 원본 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "termination",
+      "label": "요청"
+    },
+    {
+      "from": "termination",
+      "to": "fl",
+      "label": "전달"
+    },
+    {
+      "from": "fl",
+      "to": "developer",
+      "label": "전달"
+    },
+    {
+      "from": "fl",
+      "to": "pingora",
+      "label": "전달"
+    },
+    {
+      "from": "pingora",
+      "to": "origin",
+      "label": "요청"
+    }
+  ]
+}

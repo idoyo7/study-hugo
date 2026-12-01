@@ -1,0 +1,70 @@
+{
+  "caption": "spawn_reviewers는 최대 일곱 리뷰어를 비동기로 실행하고, 완료 이벤트와 3초 간격 상태 조회를 이용해 XML 지적사항을 수집합니다.",
+  "participants": [
+    {
+      "id": "coordinator",
+      "label": "coordinator"
+    },
+    {
+      "id": "scheduler",
+      "label": "spawn_reviewers"
+    },
+    {
+      "id": "provider",
+      "label": "AI 제공자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "coordinator",
+        "scheduler"
+      ],
+      "label": "리뷰어 설정 전달"
+    },
+    {
+      "note": [
+        "scheduler",
+        "provider"
+      ],
+      "lines": [
+        "리뷰어별 반복 · 최대 7개 독립 세션"
+      ]
+    },
+    {
+      "msg": [
+        "scheduler",
+        "provider"
+      ],
+      "label": "promptAsync()",
+      "dashed": true
+    },
+    {
+      "note": [
+        "scheduler",
+        "provider"
+      ],
+      "lines": [
+        "완료 판단은 session.idle 우선",
+        "3초마다 상태 조회·무활동 확인",
+        "무출력 60초 경과 시 조기 종료"
+      ]
+    },
+    {
+      "msg": [
+        "provider",
+        "scheduler"
+      ],
+      "label": "XML 지적사항",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "scheduler",
+        "coordinator"
+      ],
+      "label": "집계 결과",
+      "dashed": true
+    }
+  ]
+}

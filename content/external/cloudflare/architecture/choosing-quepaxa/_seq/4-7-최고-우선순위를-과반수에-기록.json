@@ -1,0 +1,90 @@
+{
+  "caption": "Phase 1에서 recorder는 관찰한 최고 우선순위를 유지하므로, 리더의 제안을 받은 과반수에는 낮은 제안이 도착해도 최고 제안이 남습니다.",
+  "participants": [
+    {
+      "id": "l",
+      "label": "리더"
+    },
+    {
+      "id": "r12",
+      "label": "recorder 1·2"
+    },
+    {
+      "id": "r3",
+      "label": "recorder 3"
+    },
+    {
+      "id": "p",
+      "label": "다른 제안자"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "l",
+        "r12",
+        "r3",
+        "p"
+      ],
+      "lines": [
+        "Phase 1 · 채택한 제안 전파",
+        "리더가 보낸 recorder 3 메시지는 미도착"
+      ]
+    },
+    {
+      "msg": [
+        "l",
+        "r12"
+      ],
+      "label": "우선순위 ∞ 전파"
+    },
+    {
+      "msg": [
+        "p",
+        "r12"
+      ],
+      "label": "우선순위 1 전파"
+    },
+    {
+      "msg": [
+        "p",
+        "r3"
+      ],
+      "label": "우선순위 1 전파"
+    },
+    {
+      "msg": [
+        "r12",
+        "l"
+      ],
+      "label": "기록 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "r12",
+        "p"
+      ],
+      "label": "기록 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "r3",
+        "p"
+      ],
+      "label": "기록 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "r12",
+        "r3"
+      ],
+      "lines": [
+        "recorder 1·2의 최고 기록: ∞",
+        "recorder 3의 최고 기록: 1"
+      ]
+    }
+  ]
+}

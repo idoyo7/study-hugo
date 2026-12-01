@@ -1,0 +1,95 @@
+{
+  "caption": "탐색·분석 Workflow는 R2에 보관한 동일 커밋의 스냅샷을 각각 새 Cloudflare Sandbox에 복원해 읽기 전용으로 조사합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "discovery-sandbox",
+      "label": "Cloudflare Sandbox",
+      "members": [
+        "discovery-copy"
+      ]
+    },
+    {
+      "id": "analysis-sandbox",
+      "label": "Cloudflare Sandbox",
+      "members": [
+        "analysis-copy"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "col": 0,
+      "row": 1,
+      "label": "소스 관리 플랫폼",
+      "sub": "특정 커밋",
+      "kind": "src"
+    },
+    {
+      "id": "snapshot",
+      "col": 1,
+      "row": 1,
+      "label": "R2",
+      "sub": "스캔 시작 시 스냅샷",
+      "kind": "store"
+    },
+    {
+      "id": "discovery-copy",
+      "col": 2,
+      "row": 0,
+      "label": "코드 스냅샷",
+      "sub": "변경 불가능",
+      "kind": "store"
+    },
+    {
+      "id": "analysis-copy",
+      "col": 2,
+      "row": 2,
+      "label": "코드 스냅샷",
+      "sub": "변경 불가능",
+      "kind": "store"
+    },
+    {
+      "id": "discovery",
+      "col": 3,
+      "row": 0,
+      "label": "탐색 Workflow",
+      "kind": "proc"
+    },
+    {
+      "id": "analysis",
+      "col": 3,
+      "row": 2,
+      "label": "심층 분석 Workflow",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "snapshot",
+      "label": "보관"
+    },
+    {
+      "from": "snapshot",
+      "to": "discovery-copy",
+      "label": "복원"
+    },
+    {
+      "from": "snapshot",
+      "to": "analysis-copy",
+      "label": "복원"
+    },
+    {
+      "from": "discovery-copy",
+      "to": "discovery",
+      "label": "읽기"
+    },
+    {
+      "from": "analysis-copy",
+      "to": "analysis",
+      "label": "읽기"
+    }
+  ]
+}

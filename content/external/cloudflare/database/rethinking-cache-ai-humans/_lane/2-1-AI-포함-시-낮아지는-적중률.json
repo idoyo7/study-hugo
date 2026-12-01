@@ -1,0 +1,117 @@
+{
+  "caption": "Cloudflare CDN 단일 노드에서 뽑은 네 시점 모두 AI 크롤러를 포함한 전체 트래픽의 캐시 적중률이 크롤러를 제외했을 때보다 낮습니다.",
+  "note": "원문 시계열의 네 시점 비교 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 35,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ]
+  },
+  "lanes": [
+    {
+      "label": "22:00",
+      "sub": "전체 트래픽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33.85,
+          "label": "약 33.85%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "22:00",
+      "sub": "AI 크롤러 제외",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33.95,
+          "label": "약 33.95%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:20",
+      "sub": "전체 트래픽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33.58,
+          "label": "약 33.58%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "22:20",
+      "sub": "AI 크롤러 제외",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33.7,
+          "label": "약 33.70%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:40",
+      "sub": "전체 트래픽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33.28,
+          "label": "약 33.28%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "22:40",
+      "sub": "AI 크롤러 제외",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33.41,
+          "label": "약 33.41%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:47",
+      "sub": "전체 트래픽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32.85,
+          "label": "약 32.85%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "22:47",
+      "sub": "AI 크롤러 제외",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33.02,
+          "label": "약 33.02%",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

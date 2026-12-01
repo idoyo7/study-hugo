@@ -1,0 +1,52 @@
+{
+  "caption": "HMD는 Thanos를 통해 보존 기간 안의 메트릭은 Prometheus에서, 보존 기간을 지난 장애 메트릭은 R2에서 조회합니다.",
+  "nodes": [
+    {
+      "id": "hmd",
+      "col": 0,
+      "row": 0,
+      "label": "HMD",
+      "kind": "src"
+    },
+    {
+      "id": "thanos",
+      "col": 1,
+      "row": 0,
+      "label": "Thanos",
+      "kind": "query"
+    },
+    {
+      "id": "prometheus",
+      "col": 2,
+      "row": 0,
+      "label": "Prometheus",
+      "sub": "보존 기간 안의 메트릭",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 2,
+      "row": 1,
+      "label": "R2",
+      "sub": "보존 기간을 지난 메트릭",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hmd",
+      "to": "thanos",
+      "label": "질의"
+    },
+    {
+      "from": "thanos",
+      "to": "prometheus",
+      "label": "조회"
+    },
+    {
+      "from": "thanos",
+      "to": "r2",
+      "label": "조회"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "caption": "리뷰 시간은 중앙값에서 63%, 99백분위에서 69% 줄어 오래 걸리던 리뷰까지 빨라집니다.",
+  "note": "이전 8/17~9/13, 이후 10/5~6; 리뷰 시작~게시 시간이며 CI 대기·파드 시작·의존성 설치는 제외합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 960,
+    "unit": "초",
+    "ticks": [
+      0,
+      240,
+      480,
+      720,
+      960
+    ]
+  },
+  "lanes": [
+    {
+      "label": "p50 이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 249,
+          "label": "4분 9초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "p50 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "1분 32초",
+          "sub": "63% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "p90 이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 520,
+          "label": "8분 40초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "p90 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 165,
+          "label": "2분 45초",
+          "sub": "68% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "p95 이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 657,
+          "label": "10분 57초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "p95 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 200,
+          "label": "3분 20초",
+          "sub": "70% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "p99 이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 920,
+          "label": "15분 20초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "p99 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 281,
+          "label": "4분 41초",
+          "sub": "69% 감소",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

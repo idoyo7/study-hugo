@@ -1,0 +1,84 @@
+{
+  "caption": "처리 계층의 데이터베이스 요청은 DB Worker를 거쳐 계정·작업·객체 묶음별 Durable Object로 나뉩니다.",
+  "groups": [
+    {
+      "id": "processing",
+      "label": "처리 계층",
+      "members": [
+        "processing"
+      ]
+    },
+    {
+      "id": "database",
+      "label": "데이터베이스 계층",
+      "members": [
+        "db-worker",
+        "account",
+        "job",
+        "batch"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "processing",
+      "col": 0,
+      "row": 1,
+      "label": "처리 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "db-worker",
+      "col": 1,
+      "row": 1,
+      "label": "DB Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "account",
+      "col": 2,
+      "row": 0,
+      "label": "Account DO",
+      "sub": "계정별 작업 추적",
+      "kind": "store"
+    },
+    {
+      "id": "job",
+      "col": 2,
+      "row": 1,
+      "label": "Job DO",
+      "sub": "버킷·옵션·작업 상태",
+      "kind": "store"
+    },
+    {
+      "id": "batch",
+      "col": 2,
+      "row": 2,
+      "label": "Batch DO",
+      "sub": "객체 키·전송 상태",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "processing",
+      "to": "db-worker",
+      "label": "요청"
+    },
+    {
+      "from": "db-worker",
+      "to": "account",
+      "label": "접근"
+    },
+    {
+      "from": "db-worker",
+      "to": "job",
+      "label": "접근"
+    },
+    {
+      "from": "db-worker",
+      "to": "batch",
+      "label": "접근"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "caption": "Unweight는 BF16의 부호 1비트와 가수 7비트를 그대로 저장하고, 정보량이 약 2.6비트인 지수 8비트만 Huffman 부호화합니다.",
+  "nodes": [
+    {
+      "id": "bf16",
+      "col": 0,
+      "row": 1,
+      "label": "BF16 가중치",
+      "sub": "16비트",
+      "kind": "src"
+    },
+    {
+      "id": "sign",
+      "col": 1,
+      "row": 0,
+      "label": "부호",
+      "sub": "1비트 · 무작위성",
+      "kind": "proc"
+    },
+    {
+      "id": "exponent",
+      "col": 1,
+      "row": 1,
+      "label": "지수",
+      "sub": "8비트 · 크기",
+      "kind": "proc"
+    },
+    {
+      "id": "mantissa",
+      "col": 1,
+      "row": 2,
+      "label": "가수",
+      "sub": "7비트 · 정밀도",
+      "kind": "proc"
+    },
+    {
+      "id": "sign-stored",
+      "col": 2,
+      "row": 0,
+      "label": "원형 부호",
+      "sub": "1비트 유지",
+      "kind": "store"
+    },
+    {
+      "id": "exponent-stored",
+      "col": 2,
+      "row": 1,
+      "label": "압축 지수",
+      "sub": "정보량 약 2.6비트",
+      "kind": "store"
+    },
+    {
+      "id": "mantissa-stored",
+      "col": 2,
+      "row": 2,
+      "label": "원형 가수",
+      "sub": "7비트 유지",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bf16",
+      "to": "sign",
+      "label": "분리"
+    },
+    {
+      "from": "bf16",
+      "to": "exponent",
+      "label": "분리"
+    },
+    {
+      "from": "bf16",
+      "to": "mantissa",
+      "label": "분리"
+    },
+    {
+      "from": "sign",
+      "to": "sign-stored",
+      "label": "보존"
+    },
+    {
+      "from": "exponent",
+      "to": "exponent-stored",
+      "label": "Huffman"
+    },
+    {
+      "from": "mantissa",
+      "to": "mantissa-stored",
+      "label": "보존"
+    }
+  ]
+}

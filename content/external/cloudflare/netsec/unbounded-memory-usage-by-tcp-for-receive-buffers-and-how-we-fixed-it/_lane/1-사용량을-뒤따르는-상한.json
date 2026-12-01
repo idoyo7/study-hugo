@@ -1,0 +1,90 @@
+{
+  "caption": "문제 세션에서는 실제 할당량이 증가할 때 autotuning 상한도 올라가며 메모리 증가를 막지 못합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 240,
+    "unit": "MB",
+    "ticks": [
+      0,
+      60,
+      120,
+      180,
+      240
+    ]
+  },
+  "lanes": [
+    {
+      "label": "0초 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 149,
+          "label": "약 149MB",
+          "sub": "skmem_r",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "0초 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 149,
+          "label": "약 149MB",
+          "sub": "skmem_rb",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "2,400초 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 175,
+          "label": "약 175MB",
+          "sub": "skmem_r",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "2,400초 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 183,
+          "label": "약 183MB",
+          "sub": "skmem_rb",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "6,000초 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 227,
+          "label": "약 227MB",
+          "sub": "skmem_r",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "6,000초 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 227,
+          "label": "약 227MB",
+          "sub": "skmem_rb",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

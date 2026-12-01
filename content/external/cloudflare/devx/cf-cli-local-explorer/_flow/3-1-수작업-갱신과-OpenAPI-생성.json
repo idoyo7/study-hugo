@@ -1,0 +1,102 @@
+{
+  "caption": "기존 체계에서는 CLI·Bindings·설정·문서 등을 수작업으로 갱신하고, SDK·Terraform Provider·Code Mode MCP 서버는 OpenAPI에서 자동 생성합니다.",
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "제품별 API",
+      "sub": "Cloudflare",
+      "kind": "src"
+    },
+    {
+      "id": "commands",
+      "col": 1,
+      "row": 0,
+      "label": "CLI · Workers Bindings",
+      "sub": "Bindings의 RPC API",
+      "kind": "sink"
+    },
+    {
+      "id": "configuration",
+      "col": 1,
+      "row": 1,
+      "label": "설정 · Agent Skills",
+      "sub": "wrangler.jsonc",
+      "kind": "sink"
+    },
+    {
+      "id": "documentation",
+      "col": 1,
+      "row": 2,
+      "label": "대시보드 · 개발자 문서",
+      "kind": "sink"
+    },
+    {
+      "id": "openapi",
+      "col": 1,
+      "row": 3,
+      "label": "OpenAPI 스키마",
+      "kind": "proc"
+    },
+    {
+      "id": "sdk",
+      "col": 2,
+      "row": 1,
+      "label": "API SDK",
+      "sub": "TypeScript · Go · Python",
+      "kind": "sink"
+    },
+    {
+      "id": "terraform",
+      "col": 2,
+      "row": 2,
+      "label": "Terraform Provider",
+      "kind": "sink"
+    },
+    {
+      "id": "mcp",
+      "col": 2,
+      "row": 3,
+      "label": "Code Mode MCP 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "commands",
+      "label": "수작업"
+    },
+    {
+      "from": "api",
+      "to": "configuration",
+      "label": "수작업"
+    },
+    {
+      "from": "api",
+      "to": "documentation",
+      "label": "수작업"
+    },
+    {
+      "from": "api",
+      "to": "openapi",
+      "label": "수작업"
+    },
+    {
+      "from": "openapi",
+      "to": "sdk",
+      "label": "자동 생성"
+    },
+    {
+      "from": "openapi",
+      "to": "terraform",
+      "label": "자동 생성"
+    },
+    {
+      "from": "openapi",
+      "to": "mcp",
+      "label": "자동 생성"
+    }
+  ]
+}

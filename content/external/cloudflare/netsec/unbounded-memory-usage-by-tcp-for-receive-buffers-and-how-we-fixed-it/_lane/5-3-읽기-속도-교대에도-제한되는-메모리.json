@@ -1,0 +1,111 @@
+{
+  "caption": "읽기 속도를 240초마다 바꾸는 시험에서도 패치 후 수신 메모리 상한은 본문 기준 약 20MB 수준에 머뭅니다.",
+  "note": "MB는 10⁶B; 각 메모리·윈도 항목의 관측 최고치로 동시 시점은 아님; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 280,
+    "unit": "MB",
+    "ticks": [
+      0,
+      70,
+      140,
+      210,
+      280
+    ]
+  },
+  "lanes": [
+    {
+      "label": "패치 전 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 230,
+          "label": "recvq 최고 약 230MB",
+          "sub": "L7 읽기 최고 약 3MB/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 268,
+          "label": "skmem_r 최고 약 268MB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 268,
+          "label": "skmem_rb 약 268MB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.066,
+          "label": "윈도 최고 약 66KB",
+          "sub": "전송 구간 처리량 약 1.25MB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "recvq 최고 약 16MB",
+          "sub": "L7 읽기 최고 약 2.9MB/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "skmem_r 최고 약 21MB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "skmem_rb 約 23MB",
+          "sub": "본문 표현은 약 20MB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.6,
+          "label": "윈도 최고 약 5.6MB",
+          "sub": "전송 구간 처리량 약 1.25MB/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

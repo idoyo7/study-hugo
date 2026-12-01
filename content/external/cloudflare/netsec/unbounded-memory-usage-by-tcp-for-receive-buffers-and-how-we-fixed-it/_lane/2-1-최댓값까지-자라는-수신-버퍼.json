@@ -1,0 +1,110 @@
+{
+  "caption": "기본 재현 시험에서는 수신 메모리 상한이 약 268MB까지 증가한 뒤 처리량이 0으로 떨어집니다.",
+  "note": "MB는 10⁶B이며 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 그래프의 윈도 값 0은 ZeroWindow 패킷 전송을 뜻하지 않음",
+  "axis": {
+    "kind": "linear",
+    "max": 280,
+    "unit": "MB",
+    "ticks": [
+      0,
+      70,
+      140,
+      210,
+      280
+    ]
+  },
+  "lanes": [
+    {
+      "label": "100초 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 125,
+          "label": "recvq 약 125MB",
+          "sub": "L7 읽기 약 870B/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "100초 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 160,
+          "label": "skmem_r 약 160MB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "100초 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 160,
+          "label": "skmem_rb 약 160MB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "100초 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.05,
+          "label": "윈도 약 50,000B",
+          "sub": "처리량 약 1.25MB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "200초 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 232,
+          "label": "recvq 약 232MB",
+          "sub": "L7 읽기 약 870B/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "200초 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 268,
+          "label": "skmem_r 약 268MB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "200초 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 268,
+          "label": "skmem_rb 약 268MB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "200초 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "그래프 윈도 0B",
+          "sub": "처리량 약 0B/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

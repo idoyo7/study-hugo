@@ -1,0 +1,93 @@
+{
+  "caption": "한 BGP 피어의 IPv4 광고 수는 약 6,500개에서 약 5,200개로 줄었고, 단계적 복구를 거쳐 23:03 UTC에는 약 6,400개가 됐습니다.",
+  "note": "2026-02-20 UTC · 한 BGP 피어의 IPv4 광고 수 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 7000,
+    "unit": "개",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "17:56",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6500,
+          "label": "약 6,500개",
+          "sub": "엣지로 변경 전파 시작",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18:46",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5200,
+          "label": "약 5,200개",
+          "sub": "엔지니어의 문제 작업 중단",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "19:19",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5300,
+          "label": "약 5,300개",
+          "sub": "고객의 대시보드 재광고 시작",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6300,
+          "label": "약 6,300개",
+          "sub": "Cloudflare의 다수 프리픽스 복구",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "21:08",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6300,
+          "label": "약 6,300개",
+          "sub": "Cloudflare의 나머지 프리픽스 복구 시작",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23:03",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6400,
+          "label": "약 6,400개",
+          "sub": "Cloudflare의 전체 프리픽스 서비스 복구 완료",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

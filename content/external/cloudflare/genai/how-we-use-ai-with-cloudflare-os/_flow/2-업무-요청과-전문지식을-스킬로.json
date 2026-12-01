@@ -1,0 +1,67 @@
+{
+  "caption": "직원의 이메일 요청과 전문가의 업무 절차는 운영팀의 분류·정리를 거쳐 중앙 관리 스킬로 모이고, Cloudflare OS 작업 공간에서 실행됩니다.",
+  "nodes": [
+    {
+      "id": "email",
+      "col": 0,
+      "row": 0,
+      "label": "이메일 요청",
+      "sub": "직원이 맡긴 업무",
+      "kind": "src"
+    },
+    {
+      "id": "expert",
+      "col": 0,
+      "row": 1,
+      "label": "전문가 업무 절차",
+      "sub": "문서화한 워크플로",
+      "kind": "src"
+    },
+    {
+      "id": "triage",
+      "col": 1,
+      "row": 0,
+      "label": "분류·검토 운영팀",
+      "sub": "AI 도구로 요청 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "skills",
+      "col": 2,
+      "row": 0,
+      "label": "스킬 저장소",
+      "sub": "스킬·컨텍스트 중앙 관리",
+      "kind": "store"
+    },
+    {
+      "id": "workspace",
+      "col": 2,
+      "row": 1,
+      "label": "AI 작업 공간",
+      "sub": "Cloudflare OS",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "email",
+      "to": "triage",
+      "label": "접수"
+    },
+    {
+      "from": "expert",
+      "to": "triage",
+      "label": "제공"
+    },
+    {
+      "from": "triage",
+      "to": "skills",
+      "label": "스킬화"
+    },
+    {
+      "from": "skills",
+      "to": "workspace",
+      "label": "로드"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "caption": "cfdb의 15분 부하 평균은 원문 그래프의 15:50 무렵 약 25에서 마지막 관측 구간의 약 15.4까지 떨어졌습니다.",
+  "note": "15분 부하 평균의 선택 시점 값이며 백분율이 아님. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 26,
+    "unit": "",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      26
+    ]
+  },
+  "lanes": [
+    {
+      "label": "15:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "약 25",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:55",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23.5,
+          "label": "약 23.5",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22.9,
+          "label": "약 22.9",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21.7,
+          "label": "약 21.7",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19.1,
+          "label": "약 19.1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16.9,
+          "label": "약 16.9",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 관측",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15.4,
+          "label": "약 15.4",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

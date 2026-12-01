@@ -1,0 +1,72 @@
+{
+  "caption": "QuePaxa의 제안자들은 공통 recorder들에 제안을 보내며, recorder가 제안을 기록하는 중개 역할을 맡습니다.",
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 1,
+      "label": "제안자 A",
+      "kind": "src"
+    },
+    {
+      "id": "r1",
+      "col": 1,
+      "row": 0,
+      "label": "recorder 1",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 1,
+      "row": 1,
+      "label": "recorder 2",
+      "kind": "store"
+    },
+    {
+      "id": "r3",
+      "col": 1,
+      "row": 2,
+      "label": "recorder 3",
+      "kind": "store"
+    },
+    {
+      "id": "b",
+      "col": 2,
+      "row": 1,
+      "label": "제안자 B",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "r1",
+      "label": "제안"
+    },
+    {
+      "from": "a",
+      "to": "r2",
+      "label": "제안"
+    },
+    {
+      "from": "a",
+      "to": "r3",
+      "label": "제안"
+    },
+    {
+      "from": "b",
+      "to": "r1",
+      "label": "제안"
+    },
+    {
+      "from": "b",
+      "to": "r2",
+      "label": "제안"
+    },
+    {
+      "from": "b",
+      "to": "r3",
+      "label": "제안"
+    }
+  ]
+}

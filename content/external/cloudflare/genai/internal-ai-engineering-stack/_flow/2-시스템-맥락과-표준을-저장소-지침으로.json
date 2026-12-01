@@ -1,0 +1,81 @@
+{
+  "caption": "AGENTS.md 생성 파이프라인은 Backstage의 관계 정보와 저장소 분석, Codex 표준을 합쳐 담당 팀이 검토할 초안을 만듭니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "backstage",
+      "col": 0,
+      "row": 0,
+      "label": "Backstage",
+      "sub": "소유권·의존 관계",
+      "kind": "store"
+    },
+    {
+      "id": "repository",
+      "col": 0,
+      "row": 1,
+      "label": "저장소",
+      "sub": "언어·빌드·테스트",
+      "kind": "src"
+    },
+    {
+      "id": "codex",
+      "col": 0,
+      "row": 2,
+      "label": "Engineering Codex",
+      "sub": "엔지니어링 표준",
+      "kind": "store"
+    },
+    {
+      "id": "analysis",
+      "col": 1,
+      "row": 1,
+      "label": "생성 파이프라인",
+      "sub": "분석·표준 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "model",
+      "col": 2,
+      "row": 1,
+      "label": "문서 생성 모델",
+      "sub": "AGENTS.md 초안",
+      "kind": "proc"
+    },
+    {
+      "id": "mr",
+      "col": 3,
+      "row": 1,
+      "label": "검토용 MR",
+      "sub": "담당 팀의 수정",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "backstage",
+      "to": "analysis",
+      "label": "관계"
+    },
+    {
+      "from": "repository",
+      "to": "analysis",
+      "label": "구조"
+    },
+    {
+      "from": "codex",
+      "to": "analysis",
+      "label": "표준"
+    },
+    {
+      "from": "analysis",
+      "to": "model",
+      "label": "맥락"
+    },
+    {
+      "from": "model",
+      "to": "mr",
+      "label": "초안"
+    }
+  ]
+}

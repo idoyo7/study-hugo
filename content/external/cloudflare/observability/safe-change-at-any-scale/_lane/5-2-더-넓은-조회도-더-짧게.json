@@ -1,0 +1,45 @@
+{
+  "caption": "중앙 Querier의 단일 리전 조회는 42.707초, 분산 Querier의 전체 조회는 8.050초가 걸렸으며, 두 측정의 조회 범위는 서로 다릅니다.",
+  "note": "원문 화면의 Load time · 막대 아래 숫자는 count(up)의 반환값",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "초",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "중앙 Querier",
+      "sub": "단일 리전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42.707,
+          "label": "42.707초",
+          "sub": "2,472,243",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "분산 Querier",
+      "sub": "전체",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.05,
+          "label": "8.050초",
+          "sub": "17,062,109",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

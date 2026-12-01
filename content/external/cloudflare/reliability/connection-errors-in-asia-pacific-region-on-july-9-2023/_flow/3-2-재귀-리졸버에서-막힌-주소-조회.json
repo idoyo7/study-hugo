@@ -1,0 +1,75 @@
+{
+  "caption": "Cloudflare 권한 DNS가 의존하는 내부 재귀 리졸버에서 .com·.net의 DNSSEC 검증이 실패하면 필요한 IP 주소를 얻지 못합니다.",
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "recursive",
+        "authoritative"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "device",
+      "col": 0,
+      "row": 0,
+      "label": "사용자 기기",
+      "kind": "src"
+    },
+    {
+      "id": "public",
+      "col": 0,
+      "row": 1,
+      "label": "공개 재귀 리졸버",
+      "kind": "proc"
+    },
+    {
+      "id": "authoritative",
+      "col": 1,
+      "row": 1,
+      "label": "권한 DNS",
+      "sub": "대상 IP 확보 실패",
+      "kind": "proc"
+    },
+    {
+      "id": "recursive",
+      "col": 1,
+      "row": 0,
+      "label": "재귀 리졸버",
+      "sub": "DNSSEC 검증 실패",
+      "kind": "query"
+    },
+    {
+      "id": "tld",
+      "col": 2,
+      "row": 0,
+      "label": ".com·.net TLD",
+      "sub": "만료 서명 반환",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "device",
+      "to": "public",
+      "label": "DNS 조회"
+    },
+    {
+      "from": "public",
+      "to": "authoritative",
+      "label": "조회"
+    },
+    {
+      "from": "authoritative",
+      "to": "recursive",
+      "label": "CNAME 대상 조회"
+    },
+    {
+      "from": "recursive",
+      "to": "tld",
+      "label": "조회"
+    }
+  ]
+}

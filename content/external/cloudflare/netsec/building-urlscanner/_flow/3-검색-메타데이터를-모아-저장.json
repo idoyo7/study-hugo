@@ -1,0 +1,83 @@
+{
+  "caption": "엣지의 Queues에 모인 스캔 메타데이터는 Consumer를 거쳐 코어 API로 전달되며, Postgres에는 배치로 저장됩니다.",
+  "groups": [
+    {
+      "id": "edge",
+      "label": "엣지",
+      "members": [
+        "scanner",
+        "queues",
+        "consumer"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "코어",
+      "members": [
+        "core-api",
+        "postgres"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "scanner",
+      "col": 0,
+      "row": 0,
+      "label": "Scanner",
+      "kind": "src"
+    },
+    {
+      "id": "queues",
+      "col": 0,
+      "row": 1,
+      "label": "Queues",
+      "kind": "store"
+    },
+    {
+      "id": "consumer",
+      "col": 1,
+      "row": 1,
+      "label": "Consumer",
+      "sub": "메시지 묶음 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "core-api",
+      "col": 2,
+      "row": 1,
+      "label": "코어 API",
+      "kind": "proc"
+    },
+    {
+      "id": "postgres",
+      "col": 2,
+      "row": 2,
+      "label": "Postgres",
+      "sub": "검색용 저장소",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scanner",
+      "to": "queues",
+      "label": "메타데이터 전송"
+    },
+    {
+      "from": "queues",
+      "to": "consumer",
+      "label": "묶음 수신"
+    },
+    {
+      "from": "consumer",
+      "to": "core-api",
+      "label": "배치 전송"
+    },
+    {
+      "from": "core-api",
+      "to": "postgres",
+      "label": "배치 저장"
+    }
+  ]
+}

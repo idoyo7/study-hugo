@@ -1,0 +1,62 @@
+{
+  "caption": "같은 통합 적중률 그래프의 4월 13일 18시 표본에서 ops·registrar·rules·ssl도 거의 100%에 가까운 적중률을 보입니다.",
+  "note": "4/13 18시 표본이며 기간 평균이 아님; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "ops",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9999,
+          "label": "약 99.9999%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "registrar",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9998,
+          "label": "약 99.9998%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "rules",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9996,
+          "label": "약 99.9996%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "ssl",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9999,
+          "label": "약 99.9999%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

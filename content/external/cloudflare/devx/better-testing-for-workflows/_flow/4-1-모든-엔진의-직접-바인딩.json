@@ -1,0 +1,124 @@
+{
+  "caption": "처음 검토한 안은 Runner Worker에 기존 Workflows 바인딩뿐 아니라 테스트하지 않는 Workflow의 Engine DO 네임스페이스까지 추가로 바인딩해야 했습니다.",
+  "groups": [
+    {
+      "id": "node",
+      "label": "Node.js",
+      "members": [
+        "vitest",
+        "config"
+      ]
+    },
+    {
+      "id": "workerd",
+      "label": "workerd",
+      "members": [
+        "runner",
+        "tests",
+        "bindings",
+        "api",
+        "engines"
+      ],
+      "pad": 32
+    },
+    {
+      "id": "runner-worker",
+      "label": "Runner Worker",
+      "members": [
+        "runner",
+        "tests",
+        "bindings",
+        "api",
+        "engines"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "vitest",
+      "col": 0,
+      "row": 0,
+      "label": "Vitest",
+      "sub": "테스트 러너",
+      "kind": "src"
+    },
+    {
+      "id": "config",
+      "col": 0,
+      "row": 1,
+      "label": "wrangler.jsonc",
+      "sub": "Workflows 설정",
+      "kind": "src"
+    },
+    {
+      "id": "runner",
+      "col": 1,
+      "row": 0,
+      "label": "Runner Object",
+      "sub": "WebSocket 연결 · DO",
+      "kind": "proc"
+    },
+    {
+      "id": "tests",
+      "col": 2,
+      "row": 0,
+      "label": "테스트 코드",
+      "kind": "src"
+    },
+    {
+      "id": "bindings",
+      "col": 1,
+      "row": 1,
+      "label": "Workflows 바인딩",
+      "sub": "기존 바인딩",
+      "kind": "proc"
+    },
+    {
+      "id": "api",
+      "col": 2,
+      "row": 1,
+      "label": "cloudflare:test",
+      "sub": "로컬 테스트 API",
+      "kind": "proc"
+    },
+    {
+      "id": "engines",
+      "col": 1,
+      "row": 3,
+      "label": "Engine DO 바인딩",
+      "sub": "모든 Workflow의 공간",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vitest",
+      "to": "runner",
+      "label": "RPC"
+    },
+    {
+      "from": "config",
+      "to": "bindings",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "config",
+      "to": "engines",
+      "label": "추가",
+      "dashed": true
+    },
+    {
+      "from": "tests",
+      "to": "api",
+      "label": "사용"
+    },
+    {
+      "from": "api",
+      "to": "engines",
+      "label": "직접 호출",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "caption": "캐시 적중 요청의 p50·p90 TTFB가 낮게 유지되는 동안 p99는 18:30경 약 300ms에서 19:00경 약 900ms로 높아졌습니다.",
+  "note": "2024-06-20 UTC · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1000,
+    "unit": "ms",
+    "ticks": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "p50",
+      "sub": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p50",
+      "sub": "19:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p90",
+      "sub": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "약 40ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p90",
+      "sub": "19:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "약 40ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99",
+      "sub": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 300,
+          "label": "약 300ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99",
+      "sub": "19:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 900,
+          "label": "약 900ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

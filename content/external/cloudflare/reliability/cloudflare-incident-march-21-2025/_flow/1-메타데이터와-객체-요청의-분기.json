@@ -1,0 +1,78 @@
+{
+  "caption": "R2 Gateway Worker의 요청은 메타데이터 캐시를 거치는 메타데이터 서비스 경로와 읽기 캐시를 거치는 분산 스토리지 경로로 나뉩니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "sub": "S3·REST·Workers API",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 0,
+      "label": "R2 Gateway Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "metadata-cache",
+      "col": 2,
+      "row": 0,
+      "label": "메타데이터 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "metadata-service",
+      "col": 3,
+      "row": 0,
+      "label": "메타데이터 서비스",
+      "sub": "Durable Objects",
+      "kind": "proc"
+    },
+    {
+      "id": "read-cache",
+      "col": 2,
+      "row": 1,
+      "label": "읽기 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "storage",
+      "col": 3,
+      "row": 1,
+      "label": "분산 스토리지",
+      "sub": "ID·키 쌍 인증",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "metadata-cache",
+      "label": "조회"
+    },
+    {
+      "from": "metadata-cache",
+      "to": "metadata-service",
+      "label": "조회"
+    },
+    {
+      "from": "gateway",
+      "to": "read-cache",
+      "label": "읽기"
+    },
+    {
+      "from": "read-cache",
+      "to": "storage",
+      "label": "읽기"
+    }
+  ]
+}

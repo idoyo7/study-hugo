@@ -1,0 +1,82 @@
+{
+  "caption": "클라이언트는 DNS 응답으로 받은 Cloudflare 주소로 HTTPS에 접속하며, Cloudflare는 요청 처리를 위해 원본 서버에 연결할 수 있습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "dns",
+      "label": "Cloudflare 권한 네임서버"
+    },
+    {
+      "id": "network",
+      "label": "Cloudflare 네트워크"
+    },
+    {
+      "id": "origin",
+      "label": "원본 서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client",
+        "dns"
+      ],
+      "lines": [
+        "DNS 질의·응답은 재귀 리졸버 경유"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "dns"
+      ],
+      "label": "1. 도메인 DNS 질의"
+    },
+    {
+      "msg": [
+        "dns",
+        "client"
+      ],
+      "label": "2. Cloudflare IP 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "network"
+      ],
+      "label": "3. HTTPS 요청"
+    },
+    {
+      "alt": "원본 서버 연결 시",
+      "steps": [
+        {
+          "msg": [
+            "network",
+            "origin"
+          ],
+          "label": "4. HTTPS 요청"
+        },
+        {
+          "msg": [
+            "origin",
+            "network"
+          ],
+          "label": "5. HTTPS 응답",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "msg": [
+        "network",
+        "client"
+      ],
+      "label": "6. HTTPS 응답",
+      "dashed": true
+    }
+  ]
+}

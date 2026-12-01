@@ -1,0 +1,68 @@
+{
+  "caption": "1분 수집 간격에서 [1m] 범위가 시계열마다 값 하나만 반환하면, 여러 시계열이 있어도 최소 2개가 필요한 rate()는 빈 결과를 냅니다.",
+  "nodes": [
+    {
+      "id": "series1",
+      "col": 0,
+      "row": 0,
+      "label": "요청 시계열 ①",
+      "sub": "[1m] 안의 샘플 1개",
+      "kind": "src"
+    },
+    {
+      "id": "series2",
+      "col": 0,
+      "row": 1,
+      "label": "요청 시계열 ②",
+      "sub": "[1m] 안의 샘플 1개",
+      "kind": "src"
+    },
+    {
+      "id": "series3",
+      "col": 0,
+      "row": 2,
+      "label": "요청 시계열 ③",
+      "sub": "[1m] 안의 샘플 1개",
+      "kind": "src"
+    },
+    {
+      "id": "rate",
+      "col": 1,
+      "row": 1,
+      "label": "rate()",
+      "sub": "시계열마다 최소 2개 필요",
+      "kind": "query"
+    },
+    {
+      "id": "alert",
+      "col": 2,
+      "row": 1,
+      "label": "알림 없음",
+      "kind": "sink",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "series1",
+      "to": "rate",
+      "label": "1개 입력"
+    },
+    {
+      "from": "series2",
+      "to": "rate",
+      "label": "1개 입력"
+    },
+    {
+      "from": "series3",
+      "to": "rate",
+      "label": "1개 입력"
+    },
+    {
+      "from": "rate",
+      "to": "alert",
+      "label": "빈 결과",
+      "dashed": true
+    }
+  ]
+}

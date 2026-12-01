@@ -1,0 +1,102 @@
+{
+  "caption": "미리보기 수정을 제보자가 확인해야 pull request가 열리며, 수정 실패 뒤에는 추가 정보가 담긴 댓글로 다시 조사를 시작합니다.",
+  "participants": [
+    {
+      "id": "pipeline",
+      "label": "자동화 파이프라인"
+    },
+    {
+      "id": "issue",
+      "label": "GitHub 이슈"
+    },
+    {
+      "id": "reporter",
+      "label": "최초 제보자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "pipeline",
+        "issue"
+      ],
+      "label": "조사 결과·로그·설치법 게시"
+    },
+    {
+      "note": [
+        "pipeline",
+        "issue"
+      ],
+      "lines": [
+        "fix_pending · 미리보기 검증 대기"
+      ]
+    },
+    {
+      "msg": [
+        "reporter",
+        "issue"
+      ],
+      "label": "프로젝트에서 시험한 결과"
+    },
+    {
+      "alt": "제보자의 정상 동작 확인",
+      "steps": [
+        {
+          "msg": [
+            "issue",
+            "pipeline"
+          ],
+          "label": "확인 댓글",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "pipeline",
+            "issue"
+          ],
+          "label": "fix_verified 전환"
+        },
+        {
+          "msg": [
+            "pipeline",
+            "issue"
+          ],
+          "label": "pull request 생성·연결"
+        }
+      ],
+      "elseLabel": "제보자의 수정 실패 보고",
+      "elseSteps": [
+        {
+          "msg": [
+            "issue",
+            "pipeline"
+          ],
+          "label": "실패 댓글",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "pipeline",
+            "issue"
+          ],
+          "label": "fix_rejected 전환"
+        },
+        {
+          "msg": [
+            "reporter",
+            "issue"
+          ],
+          "label": "추가 정보 댓글"
+        },
+        {
+          "msg": [
+            "issue",
+            "pipeline"
+          ],
+          "label": "이슈 분류 재시작",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

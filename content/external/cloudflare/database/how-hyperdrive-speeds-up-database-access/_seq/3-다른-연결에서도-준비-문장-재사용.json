@@ -1,0 +1,117 @@
+{
+  "caption": "Endpoint는 준비 문장을 추적하여 다음 쿼리가 다른 원본 연결을 받아도 필요한 준비 메시지를 재생한 뒤 실행합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "Client"
+    },
+    {
+      "id": "endpoint",
+      "label": "Endpoint"
+    },
+    {
+      "id": "statements",
+      "label": "준비 문장 맵"
+    },
+    {
+      "id": "database",
+      "label": "원본 데이터베이스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "endpoint"
+      ],
+      "label": "준비 문장·파라미터"
+    },
+    {
+      "msg": [
+        "endpoint",
+        "statements"
+      ],
+      "label": "준비 문장 저장"
+    },
+    {
+      "msg": [
+        "endpoint",
+        "database"
+      ],
+      "label": "문장·파라미터 (연결 A)"
+    },
+    {
+      "msg": [
+        "database",
+        "endpoint"
+      ],
+      "label": "결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "endpoint",
+        "client"
+      ],
+      "label": "결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "endpoint",
+        "database"
+      ],
+      "lines": [
+        "연결 A 반환",
+        "다음 쿼리는 연결 B 사용"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "endpoint"
+      ],
+      "label": "파라미터"
+    },
+    {
+      "msg": [
+        "endpoint",
+        "statements"
+      ],
+      "label": "준비 문장 조회"
+    },
+    {
+      "note": [
+        "endpoint",
+        "database"
+      ],
+      "lines": [
+        "연결 B에 필요한 문장이 없으면",
+        "준비용 프로토콜 메시지 재생"
+      ]
+    },
+    {
+      "msg": [
+        "endpoint",
+        "database"
+      ],
+      "label": "문장·파라미터 (연결 B)"
+    },
+    {
+      "msg": [
+        "database",
+        "endpoint"
+      ],
+      "label": "결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "endpoint",
+        "client"
+      ],
+      "label": "결과",
+      "dashed": true
+    }
+  ]
+}

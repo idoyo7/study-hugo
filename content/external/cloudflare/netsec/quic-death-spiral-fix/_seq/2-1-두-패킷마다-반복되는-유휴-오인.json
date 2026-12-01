@@ -1,0 +1,67 @@
+{
+  "caption": "quiche는 두 패킷의 ACK를 받은 직후마다 유휴 상태로 오인하여 약 14 ms를 보정하고, 같은 두 패킷 전송을 반복했습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "quiche 클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "quiche 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "1. 패킷 2개 전송"
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "2. 두 패킷 ACK",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "미확인 전송 데이터 0",
+        "다음 송신 직전 유휴 상태로 오인",
+        "마지막 송신 기준 보정량 약 14 ms"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "3. 다음 패킷 2개"
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "4. 두 패킷 ACK",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "quiche: ACK 주기마다 보정 반복",
+        "Linux TCP: 실제 유휴 종료 때 한 번",
+        "원문 예시의 실제 공백은 약 0.2 ms"
+      ]
+    }
+  ]
+}

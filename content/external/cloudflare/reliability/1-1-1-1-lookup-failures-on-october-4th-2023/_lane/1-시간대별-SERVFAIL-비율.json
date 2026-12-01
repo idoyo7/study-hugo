@@ -1,0 +1,115 @@
+{
+  "caption": "SERVFAIL 비율은 장애 중 최대 15%까지 상승했으며, 시간대별 응답 비중은 오류가 증가한 뒤 다시 줄어든 흐름을 보여 줍니다.",
+  "note": "시각은 10월 4일 UTC입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "06:00",
+      "sub": "SERVFAIL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "06:00",
+      "sub": "SERVFAIL 외 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97,
+          "label": "약 97%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "08:40",
+      "sub": "SERVFAIL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "약 15%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "08:40",
+      "sub": "SERVFAIL 외 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "약 85%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "09:30",
+      "sub": "SERVFAIL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "약 8%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "09:30",
+      "sub": "SERVFAIL 외 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "약 92%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "11:00",
+      "sub": "SERVFAIL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "11:00",
+      "sub": "SERVFAIL 외 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97,
+          "label": "약 97%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

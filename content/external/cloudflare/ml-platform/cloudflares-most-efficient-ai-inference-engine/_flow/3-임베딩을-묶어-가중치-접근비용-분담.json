@@ -1,0 +1,64 @@
+{
+  "caption": "여러 토큰의 임베딩 벡터를 행렬로 묶어 가중치 행렬과 곱하면, 가중치를 메모리에서 읽는 비용을 여러 연산이 나눠 부담합니다.",
+  "nodes": [
+    {
+      "id": "tokens",
+      "col": 0,
+      "row": 0,
+      "label": "토큰 묶음",
+      "sub": "원문 그림 예시: 5개",
+      "kind": "src"
+    },
+    {
+      "id": "embeddings",
+      "col": 1,
+      "row": 0,
+      "label": "임베딩 행렬",
+      "sub": "임베딩 벡터 5개",
+      "kind": "proc"
+    },
+    {
+      "id": "weights",
+      "col": 1,
+      "row": 2,
+      "label": "가중치 행렬",
+      "kind": "store"
+    },
+    {
+      "id": "multiply",
+      "col": 2,
+      "row": 0,
+      "label": "행렬 곱셈",
+      "kind": "proc"
+    },
+    {
+      "id": "result",
+      "col": 2,
+      "row": 2,
+      "label": "결과 행렬",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tokens",
+      "to": "embeddings",
+      "label": "임베딩"
+    },
+    {
+      "from": "embeddings",
+      "to": "multiply",
+      "label": "입력"
+    },
+    {
+      "from": "weights",
+      "to": "multiply",
+      "label": "읽기"
+    },
+    {
+      "from": "multiply",
+      "to": "result",
+      "label": "계산 결과"
+    }
+  ]
+}

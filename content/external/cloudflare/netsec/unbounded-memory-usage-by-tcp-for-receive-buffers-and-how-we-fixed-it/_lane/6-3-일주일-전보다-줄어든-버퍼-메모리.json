@@ -1,0 +1,66 @@
+{
+  "caption": "한 데이터센터의 TCP 버퍼 총할당량은 패치 전인 7일 전 같은 시각보다 줄었습니다.",
+  "note": "날짜는 원문 그래프의 가로축 기준이며 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 32,
+    "unit": "GiB",
+    "ticks": [
+      0,
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "lanes": [
+    {
+      "label": "4월 28일 비교",
+      "sub": "7일 전 · 패치 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "총할당량 약 28GiB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "4월 28일 관측",
+      "sub": "패치 적용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "총할당량 약 16GiB",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "5월 1일 비교",
+      "sub": "7일 전 · 패치 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "총할당량 약 28GiB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "5월 1일 관측",
+      "sub": "패치 적용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "총할당량 약 16GiB",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

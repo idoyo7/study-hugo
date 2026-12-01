@@ -1,0 +1,67 @@
+{
+  "caption": "여러 요청 시계열에서 HTTP 500 누적 횟수가 0보다 큰 결과를 찾으면 알림이 발생하며, 오류를 고쳐도 누적 횟수는 남습니다.",
+  "nodes": [
+    {
+      "id": "series1",
+      "col": 0,
+      "row": 0,
+      "label": "요청 시계열 ①",
+      "sub": "http_requests_total",
+      "kind": "src"
+    },
+    {
+      "id": "series2",
+      "col": 0,
+      "row": 1,
+      "label": "요청 시계열 ②",
+      "sub": "http_requests_total",
+      "kind": "src"
+    },
+    {
+      "id": "series3",
+      "col": 0,
+      "row": 2,
+      "label": "요청 시계열 ③",
+      "sub": "http_requests_total",
+      "kind": "src"
+    },
+    {
+      "id": "rule",
+      "col": 1,
+      "row": 1,
+      "label": "HTTP 500 규칙",
+      "sub": "status=\"500\" · 값 > 0",
+      "kind": "query"
+    },
+    {
+      "id": "alert",
+      "col": 2,
+      "row": 1,
+      "label": "알림",
+      "sub": "반환 결과마다 발생",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "series1",
+      "to": "rule",
+      "label": "값 입력"
+    },
+    {
+      "from": "series2",
+      "to": "rule",
+      "label": "값 입력"
+    },
+    {
+      "from": "series3",
+      "to": "rule",
+      "label": "값 입력"
+    },
+    {
+      "from": "rule",
+      "to": "alert",
+      "label": "결과 반환"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "caption": "각지의 Cloudflare 데이터센터에서 출발한 요청은 Tunnel 인근 데이터센터의 Tunnel Connector Service로 모인 뒤, 사설망의 Cloudflare Tunnel을 거쳐 API에 도달합니다.",
+  "groups": [
+    {
+      "id": "cloudflare-network",
+      "label": "Cloudflare 네트워크",
+      "members": [
+        "dc-1",
+        "dc-2",
+        "dc-3",
+        "connector"
+      ]
+    },
+    {
+      "id": "private-network",
+      "label": "외부 사설망",
+      "members": [
+        "tunnel",
+        "api"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dc-1",
+      "col": 0,
+      "row": 0,
+      "label": "데이터센터",
+      "sub": "Worker·Iris·Apollo",
+      "kind": "src"
+    },
+    {
+      "id": "dc-2",
+      "col": 0,
+      "row": 1,
+      "label": "데이터센터",
+      "sub": "Worker·Iris·Apollo",
+      "kind": "src"
+    },
+    {
+      "id": "dc-3",
+      "col": 0,
+      "row": 2,
+      "label": "데이터센터",
+      "sub": "Worker·Iris·Apollo",
+      "kind": "src"
+    },
+    {
+      "id": "connector",
+      "col": 1,
+      "row": 1,
+      "label": "Tunnel Connector Service",
+      "sub": "Tunnel 인근 데이터센터",
+      "kind": "proc"
+    },
+    {
+      "id": "tunnel",
+      "col": 2,
+      "row": 1,
+      "label": "Cloudflare Tunnel",
+      "kind": "proc"
+    },
+    {
+      "id": "api",
+      "col": 2,
+      "row": 2,
+      "label": "API",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dc-1",
+      "to": "connector",
+      "label": "전달"
+    },
+    {
+      "from": "dc-2",
+      "to": "connector",
+      "label": "전달"
+    },
+    {
+      "from": "dc-3",
+      "to": "connector",
+      "label": "전달"
+    },
+    {
+      "from": "connector",
+      "to": "tunnel",
+      "label": "QUIC"
+    },
+    {
+      "from": "tunnel",
+      "to": "api",
+      "label": "HTTP 요청"
+    }
+  ]
+}

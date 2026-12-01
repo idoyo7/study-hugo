@@ -1,0 +1,97 @@
+{
+  "caption": "ZeroWindow 없이 수신을 계속하면 coalescing으로 사용량이 상한을 넘고, 상한과 윈도가 다시 커지는 과정이 반복됩니다.",
+  "nodes": [
+    {
+      "id": "receive",
+      "col": 0,
+      "row": 0,
+      "label": "데이터 수신",
+      "kind": "src"
+    },
+    {
+      "id": "coalesce",
+      "col": 1,
+      "row": 0,
+      "label": "TCP coalescing",
+      "sub": "tcp_try_coalesce",
+      "kind": "proc"
+    },
+    {
+      "id": "excess",
+      "col": 2,
+      "row": 0,
+      "label": "메모리 상한 초과",
+      "sub": "rmem_alloc > sk_rcvbuf",
+      "kind": "query"
+    },
+    {
+      "id": "prune",
+      "col": 2,
+      "row": 1,
+      "label": "수신 큐 정리",
+      "sub": "tcp_prune_queue",
+      "kind": "proc"
+    },
+    {
+      "id": "limit",
+      "col": 2,
+      "row": 2,
+      "label": "메모리 상한 증가",
+      "sub": "tcp_clamp_window",
+      "kind": "store"
+    },
+    {
+      "id": "window",
+      "col": 1,
+      "row": 2,
+      "label": "수신 윈도 확대",
+      "sub": "높아진 상한 기준",
+      "kind": "proc"
+    },
+    {
+      "id": "allow",
+      "col": 0,
+      "row": 2,
+      "label": "추가 전송 허용",
+      "sub": "ZeroWindow 없음",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "receive",
+      "to": "coalesce",
+      "label": "병합"
+    },
+    {
+      "from": "coalesce",
+      "to": "excess",
+      "label": "증가"
+    },
+    {
+      "from": "excess",
+      "to": "prune",
+      "label": "정리 호출"
+    },
+    {
+      "from": "prune",
+      "to": "limit",
+      "label": "상한 조정"
+    },
+    {
+      "from": "limit",
+      "to": "window",
+      "label": "확대"
+    },
+    {
+      "from": "window",
+      "to": "allow",
+      "label": "허용"
+    },
+    {
+      "from": "allow",
+      "to": "receive",
+      "label": "수신 지속"
+    }
+  ]
+}

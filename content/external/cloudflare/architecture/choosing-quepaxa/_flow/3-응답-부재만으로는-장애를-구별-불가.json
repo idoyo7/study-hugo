@@ -1,0 +1,51 @@
+{
+  "caption": "비동기 네트워크에서는 메시지 지연과 서버 중단이 모두 응답 부재로 관측되므로, 기다리는 사용자에게 두 원인이 구별되지 않습니다.",
+  "nodes": [
+    {
+      "id": "delay",
+      "col": 0,
+      "row": 0,
+      "label": "메시지 지연",
+      "kind": "proc"
+    },
+    {
+      "id": "crash",
+      "col": 0,
+      "row": 2,
+      "label": "서버 중단",
+      "kind": "proc"
+    },
+    {
+      "id": "missing",
+      "col": 1,
+      "row": 1,
+      "label": "응답 부재",
+      "kind": "query"
+    },
+    {
+      "id": "user",
+      "col": 2,
+      "row": 1,
+      "label": "사용자 대기",
+      "sub": "원인 구별 불가",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "delay",
+      "to": "missing",
+      "label": "지연"
+    },
+    {
+      "from": "crash",
+      "to": "missing",
+      "label": "무응답"
+    },
+    {
+      "from": "missing",
+      "to": "user",
+      "label": "관측"
+    }
+  ]
+}

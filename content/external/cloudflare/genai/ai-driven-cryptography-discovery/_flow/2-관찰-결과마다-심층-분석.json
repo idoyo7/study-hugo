@@ -1,0 +1,103 @@
+{
+  "caption": "CryptoLabe는 저장소에서 찾은 원시 관찰 결과마다 심층 분석을 실행해 암호의 용도와 위치, 공격 가능성과 권장 조치를 담은 보고서를 만듭니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "repository",
+      "col": 0,
+      "row": 1,
+      "label": "저장소",
+      "kind": "src"
+    },
+    {
+      "id": "discovery",
+      "col": 1,
+      "row": 1,
+      "label": "탐색 에이전트",
+      "sub": "암호 사용 탐색",
+      "kind": "proc"
+    },
+    {
+      "id": "analysis-a",
+      "col": 2,
+      "row": 0,
+      "label": "심층 분석",
+      "sub": "관찰 결과별 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "analysis-b",
+      "col": 2,
+      "row": 1,
+      "label": "심층 분석",
+      "sub": "관찰 결과별 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "analysis-c",
+      "col": 2,
+      "row": 2,
+      "label": "심층 분석",
+      "sub": "관찰 결과별 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "report-a",
+      "col": 3,
+      "row": 0,
+      "label": "최종 보고서",
+      "kind": "sink"
+    },
+    {
+      "id": "report-b",
+      "col": 3,
+      "row": 1,
+      "label": "최종 보고서",
+      "kind": "sink"
+    },
+    {
+      "id": "report-c",
+      "col": 3,
+      "row": 2,
+      "label": "최종 보고서",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "repository",
+      "to": "discovery",
+      "label": "스캔"
+    },
+    {
+      "from": "discovery",
+      "to": "analysis-a",
+      "label": "전달"
+    },
+    {
+      "from": "discovery",
+      "to": "analysis-b",
+      "label": "전달"
+    },
+    {
+      "from": "discovery",
+      "to": "analysis-c",
+      "label": "전달"
+    },
+    {
+      "from": "analysis-a",
+      "to": "report-a",
+      "label": "작성"
+    },
+    {
+      "from": "analysis-b",
+      "to": "report-b",
+      "label": "작성"
+    },
+    {
+      "from": "analysis-c",
+      "to": "report-c",
+      "label": "작성"
+    }
+  ]
+}

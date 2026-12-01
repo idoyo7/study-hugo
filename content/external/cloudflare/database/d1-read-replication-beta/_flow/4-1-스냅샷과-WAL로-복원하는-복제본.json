@@ -1,0 +1,117 @@
+{
+  "caption": "primary의 Storage Relay Service가 저장한 스냅샷과 WAL을 이용하면 새 복제본은 로그 전체를 내려받지 않고 마지막 커밋 북마크까지 데이터베이스를 복원합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "primary-runtime",
+      "label": "primary 런타임",
+      "members": [
+        "srs-client",
+        "primary-sqlite",
+        "primary-leader"
+      ]
+    },
+    {
+      "id": "replica-runtime",
+      "label": "복제본 런타임",
+      "members": [
+        "replica-leader",
+        "replica-sqlite"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "srs-client",
+      "col": 0,
+      "row": 0,
+      "label": "SRS Client",
+      "kind": "proc"
+    },
+    {
+      "id": "primary-sqlite",
+      "col": 0,
+      "row": 1,
+      "label": "SQLite",
+      "sub": "primary",
+      "kind": "store"
+    },
+    {
+      "id": "primary-leader",
+      "col": 1,
+      "row": 1,
+      "label": "primary leader",
+      "sub": "Storage Relay Service",
+      "kind": "proc"
+    },
+    {
+      "id": "followers",
+      "col": 2,
+      "row": 1,
+      "label": "durability followers",
+      "sub": "다른 데이터센터 · 5개",
+      "kind": "store"
+    },
+    {
+      "id": "cold-storage",
+      "col": 1,
+      "row": 3,
+      "label": "콜드 스토리지",
+      "sub": "스냅샷·WAL",
+      "kind": "store"
+    },
+    {
+      "id": "replica-leader",
+      "col": 2,
+      "row": 3,
+      "label": "복제본 leader",
+      "sub": "Storage Relay Service",
+      "kind": "proc"
+    },
+    {
+      "id": "replica-sqlite",
+      "col": 3,
+      "row": 3,
+      "label": "SQLite",
+      "sub": "읽기 복제본",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "srs-client",
+      "to": "primary-sqlite",
+      "label": "SQL 실행"
+    },
+    {
+      "from": "srs-client",
+      "to": "primary-leader",
+      "label": "호출"
+    },
+    {
+      "from": "primary-sqlite",
+      "to": "primary-leader",
+      "label": "WAL"
+    },
+    {
+      "from": "primary-leader",
+      "to": "followers",
+      "label": "복제"
+    },
+    {
+      "from": "primary-leader",
+      "to": "cold-storage",
+      "label": "스냅샷·WAL"
+    },
+    {
+      "from": "cold-storage",
+      "to": "replica-leader",
+      "label": "복원"
+    },
+    {
+      "from": "replica-leader",
+      "to": "replica-sqlite",
+      "label": "반영"
+    }
+  ]
+}

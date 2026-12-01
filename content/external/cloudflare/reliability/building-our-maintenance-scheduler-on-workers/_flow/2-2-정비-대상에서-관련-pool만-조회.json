@@ -1,0 +1,108 @@
+{
+  "caption": "데이터센터 21에서 관련된 세 Aegis pool을 찾고, 각 pool에 연결된 데이터센터로 조회 범위를 좁힙니다.",
+  "nodes": [
+    {
+      "id": "maintenance",
+      "col": 0,
+      "row": 1,
+      "label": "데이터센터 21",
+      "sub": "정비 제안 대상",
+      "kind": "src"
+    },
+    {
+      "id": "pool-a",
+      "col": 1,
+      "row": 0,
+      "label": "Aegis pool A",
+      "sub": "고객 식별자 익명화",
+      "kind": "query"
+    },
+    {
+      "id": "pool-b",
+      "col": 1,
+      "row": 1,
+      "label": "Aegis pool B",
+      "sub": "고객 식별자 익명화",
+      "kind": "query"
+    },
+    {
+      "id": "pool-c",
+      "col": 1,
+      "row": 2,
+      "label": "Aegis pool C",
+      "sub": "고객 식별자 익명화",
+      "kind": "query"
+    },
+    {
+      "id": "dc-a",
+      "col": 2,
+      "row": 0,
+      "label": "데이터센터",
+      "sub": "21 · 45",
+      "kind": "sink"
+    },
+    {
+      "id": "dc-49",
+      "col": 2,
+      "row": 1,
+      "label": "데이터센터 49",
+      "kind": "sink"
+    },
+    {
+      "id": "dc-47",
+      "col": 2,
+      "row": 2,
+      "label": "데이터센터 47",
+      "kind": "sink"
+    },
+    {
+      "id": "dc-51",
+      "col": 2,
+      "row": 3,
+      "label": "데이터센터 51",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "maintenance",
+      "to": "pool-a",
+      "label": "소속조회"
+    },
+    {
+      "from": "maintenance",
+      "to": "pool-b",
+      "label": "소속조회"
+    },
+    {
+      "from": "maintenance",
+      "to": "pool-c",
+      "label": "소속조회"
+    },
+    {
+      "from": "pool-a",
+      "to": "dc-a",
+      "label": "구성조회"
+    },
+    {
+      "from": "pool-b",
+      "to": "dc-49",
+      "label": "구성조회"
+    },
+    {
+      "from": "pool-b",
+      "to": "dc-47",
+      "label": "구성조회"
+    },
+    {
+      "from": "pool-c",
+      "to": "dc-47",
+      "label": "구성조회"
+    },
+    {
+      "from": "pool-c",
+      "to": "dc-51",
+      "label": "구성조회"
+    }
+  ]
+}

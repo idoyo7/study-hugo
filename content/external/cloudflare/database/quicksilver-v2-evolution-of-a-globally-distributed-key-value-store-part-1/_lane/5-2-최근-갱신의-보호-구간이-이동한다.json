@@ -1,0 +1,43 @@
+{
+  "caption": "sliding window는 복제 진도에 따라 같은 폭으로 이동하며, 구간 안의 최근 갱신은 밖으로 나갈 때까지 회수하지 않습니다.",
+  "note": "축은 논리적 복제 인덱스이며 A~K는 1~11의 쓰기; 보호 구간은 원문 예시로 운영 시간 설정값이 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 11,
+    "unit": "",
+    "ticks": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "lanes": [
+    {
+      "label": "proxy 인덱스 5",
+      "segments": [
+        {
+          "start": 1,
+          "end": 5,
+          "label": "A~E 보호",
+          "sub": "인덱스 1~5",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "proxy 인덱스 11",
+      "segments": [
+        {
+          "start": 7,
+          "end": 11,
+          "label": "G~K 보호",
+          "sub": "인덱스 7~11",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

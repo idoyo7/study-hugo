@@ -1,0 +1,38 @@
+{
+  "caption": "Durable Object는 사용자 허용 범위를 보관하고 Container의 Outbound Request Handler를 갱신해 보안 경계를 설정합니다.",
+  "groups": [
+    {
+      "id": "security-boundary",
+      "label": "Outbound Request Handler",
+      "members": [
+        "container"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "controller",
+      "col": 0,
+      "row": 0,
+      "label": "Durable Object",
+      "sub": "사용자 허용 범위",
+      "kind": "store"
+    },
+    {
+      "id": "container",
+      "col": 1,
+      "row": 0,
+      "label": "Container",
+      "sub": "정책 적용 대상",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "controller",
+      "to": "container",
+      "label": "경계 설정",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "caption": "깨진 .de 서명은 일반 검증에서 SERVFAIL을 일으키지만, NTA로 .de를 미서명 존처럼 취급하면 검증을 생략하고 NOERROR 응답을 제공합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "resolver",
+      "label": "검증 리졸버"
+    },
+    {
+      "id": "authority",
+      "label": "권한 네임서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "resolver"
+      ],
+      "label": ".de 하위 이름 조회"
+    },
+    {
+      "msg": [
+        "resolver",
+        "authority"
+      ],
+      "label": "레코드 조회"
+    },
+    {
+      "msg": [
+        "authority",
+        "resolver"
+      ],
+      "label": "잘못된 서명의 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "resolver",
+        "authority"
+      ],
+      "lines": [
+        "루트 신뢰 앵커에서 시작하는 검증",
+        ".de에서 끊긴 하위 존의 신뢰 사슬"
+      ]
+    },
+    {
+      "alt": "일반 검증 · 서명 오류",
+      "steps": [
+        {
+          "msg": [
+            "resolver",
+            "client"
+          ],
+          "label": "SERVFAIL",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "NTA 적용 · .de 검증 생략",
+      "elseSteps": [
+        {
+          "note": [
+            "resolver"
+          ],
+          "lines": [
+            ".de를 미서명 존으로 취급",
+            "하위 이름의 검증 생략"
+          ]
+        },
+        {
+          "msg": [
+            "resolver",
+            "client"
+          ],
+          "label": "NOERROR",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

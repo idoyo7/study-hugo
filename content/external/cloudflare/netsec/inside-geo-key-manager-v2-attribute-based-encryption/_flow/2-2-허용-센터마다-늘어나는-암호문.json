@@ -1,0 +1,100 @@
+{
+  "caption": "센터별 키 쌍 방식은 허용된 센터마다 고객 키를 따로 암호화하므로, EU 200곳을 허용하는 가정에서는 모든 머신에 저장할 암호문이 기존의 200배로 늘어납니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "core",
+      "label": "코어 데이터 센터",
+      "members": [
+        "customer-key",
+        "public-keys",
+        "encrypt"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "전 세계 데이터 센터",
+      "members": [
+        "quicksilver",
+        "eu",
+        "outside"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "customer-key",
+      "col": 0,
+      "row": 0,
+      "label": "고객 TLS 키",
+      "kind": "src"
+    },
+    {
+      "id": "public-keys",
+      "col": 0,
+      "row": 2,
+      "label": "EU 공개 키",
+      "sub": "가정: 센터 200곳",
+      "kind": "store"
+    },
+    {
+      "id": "encrypt",
+      "col": 1,
+      "row": 1,
+      "label": "센터별 암호화",
+      "sub": "센터마다 암호문 1개",
+      "kind": "proc"
+    },
+    {
+      "id": "quicksilver",
+      "col": 2,
+      "row": 1,
+      "label": "Quicksilver",
+      "sub": "고객 키당 암호문 200개",
+      "kind": "store"
+    },
+    {
+      "id": "eu",
+      "col": 3,
+      "row": 0,
+      "label": "EU 머신",
+      "sub": "암호문 전체 사본",
+      "kind": "store"
+    },
+    {
+      "id": "outside",
+      "col": 3,
+      "row": 2,
+      "label": "비EU 머신",
+      "sub": "암호문 전체 사본",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "customer-key",
+      "to": "encrypt",
+      "label": "키 전달"
+    },
+    {
+      "from": "public-keys",
+      "to": "encrypt",
+      "label": "키 제공"
+    },
+    {
+      "from": "encrypt",
+      "to": "quicksilver",
+      "label": "저장"
+    },
+    {
+      "from": "quicksilver",
+      "to": "eu",
+      "label": "복제"
+    },
+    {
+      "from": "quicksilver",
+      "to": "outside",
+      "label": "복제"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "caption": "패치 후 collapse와 보내지 못한 ZeroWindow는 사라졌지만, ZeroWindow 상태의 정상적인 패킷 폐기는 관측됩니다.",
+  "note": "적용 전 collapse는 관측 최고치, 나머지는 적용 전후 대표 구간이며 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 90000,
+    "unit": "건/s",
+    "ticks": [
+      0,
+      30000,
+      60000,
+      90000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "collapse 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 84000,
+          "label": "최고 약 84,000건/s",
+          "sub": "TCPRcvCollapsed",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "collapse 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0건/s",
+          "sub": "TCPRcvCollapsed",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "미전송 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40000,
+          "label": "약 40,000건/s",
+          "sub": "TCPWantZeroWindowAdv",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "미전송 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0건/s",
+          "sub": "TCPWantZeroWindowAdv",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "정상 폐기 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 500,
+          "label": "약 500건/s",
+          "sub": "TCPZeroWindowDrop",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "정상 폐기 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4000,
+          "label": "약 4,000건/s",
+          "sub": "TCPZeroWindowDrop",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

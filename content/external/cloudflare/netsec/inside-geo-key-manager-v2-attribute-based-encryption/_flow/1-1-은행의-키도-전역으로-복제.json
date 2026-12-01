@@ -1,0 +1,84 @@
+{
+  "caption": "기존 방식에서는 코어에서 암호화한 고객의 TLS 개인 키가 Quicksilver를 통해 EU 안팎의 모든 머신에 복제됩니다.",
+  "groups": [
+    {
+      "id": "core",
+      "label": "코어 데이터 센터",
+      "members": [
+        "encrypt",
+        "quicksilver"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "전 세계 데이터 센터",
+      "members": [
+        "eu",
+        "outside"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bank",
+      "col": 0,
+      "row": 0,
+      "label": "EU 은행",
+      "sub": "고객 TLS 개인 키",
+      "kind": "src"
+    },
+    {
+      "id": "encrypt",
+      "col": 1,
+      "row": 0,
+      "label": "키 암호화",
+      "sub": "마스터 공개 키",
+      "kind": "proc"
+    },
+    {
+      "id": "quicksilver",
+      "col": 1,
+      "row": 1,
+      "label": "Quicksilver",
+      "kind": "store"
+    },
+    {
+      "id": "eu",
+      "col": 2,
+      "row": 0,
+      "label": "EU 머신",
+      "sub": "암호문 사본",
+      "kind": "store"
+    },
+    {
+      "id": "outside",
+      "col": 2,
+      "row": 2,
+      "label": "비EU 머신",
+      "sub": "암호문 사본",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bank",
+      "to": "encrypt",
+      "label": "업로드"
+    },
+    {
+      "from": "encrypt",
+      "to": "quicksilver",
+      "label": "저장"
+    },
+    {
+      "from": "quicksilver",
+      "to": "eu",
+      "label": "복제"
+    },
+    {
+      "from": "quicksilver",
+      "to": "outside",
+      "label": "복제"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "caption": "약 17:00 UTC에는 모든 DNSKEY가 사라졌지만 루트의 DS가 남아 있어 DNSSEC 검증 리졸버의 SERVFAIL이 계속됐습니다.",
+  "groups": [
+    {
+      "id": "root",
+      "label": "루트 존",
+      "members": [
+        "ds"
+      ]
+    },
+    {
+      "id": "tld",
+      "label": "TLD 존",
+      "members": [
+        "keys",
+        "domains"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ds",
+      "col": 0,
+      "row": 0,
+      "label": "DS 레코드",
+      "sub": "ID 26319의 지문",
+      "kind": "store"
+    },
+    {
+      "id": "keys",
+      "col": 1,
+      "row": 0,
+      "label": "DNSKEY",
+      "sub": "모든 키 부재",
+      "kind": "store",
+      "ghost": true
+    },
+    {
+      "id": "domains",
+      "col": 1,
+      "row": 1,
+      "label": "하위 도메인",
+      "sub": "서명 없음 · 검증 불가",
+      "kind": "sink"
+    },
+    {
+      "id": "failure",
+      "col": 2,
+      "row": 0,
+      "label": "SERVFAIL",
+      "sub": "검증 리졸버의 응답",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ds",
+      "to": "keys",
+      "label": "키 부재",
+      "dashed": true
+    },
+    {
+      "from": "keys",
+      "to": "failure",
+      "label": "검증 실패",
+      "dashed": true
+    }
+  ]
+}

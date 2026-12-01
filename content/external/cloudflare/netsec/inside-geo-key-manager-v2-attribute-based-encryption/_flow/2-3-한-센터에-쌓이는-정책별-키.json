@@ -1,0 +1,95 @@
+{
+  "caption": "정책마다 키 쌍을 두는 대안에서는 뉴욕 데이터 센터 하나도 미국·미국 또는 EU·러시아 제외 정책에 대응하는 서로 다른 키를 보유해야 합니다.",
+  "groups": [
+    {
+      "id": "core",
+      "label": "코어 데이터 센터",
+      "members": [
+        "issuer",
+        "us",
+        "us-eu",
+        "not-ru"
+      ]
+    },
+    {
+      "id": "new-york",
+      "label": "뉴욕 데이터 센터",
+      "members": [
+        "keys"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "issuer",
+      "col": 0,
+      "row": 1,
+      "label": "정책별 키 발급",
+      "kind": "proc"
+    },
+    {
+      "id": "us",
+      "col": 1,
+      "row": 0,
+      "label": "미국 정책 키",
+      "sub": "country: US",
+      "kind": "store"
+    },
+    {
+      "id": "us-eu",
+      "col": 1,
+      "row": 1,
+      "label": "미국·EU 정책 키",
+      "sub": "country: US or region: EU",
+      "kind": "store"
+    },
+    {
+      "id": "not-ru",
+      "col": 1,
+      "row": 2,
+      "label": "러시아 제외 키",
+      "sub": "not country: RU",
+      "kind": "store"
+    },
+    {
+      "id": "keys",
+      "col": 2,
+      "row": 1,
+      "label": "복호화 키 묶음",
+      "sub": "정책마다 별도 키",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "issuer",
+      "to": "us",
+      "label": "발급"
+    },
+    {
+      "from": "issuer",
+      "to": "us-eu",
+      "label": "발급"
+    },
+    {
+      "from": "issuer",
+      "to": "not-ru",
+      "label": "발급"
+    },
+    {
+      "from": "us",
+      "to": "keys",
+      "label": "배정"
+    },
+    {
+      "from": "us-eu",
+      "to": "keys",
+      "label": "배정"
+    },
+    {
+      "from": "not-ru",
+      "to": "keys",
+      "label": "배정"
+    }
+  ]
+}

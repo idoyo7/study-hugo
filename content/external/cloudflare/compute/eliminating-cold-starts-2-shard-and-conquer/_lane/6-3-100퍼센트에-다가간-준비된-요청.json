@@ -1,0 +1,62 @@
+{
+  "caption": "원문 유료 요청 차트의 warm request rate는 시작 시점 약 99.93%에서 끝 시점 약 99.995%로 높아졌습니다.",
+  "note": "Warm Rate (paid)의 순간값·기간 통계; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "차트 시작 시점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.93,
+          "label": "약 99.93%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "차트 끝 시점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.995,
+          "label": "약 99.995%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기간 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.963,
+          "label": "99.963%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기간 최저",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.906,
+          "label": "99.906%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

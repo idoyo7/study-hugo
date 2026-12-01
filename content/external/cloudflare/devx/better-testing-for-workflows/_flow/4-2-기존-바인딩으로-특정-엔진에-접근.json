@@ -1,0 +1,140 @@
+{
+  "caption": "채택한 안은 기존 로컬 Workflows 바인딩의 unsafe 함수에 인스턴스 ID를 전달해 해당 Engine DO의 스텁을 얻고, WorkflowInstanceModifier를 통해 허용된 메서드를 RPC로 호출합니다.",
+  "groups": [
+    {
+      "id": "node",
+      "label": "Node.js",
+      "members": [
+        "vitest",
+        "config"
+      ]
+    },
+    {
+      "id": "workerd",
+      "label": "workerd",
+      "members": [
+        "runner",
+        "tests",
+        "bindings",
+        "api",
+        "engine",
+        "modifier"
+      ],
+      "pad": 32
+    },
+    {
+      "id": "runner-worker",
+      "label": "Runner Worker",
+      "members": [
+        "runner",
+        "tests",
+        "bindings",
+        "api"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "vitest",
+      "col": 0,
+      "row": 0,
+      "label": "Vitest",
+      "sub": "테스트 러너",
+      "kind": "src"
+    },
+    {
+      "id": "config",
+      "col": 0,
+      "row": 1,
+      "label": "wrangler.jsonc",
+      "sub": "Workflows 설정",
+      "kind": "src"
+    },
+    {
+      "id": "runner",
+      "col": 1,
+      "row": 0,
+      "label": "Runner Object",
+      "sub": "WebSocket 연결 · DO",
+      "kind": "proc"
+    },
+    {
+      "id": "tests",
+      "col": 2,
+      "row": 0,
+      "label": "테스트 코드",
+      "kind": "src"
+    },
+    {
+      "id": "bindings",
+      "col": 1,
+      "row": 1,
+      "label": "Workflows 바인딩",
+      "sub": "로컬 전용 unsafe 함수",
+      "kind": "proc"
+    },
+    {
+      "id": "api",
+      "col": 2,
+      "row": 1,
+      "label": "cloudflare:test",
+      "sub": "로컬 테스트 API",
+      "kind": "proc"
+    },
+    {
+      "id": "engine",
+      "col": 1,
+      "row": 3,
+      "label": "Engine DO",
+      "sub": "해당 인스턴스",
+      "kind": "store"
+    },
+    {
+      "id": "modifier",
+      "col": 2,
+      "row": 3,
+      "label": "WorkflowInstanceModifier",
+      "sub": "RpcTarget",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vitest",
+      "to": "runner",
+      "label": "RPC"
+    },
+    {
+      "from": "config",
+      "to": "bindings",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "tests",
+      "to": "api",
+      "label": "사용"
+    },
+    {
+      "from": "api",
+      "to": "bindings",
+      "label": "ID 전달"
+    },
+    {
+      "from": "bindings",
+      "to": "engine",
+      "label": "ID 조회"
+    },
+    {
+      "from": "api",
+      "to": "modifier",
+      "label": "메서드 호출"
+    },
+    {
+      "from": "modifier",
+      "to": "engine",
+      "label": "RPC"
+    }
+  ]
+}

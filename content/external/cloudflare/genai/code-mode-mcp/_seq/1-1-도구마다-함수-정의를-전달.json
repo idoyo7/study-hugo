@@ -1,0 +1,48 @@
+{
+  "caption": "전통적인 MCP에서는 에이전트가 도구별 함수 정의를 모델에 제공하고, 모델이 출력한 함수 호출을 MCP 서버에 전달합니다.",
+  "participants": [
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "agent",
+      "label": "에이전트"
+    },
+    {
+      "id": "server",
+      "label": "MCP 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "server",
+        "agent"
+      ],
+      "label": "1. 도구 스키마 제공"
+    },
+    {
+      "msg": [
+        "agent",
+        "llm"
+      ],
+      "label": "2. 도구별 함수 정의"
+    },
+    {
+      "msg": [
+        "llm",
+        "agent"
+      ],
+      "label": "3. 함수 호출 표현",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "agent",
+        "server"
+      ],
+      "label": "4. MCP 도구 호출"
+    }
+  ]
+}

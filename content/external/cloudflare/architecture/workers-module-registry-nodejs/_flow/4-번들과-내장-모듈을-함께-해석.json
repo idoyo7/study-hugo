@@ -1,0 +1,114 @@
+{
+  "caption": "모듈 레지스트리는 Worker 번들의 모듈과 workerd가 제공하는 내장 모듈을 함께 해석합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "worker-bundle",
+      "label": "Worker 번들",
+      "members": [
+        "index",
+        "routes",
+        "utils",
+        "dependencies"
+      ]
+    },
+    {
+      "id": "runtime-modules",
+      "label": "런타임 내장 모듈",
+      "members": [
+        "buffer",
+        "workers"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "index",
+      "col": 0,
+      "row": 0,
+      "label": "index.js",
+      "kind": "proc"
+    },
+    {
+      "id": "routes",
+      "col": 1,
+      "row": 0,
+      "label": "routes.js",
+      "kind": "proc"
+    },
+    {
+      "id": "utils",
+      "col": 1,
+      "row": 1,
+      "label": "utils.js",
+      "kind": "proc"
+    },
+    {
+      "id": "dependencies",
+      "col": 0,
+      "row": 2,
+      "label": "node_modules/*",
+      "sub": "임포트된 의존성",
+      "kind": "proc"
+    },
+    {
+      "id": "registry",
+      "col": 2,
+      "row": 2,
+      "label": "모듈 레지스트리",
+      "kind": "proc"
+    },
+    {
+      "id": "buffer",
+      "col": 3,
+      "row": 0,
+      "label": "node:buffer",
+      "kind": "proc"
+    },
+    {
+      "id": "workers",
+      "col": 3,
+      "row": 1,
+      "label": "cloudflare:workers",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "index",
+      "to": "routes",
+      "label": "임포트",
+      "dashed": true
+    },
+    {
+      "from": "routes",
+      "to": "utils",
+      "label": "임포트",
+      "dashed": true
+    },
+    {
+      "from": "index",
+      "to": "dependencies",
+      "label": "임포트",
+      "dashed": true
+    },
+    {
+      "from": "utils",
+      "to": "dependencies",
+      "label": "임포트",
+      "dashed": true
+    },
+    {
+      "from": "registry",
+      "to": "worker-bundle",
+      "label": "해석",
+      "dashed": true
+    },
+    {
+      "from": "registry",
+      "to": "runtime-modules",
+      "label": "해석",
+      "dashed": true
+    }
+  ]
+}

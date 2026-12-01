@@ -1,0 +1,93 @@
+{
+  "caption": "대시보드 예시의 전체 MCP 요청은 640건이며, 표시된 다섯 서버 중 내부 앱의 요청이 220건으로 가장 많습니다.",
+  "note": "고유 사용자 3명(증가 2명) · 고유 서버 9개(증가 3개) · 서버 도메인은 역할·제품명으로 표기",
+  "axis": {
+    "kind": "linear",
+    "max": 700,
+    "unit": "건",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "lanes": [
+    {
+      "label": "전체 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 640,
+          "label": "640건",
+          "sub": "화면의 증가 표시: 443건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "내부 앱",
+      "segments": [
+        {
+          "start": 0,
+          "end": 220,
+          "label": "220건",
+          "sub": "화면의 증가 표시: 193건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "회사 서버",
+      "segments": [
+        {
+          "start": 0,
+          "end": 153,
+          "label": "153건",
+          "sub": "화면의 증가 표시: 153건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "GitHub Copilot",
+      "segments": [
+        {
+          "start": 0,
+          "end": 83,
+          "label": "83건",
+          "sub": "화면의 증가 표시: 26건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Stripe",
+      "segments": [
+        {
+          "start": 0,
+          "end": 76,
+          "label": "76건",
+          "sub": "화면의 증가 표시: 76건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Anthropic 프록시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "label": "46건",
+          "sub": "화면의 증가 표시: 13건",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

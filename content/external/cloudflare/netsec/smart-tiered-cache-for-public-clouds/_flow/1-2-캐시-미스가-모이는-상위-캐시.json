@@ -1,0 +1,98 @@
+{
+  "caption": "여러 lower tier의 캐시 미스 요청은 하나의 upper tier에 모여 같은 캐시를 공유한 뒤 오리진으로 향합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "lower-a",
+        "lower-b",
+        "lower-c",
+        "upper"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "lower-a",
+      "col": 1,
+      "row": 0,
+      "label": "lower tier",
+      "kind": "store"
+    },
+    {
+      "id": "lower-b",
+      "col": 1,
+      "row": 1,
+      "label": "lower tier",
+      "kind": "store"
+    },
+    {
+      "id": "lower-c",
+      "col": 1,
+      "row": 2,
+      "label": "lower tier",
+      "kind": "store"
+    },
+    {
+      "id": "upper",
+      "col": 2,
+      "row": 1,
+      "label": "upper tier",
+      "sub": "하나의 공유 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "origin",
+      "col": 3,
+      "row": 1,
+      "label": "오리진",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "lower-a",
+      "label": "요청"
+    },
+    {
+      "from": "client",
+      "to": "lower-b",
+      "label": "요청"
+    },
+    {
+      "from": "client",
+      "to": "lower-c",
+      "label": "요청"
+    },
+    {
+      "from": "lower-a",
+      "to": "upper",
+      "label": "미스"
+    },
+    {
+      "from": "lower-b",
+      "to": "upper",
+      "label": "미스"
+    },
+    {
+      "from": "lower-c",
+      "to": "upper",
+      "label": "미스"
+    },
+    {
+      "from": "upper",
+      "to": "origin",
+      "label": "미스"
+    }
+  ]
+}

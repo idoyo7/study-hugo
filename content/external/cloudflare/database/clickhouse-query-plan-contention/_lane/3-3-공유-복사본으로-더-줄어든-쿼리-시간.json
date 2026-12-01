@@ -1,0 +1,108 @@
+{
+  "caption": "파트 목록의 공유 복사본을 도입한 구간에서 평균 SELECT 쿼리 시간은 약 82~83ms 수준에서 약 62ms까지 낮아졌습니다.",
+  "note": "날짜별 00시와 차트 끝 지점 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 90,
+    "unit": "ms",
+    "ticks": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ]
+  },
+  "lanes": [
+    {
+      "label": "06/28",
+      "segments": [
+        {
+          "start": 0,
+          "end": 82,
+          "label": "약 82ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "06/29",
+      "segments": [
+        {
+          "start": 0,
+          "end": 82,
+          "label": "약 82ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "06/30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 83,
+          "label": "약 83ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "07/01",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
+          "label": "약 81ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "07/02",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "label": "약 74ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "07/03",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "label": "약 68ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "07/04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "약 65ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "차트 끝",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62,
+          "label": "약 62ms",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

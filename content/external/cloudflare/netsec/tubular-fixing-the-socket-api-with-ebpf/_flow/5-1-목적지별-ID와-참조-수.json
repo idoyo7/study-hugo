@@ -1,0 +1,54 @@
+{
+  "caption": "destinations 해시 맵은 라벨·도메인·프로토콜 튜플을 키로 삼아 숫자 ID와 그 ID를 참조하는 바인딩 수를 함께 보관합니다.",
+  "nodes": [
+    {
+      "id": "key",
+      "col": 0,
+      "row": 0,
+      "label": "목적지 키",
+      "sub": "\"foo\" · AF_INET · TCP",
+      "kind": "src"
+    },
+    {
+      "id": "destinations",
+      "col": 1,
+      "row": 0,
+      "label": "destinations",
+      "sub": "HASH",
+      "kind": "store"
+    },
+    {
+      "id": "id",
+      "col": 2,
+      "row": 0,
+      "label": "숫자 ID",
+      "sub": "0",
+      "kind": "sink"
+    },
+    {
+      "id": "count",
+      "col": 2,
+      "row": 1,
+      "label": "바인딩 참조 수",
+      "sub": "Count 1",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "key",
+      "to": "destinations",
+      "label": "조회"
+    },
+    {
+      "from": "destinations",
+      "to": "id",
+      "label": "ID"
+    },
+    {
+      "from": "destinations",
+      "to": "count",
+      "label": "참조 수"
+    }
+  ]
+}

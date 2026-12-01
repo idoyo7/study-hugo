@@ -1,0 +1,66 @@
+{
+  "caption": "같은 오리진 IP에 대한 두 체크포인트의 탐사 지연 합이 두 지점 사이의 광섬유 빛 이동 시간보다 짧으면 여러 위치에서 응답하는 anycast로 판단합니다.",
+  "nodes": [
+    {
+      "id": "latency-a",
+      "col": 0,
+      "row": 0,
+      "label": "탐사 지연 A",
+      "sub": "체크포인트 A",
+      "kind": "src"
+    },
+    {
+      "id": "latency-b",
+      "col": 0,
+      "row": 1,
+      "label": "탐사 지연 B",
+      "sub": "체크포인트 B",
+      "kind": "src"
+    },
+    {
+      "id": "light-time",
+      "col": 0,
+      "row": 2,
+      "label": "빛의 이동 시간",
+      "sub": "A·B 사이 광섬유 기준",
+      "kind": "src"
+    },
+    {
+      "id": "comparison",
+      "col": 1,
+      "row": 1,
+      "label": "지연 합 비교",
+      "kind": "query"
+    },
+    {
+      "id": "anycast",
+      "col": 2,
+      "row": 1,
+      "label": "anycast",
+      "sub": "여러 위치의 응답",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "latency-a",
+      "to": "comparison",
+      "label": "측정값"
+    },
+    {
+      "from": "latency-b",
+      "to": "comparison",
+      "label": "측정값"
+    },
+    {
+      "from": "light-time",
+      "to": "comparison",
+      "label": "하한값"
+    },
+    {
+      "from": "comparison",
+      "to": "anycast",
+      "label": "하한 미만"
+    }
+  ]
+}

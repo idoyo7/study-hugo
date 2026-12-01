@@ -1,0 +1,75 @@
+{
+  "caption": "내부 Worker들은 고객 Worker보다 먼저 같은 서비스 안에서 실행되며, 단계 사이에는 HTTP 직렬화 대신 메모리 참조를 전달합니다.",
+  "groups": [
+    {
+      "id": "runtime",
+      "label": "Workers 런타임",
+      "members": [
+        "internal-1",
+        "internal-2",
+        "customer"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fl-before",
+      "col": 0,
+      "row": 0,
+      "label": "FL",
+      "sub": "Workers 실행 전",
+      "kind": "proc"
+    },
+    {
+      "id": "internal-1",
+      "col": 1,
+      "row": 0,
+      "label": "내부 Worker 1",
+      "kind": "proc"
+    },
+    {
+      "id": "internal-2",
+      "col": 1,
+      "row": 1,
+      "label": "내부 Worker 2",
+      "kind": "proc"
+    },
+    {
+      "id": "customer",
+      "col": 1,
+      "row": 2,
+      "label": "고객 Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "fl-after",
+      "col": 2,
+      "row": 2,
+      "label": "FL",
+      "sub": "Workers 실행 후",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fl-before",
+      "to": "internal-1",
+      "label": "HTTP"
+    },
+    {
+      "from": "internal-1",
+      "to": "internal-2",
+      "label": "메모리 참조"
+    },
+    {
+      "from": "internal-2",
+      "to": "customer",
+      "label": "메모리 참조"
+    },
+    {
+      "from": "customer",
+      "to": "fl-after",
+      "label": "HTTP"
+    }
+  ]
+}

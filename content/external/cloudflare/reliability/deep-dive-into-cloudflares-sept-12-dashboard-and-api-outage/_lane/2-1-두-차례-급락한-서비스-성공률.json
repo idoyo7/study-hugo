@@ -1,0 +1,74 @@
+{
+  "caption": "Tenant Service의 요청 성공률은 첫 장애 뒤 회복했지만, 두 번째 업데이트 이후 다시 거의 0%로 떨어졌습니다.",
+  "note": "시각은 UTC이며 평균은 원문 차트 전체 구간 기준입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "17:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "19:05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71.4,
+          "label": "71.4%",
+          "sub": "원문에 표시된 평균",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "caption": "jemalloc에서 TXT의 32바이트 요청은 그대로 할당되지만, MX의 40바이트 요청은 48바이트로 올림되어 8바이트가 남습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 48,
+    "unit": "B",
+    "ticks": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ]
+  },
+  "lanes": [
+    {
+      "label": "TXT",
+      "sub": "32B bin",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "사용 32B",
+          "sub": "할당 32B · 낭비 없음",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MX",
+      "sub": "48B bin",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "사용 40B",
+          "sub": "전체 할당 48B",
+          "kind": "store"
+        },
+        {
+          "start": 40,
+          "end": 48,
+          "label": "빈 공간 8B",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

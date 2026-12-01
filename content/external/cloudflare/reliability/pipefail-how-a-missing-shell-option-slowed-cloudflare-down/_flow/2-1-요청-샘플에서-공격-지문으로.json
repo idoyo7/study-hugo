@@ -1,0 +1,80 @@
+{
+  "caption": "Cloudflare 서버 안에서 Front Line의 요청 샘플을 분석하는 dosd는 공격 지문을 Front Line에 제공해 공격 트래픽 식별과 차단을 돕습니다.",
+  "groups": [
+    {
+      "id": "server",
+      "label": "Cloudflare 서버",
+      "members": [
+        "front",
+        "samples",
+        "dosd",
+        "fingerprints"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "users",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "front",
+      "col": 1,
+      "row": 0,
+      "label": "Front Line",
+      "kind": "proc"
+    },
+    {
+      "id": "samples",
+      "col": 2,
+      "row": 0,
+      "label": "요청 샘플",
+      "kind": "src"
+    },
+    {
+      "id": "dosd",
+      "col": 2,
+      "row": 1,
+      "label": "dosd",
+      "sub": "트래픽 분석",
+      "kind": "proc"
+    },
+    {
+      "id": "fingerprints",
+      "col": 1,
+      "row": 1,
+      "label": "공격 지문",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "users",
+      "to": "front",
+      "label": "요청"
+    },
+    {
+      "from": "front",
+      "to": "samples",
+      "label": "추출"
+    },
+    {
+      "from": "samples",
+      "to": "dosd",
+      "label": "전달"
+    },
+    {
+      "from": "dosd",
+      "to": "fingerprints",
+      "label": "생성"
+    },
+    {
+      "from": "fingerprints",
+      "to": "front",
+      "label": "전달"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "caption": "자동 업그레이드된 도메인의 오리진 요청은 2024년 9월 평문 약 68%에서 2025년 1월 암호화 약 74%로 중심이 바뀌었습니다.",
+  "note": "월별 꺾은선의 대표 시점 비교. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2024-09",
+      "sub": "암호화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "암호화 약 32%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2024-09",
+      "sub": "평문",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "label": "평문 약 68%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "2024-12",
+      "sub": "암호화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 52,
+          "label": "암호화 약 52%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2024-12",
+      "sub": "평문",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "label": "평문 약 48%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "2025-01",
+      "sub": "암호화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "label": "암호화 약 74%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-01",
+      "sub": "평문",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "평문 약 26%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "2025-08",
+      "sub": "암호화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "암호화 약 70%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025-08",
+      "sub": "평문",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "평문 약 30%",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

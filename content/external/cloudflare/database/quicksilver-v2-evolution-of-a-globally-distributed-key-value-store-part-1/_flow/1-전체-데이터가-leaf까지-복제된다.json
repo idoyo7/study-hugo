@@ -1,0 +1,67 @@
+{
+  "caption": "v1은 root에서 intermediate를 거쳐 leaf로 데이터를 비동기 복제하며, 각 서버가 전체 데이터를 보관합니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 1,
+      "label": "root",
+      "sub": "전체 데이터",
+      "kind": "src"
+    },
+    {
+      "id": "intermediate-a",
+      "col": 1,
+      "row": 0,
+      "label": "intermediate",
+      "sub": "전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "intermediate-b",
+      "col": 1,
+      "row": 2,
+      "label": "intermediate",
+      "sub": "전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "leaf-a",
+      "col": 2,
+      "row": 0,
+      "label": "leaf",
+      "sub": "전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "leaf-b",
+      "col": 2,
+      "row": 2,
+      "label": "leaf",
+      "sub": "전체 데이터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "intermediate-a",
+      "label": "복제"
+    },
+    {
+      "from": "root",
+      "to": "intermediate-b",
+      "label": "복제"
+    },
+    {
+      "from": "intermediate-a",
+      "to": "leaf-a",
+      "label": "복제"
+    },
+    {
+      "from": "intermediate-b",
+      "to": "leaf-b",
+      "label": "복제"
+    }
+  ]
+}

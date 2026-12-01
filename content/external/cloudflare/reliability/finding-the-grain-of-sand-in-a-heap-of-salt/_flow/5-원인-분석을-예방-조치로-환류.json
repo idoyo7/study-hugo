@@ -1,0 +1,57 @@
+{
+  "caption": "Cloudflare는 Salt 실패의 원인을 월별로 분석하고 예방 조치로 연결해, 새로운 실패 원인의 유입을 줄이려 합니다.",
+  "nodes": [
+    {
+      "id": "causes",
+      "col": 0,
+      "row": 0,
+      "label": "실패 원인 유입",
+      "kind": "src"
+    },
+    {
+      "id": "failures",
+      "col": 1,
+      "row": 0,
+      "label": "Salt 실패",
+      "kind": "proc"
+    },
+    {
+      "id": "feedback",
+      "col": 1,
+      "row": 1,
+      "label": "원인 분석",
+      "sub": "월별 지표 분석",
+      "kind": "query"
+    },
+    {
+      "id": "prevention",
+      "col": 0,
+      "row": 1,
+      "label": "예방 조치",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "causes",
+      "to": "failures",
+      "label": "실패 유발"
+    },
+    {
+      "from": "failures",
+      "to": "feedback",
+      "label": "원인 추적"
+    },
+    {
+      "from": "feedback",
+      "to": "prevention",
+      "label": "후속 조치"
+    },
+    {
+      "from": "prevention",
+      "to": "causes",
+      "label": "유입 억제",
+      "dashed": true
+    }
+  ]
+}

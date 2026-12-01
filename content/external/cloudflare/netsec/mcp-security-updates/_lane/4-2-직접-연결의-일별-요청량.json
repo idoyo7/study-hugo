@@ -1,0 +1,108 @@
+{
+  "caption": "연결 경로 차트에서 직접 연결 요청은 총 409건이며, 일별 막대는 8월 2일·3일·6일·8일에 나타납니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 450,
+    "unit": "건",
+    "ticks": [
+      0,
+      90,
+      180,
+      270,
+      360,
+      450
+    ]
+  },
+  "lanes": [
+    {
+      "label": "직접 연결 합계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 409,
+          "label": "409건",
+          "sub": "화면의 증가 표시: 212건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "8월 2일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "8월 3일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "약 55건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "8월 4일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "8월 5일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "8월 6일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 135,
+          "label": "약 135건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "8월 7일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "8월 8일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 120,
+          "label": "약 120건",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

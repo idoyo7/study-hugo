@@ -1,0 +1,84 @@
+{
+  "caption": "원문 그림 눈금상 디바이스 포스처 오류 누적값은 17:50 무렵부터 증가해 18:55 무렵 약 106만 건에 도달합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. UTC 기준. 그림의 약 106만 건은 원문 본문의 1,050만 건 초과와 불일치함.",
+  "axis": {
+    "kind": "linear",
+    "max": 120,
+    "unit": "만 건",
+    "ticks": [
+      0,
+      30,
+      60,
+      90,
+      120
+    ]
+  },
+  "lanes": [
+    {
+      "label": "17:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "약 15만 건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45만 건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "약 70만 건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95만 건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:55",
+      "segments": [
+        {
+          "start": 0,
+          "end": 106,
+          "label": "약 106만 건",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

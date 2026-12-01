@@ -1,0 +1,78 @@
+{
+  "caption": "원문 대시보드에서 무료 사용자의 최근 24시간 모델별 비용은 Llama Guard가 $0.07, GPT-4o mini가 $0.02이며, 나머지 세 모델은 $0으로 표시됩니다.",
+  "note": "userTier=free · 최근 24시간(PDT) · 원문 범례의 모델별 합계 표시값이며, $0은 표시 정밀도에 따른 값입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 0.08,
+    "unit": "달러",
+    "ticks": [
+      0,
+      0.02,
+      0.04,
+      0.06,
+      0.08
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Llama Guard",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.07,
+          "label": "$0.07",
+          "sub": "@cf/meta/llama-guard-3-8b",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GPT-4o mini",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.02,
+          "label": "$0.02",
+          "sub": "gpt-4o-mini-2024-07-18",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Llama 3.1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "$0",
+          "sub": "@cf/meta/llama-3.1-70b-instruct",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Claude 2.1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "$0",
+          "sub": "claude-2.1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Grok beta",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "$0",
+          "sub": "grok-beta",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

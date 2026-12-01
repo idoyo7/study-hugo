@@ -1,0 +1,145 @@
+{
+  "caption": "초기 Workers KV는 로컬 캐시와 제공자별 캐시 경로를 두고, 독립된 두 오브젝트 스토리지를 active-active로 사용했습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "downstream",
+      "label": "다운스트림 리전",
+      "members": [
+        "workers",
+        "sgw",
+        "local",
+        "down-a",
+        "down-b"
+      ]
+    },
+    {
+      "id": "upstream-a",
+      "label": "업스트림 리전 A",
+      "members": [
+        "up-a"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "upstream-b",
+      "label": "업스트림 리전 B",
+      "members": [
+        "up-b"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "workers",
+      "col": 0,
+      "row": 0,
+      "label": "고객 Workers",
+      "kind": "src"
+    },
+    {
+      "id": "sgw",
+      "col": 0,
+      "row": 1,
+      "label": "SGW",
+      "sub": "휘발성 캐시·클라이언트",
+      "kind": "proc"
+    },
+    {
+      "id": "local",
+      "col": 0,
+      "row": 3,
+      "label": "로컬 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "down-a",
+      "col": 1,
+      "row": 0,
+      "label": "다운스트림 캐시",
+      "sub": "제공자 A 경로",
+      "kind": "store"
+    },
+    {
+      "id": "down-b",
+      "col": 1,
+      "row": 2,
+      "label": "다운스트림 캐시",
+      "sub": "제공자 B 경로",
+      "kind": "store"
+    },
+    {
+      "id": "up-a",
+      "col": 2,
+      "row": 0,
+      "label": "업스트림 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "up-b",
+      "col": 2,
+      "row": 2,
+      "label": "업스트림 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "store-a",
+      "col": 3,
+      "row": 0,
+      "label": "제공자 A",
+      "sub": "오브젝트 스토리지",
+      "kind": "store"
+    },
+    {
+      "id": "store-b",
+      "col": 3,
+      "row": 2,
+      "label": "제공자 B",
+      "sub": "오브젝트 스토리지",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workers",
+      "to": "sgw",
+      "label": "요청"
+    },
+    {
+      "from": "sgw",
+      "to": "local",
+      "label": "접근"
+    },
+    {
+      "from": "sgw",
+      "to": "down-a",
+      "label": "요청"
+    },
+    {
+      "from": "sgw",
+      "to": "down-b",
+      "label": "요청"
+    },
+    {
+      "from": "down-a",
+      "to": "up-a",
+      "label": "조회"
+    },
+    {
+      "from": "down-b",
+      "to": "up-b",
+      "label": "조회"
+    },
+    {
+      "from": "up-a",
+      "to": "store-a",
+      "label": "조회"
+    },
+    {
+      "from": "up-b",
+      "to": "store-b",
+      "label": "조회"
+    }
+  ]
+}

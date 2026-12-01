@@ -1,0 +1,70 @@
+{
+  "caption": "CPU 시간과 사용률이 비례한다고 가정해 허용 CPU 시간을 구한 뒤 현재 CPU 시간을 빼면 추가 요청을 받을 여유가 나옵니다.",
+  "nodes": [
+    {
+      "id": "current-time",
+      "col": 0,
+      "row": 0,
+      "label": "현재 CPU 시간",
+      "sub": "ms/s",
+      "kind": "src"
+    },
+    {
+      "id": "current-util",
+      "col": 0,
+      "row": 1,
+      "label": "현재 CPU 사용률",
+      "kind": "src"
+    },
+    {
+      "id": "acceptable-util",
+      "col": 0,
+      "row": 2,
+      "label": "허용 CPU 사용률",
+      "kind": "query"
+    },
+    {
+      "id": "acceptable-time",
+      "col": 1,
+      "row": 1,
+      "label": "허용 CPU 시간",
+      "sub": "현재 시간 ÷ 현재 사용률\n× 허용 사용률",
+      "kind": "proc"
+    },
+    {
+      "id": "available",
+      "col": 2,
+      "row": 0,
+      "label": "가용 CPU 시간",
+      "sub": "허용 시간 − 현재 시간",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "current-time",
+      "to": "acceptable-time",
+      "label": "입력"
+    },
+    {
+      "from": "current-util",
+      "to": "acceptable-time",
+      "label": "입력"
+    },
+    {
+      "from": "acceptable-util",
+      "to": "acceptable-time",
+      "label": "입력"
+    },
+    {
+      "from": "acceptable-time",
+      "to": "available",
+      "label": "기준값"
+    },
+    {
+      "from": "current-time",
+      "to": "available",
+      "label": "차감"
+    }
+  ]
+}

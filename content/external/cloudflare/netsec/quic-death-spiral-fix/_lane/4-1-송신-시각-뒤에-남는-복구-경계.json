@@ -1,0 +1,86 @@
+{
+  "caption": "마지막 ACK 이후의 공백만 보정하면 복구 경계는 거의 움직이지 않아, 다음 패킷부터 복구 판정이 거짓이 되고 윈도가 자랍니다.",
+  "note": "원문 설명용 시각 예시; 약 0.2 ms의 공백 보정 후 송신 시각 ≤ 복구 경계 비교",
+  "axis": {
+    "kind": "linear",
+    "max": 150,
+    "unit": " ms",
+    "ticks": [
+      0,
+      50,
+      100,
+      150
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1회 송신",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100 ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "1회 복구 경계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100 ms",
+          "sub": "100 ≤ 100 · 참",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "2회 송신",
+      "segments": [
+        {
+          "start": 0,
+          "end": 114,
+          "label": "114 ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2회 복구 경계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100.2,
+          "label": "100.2 ms",
+          "sub": "114 ≤ 100.2 · 거짓",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "3회 송신",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128,
+          "label": "128 ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "3회 복구 경계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100.2,
+          "label": "100.2 ms",
+          "sub": "128 ≤ 100.2 · 거짓",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

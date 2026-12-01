@@ -1,0 +1,94 @@
+{
+  "caption": "공개 참조 아키텍처는 Agents SDK에서 모델·MCP 도구·Workflows·Sandbox로 작업을 나누며, 내부 백그라운드 에이전트 적용은 향후 계획입니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "interfaces",
+      "col": 0,
+      "row": 1,
+      "label": "사용자 인터페이스",
+      "sub": "채팅·웹·확장·CLI",
+      "kind": "src"
+    },
+    {
+      "id": "agent",
+      "col": 1,
+      "row": 1,
+      "label": "Agents SDK",
+      "sub": "Durable Objects",
+      "kind": "proc"
+    },
+    {
+      "id": "gateway",
+      "col": 2,
+      "row": 0,
+      "label": "AI Gateway",
+      "sub": "키·비용·보존 정책",
+      "kind": "proc"
+    },
+    {
+      "id": "inference",
+      "col": 3,
+      "row": 0,
+      "label": "Workers AI",
+      "sub": "플랫폼 내 추론",
+      "kind": "proc"
+    },
+    {
+      "id": "workflows",
+      "col": 2,
+      "row": 1,
+      "label": "Workflows",
+      "sub": "재시도·승인 대기",
+      "kind": "proc"
+    },
+    {
+      "id": "portal",
+      "col": 2,
+      "row": 2,
+      "label": "MCP Portal",
+      "sub": "Access·Code Mode",
+      "kind": "proc"
+    },
+    {
+      "id": "sandbox",
+      "col": 2,
+      "row": 3,
+      "label": "Sandbox SDK",
+      "sub": "복제·설치·테스트",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "interfaces",
+      "to": "agent",
+      "label": "요청"
+    },
+    {
+      "from": "agent",
+      "to": "gateway",
+      "label": "추론"
+    },
+    {
+      "from": "gateway",
+      "to": "inference",
+      "label": "라우팅"
+    },
+    {
+      "from": "agent",
+      "to": "workflows",
+      "label": "작업"
+    },
+    {
+      "from": "agent",
+      "to": "portal",
+      "label": "도구 호출"
+    },
+    {
+      "from": "agent",
+      "to": "sandbox",
+      "label": "격리 실행"
+    }
+  ]
+}

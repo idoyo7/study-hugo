@@ -1,0 +1,116 @@
+{
+  "caption": "API 가용성이 98%로 회복한 뒤에도 대시보드는 낮은 가용성에 머물렀으며, 두 번째 API 장애를 거쳐 19:12에 함께 회복했습니다.",
+  "note": "UTC 대표 시점의 가용성입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "대시보드",
+      "sub": "18:05경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "API",
+      "sub": "18:05경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "약 65%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "대시보드",
+      "sub": "18:17",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "API",
+      "sub": "18:17",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98,
+          "label": "98%",
+          "sub": "원문 타임라인 수치",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "대시보드",
+      "sub": "19:00경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "API",
+      "sub": "19:00경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "약 75%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "대시보드",
+      "sub": "19:12",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "sub": "원문 타임라인 수치",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "API",
+      "sub": "19:12",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

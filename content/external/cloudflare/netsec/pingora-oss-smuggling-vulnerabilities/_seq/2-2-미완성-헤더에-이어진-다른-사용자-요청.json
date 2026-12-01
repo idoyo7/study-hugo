@@ -1,0 +1,67 @@
+{
+  "caption": "백엔드에 남은 불완전한 공격 요청 헤더에 다른 사용자의 요청이 이어 붙으면, 그 사용자에게 공격자가 유도한 /admin 응답이 돌아갈 수 있습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "다른 사용자"
+    },
+    {
+      "id": "pingora",
+      "label": "Pingora"
+    },
+    {
+      "id": "backend",
+      "label": "백엔드"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "backend"
+      ],
+      "lines": [
+        "앞선 /admin 헤더가 미완성",
+        "나머지 헤더 수신 대기"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "pingora"
+      ],
+      "label": "1. GET / 요청"
+    },
+    {
+      "msg": [
+        "pingora",
+        "backend"
+      ],
+      "label": "2. GET / 요청 전달"
+    },
+    {
+      "note": [
+        "backend"
+      ],
+      "lines": [
+        "앞선 /admin 헤더와 결합",
+        "다른 사용자의 요청을 이어 붙임"
+      ]
+    },
+    {
+      "msg": [
+        "backend",
+        "pingora"
+      ],
+      "label": "3. /admin 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "pingora",
+        "client"
+      ],
+      "label": "4. /admin 응답",
+      "dashed": true
+    }
+  ]
+}

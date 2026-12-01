@@ -1,0 +1,68 @@
+{
+  "caption": "중앙 권한 기관은 프로비저닝 데이터베이스로 머신 속성을 검증하고 고유한 비밀 키를 발급하며, 이 과정은 TLS 핸드셰이크의 임계 경로 밖에서 수행합니다.",
+  "participants": [
+    {
+      "id": "db",
+      "label": "프로비저닝 DB"
+    },
+    {
+      "id": "authority",
+      "label": "중앙 권한 기관"
+    },
+    {
+      "id": "machine",
+      "label": "데이터 센터 머신"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "authority",
+        "machine"
+      ],
+      "lines": [
+        "발급 시점: 최초 기동·키 교체·속성 변경",
+        "TLS 핸드셰이크 임계 경로 밖"
+      ]
+    },
+    {
+      "msg": [
+        "machine",
+        "authority"
+      ],
+      "label": "1. 머신 속성 제시"
+    },
+    {
+      "msg": [
+        "authority",
+        "db"
+      ],
+      "label": "2. 속성 검증"
+    },
+    {
+      "msg": [
+        "db",
+        "authority"
+      ],
+      "label": "3. 검증된 속성",
+      "dashed": true
+    },
+    {
+      "note": [
+        "authority"
+      ],
+      "lines": [
+        "마스터 비밀 키로",
+        "머신별 비밀 키 생성"
+      ]
+    },
+    {
+      "msg": [
+        "authority",
+        "machine"
+      ],
+      "label": "4. 속성 기반 비밀 키",
+      "dashed": true
+    }
+  ]
+}

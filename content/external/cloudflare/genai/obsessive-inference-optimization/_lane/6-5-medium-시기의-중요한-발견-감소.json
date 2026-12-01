@@ -1,0 +1,85 @@
+{
+  "caption": "9월 말 medium 설정에서는 Sonnet 리뷰어의 중요한 발견이 full 등급 리뷰당 약 0.22건으로, 변경 전 0.28건보다 적습니다.",
+  "note": "코드 품질·보안·성능 합계인 9월 말 표본이며 10월 무작위 비교와 별개입니다; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 2.5,
+    "unit": "건",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "전체 지적",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.402,
+          "label": "1.402건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "중요",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.22,
+          "label": "약 0.22건",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "사소함",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.81,
+          "label": "약 0.81건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "중복",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.04,
+          "label": "약 0.04건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "오류",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.03,
+          "label": "약 0.03건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "검증 불가",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "label": "약 0.30건",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

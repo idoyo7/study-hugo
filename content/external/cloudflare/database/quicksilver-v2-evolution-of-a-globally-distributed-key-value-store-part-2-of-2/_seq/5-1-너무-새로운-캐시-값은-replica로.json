@@ -1,0 +1,109 @@
+{
+  "caption": "버전 1000의 프록시는 버전 1002에 기록된 key1 대신 replica의 과거 값을 사용하지만, 버전 994에 기록된 key2는 캐시에서 읽을 수 있습니다.",
+  "participants": [
+    {
+      "id": "proxy",
+      "label": "프록시"
+    },
+    {
+      "id": "relay",
+      "label": "릴레이"
+    },
+    {
+      "id": "shard",
+      "label": "캐시 샤드"
+    },
+    {
+      "id": "replica",
+      "label": "저장 서버 replica"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "proxy"
+      ],
+      "lines": [
+        "데이터베이스 버전 1000"
+      ]
+    },
+    {
+      "msg": [
+        "proxy",
+        "relay"
+      ],
+      "label": "1. 캐시 미스 조회"
+    },
+    {
+      "msg": [
+        "relay",
+        "shard"
+      ],
+      "label": "2. 캐시 값 조회"
+    },
+    {
+      "alt": "key1 · 캐시 값이 너무 새로운 경우",
+      "steps": [
+        {
+          "msg": [
+            "shard",
+            "relay"
+          ],
+          "label": "3. B · 기록 버전 1002",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "relay",
+            "replica"
+          ],
+          "label": "4. 버전 1000의 key1"
+        },
+        {
+          "msg": [
+            "replica",
+            "relay"
+          ],
+          "label": "5. 과거 값 A",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "relay",
+            "proxy"
+          ],
+          "label": "6. key1 = A",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "key2 · 캐시 값을 사용할 수 있는 경우",
+      "elseSteps": [
+        {
+          "msg": [
+            "shard",
+            "relay"
+          ],
+          "label": "3. X · 기록 버전 994",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "relay",
+            "proxy"
+          ],
+          "label": "4. key2 = X",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "replica"
+      ],
+      "lines": [
+        "최근 변경 키의",
+        "여러 버전 보관"
+      ]
+    }
+  ]
+}

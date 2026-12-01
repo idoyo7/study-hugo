@@ -1,0 +1,111 @@
+{
+  "caption": "코어에서 엣지까지 새 루트 존의 배포는 계속됐지만, 파싱에 실패한 static_zone은 메모리에 남은 이전 사본으로 응답했습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "core",
+      "label": "코어 네트워크",
+      "members": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "엣지 데이터 센터",
+      "members": [
+        "quicksilver",
+        "new",
+        "cached",
+        "static",
+        "resolver"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 0,
+      "label": "루트 서버",
+      "kind": "src"
+    },
+    {
+      "id": "ingest",
+      "col": 1,
+      "row": 0,
+      "label": "Core Ingest",
+      "kind": "proc"
+    },
+    {
+      "id": "quicksilver",
+      "col": 2,
+      "row": 0,
+      "label": "Quicksilver",
+      "kind": "proc"
+    },
+    {
+      "id": "new",
+      "col": 3,
+      "row": 0,
+      "label": "새 루트 존",
+      "sub": "ZONEMD 포함",
+      "kind": "store"
+    },
+    {
+      "id": "cached",
+      "col": 2,
+      "row": 1,
+      "label": "이전 사본",
+      "sub": "9월 21일 수신",
+      "kind": "store"
+    },
+    {
+      "id": "static",
+      "col": 3,
+      "row": 1,
+      "label": "static_zone",
+      "kind": "proc"
+    },
+    {
+      "id": "resolver",
+      "col": 2,
+      "row": 2,
+      "label": "리졸버",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "ingest",
+      "label": "수신"
+    },
+    {
+      "from": "ingest",
+      "to": "quicksilver",
+      "label": "배포"
+    },
+    {
+      "from": "quicksilver",
+      "to": "new",
+      "label": "전달"
+    },
+    {
+      "from": "new",
+      "to": "static",
+      "label": "파싱 실패",
+      "dashed": true
+    },
+    {
+      "from": "cached",
+      "to": "static",
+      "label": "폴백",
+      "dashed": true
+    },
+    {
+      "from": "static",
+      "to": "resolver",
+      "label": "응답"
+    }
+  ]
+}

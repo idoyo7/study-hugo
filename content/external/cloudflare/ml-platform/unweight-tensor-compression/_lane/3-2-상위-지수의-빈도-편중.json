@@ -1,0 +1,106 @@
+{
+  "caption": "원문 분포 그림의 첫 여덟 막대는 소수의 지수에 빈도가 크게 몰리는 형태를 보여 줍니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 원문 막대의 합이 100%를 넘으므로 정규화된 확률 분포로 해석할 수 없습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "첫째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 94,
+          "label": "약 94%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "둘째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 86,
+          "label": "약 86%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "셋째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 63,
+          "label": "약 63%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "넷째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "label": "약 43%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "다섯째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "약 32%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "여섯째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "약 23%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "일곱째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "약 18%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "여덟째 지수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "약 13%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "caption": "전 세계 HTTP 처리 프로세스의 CPU 포화 비율은 18:50경 약 7.2%까지 높아졌다가 19:30경 약 0.6%로 낮아졌습니다.",
+  "note": "2024-06-20 UTC · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 8,
+    "unit": "%",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "lanes": [
+    {
+      "label": "18:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.2,
+          "label": "약 3.2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.1,
+          "label": "약 4.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.2,
+          "label": "약 7.2%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "19:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.1,
+          "label": "약 2.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "19:20",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.8,
+          "label": "약 2.8%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "19:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.6,
+          "label": "약 0.6%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

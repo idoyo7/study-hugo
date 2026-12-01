@@ -1,0 +1,78 @@
+{
+  "caption": "아시아의 요청이 Chicago upper tier를 거쳐 Singapore 오리진으로 향하면 바다를 두 번 건너는 헤어핀 경로가 됩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "아시아 사용자"
+    },
+    {
+      "id": "lower",
+      "label": "인근 lower tier"
+    },
+    {
+      "id": "upper",
+      "label": "Chicago upper tier"
+    },
+    {
+      "id": "origin",
+      "label": "Singapore 오리진"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "lower"
+      ],
+      "label": "1. 요청"
+    },
+    {
+      "msg": [
+        "lower",
+        "upper"
+      ],
+      "label": "2. Chicago로 전달"
+    },
+    {
+      "msg": [
+        "upper",
+        "origin"
+      ],
+      "label": "3. Singapore 조회"
+    },
+    {
+      "note": [
+        "lower",
+        "origin"
+      ],
+      "lines": [
+        "오리진 조회까지 바다를 두 번 횡단",
+        "수백 ms 추가 가능: 경로의 지연 설명"
+      ]
+    },
+    {
+      "msg": [
+        "origin",
+        "upper"
+      ],
+      "label": "4. 오리진 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "upper",
+        "lower"
+      ],
+      "label": "5. 응답 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "lower",
+        "client"
+      ],
+      "label": "6. 사용자 응답",
+      "dashed": true
+    }
+  ]
+}

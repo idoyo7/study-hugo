@@ -1,0 +1,60 @@
+{
+  "caption": "Scanner는 Browser Pool에서 사용 가능한 브라우저 ID를 받아 해당 Browser Controller에 탐색을 맡기고 초기 보고서를 돌려받습니다.",
+  "participants": [
+    {
+      "id": "scanner",
+      "label": "Scanner"
+    },
+    {
+      "id": "pool",
+      "label": "Browser Pool"
+    },
+    {
+      "id": "controller",
+      "label": "Browser Controller"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "scanner",
+        "pool"
+      ],
+      "label": "1. 가용 브라우저 조회"
+    },
+    {
+      "note": [
+        "pool",
+        "controller"
+      ],
+      "lines": [
+        "원문 그림의 브라우저 상태 예",
+        "ID 1: 사용 가능 · 마지막 신호 2초 전",
+        "ID 2: 사용 중 · 마지막 신호 4초 전"
+      ]
+    },
+    {
+      "msg": [
+        "pool",
+        "scanner"
+      ],
+      "label": "2. 브라우저 ID 반환",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "scanner",
+        "controller"
+      ],
+      "label": "3. 탐색 요청"
+    },
+    {
+      "msg": [
+        "controller",
+        "scanner"
+      ],
+      "label": "4. 초기 보고서 반환",
+      "dashed": true
+    }
+  ]
+}

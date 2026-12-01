@@ -1,0 +1,64 @@
+{
+  "caption": "자식 포인터가 두 개뿐이면 세 리프를 연결할 때 중간 노드가 필요합니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 1,
+      "label": "루트",
+      "kind": "query"
+    },
+    {
+      "id": "im",
+      "col": 1,
+      "row": 0,
+      "label": "중간 노드",
+      "sub": "IM",
+      "kind": "query"
+    },
+    {
+      "id": "right",
+      "col": 1,
+      "row": 2,
+      "label": "0010",
+      "sub": "본문의 3과 표기 차이",
+      "kind": "sink"
+    },
+    {
+      "id": "zero",
+      "col": 2,
+      "row": 0,
+      "label": "0000",
+      "kind": "sink"
+    },
+    {
+      "id": "one",
+      "col": 2,
+      "row": 1,
+      "label": "0001",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "im",
+      "label": "분기"
+    },
+    {
+      "from": "root",
+      "to": "right",
+      "label": "분기"
+    },
+    {
+      "from": "im",
+      "to": "zero",
+      "label": "분기"
+    },
+    {
+      "from": "im",
+      "to": "one",
+      "label": "분기"
+    }
+  ]
+}

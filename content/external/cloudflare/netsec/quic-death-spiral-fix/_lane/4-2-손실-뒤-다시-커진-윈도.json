@@ -1,0 +1,105 @@
+{
+  "caption": "Reno와 수정 후 CUBIC은 모두 손실 주입이 끝난 뒤 윈도를 다시 키워 약 128,000바이트에 도달했습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 미확인 데이터는 해당 시점 진동의 상단",
+  "axis": {
+    "kind": "linear",
+    "max": 140000,
+    "unit": " B",
+    "ticks": [
+      0,
+      35000,
+      70000,
+      105000,
+      140000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Reno 윈도",
+      "sub": "약 2초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2700,
+          "label": "약 2,700바이트",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Reno 윈도",
+      "sub": "약 3.35초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128000,
+          "label": "약 128,000바이트",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Reno 미확인",
+      "sub": "약 3.35초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128000,
+          "label": "약 128,000바이트",
+          "sub": "bytes_in_flight 상단",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "수정 후 윈도",
+      "sub": "약 2초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2700,
+          "label": "약 2,700바이트",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "수정 후 윈도",
+      "sub": "약 3.4초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128000,
+          "label": "약 128,000바이트",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "수정 후 미확인",
+      "sub": "약 3.4초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128000,
+          "label": "약 128,000바이트",
+          "sub": "bytes_in_flight 상단",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "수정 후 임계값",
+      "sub": "약 3.4초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90000,
+          "label": "약 90,000바이트",
+          "sub": "ssthresh",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "caption": "Unweight의 재구성 경로는 압축 가중치를 SMEM으로 가져와 BF16으로 복원하고 텐서 코어에 전달하므로, 복원된 가중치의 HBM 왕복을 생략합니다.",
+  "groups": [
+    {
+      "id": "hbm",
+      "label": "HBM · 80 GB",
+      "members": [
+        "compressed"
+      ]
+    },
+    {
+      "id": "smem",
+      "label": "SMEM · SM당 228 KB",
+      "members": [
+        "staged",
+        "restored"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "compressed",
+      "col": 0,
+      "row": 0,
+      "label": "압축 가중치",
+      "kind": "store"
+    },
+    {
+      "id": "staged",
+      "col": 1,
+      "row": 0,
+      "label": "압축 가중치",
+      "sub": "온칩 임시 저장",
+      "kind": "store"
+    },
+    {
+      "id": "restored",
+      "col": 1,
+      "row": 1,
+      "label": "BF16 가중치",
+      "sub": "온칩 재구성",
+      "kind": "proc"
+    },
+    {
+      "id": "tensor",
+      "col": 2,
+      "row": 1,
+      "label": "텐서 코어",
+      "sub": "행렬 곱셈",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "compressed",
+      "to": "staged",
+      "label": "읽기"
+    },
+    {
+      "from": "staged",
+      "to": "restored",
+      "label": "BF16 복원"
+    },
+    {
+      "from": "restored",
+      "to": "tensor",
+      "label": "계산"
+    }
+  ]
+}

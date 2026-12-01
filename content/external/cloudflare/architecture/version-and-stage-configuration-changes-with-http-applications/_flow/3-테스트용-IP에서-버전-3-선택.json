@@ -1,0 +1,91 @@
+{
+  "caption": "예시의 같은 zone 요청을 테스트용으로 예약된 IP에 보내면 Routing Rules가 아직 일반 트래픽에 배포하지 않은 버전 3의 설정을 선택합니다.",
+  "token": true,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "ownership",
+        "rules",
+        "lookup",
+        "config",
+        "process"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 0,
+      "label": "테스트용 IP 요청",
+      "sub": "대상 zone",
+      "kind": "src"
+    },
+    {
+      "id": "ownership",
+      "col": 1,
+      "row": 0,
+      "label": "소유권 조회",
+      "sub": "계정 · zone 설정",
+      "kind": "query"
+    },
+    {
+      "id": "rules",
+      "col": 1,
+      "row": 1,
+      "label": "Routing Rules",
+      "kind": "query"
+    },
+    {
+      "id": "lookup",
+      "col": 1,
+      "row": 2,
+      "label": "설정 조회 값",
+      "sub": "같은 계정 · 버전 3",
+      "kind": "proc"
+    },
+    {
+      "id": "config",
+      "col": 2,
+      "row": 2,
+      "label": "버전 3 설정",
+      "kind": "store"
+    },
+    {
+      "id": "process",
+      "col": 2,
+      "row": 3,
+      "label": "요청 처리",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "ownership",
+      "label": "요청"
+    },
+    {
+      "from": "ownership",
+      "to": "rules",
+      "label": "규칙 확인"
+    },
+    {
+      "from": "rules",
+      "to": "lookup",
+      "label": "zone·IP 일치"
+    },
+    {
+      "from": "lookup",
+      "to": "config",
+      "label": "로드"
+    },
+    {
+      "from": "config",
+      "to": "process",
+      "label": "적용"
+    }
+  ]
+}

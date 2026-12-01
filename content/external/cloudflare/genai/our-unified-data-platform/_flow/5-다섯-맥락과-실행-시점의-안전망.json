@@ -1,0 +1,94 @@
+{
+  "caption": "Skipper는 1~5계층에서 검색한 맥락으로 SQL을 작성하고, 판단이 어려울 때만 6계층의 실행 시점 조회로 부족한 정보를 보완합니다.",
+  "nodes": [
+    {
+      "id": "schema",
+      "col": 0,
+      "row": 0,
+      "label": "1. 스키마·사용 정보",
+      "sub": "컬럼·키·빈번한 조인",
+      "kind": "store"
+    },
+    {
+      "id": "annotations",
+      "col": 0,
+      "row": 1,
+      "label": "2. 사람의 주석",
+      "sub": "설명·태그·소유자",
+      "kind": "store"
+    },
+    {
+      "id": "code",
+      "col": 0,
+      "row": 2,
+      "label": "3. 코드 기반 지식",
+      "sub": "Transformer의 설명",
+      "kind": "store"
+    },
+    {
+      "id": "skipper",
+      "col": 1,
+      "row": 1,
+      "label": "Skipper",
+      "sub": "맥락 기반 SQL 작성",
+      "kind": "proc"
+    },
+    {
+      "id": "models",
+      "col": 2,
+      "row": 0,
+      "label": "4. 데이터 모델",
+      "sub": "사람이 작성한 지침",
+      "kind": "store"
+    },
+    {
+      "id": "memory",
+      "col": 2,
+      "row": 1,
+      "label": "5. 기억",
+      "sub": "사용자별·공통 교정",
+      "kind": "store"
+    },
+    {
+      "id": "runtime",
+      "col": 2,
+      "row": 2,
+      "label": "6. 실행 시점 확인",
+      "sub": "스키마·행 수·고유값",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "schema",
+      "to": "skipper",
+      "label": "검색"
+    },
+    {
+      "from": "annotations",
+      "to": "skipper",
+      "label": "검색"
+    },
+    {
+      "from": "code",
+      "to": "skipper",
+      "label": "검색"
+    },
+    {
+      "from": "models",
+      "to": "skipper",
+      "label": "검색"
+    },
+    {
+      "from": "memory",
+      "to": "skipper",
+      "label": "검색"
+    },
+    {
+      "from": "runtime",
+      "to": "skipper",
+      "label": "보완",
+      "dashed": true
+    }
+  ]
+}

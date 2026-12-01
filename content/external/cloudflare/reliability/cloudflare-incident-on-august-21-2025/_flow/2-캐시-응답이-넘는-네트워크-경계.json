@@ -1,0 +1,124 @@
+{
+  "caption": "캐시 응답은 Cloudflare 내부 라우터와 DCI를 거쳐 엣지에 도달한 뒤 외부 데이터 센터의 라우터나 스위치로 나갑니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "데이터 센터 1 · Cloudflare",
+      "members": [
+        "server",
+        "rack-router",
+        "colo-router",
+        "edge-left",
+        "edge-right"
+      ]
+    },
+    {
+      "id": "third-party",
+      "label": "데이터 센터 2 · 외부망",
+      "members": [
+        "remote-left",
+        "switch",
+        "remote-right"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "server",
+      "col": 0,
+      "row": 0,
+      "label": "서버",
+      "sub": "랙 내부",
+      "kind": "src"
+    },
+    {
+      "id": "rack-router",
+      "col": 0,
+      "row": 1,
+      "label": "라우터",
+      "sub": "랙 내부",
+      "kind": "proc"
+    },
+    {
+      "id": "colo-router",
+      "col": 1,
+      "row": 1,
+      "label": "라우터",
+      "sub": "Colo 내부",
+      "kind": "proc"
+    },
+    {
+      "id": "edge-left",
+      "col": 2,
+      "row": 1,
+      "label": "엣지 라우터",
+      "kind": "proc"
+    },
+    {
+      "id": "edge-right",
+      "col": 2,
+      "row": 2,
+      "label": "엣지 라우터",
+      "kind": "proc"
+    },
+    {
+      "id": "remote-left",
+      "col": 3,
+      "row": 0,
+      "label": "외부 라우터",
+      "kind": "sink"
+    },
+    {
+      "id": "switch",
+      "col": 3,
+      "row": 1,
+      "label": "네트워크 스위치",
+      "kind": "sink"
+    },
+    {
+      "id": "remote-right",
+      "col": 3,
+      "row": 2,
+      "label": "외부 라우터",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "server",
+      "to": "rack-router",
+      "label": "응답"
+    },
+    {
+      "from": "rack-router",
+      "to": "colo-router",
+      "label": "DCI"
+    },
+    {
+      "from": "colo-router",
+      "to": "edge-left",
+      "label": "응답"
+    },
+    {
+      "from": "edge-left",
+      "to": "remote-left",
+      "label": "응답"
+    },
+    {
+      "from": "edge-left",
+      "to": "switch",
+      "label": "응답"
+    },
+    {
+      "from": "edge-right",
+      "to": "switch",
+      "label": "응답"
+    },
+    {
+      "from": "edge-right",
+      "to": "remote-right",
+      "label": "응답"
+    }
+  ]
+}

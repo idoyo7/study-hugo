@@ -1,0 +1,71 @@
+{
+  "caption": "사용자 컴퓨터에서 실행하는 my-worker는 로컬에서 모사한 KV·R2와 Cloudflare 네트워크의 원격 KV_2를 함께 사용합니다.",
+  "groups": [
+    {
+      "id": "local",
+      "label": "사용자 컴퓨터",
+      "members": [
+        "kv",
+        "worker",
+        "r2"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare 네트워크",
+      "members": [
+        "remote-kv"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kv",
+      "col": 0,
+      "row": 0,
+      "label": "KV",
+      "sub": "로컬 모사",
+      "kind": "store"
+    },
+    {
+      "id": "worker",
+      "col": 0,
+      "row": 1,
+      "label": "my-worker",
+      "kind": "src"
+    },
+    {
+      "id": "r2",
+      "col": 0,
+      "row": 2,
+      "label": "R2",
+      "sub": "로컬 모사",
+      "kind": "store"
+    },
+    {
+      "id": "remote-kv",
+      "col": 1,
+      "row": 1,
+      "label": "KV_2",
+      "sub": "remote: true",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "worker",
+      "to": "kv",
+      "label": "호출"
+    },
+    {
+      "from": "worker",
+      "to": "r2",
+      "label": "호출"
+    },
+    {
+      "from": "worker",
+      "to": "remote-kv",
+      "label": "호출"
+    }
+  ]
+}

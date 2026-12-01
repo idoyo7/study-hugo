@@ -1,0 +1,108 @@
+{
+  "caption": "Browser Controller는 브라우저가 없을 때만 실행하고 탐색 뒤에는 페이지를 닫으며, 예제의 5초 주기 알람으로 연결을 유지해 다음 스캔에 재사용합니다.",
+  "participants": [
+    {
+      "id": "controller",
+      "label": "Browser Controller"
+    },
+    {
+      "id": "rendering",
+      "label": "Browser Rendering API"
+    },
+    {
+      "id": "chrome",
+      "label": "Google Chrome"
+    },
+    {
+      "id": "website",
+      "label": "웹사이트"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "브라우저가 없을 때",
+      "steps": [
+        {
+          "msg": [
+            "controller",
+            "rendering"
+          ],
+          "label": "브라우저 실행 요청"
+        },
+        {
+          "msg": [
+            "rendering",
+            "chrome"
+          ],
+          "label": "실행·DevTools 연결"
+        }
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "chrome"
+      ],
+      "label": "페이지 생성·탐색 지시"
+    },
+    {
+      "msg": [
+        "chrome",
+        "website"
+      ],
+      "label": "URL 접속"
+    },
+    {
+      "msg": [
+        "website",
+        "chrome"
+      ],
+      "label": "페이지 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "chrome",
+        "controller"
+      ],
+      "label": "탐색 결과 반환",
+      "dashed": true
+    },
+    {
+      "note": [
+        "controller",
+        "chrome"
+      ],
+      "lines": [
+        "DOM 수집 뒤 페이지 닫기",
+        "브라우저는 다음 스캔에 재사용"
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "chrome"
+      ],
+      "label": "버전 확인"
+    },
+    {
+      "msg": [
+        "chrome",
+        "controller"
+      ],
+      "label": "버전 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "controller",
+        "chrome"
+      ],
+      "lines": [
+        "버전 확인은 5초 주기 알람에서 반복",
+        "풀에 생존 통보 후 다음 알람 예약",
+        "5초는 단순화한 예제의 설정값"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "caption": "필요한 롤백 stub이 없으면 replay로 돌아가 완료된 step의 본문 대신 저장된 결과를 재사용하여 stub을 복원하고, 롤백 결과를 최종 상태에 남깁니다.",
+  "nodes": [
+    {
+      "id": "run",
+      "col": 0,
+      "row": 0,
+      "label": "실행·replay",
+      "kind": "src"
+    },
+    {
+      "id": "cached",
+      "col": 1,
+      "row": 0,
+      "label": "저장 결과 여부",
+      "kind": "query"
+    },
+    {
+      "id": "step",
+      "col": 2,
+      "row": 1,
+      "label": "step 본문 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "stub",
+      "col": 1,
+      "row": 2,
+      "label": "롤백 stub 구성",
+      "sub": "보상 대상 핸들러",
+      "kind": "proc"
+    },
+    {
+      "id": "available",
+      "col": 0,
+      "row": 2,
+      "label": "stub 확보 여부",
+      "kind": "query"
+    },
+    {
+      "id": "rollback",
+      "col": 0,
+      "row": 3,
+      "label": "롤백 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "terminal",
+      "col": 1,
+      "row": 3,
+      "label": "최종 상태",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "cached",
+      "label": "step 진입"
+    },
+    {
+      "from": "cached",
+      "to": "step",
+      "label": "없음"
+    },
+    {
+      "from": "cached",
+      "to": "stub",
+      "label": "저장 결과 재사용"
+    },
+    {
+      "from": "step",
+      "to": "stub",
+      "label": "구성"
+    },
+    {
+      "from": "stub",
+      "to": "terminal",
+      "label": "최종 성공"
+    },
+    {
+      "from": "stub",
+      "to": "available",
+      "label": "최종 오류",
+      "dashed": true
+    },
+    {
+      "from": "available",
+      "to": "run",
+      "label": "없음 · replay",
+      "dashed": true
+    },
+    {
+      "from": "available",
+      "to": "rollback",
+      "label": "있음",
+      "dashed": true
+    },
+    {
+      "from": "rollback",
+      "to": "terminal",
+      "label": "결과 추가",
+      "dashed": true
+    }
+  ]
+}

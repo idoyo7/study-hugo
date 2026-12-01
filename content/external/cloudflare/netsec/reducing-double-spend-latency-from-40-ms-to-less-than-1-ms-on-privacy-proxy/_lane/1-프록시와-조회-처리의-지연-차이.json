@@ -1,0 +1,67 @@
+{
+  "caption": "느린 프록시들의 검사 지연 중앙값은 약 45~46.5 ms인 반면, mcrouter의 서버별 평균 처리 지연은 그래프의 급증 지점에서도 약 1.8 ms입니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 범례 없는 개별 선들은 전체 관측 범위의 하단·상단으로 요약했으며, 두 그래프의 집계 방식은 다릅니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": " ms",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "프록시 하단",
+      "sub": "검사 지연 중앙값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45 ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "프록시 상단",
+      "sub": "검사 지연 중앙값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46.5,
+          "label": "약 46.5 ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "mcrouter 하단",
+      "sub": "서버별 평균 지연",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.15,
+          "label": "약 0.15 ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "mcrouter 상단",
+      "sub": "급증 지점 포함",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.8,
+          "label": "약 1.8 ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

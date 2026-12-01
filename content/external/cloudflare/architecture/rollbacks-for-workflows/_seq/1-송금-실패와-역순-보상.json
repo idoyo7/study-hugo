@@ -1,0 +1,109 @@
+{
+  "caption": "B 은행 입금 실패로 송금이 최종 실패하면 step 시작 순서의 역순으로 보상하며, B 계좌의 입금이 확정됐다면 이를 출금한 뒤 A 계좌에 다시 입금합니다.",
+  "participants": [
+    {
+      "id": "workflow",
+      "label": "워크플로"
+    },
+    {
+      "id": "bank-a",
+      "label": "A 은행"
+    },
+    {
+      "id": "bank-b",
+      "label": "B 은행"
+    },
+    {
+      "id": "owners",
+      "label": "계좌 소유자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "workflow",
+        "bank-a"
+      ],
+      "label": "1. 출금 요청"
+    },
+    {
+      "msg": [
+        "bank-a",
+        "workflow"
+      ],
+      "label": "2. 출금 확정",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "workflow",
+        "bank-b"
+      ],
+      "label": "3. 입금 요청"
+    },
+    {
+      "alt": "입금 성공",
+      "steps": [
+        {
+          "msg": [
+            "bank-b",
+            "workflow"
+          ],
+          "label": "4. 입금 확정",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "workflow",
+            "owners"
+          ],
+          "label": "5. 확인 메일 발송"
+        },
+        {
+          "note": [
+            "workflow",
+            "owners"
+          ],
+          "lines": [
+            "송금 완료"
+          ]
+        }
+      ],
+      "elseLabel": "입금 실패로 워크플로 최종 실패",
+      "elseSteps": [
+        {
+          "msg": [
+            "bank-b",
+            "workflow"
+          ],
+          "label": "4. 입금 실패",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "workflow",
+            "bank-b"
+          ],
+          "label": "5. 입금 확정 시 출금"
+        },
+        {
+          "msg": [
+            "workflow",
+            "bank-a"
+          ],
+          "label": "6. 출금액 재입금"
+        },
+        {
+          "note": [
+            "workflow",
+            "bank-b"
+          ],
+          "lines": [
+            "step 시작 순서의 역순으로 보상",
+            "송금 롤백 완료"
+          ]
+        }
+      ]
+    }
+  ]
+}

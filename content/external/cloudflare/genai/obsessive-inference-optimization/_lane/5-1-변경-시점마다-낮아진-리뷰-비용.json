@@ -1,0 +1,115 @@
+{
+  "caption": "prefix·호출·모델 설정을 순차 변경하면서 등급 구성을 고정한 평일 리뷰 비용은 10월 6일 $0.75까지 내려갑니다.",
+  "note": "10/5 저녁부터 코드 품질 medium/high 50:50; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 2.5,
+    "unit": "달러",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "① 9/16 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.02,
+          "label": "공통 prefix",
+          "sub": "$2.02 · 원문 명시",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "② 9/18",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.87,
+          "label": "코디네이터 설정 통일",
+          "sub": "약 $1.87",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "③ 9/21",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.82,
+          "label": "미사용 도구 제거",
+          "sub": "약 $1.82",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "④ 9/23",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "label": "Sonnet medium·호출 축소",
+          "sub": "약 $1.50",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "⑤ 9/24",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.1,
+          "label": "코디네이터·준수 Opus 5.5",
+          "sub": "약 $1.10",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "⑥ 10/2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.96,
+          "label": "OpenCode 2.x",
+          "sub": "약 $0.96",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "⑦ 10/3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.9,
+          "label": "Sonnet 5.5 절반 적용",
+          "sub": "약 $0.90",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "⑧ 10/5~6",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.75,
+          "label": "Sonnet 5.5 전체 적용",
+          "sub": "품질 effort 분할 · 끝값 $0.75",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

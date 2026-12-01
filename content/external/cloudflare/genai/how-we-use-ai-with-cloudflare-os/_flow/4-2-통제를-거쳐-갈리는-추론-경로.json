@@ -1,0 +1,52 @@
+{
+  "caption": "앱과 에이전트의 AI 요청은 Cloudflare AI Controls를 거쳐 Cloudflare Workers AI 또는 외부 추론으로 전달됩니다.",
+  "nodes": [
+    {
+      "id": "apps",
+      "col": 0,
+      "row": 1,
+      "label": "앱·에이전트",
+      "sub": "스킬·하니스·배포 에이전트",
+      "kind": "src"
+    },
+    {
+      "id": "controls",
+      "col": 1,
+      "row": 1,
+      "label": "Cloudflare AI Controls",
+      "sub": "역할·스킬별 모델 선택",
+      "kind": "query"
+    },
+    {
+      "id": "workers",
+      "col": 2,
+      "row": 0,
+      "label": "Cloudflare Workers AI",
+      "kind": "proc"
+    },
+    {
+      "id": "external",
+      "col": 2,
+      "row": 2,
+      "label": "외부 추론",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "apps",
+      "to": "controls",
+      "label": "AI 요청"
+    },
+    {
+      "from": "controls",
+      "to": "workers",
+      "label": "라우팅"
+    },
+    {
+      "from": "controls",
+      "to": "external",
+      "label": "라우팅"
+    }
+  ]
+}

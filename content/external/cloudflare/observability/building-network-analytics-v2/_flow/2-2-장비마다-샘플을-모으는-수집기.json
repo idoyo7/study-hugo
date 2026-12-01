@@ -1,0 +1,84 @@
+{
+  "caption": "전통적인 네트워크에서는 방화벽·라우터·로드 밸런서가 각각 패킷 샘플을 sFlow 수집기로 보내 장비별 관측을 가능하게 합니다.",
+  "nodes": [
+    {
+      "id": "packets",
+      "col": 0,
+      "row": 0,
+      "label": "패킷",
+      "kind": "src"
+    },
+    {
+      "id": "firewall",
+      "col": 1,
+      "row": 0,
+      "label": "방화벽",
+      "kind": "proc"
+    },
+    {
+      "id": "router",
+      "col": 1,
+      "row": 1,
+      "label": "라우터",
+      "kind": "proc"
+    },
+    {
+      "id": "lb",
+      "col": 1,
+      "row": 2,
+      "label": "로드 밸런서",
+      "kind": "proc"
+    },
+    {
+      "id": "collector",
+      "col": 2,
+      "row": 0,
+      "label": "sFlow 수집기",
+      "kind": "sink"
+    },
+    {
+      "id": "servers",
+      "col": 2,
+      "row": 2,
+      "label": "서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "packets",
+      "to": "firewall",
+      "label": "유입"
+    },
+    {
+      "from": "firewall",
+      "to": "router",
+      "label": "패킷 전달"
+    },
+    {
+      "from": "router",
+      "to": "lb",
+      "label": "패킷 전달"
+    },
+    {
+      "from": "lb",
+      "to": "servers",
+      "label": "분배"
+    },
+    {
+      "from": "firewall",
+      "to": "collector",
+      "label": "샘플"
+    },
+    {
+      "from": "router",
+      "to": "collector",
+      "label": "샘플"
+    },
+    {
+      "from": "lb",
+      "to": "collector",
+      "label": "샘플"
+    }
+  ]
+}

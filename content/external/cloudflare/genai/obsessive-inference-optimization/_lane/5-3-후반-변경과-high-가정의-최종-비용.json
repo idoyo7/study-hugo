@@ -1,0 +1,110 @@
+{
+  "caption": "후반 변경까지 반영하면 코드 품질을 high로 가정한 리뷰당 비용은 $0.77에 도달하며, 각 절감액은 통제 실험이 아닌 변경 전후 추정입니다.",
+  "note": "변경 막대는 증감액의 절댓값입니다; 마지막 단계는 50:50 비교의 차이로 코드 품질 전체 high를 가정합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 2.5,
+    "unit": "달러",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "준수",
+      "sub": "9/24 · Opus 5.5",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.14,
+          "label": "−$0.14",
+          "sub": "시작 비용의 −6%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "보안 실행 복구",
+      "sub": "9/24",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.05,
+          "label": "+$0.05",
+          "sub": "시작 비용의 +2%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "실험 종료",
+      "sub": "9/25",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.08,
+          "label": "−$0.08",
+          "sub": "시작 비용의 −4%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "수정 반영",
+      "sub": "10/1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.01,
+          "label": "+$0.01",
+          "sub": "시작 비용의 +1%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "OpenCode 2.x",
+      "sub": "10/2~3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.15,
+          "label": "−$0.15",
+          "sub": "Sonnet 5.5 절반 적용 포함 · −6%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "Sonnet 5.5",
+      "sub": "10/5 · 전체 적용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.05,
+          "label": "−$0.05",
+          "sub": "코드 품질 high 가정 · −2%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "현재",
+      "sub": "10/5~6",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.77,
+          "label": "리뷰당 $0.77",
+          "sub": "차트 표시 총감소율 69%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

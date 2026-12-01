@@ -1,0 +1,81 @@
+{
+  "caption": "robe 조건의 예시에서는 조각 범위로 chunk2.bin을 고른 뒤 이진 탐색하여, centroid 3의 벡터 522·554·788로 비교 대상을 좁힙니다.",
+  "participants": [
+    {
+      "id": "query",
+      "label": "질의 처리기"
+    },
+    {
+      "id": "manifest",
+      "label": "매니페스트"
+    },
+    {
+      "id": "r2",
+      "label": "R2"
+    },
+    {
+      "id": "ivf",
+      "label": "IVF 검색"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "query",
+        "manifest"
+      ],
+      "label": "1. robe 조각 이진 탐색"
+    },
+    {
+      "note": [
+        "query",
+        "manifest"
+      ],
+      "lines": [
+        "chunk2.bin 값 범위",
+        "jacket ~ shoes"
+      ]
+    },
+    {
+      "msg": [
+        "manifest",
+        "query"
+      ],
+      "label": "2. chunk2.bin",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "query",
+        "r2"
+      ],
+      "label": "3. chunk2.bin 읽기"
+    },
+    {
+      "msg": [
+        "r2",
+        "query"
+      ],
+      "label": "4. 조각 데이터",
+      "dashed": true
+    },
+    {
+      "note": [
+        "query",
+        "manifest",
+        "r2"
+      ],
+      "lines": [
+        "robe 이진 탐색 결과 · (벡터 ID, centroid 번호)",
+        "(522,3) (554,3) (788,3)"
+      ]
+    },
+    {
+      "msg": [
+        "query",
+        "ivf"
+      ],
+      "label": "5. centroid 3 후보 전달"
+    }
+  ]
+}

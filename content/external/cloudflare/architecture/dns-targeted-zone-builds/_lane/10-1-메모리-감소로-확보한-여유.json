@@ -1,0 +1,64 @@
+{
+  "caption": "타깃 빌드와 통합 스케줄러 적용 후 배포 전체의 워킹셋 메모리는 평균 49GiB에서 7GiB로, 피크 79GiB에서 12GiB로 줄었습니다.",
+  "note": "원문에 명시된 배포 전체 워킹셋 메모리의 평균과 피크",
+  "axis": {
+    "kind": "linear",
+    "max": 80,
+    "unit": "GiB",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "lanes": [
+    {
+      "label": "이전 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "label": "49GiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "이후 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "7GiB",
+          "sub": "86% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "이전 피크",
+      "segments": [
+        {
+          "start": 0,
+          "end": 79,
+          "label": "79GiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "이후 피크",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "12GiB",
+          "sub": "85% 감소",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

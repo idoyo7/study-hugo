@@ -1,0 +1,144 @@
+{
+  "caption": "24시간 그래프 범례의 Mean을 비교하면 p50·p90과 get의 p95에서 proxy와 replica의 지연 시간은 비슷합니다.",
+  "note": "Mean은 시점별 백분위 값의 평균이며 24시간 요청 전체의 백분위가 아님; proxy는 청록, replica는 보라 빗금으로 같은 원점에 겹쳐 표시",
+  "axis": {
+    "kind": "linear",
+    "max": 1.2,
+    "unit": "ms",
+    "ticks": [
+      0,
+      0.3,
+      0.6,
+      0.9,
+      1.2
+    ]
+  },
+  "lanes": [
+    {
+      "label": "get",
+      "sub": "p50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.186,
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 0,
+          "end": 0.185,
+          "label": "proxy 0.185 · replica 0.186 ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "get_prefix",
+      "sub": "p50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.147,
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 0,
+          "end": 0.145,
+          "label": "proxy 0.145 · replica 0.147 ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "get_prefix_keys",
+      "sub": "p50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.268,
+          "kind": "proc"
+        },
+        {
+          "start": 0,
+          "end": 0.248,
+          "label": "proxy 0.268 · replica 0.248 ms",
+          "kind": "store",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "get",
+      "sub": "p90",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.691,
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 0,
+          "end": 0.689,
+          "label": "proxy 0.689 · replica 0.691 ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "get_prefix",
+      "sub": "p90",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.209,
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 0,
+          "end": 0.203,
+          "label": "proxy 0.203 · replica 0.209 ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "get_prefix_keys",
+      "sub": "p90",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.747,
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 0,
+          "end": 0.731,
+          "label": "proxy 0.731 · replica 0.747 ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "get",
+      "sub": "p95",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.16,
+          "kind": "store",
+          "style": "hatch"
+        },
+        {
+          "start": 0,
+          "end": 1.11,
+          "label": "proxy 1.11 · replica 1.16 ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

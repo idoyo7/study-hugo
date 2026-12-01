@@ -1,0 +1,107 @@
+{
+  "caption": "같은 컨슈머 그룹에서 파티션당 활성 컨슈머는 하나이므로, 파티션이 세 개인 예시에서는 네 번째 컨슈머가 맡을 파티션이 없습니다.",
+  "groups": [
+    {
+      "id": "consumers",
+      "label": "컨슈머 그룹",
+      "members": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "id": "topic",
+      "label": "Kafka 스캔 토픽",
+      "members": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "c1",
+      "col": 0,
+      "row": 0,
+      "label": "컨슈머 1",
+      "kind": "proc"
+    },
+    {
+      "id": "c2",
+      "col": 0,
+      "row": 1,
+      "label": "컨슈머 2",
+      "kind": "proc"
+    },
+    {
+      "id": "c3",
+      "col": 0,
+      "row": 2,
+      "label": "컨슈머 3",
+      "kind": "proc"
+    },
+    {
+      "id": "c4",
+      "col": 0,
+      "row": 3,
+      "label": "컨슈머 4",
+      "sub": "할당 없음",
+      "kind": "proc"
+    },
+    {
+      "id": "p1",
+      "col": 1,
+      "row": 0,
+      "label": "파티션 1",
+      "kind": "store"
+    },
+    {
+      "id": "p2",
+      "col": 1,
+      "row": 1,
+      "label": "파티션 2",
+      "kind": "store"
+    },
+    {
+      "id": "p3",
+      "col": 1,
+      "row": 2,
+      "label": "파티션 3",
+      "kind": "store"
+    },
+    {
+      "id": "unassigned",
+      "col": 1,
+      "row": 3,
+      "label": "할당 파티션 없음",
+      "kind": "store",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "c1",
+      "to": "p1",
+      "label": "소비"
+    },
+    {
+      "from": "c2",
+      "to": "p2",
+      "label": "소비"
+    },
+    {
+      "from": "c3",
+      "to": "p3",
+      "label": "소비"
+    },
+    {
+      "from": "c4",
+      "to": "unassigned",
+      "label": "미할당",
+      "dashed": true
+    }
+  ]
+}

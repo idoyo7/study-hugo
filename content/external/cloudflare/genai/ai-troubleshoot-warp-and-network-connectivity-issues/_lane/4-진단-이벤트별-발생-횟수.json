@@ -1,0 +1,54 @@
+{
+  "caption": "원문 진단 예시에서는 잦은 연결 끊김이 12회, Zoom 분할 터널 설정 문제가 1회 감지되고 Comcast DNS 설정 문제는 감지되지 않습니다.",
+  "note": "원문 WARP 진단 화면에 표시된 예시 발생 횟수",
+  "axis": {
+    "kind": "linear",
+    "max": 12,
+    "unit": "회",
+    "ticks": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ]
+  },
+  "lanes": [
+    {
+      "label": "잦은 연결 끊김",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "12회 · 경고",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "Zoom 분할 터널",
+      "sub": "설정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1회 · 경고",
+          "sub": "Zoom 트래픽 제외 누락",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "Comcast DNS",
+      "sub": "설정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0회 · 미감지",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "caption": "파티셔닝 키에 namespace를 추가하면 같은 파티션 삭제 작업으로 특정 namespace의 하루 데이터만 삭제할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "partition",
+      "col": 0,
+      "row": 1,
+      "label": "namespace·일 파티션",
+      "sub": "(ns1, 2025-03-22)",
+      "kind": "store"
+    },
+    {
+      "id": "part1",
+      "col": 1,
+      "row": 0,
+      "label": "ns1_20250322_1_1_0",
+      "kind": "store"
+    },
+    {
+      "id": "part2",
+      "col": 1,
+      "row": 1,
+      "label": "ns1_20250322_2_2_0",
+      "kind": "store"
+    },
+    {
+      "id": "part3",
+      "col": 1,
+      "row": 2,
+      "label": "ns1_20250322_3_5_1",
+      "kind": "store"
+    },
+    {
+      "id": "ns1",
+      "col": 2,
+      "row": 0,
+      "label": "ns1 데이터",
+      "sub": "예시 파트의 3개 행",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "partition",
+      "to": "part1",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition",
+      "to": "part2",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition",
+      "to": "part3",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "part1",
+      "to": "ns1",
+      "label": "포함",
+      "dashed": true
+    }
+  ]
+}

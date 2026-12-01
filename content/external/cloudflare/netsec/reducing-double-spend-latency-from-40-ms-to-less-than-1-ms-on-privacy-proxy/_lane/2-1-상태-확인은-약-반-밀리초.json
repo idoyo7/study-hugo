@@ -1,0 +1,64 @@
+{
+  "caption": "version 명령을 이용한 연결 상태 확인의 지연 중앙값은 그래프의 낮은 구간과 높은 구간 모두 약 500~505 μs로, 1 ms 미만입니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 시각 눈금이 없어 그래프의 왼쪽부터 구간을 구분했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 600,
+    "unit": " μs",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ]
+  },
+  "lanes": [
+    {
+      "label": "초반",
+      "segments": [
+        {
+          "start": 0,
+          "end": 502,
+          "label": "약 502 μs",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "중반 저점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 500.5,
+          "label": "약 500.5 μs",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "후반 고점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 505,
+          "label": "약 505 μs",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "종료 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 502,
+          "label": "약 502 μs",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

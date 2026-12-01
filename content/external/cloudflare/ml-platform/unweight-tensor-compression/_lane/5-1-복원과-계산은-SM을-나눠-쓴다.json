@@ -1,0 +1,64 @@
+{
+  "caption": "SM당 shared memory 228 KB에 재구성 행렬 곱셈 약 227 KB와 디코더 약 16 KB를 함께 담을 수 없어, 복원과 계산에 서로 다른 SM을 배정합니다.",
+  "note": "227 KB + 16 KB > 228 KB; 원문 배분 예시는 복원 SM 약 36개와 행렬 곱셈 SM 약 96개이며 고정 설정이 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 250,
+    "unit": " KB",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ]
+  },
+  "markers": [
+    {
+      "at": 228,
+      "label": "SM당 용량",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "SM 용량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 228,
+          "label": "shared memory",
+          "sub": "228 KB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "행렬 곱셈",
+      "sub": "SM 약 96개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 227,
+          "label": "파이프라인·누산 타일",
+          "sub": "SM당 약 227 KB",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "복원",
+      "sub": "SM 약 36개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "Huffman 조회 테이블",
+          "sub": "SM당 약 16 KB",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

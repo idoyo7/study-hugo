@@ -1,0 +1,72 @@
+{
+  "caption": "Christchurch의 장애 이동 예측에서는 외부로 옮길 트래픽의 99.8%가 Auckland로 향합니다.",
+  "note": "원문 툴팁의 서로 다른 기준을 가진 비율이며 합산하지 않음; 장애 이동 수치는 예측값",
+  "axis": {
+    "kind": "linear",
+    "max": 600,
+    "unit": "%",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ]
+  },
+  "lanes": [
+    {
+      "label": "평균 외부 전송",
+      "sub": "Christchurch",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2%",
+          "sub": "Avg Out Traffic",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "장애 시 목적지",
+      "sub": "Christchurch 출발",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.8,
+          "label": "Auckland 99.8%",
+          "sub": "외부로 옮기는 트래픽의 비중",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "추가 장애 유입",
+      "sub": "Christchurch 도착",
+      "segments": [
+        {
+          "start": 0,
+          "end": 566.7,
+          "label": "566.7%",
+          "sub": "Additional failover traffic",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "추가 유입 출발지",
+      "sub": "Christchurch 도착",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "Auckland 85%",
+          "sub": "추가 장애 유입의 출발지 비중",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

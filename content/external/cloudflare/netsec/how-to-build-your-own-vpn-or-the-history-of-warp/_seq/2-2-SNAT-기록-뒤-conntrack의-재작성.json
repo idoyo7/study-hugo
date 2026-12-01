@@ -1,0 +1,82 @@
+{
+  "caption": "SNAT 규칙은 변환 항목을 기록하고, conntrack은 연결별 주소·포트 대응을 사용해 패킷을 재작성한 뒤 인터넷으로 전달합니다.",
+  "participants": [
+    {
+      "id": "netfilter",
+      "label": "Netfilter"
+    },
+    {
+      "id": "table",
+      "label": "변환 테이블"
+    },
+    {
+      "id": "conntrack",
+      "label": "conntrack"
+    },
+    {
+      "id": "internet",
+      "label": "인터넷"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "netfilter",
+        "table"
+      ],
+      "lines": [
+        "VPN 서버에서 꺼낸 내부 패킷 예시",
+        "출발 10.0.0.2:9000 · 목적 203.0.113.1:443",
+        "GET /index.html HTTP/1.1"
+      ]
+    },
+    {
+      "msg": [
+        "netfilter",
+        "table"
+      ],
+      "label": "1. SNAT 항목 추가"
+    },
+    {
+      "msg": [
+        "netfilter",
+        "conntrack"
+      ],
+      "label": "2. 원래 패킷 전달"
+    },
+    {
+      "msg": [
+        "conntrack",
+        "table"
+      ],
+      "label": "3. 변환 항목 조회"
+    },
+    {
+      "msg": [
+        "table",
+        "conntrack"
+      ],
+      "label": "4. 대응 관계 반환",
+      "dashed": true
+    },
+    {
+      "note": [
+        "table",
+        "conntrack"
+      ],
+      "lines": [
+        "연결별 변환 예시 · 공통 목적지 203.0.113.1:443",
+        "10.0.0.2:9000 → 198.51.100.42:49497",
+        "10.0.0.5:35159 → 198.51.100.42:49499",
+        "활성 연결에서 쓰지 않는 출발지 포트 선택"
+      ]
+    },
+    {
+      "msg": [
+        "conntrack",
+        "internet"
+      ],
+      "label": "5. 재작성 패킷 전달"
+    }
+  ]
+}

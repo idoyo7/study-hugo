@@ -1,0 +1,67 @@
+{
+  "caption": "3대 중 2대씩 조회하는 두 과반수는 반드시 겹치므로, 다른 제안자도 리더가 먼저 기록한 최고 우선순위 제안을 만나게 됩니다.",
+  "nodes": [
+    {
+      "id": "l",
+      "col": 0,
+      "row": 1,
+      "label": "리더 조회",
+      "sub": "recorder 1·2",
+      "kind": "query"
+    },
+    {
+      "id": "r1",
+      "col": 1,
+      "row": 0,
+      "label": "recorder 1",
+      "sub": "리더 제안 ∞",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 1,
+      "row": 1,
+      "label": "recorder 2",
+      "sub": "공유 기록 ∞",
+      "kind": "store"
+    },
+    {
+      "id": "r3",
+      "col": 1,
+      "row": 2,
+      "label": "recorder 3",
+      "sub": "다른 제안 1",
+      "kind": "store"
+    },
+    {
+      "id": "p",
+      "col": 2,
+      "row": 1,
+      "label": "다른 제안자 조회",
+      "sub": "recorder 2·3",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "l",
+      "to": "r1",
+      "label": "조회"
+    },
+    {
+      "from": "l",
+      "to": "r2",
+      "label": "조회"
+    },
+    {
+      "from": "p",
+      "to": "r2",
+      "label": "조회"
+    },
+    {
+      "from": "p",
+      "to": "r3",
+      "label": "조회"
+    }
+  ]
+}

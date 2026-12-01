@@ -1,0 +1,84 @@
+{
+  "caption": "AI 크롤러의 캐시 미스는 선택한 여섯 시점에서 각각 약 115~177건이며, 각 미스가 오리진 요청으로 이어집니다.",
+  "note": "원문 시간 눈금에 맞춘 여섯 시점 발췌이며 구간 합계가 아님 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 200,
+    "unit": "건",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ]
+  },
+  "lanes": [
+    {
+      "label": "21:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 177,
+          "label": "약 177건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 133,
+          "label": "약 133건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 171,
+          "label": "약 171건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:20",
+      "segments": [
+        {
+          "start": 0,
+          "end": 171,
+          "label": "약 171건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 151,
+          "label": "약 151건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "22:40",
+      "segments": [
+        {
+          "start": 0,
+          "end": 115,
+          "label": "약 115건",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

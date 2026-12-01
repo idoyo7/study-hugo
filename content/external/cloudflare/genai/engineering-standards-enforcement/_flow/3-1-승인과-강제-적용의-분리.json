@@ -1,0 +1,51 @@
+{
+  "caption": "approved RFC의 위반은 비차단 권고로 남으며, 명시적으로 enforced로 승격한 뒤에는 MUST 위반의 심각도에 따라 승인을 보류하거나 merge를 차단합니다.",
+  "nodes": [
+    {
+      "id": "approved",
+      "col": 0,
+      "row": 0,
+      "label": "approved RFC",
+      "kind": "store"
+    },
+    {
+      "id": "enforced",
+      "col": 1,
+      "row": 0,
+      "label": "enforced RFC",
+      "kind": "store"
+    },
+    {
+      "id": "recommendation",
+      "col": 0,
+      "row": 1,
+      "label": "비차단 권고",
+      "kind": "sink"
+    },
+    {
+      "id": "blocking",
+      "col": 1,
+      "row": 1,
+      "label": "승인 보류·차단",
+      "sub": "심각도에 따른 조치",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "approved",
+      "to": "enforced",
+      "label": "명시 승격"
+    },
+    {
+      "from": "approved",
+      "to": "recommendation",
+      "label": "위반 발견"
+    },
+    {
+      "from": "enforced",
+      "to": "blocking",
+      "label": "MUST 위반"
+    }
+  ]
+}

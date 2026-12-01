@@ -1,0 +1,93 @@
+{
+  "caption": "원문 예시의 4.parquet 안에서도 price 구간 100~500과 겹치는 row group #4와 #5만 실행 대상으로 전달됩니다.",
+  "note": "4.parquet의 row group별 예시 통계 · 조건: price BETWEEN 100 AND 500",
+  "axis": {
+    "kind": "linear",
+    "max": 800,
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ]
+  },
+  "markers": [
+    {
+      "at": 100,
+      "label": "조회 하한",
+      "kind": "query"
+    },
+    {
+      "at": 500,
+      "label": "조회 상한",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "row group #1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98,
+          "label": "최대 98 · 제외",
+          "sub": "최소 62",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "row group #2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "최대 92 · 제외",
+          "sub": "최소 84",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "row group #3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "최대 80 · 제외",
+          "sub": "최소 78",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "row group #4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 800,
+          "label": "최대 800 · 실행",
+          "sub": "최소 90",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "row group #5",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "최대 100 · 실행",
+          "sub": "최소 62",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

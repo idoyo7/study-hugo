@@ -1,0 +1,105 @@
+{
+  "caption": "원문 예시에서 price의 최솟값과 최댓값이 조회 구간 100~500과 겹치는 2·3·4·5.parquet만 다음 검사 대상으로 남습니다.",
+  "note": "2025-09-25 manifest의 예시 통계 · 조건: price BETWEEN 100 AND 500",
+  "axis": {
+    "kind": "linear",
+    "max": 800,
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ]
+  },
+  "markers": [
+    {
+      "at": 100,
+      "label": "조회 하한",
+      "kind": "query"
+    },
+    {
+      "at": 500,
+      "label": "조회 상한",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "1.parquet",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "최대 80 · 제외",
+          "sub": "최소 30",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "2.parquet",
+      "segments": [
+        {
+          "start": 0,
+          "end": 320,
+          "label": "최대 320 · 후보",
+          "sub": "최소 59",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "3.parquet",
+      "segments": [
+        {
+          "start": 0,
+          "end": 199,
+          "label": "최대 199 · 후보",
+          "sub": "최소 4",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "4.parquet",
+      "segments": [
+        {
+          "start": 0,
+          "end": 800,
+          "label": "최대 800 · 후보",
+          "sub": "최소 62",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "5.parquet",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "최대 100 · 후보",
+          "sub": "최소 9",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "6.parquet",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "최대 26 · 제외",
+          "sub": "최소 3",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

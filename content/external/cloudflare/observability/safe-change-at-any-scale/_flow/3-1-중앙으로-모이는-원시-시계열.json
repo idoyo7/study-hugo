@@ -1,0 +1,98 @@
+{
+  "caption": "중앙 Querier는 전 세계 데이터센터의 Sidecar와 Store에 조회를 보내고, 모든 원시 시계열을 받은 뒤 한 인스턴스에서 계산합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "root",
+      "label": "Root",
+      "members": [
+        "hmd",
+        "central"
+      ]
+    },
+    {
+      "id": "leaf",
+      "label": "Leaf · 전 세계 데이터센터",
+      "members": [
+        "sidecar",
+        "store",
+        "prometheus",
+        "r2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hmd",
+      "col": 0,
+      "row": 0,
+      "label": "HMD",
+      "kind": "src"
+    },
+    {
+      "id": "central",
+      "col": 1,
+      "row": 0,
+      "label": "Querier",
+      "sub": "전체 수신 뒤 계산",
+      "kind": "query"
+    },
+    {
+      "id": "sidecar",
+      "col": 2,
+      "row": 0,
+      "label": "Sidecar",
+      "sub": "원시 시계열 제공",
+      "kind": "proc"
+    },
+    {
+      "id": "store",
+      "col": 2,
+      "row": 1,
+      "label": "Store",
+      "sub": "원시 시계열 제공",
+      "kind": "proc"
+    },
+    {
+      "id": "prometheus",
+      "col": 3,
+      "row": 0,
+      "label": "Prometheus",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 3,
+      "row": 1,
+      "label": "R2",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hmd",
+      "to": "central",
+      "label": "질의"
+    },
+    {
+      "from": "central",
+      "to": "sidecar",
+      "label": "조회"
+    },
+    {
+      "from": "central",
+      "to": "store",
+      "label": "조회"
+    },
+    {
+      "from": "sidecar",
+      "to": "prometheus",
+      "label": "조회"
+    },
+    {
+      "from": "store",
+      "to": "r2",
+      "label": "조회"
+    }
+  ]
+}

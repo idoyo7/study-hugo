@@ -1,0 +1,120 @@
+{
+  "caption": "full 등급 리뷰 1,000건당 critical·warning 지적은 코드 품질·보안·성능에서 줄었지만 준수 리뷰어에서는 159% 늘어납니다.",
+  "note": "이전 8/17~9/13, 이후 10/5~6; 이후 코드 품질은 Sonnet 5.5 high, 보안·성능은 medium, 준수는 Opus 5.5.",
+  "axis": {
+    "kind": "linear",
+    "max": 600,
+    "unit": "건",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ]
+  },
+  "lanes": [
+    {
+      "label": "코드 품질",
+      "sub": "이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 554.9,
+          "label": "554.9건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "코드 품질",
+      "sub": "이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 330.2,
+          "label": "330.2건",
+          "sub": "40% 감소 · 무작위 배분 high 집단",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "보안",
+      "sub": "이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80.3,
+          "label": "80.3건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "보안",
+      "sub": "이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35.4,
+          "label": "35.4건",
+          "sub": "56% 감소 · 전달된 스캐너 지적 제외",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "성능",
+      "sub": "이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100.1,
+          "label": "100.1건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "성능",
+      "sub": "이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28.7,
+          "label": "28.7건",
+          "sub": "71% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "준수",
+      "sub": "이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 160.4,
+          "label": "160.4건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "준수",
+      "sub": "이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 415.1,
+          "label": "415.1건",
+          "sub": "159% 증가",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

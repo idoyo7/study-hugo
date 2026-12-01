@@ -1,0 +1,116 @@
+{
+  "caption": "코드 검토 워크플로는 병렬 검사와 사람 승인 대기를 반복하는 try 경로와 오류를 처리하는 catch 경로로 구성됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "try",
+      "label": "try",
+      "members": [
+        "init",
+        "loop",
+        "quality",
+        "metrics",
+        "approval",
+        "complete"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "init",
+      "col": 0,
+      "row": 0,
+      "label": "검토 초기화",
+      "kind": "src"
+    },
+    {
+      "id": "loop",
+      "col": 1,
+      "row": 0,
+      "label": "반복 구간",
+      "kind": "proc"
+    },
+    {
+      "id": "quality",
+      "col": 2,
+      "row": 0,
+      "label": "코드 품질 검사",
+      "sub": "step.do",
+      "kind": "proc"
+    },
+    {
+      "id": "metrics",
+      "col": 1,
+      "row": 1,
+      "label": "메트릭 검증",
+      "sub": "step.do",
+      "kind": "proc"
+    },
+    {
+      "id": "approval",
+      "col": 2,
+      "row": 2,
+      "label": "사람 승인 대기",
+      "sub": "waitForEvent",
+      "kind": "proc"
+    },
+    {
+      "id": "complete",
+      "col": 1,
+      "row": 3,
+      "label": "완료",
+      "kind": "sink"
+    },
+    {
+      "id": "error",
+      "col": 3,
+      "row": 1,
+      "label": "오류 처리",
+      "sub": "catch",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "init",
+      "to": "loop",
+      "label": "진입"
+    },
+    {
+      "from": "loop",
+      "to": "quality",
+      "label": "병렬 시작"
+    },
+    {
+      "from": "loop",
+      "to": "metrics",
+      "label": "병렬 시작"
+    },
+    {
+      "from": "quality",
+      "to": "approval",
+      "label": "검사 완료"
+    },
+    {
+      "from": "metrics",
+      "to": "approval",
+      "label": "검증 완료"
+    },
+    {
+      "from": "approval",
+      "to": "loop",
+      "label": "반복"
+    },
+    {
+      "from": "approval",
+      "to": "complete",
+      "label": "반복 종료"
+    },
+    {
+      "from": "try",
+      "to": "error",
+      "label": "오류",
+      "dashed": true
+    }
+  ]
+}

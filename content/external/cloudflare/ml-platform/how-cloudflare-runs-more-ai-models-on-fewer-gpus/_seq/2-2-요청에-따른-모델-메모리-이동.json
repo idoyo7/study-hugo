@@ -1,0 +1,77 @@
+{
+  "caption": "C·B·A 순서로 요청되는 예시에서 모델 데이터는 CPU와 GPU 메모리 사이를 이동하며, C는 일부 퇴거를 거쳐 완전히 CPU 메모리로 돌아갑니다.",
+  "participants": [
+    {
+      "id": "gpu",
+      "label": "GPU 메모리"
+    },
+    {
+      "id": "cpu",
+      "label": "CPU 메모리"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "gpu",
+        "cpu"
+      ],
+      "lines": [
+        "처음: GPU에 A·B, CPU에 C",
+        "A·B는 함께 GPU에 적재 가능",
+        "C는 GPU 메모리 전체 사용"
+      ]
+    },
+    {
+      "msg": [
+        "gpu",
+        "cpu"
+      ],
+      "label": "① C 요청 · A·B 이동"
+    },
+    {
+      "msg": [
+        "cpu",
+        "gpu"
+      ],
+      "label": "C 전체 이동"
+    },
+    {
+      "msg": [
+        "gpu",
+        "cpu"
+      ],
+      "label": "② B 요청 · C 일부 이동"
+    },
+    {
+      "msg": [
+        "cpu",
+        "gpu"
+      ],
+      "label": "B 이동"
+    },
+    {
+      "msg": [
+        "cpu",
+        "gpu"
+      ],
+      "label": "③ A 요청 · A 이동"
+    },
+    {
+      "msg": [
+        "gpu",
+        "cpu"
+      ],
+      "label": "C 나머지 이동"
+    },
+    {
+      "note": [
+        "gpu",
+        "cpu"
+      ],
+      "lines": [
+        "마지막: GPU에 A·B, CPU에 C"
+      ]
+    }
+  ]
+}

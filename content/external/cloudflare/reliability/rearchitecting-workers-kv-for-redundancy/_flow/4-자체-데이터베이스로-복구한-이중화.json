@@ -1,0 +1,153 @@
+{
+  "caption": "새 이중화 구성은 서드파티 오브젝트 스토리지 경로와 KVSP를 거치는 자체 데이터베이스 경로를 함께 사용합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "downstream",
+      "label": "다운스트림 리전",
+      "members": [
+        "workers",
+        "sgw",
+        "down-a",
+        "down-kvsp"
+      ]
+    },
+    {
+      "id": "upstream-a",
+      "label": "업스트림 리전 A",
+      "members": [
+        "up-a"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "upstream-b",
+      "label": "업스트림 리전 B",
+      "members": [
+        "up-b"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "storage-region",
+      "label": "자체 스토리지 리전",
+      "members": [
+        "kvsp",
+        "database"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "workers",
+      "col": 0,
+      "row": 0,
+      "label": "고객 Workers",
+      "kind": "src"
+    },
+    {
+      "id": "sgw",
+      "col": 0,
+      "row": 1,
+      "label": "SGW",
+      "sub": "휘발성 캐시·클라이언트",
+      "kind": "proc"
+    },
+    {
+      "id": "down-a",
+      "col": 1,
+      "row": 0,
+      "label": "다운스트림 캐시",
+      "sub": "제공자 A 경로",
+      "kind": "store"
+    },
+    {
+      "id": "down-kvsp",
+      "col": 1,
+      "row": 2,
+      "label": "다운스트림 캐시",
+      "sub": "KVSP 경로",
+      "kind": "store"
+    },
+    {
+      "id": "up-a",
+      "col": 2,
+      "row": 0,
+      "label": "업스트림 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "up-b",
+      "col": 2,
+      "row": 2,
+      "label": "업스트림 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "store-a",
+      "col": 3,
+      "row": 0,
+      "label": "제공자 A",
+      "sub": "오브젝트 스토리지",
+      "kind": "store"
+    },
+    {
+      "id": "kvsp",
+      "col": 3,
+      "row": 2,
+      "label": "KVSP",
+      "sub": "연결 관리·샤드 라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 3,
+      "row": 3,
+      "label": "분산 DB",
+      "sub": "샤딩된 클러스터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workers",
+      "to": "sgw",
+      "label": "요청"
+    },
+    {
+      "from": "sgw",
+      "to": "down-a",
+      "label": "요청"
+    },
+    {
+      "from": "sgw",
+      "to": "down-kvsp",
+      "label": "요청"
+    },
+    {
+      "from": "down-a",
+      "to": "up-a",
+      "label": "조회"
+    },
+    {
+      "from": "down-kvsp",
+      "to": "up-b",
+      "label": "조회"
+    },
+    {
+      "from": "up-a",
+      "to": "store-a",
+      "label": "조회"
+    },
+    {
+      "from": "up-b",
+      "to": "kvsp",
+      "label": "HTTP"
+    },
+    {
+      "from": "kvsp",
+      "to": "database",
+      "label": "조회"
+    }
+  ]
+}

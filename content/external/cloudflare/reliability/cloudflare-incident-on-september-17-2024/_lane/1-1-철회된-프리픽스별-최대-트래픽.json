@@ -1,0 +1,106 @@
+{
+  "caption": "철회된 프리픽스 중 원문 범례의 앞쪽 8개는 관측 구간 최대 트래픽이 서로 달랐으며, 가장 큰 값은 7.34Gbps였습니다.",
+  "note": "번호는 원문 범례 순서의 익명 식별자 · 범례의 관측 최대값이며 동시점 트래픽 합계가 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 8,
+    "unit": "Gbps",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "lanes": [
+    {
+      "label": "프리픽스 01",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.0959,
+          "label": "최대 95.9Mbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프리픽스 02",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.158,
+          "label": "최대 158Mbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프리픽스 03",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.972,
+          "label": "최대 972Mbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프리픽스 04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.123,
+          "label": "최대 123Mbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프리픽스 05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.00279,
+          "label": "최대 2.79Mbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프리픽스 06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.45,
+          "label": "최대 3.45Gbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프리픽스 07",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.108,
+          "label": "최대 108Mbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프리픽스 08",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.34,
+          "label": "최대 7.34Gbps",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

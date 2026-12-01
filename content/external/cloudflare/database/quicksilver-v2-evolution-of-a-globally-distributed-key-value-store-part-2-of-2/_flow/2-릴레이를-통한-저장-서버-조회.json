@@ -1,0 +1,86 @@
+{
+  "caption": "데이터 센터의 프록시들은 릴레이를 통해 다른 데이터 센터의 저장 서버를 조회하며, 전체 데이터는 소수의 저장 서버에만 남습니다.",
+  "groups": [
+    {
+      "id": "proxy-dc",
+      "label": "프록시 데이터 센터",
+      "members": [
+        "proxy-1",
+        "proxy-3",
+        "proxy-4",
+        "relay"
+      ]
+    },
+    {
+      "id": "storage-dc",
+      "label": "다른 데이터 센터",
+      "members": [
+        "replica"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "proxy-1",
+      "col": 0,
+      "row": 0,
+      "label": "서버 1 프록시",
+      "sub": "로컬 캐시",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-3",
+      "col": 0,
+      "row": 1,
+      "label": "서버 3 프록시",
+      "sub": "로컬 캐시",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-4",
+      "col": 0,
+      "row": 2,
+      "label": "서버 4 프록시",
+      "sub": "로컬 캐시",
+      "kind": "proc"
+    },
+    {
+      "id": "relay",
+      "col": 1,
+      "row": 1,
+      "label": "서버 2 릴레이",
+      "sub": "replica 연결 유지",
+      "kind": "proc"
+    },
+    {
+      "id": "replica",
+      "col": 2,
+      "row": 1,
+      "label": "저장 서버 replica",
+      "sub": "전체 데이터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "proxy-1",
+      "to": "relay",
+      "label": "미스 조회"
+    },
+    {
+      "from": "proxy-3",
+      "to": "relay",
+      "label": "미스 조회"
+    },
+    {
+      "from": "proxy-4",
+      "to": "relay",
+      "label": "미스 조회"
+    },
+    {
+      "from": "relay",
+      "to": "replica",
+      "label": "중계"
+    }
+  ]
+}

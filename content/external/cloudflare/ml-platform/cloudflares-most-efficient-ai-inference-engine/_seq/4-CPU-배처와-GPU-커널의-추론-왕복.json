@@ -1,0 +1,99 @@
+{
+  "caption": "R2에서 가져온 가중치를 사용하는 GPU의 Infire CUDA 커널과 CPU의 배처가 추론 요청과 생성 토큰을 주고받아 사용자에게 텍스트 응답을 제공합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "http",
+      "label": "OpenAI 호환 HTTP 서버 · CPU"
+    },
+    {
+      "id": "batcher",
+      "label": "배처 · CPU"
+    },
+    {
+      "id": "engine",
+      "label": "Infire CUDA 커널 · GPU"
+    },
+    {
+      "id": "r2",
+      "label": "R2 객체 저장소"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "r2",
+        "engine"
+      ],
+      "label": "Safetensors 가중치 적재"
+    },
+    {
+      "msg": [
+        "user",
+        "http"
+      ],
+      "label": "프롬프트 전달"
+    },
+    {
+      "note": [
+        "http",
+        "batcher"
+      ],
+      "lines": [
+        "CPU의 토크나이저",
+        "입력 텍스트를 숫자 토큰으로 변환"
+      ]
+    },
+    {
+      "msg": [
+        "http",
+        "batcher"
+      ],
+      "label": "입력 토큰·매개변수 전달"
+    },
+    {
+      "msg": [
+        "batcher",
+        "engine"
+      ],
+      "label": "배치 추론 요청"
+    },
+    {
+      "msg": [
+        "engine",
+        "batcher"
+      ],
+      "label": "생성 토큰 반환",
+      "dashed": true
+    },
+    {
+      "note": [
+        "http",
+        "batcher"
+      ],
+      "lines": [
+        "배처가 CPU의 디코더로 토큰 전달",
+        "디코더가 생성 토큰을 텍스트로 변환"
+      ]
+    },
+    {
+      "msg": [
+        "batcher",
+        "http"
+      ],
+      "label": "디코더를 거친 텍스트",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "http",
+        "user"
+      ],
+      "label": "텍스트 응답",
+      "dashed": true
+    }
+  ]
+}

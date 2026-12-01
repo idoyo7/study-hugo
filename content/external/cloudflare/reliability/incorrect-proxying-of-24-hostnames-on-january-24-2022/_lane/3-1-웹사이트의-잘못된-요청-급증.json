@@ -1,0 +1,63 @@
+{
+  "caption": "잘못 전달된 Cloudflare 웹사이트의 요청은 23:06 무렵 초당 약 2만 건에서 23:23 무렵 약 45만 건으로 증가했습니다.",
+  "note": "1월 24일 UTC · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "만 요청/초",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "23:06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2만 요청/초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "23:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "약 13만 요청/초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "23:20",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35만 요청/초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "23:23",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45만 요청/초",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

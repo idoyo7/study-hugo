@@ -1,0 +1,73 @@
+{
+  "caption": "원문 차트의 10월 25일 15시 부근에서 백엔드 응답 시간은 평균 약 60ms인 반면 p99는 약 340ms까지 상승합니다.",
+  "note": "10/25 15:00 부근 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 400,
+    "unit": "ms",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "lanes": [
+    {
+      "label": "평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "약 60ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "중앙값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p90",
+      "segments": [
+        {
+          "start": 0,
+          "end": 140,
+          "label": "약 140ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p95",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "약 150ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 340,
+          "label": "약 340ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

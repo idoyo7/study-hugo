@@ -1,0 +1,68 @@
+{
+  "caption": "같은 prefix 수정 이후 보안·성능 리뷰어도 첫 요청의 98% 이상에서 기존 캐시를 읽습니다.",
+  "note": "전체 등급의 첫 시도 기준; 이전 9/15~16, 이후 9/16~21.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "보안",
+      "sub": "이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 17.7,
+          "label": "17.7%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "보안",
+      "sub": "이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98.3,
+          "label": "98.3%",
+          "sub": "신규 세션 10,590건",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "성능",
+      "sub": "이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20.2,
+          "label": "20.2%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "성능",
+      "sub": "이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98.8,
+          "label": "98.8%",
+          "sub": "신규 세션 14,806건",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

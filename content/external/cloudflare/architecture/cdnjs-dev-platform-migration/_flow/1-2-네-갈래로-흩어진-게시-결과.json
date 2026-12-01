@@ -1,0 +1,139 @@
+{
+  "caption": "기존 GCS 출력 버킷의 처리 결과는 별도 함수와 VM을 거쳐 Cloudflare KV, R2 백업, GitHub 저장소, Algolia 검색 인덱스로 각각 전달되었습니다.",
+  "groups": [
+    {
+      "id": "gcp",
+      "label": "GCP",
+      "members": [
+        "outgoing",
+        "kv-pump",
+        "r2-pump",
+        "git-sync",
+        "algolia-pump"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "kv",
+        "r2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outgoing",
+      "col": 0,
+      "row": 1,
+      "label": "GCS 출력 버킷",
+      "kind": "store"
+    },
+    {
+      "id": "kv-pump",
+      "col": 1,
+      "row": 0,
+      "label": "kv-pump",
+      "sub": "Cloud Function",
+      "kind": "proc"
+    },
+    {
+      "id": "r2-pump",
+      "col": 1,
+      "row": 1,
+      "label": "r2-pump",
+      "sub": "VM · Pub/Sub",
+      "kind": "proc"
+    },
+    {
+      "id": "git-sync",
+      "col": 1,
+      "row": 2,
+      "label": "git-sync",
+      "sub": "상시 실행 VM",
+      "kind": "proc"
+    },
+    {
+      "id": "algolia-pump",
+      "col": 1,
+      "row": 3,
+      "label": "algolia-pump",
+      "sub": "Cloud Function",
+      "kind": "proc"
+    },
+    {
+      "id": "kv",
+      "col": 2,
+      "row": 0,
+      "label": "Cloudflare KV",
+      "sub": "주 파일 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 2,
+      "row": 1,
+      "label": "Cloudflare R2",
+      "sub": "백업",
+      "kind": "store"
+    },
+    {
+      "id": "github",
+      "col": 2,
+      "row": 2,
+      "label": "GitHub 저장소",
+      "sub": "기준 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "algolia",
+      "col": 2,
+      "row": 3,
+      "label": "Algolia",
+      "sub": "검색 인덱스",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "outgoing",
+      "to": "kv-pump",
+      "label": "결과"
+    },
+    {
+      "from": "outgoing",
+      "to": "r2-pump",
+      "label": "결과"
+    },
+    {
+      "from": "outgoing",
+      "to": "git-sync",
+      "label": "결과"
+    },
+    {
+      "from": "outgoing",
+      "to": "algolia-pump",
+      "label": "결과"
+    },
+    {
+      "from": "kv-pump",
+      "to": "kv",
+      "label": "저장"
+    },
+    {
+      "from": "r2-pump",
+      "to": "r2",
+      "label": "백업"
+    },
+    {
+      "from": "git-sync",
+      "to": "github",
+      "label": "동기화"
+    },
+    {
+      "from": "algolia-pump",
+      "to": "algolia",
+      "label": "갱신"
+    }
+  ]
+}

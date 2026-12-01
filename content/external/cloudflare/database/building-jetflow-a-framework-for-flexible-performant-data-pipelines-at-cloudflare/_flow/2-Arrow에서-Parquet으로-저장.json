@@ -1,0 +1,89 @@
+{
+  "caption": "원본 시스템에서 읽은 Arrow 데이터를 Parquet으로 변환하면 Loader를 통해 Cloudflare R2나 Google Cloud Storage에 저장할 수 있습니다.",
+  "groups": [
+    {
+      "id": "pipeline",
+      "label": "파이프라인",
+      "members": [
+        "consumer",
+        "transformer",
+        "loader"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "col": 0,
+      "row": 0,
+      "label": "원본 시스템",
+      "sub": "DB·SaaS·스토리지",
+      "kind": "src"
+    },
+    {
+      "id": "consumer",
+      "col": 1,
+      "row": 0,
+      "label": "Consumer",
+      "sub": "Arrow 출력",
+      "kind": "src"
+    },
+    {
+      "id": "transformer",
+      "col": 1,
+      "row": 1,
+      "label": "Transformer",
+      "sub": "Parquet 변환",
+      "kind": "proc"
+    },
+    {
+      "id": "loader",
+      "col": 1,
+      "row": 2,
+      "label": "Loader",
+      "sub": "외부 시스템 저장",
+      "kind": "proc"
+    },
+    {
+      "id": "r2",
+      "col": 2,
+      "row": 1,
+      "label": "Cloudflare R2",
+      "kind": "store"
+    },
+    {
+      "id": "gcs",
+      "col": 2,
+      "row": 2,
+      "label": "Google Cloud Storage",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "consumer",
+      "label": "읽기"
+    },
+    {
+      "from": "consumer",
+      "to": "transformer",
+      "label": "Arrow"
+    },
+    {
+      "from": "transformer",
+      "to": "loader",
+      "label": "Parquet"
+    },
+    {
+      "from": "loader",
+      "to": "r2",
+      "label": "Parquet"
+    },
+    {
+      "from": "loader",
+      "to": "gcs",
+      "label": "Parquet"
+    }
+  ]
+}

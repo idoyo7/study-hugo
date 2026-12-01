@@ -1,0 +1,91 @@
+{
+  "caption": "해시 위치 359에 서버가 추가되면 Worker 310·327만 서버 111에서 옮겨가고 나머지 Worker의 담당 서버는 유지됩니다.",
+  "nodes": [
+    {
+      "id": "workers111",
+      "col": 0,
+      "row": 0,
+      "label": "Worker",
+      "sub": "17 · 35 · 82",
+      "kind": "src"
+    },
+    {
+      "id": "server111",
+      "col": 1,
+      "row": 0,
+      "label": "서버 111",
+      "sub": "담당 유지",
+      "kind": "sink"
+    },
+    {
+      "id": "workers197",
+      "col": 0,
+      "row": 1,
+      "label": "Worker",
+      "sub": "124 · 177",
+      "kind": "src"
+    },
+    {
+      "id": "server197",
+      "col": 1,
+      "row": 1,
+      "label": "서버 197",
+      "sub": "담당 유지",
+      "kind": "sink"
+    },
+    {
+      "id": "workers305",
+      "col": 0,
+      "row": 2,
+      "label": "Worker",
+      "sub": "223 · 250 · 281",
+      "kind": "src"
+    },
+    {
+      "id": "server305",
+      "col": 1,
+      "row": 2,
+      "label": "서버 305",
+      "sub": "담당 유지",
+      "kind": "sink"
+    },
+    {
+      "id": "workers359",
+      "col": 0,
+      "row": 3,
+      "label": "Worker 310·327",
+      "sub": "기존 담당 서버 111",
+      "kind": "src"
+    },
+    {
+      "id": "server359",
+      "col": 1,
+      "row": 3,
+      "label": "서버 359",
+      "sub": "새로 추가",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workers111",
+      "to": "server111",
+      "label": "배정"
+    },
+    {
+      "from": "workers197",
+      "to": "server197",
+      "label": "배정"
+    },
+    {
+      "from": "workers305",
+      "to": "server305",
+      "label": "배정"
+    },
+    {
+      "from": "workers359",
+      "to": "server359",
+      "label": "재배치"
+    }
+  ]
+}

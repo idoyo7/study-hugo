@@ -1,0 +1,71 @@
+{
+  "caption": "Cloudflare Core의 크론 잡은 매시 10분에 Addressing API에서 가져온 주소 설정을 Quicksilver에 기록하고, 서버의 dosd는 이 설정을 읽습니다.",
+  "groups": [
+    {
+      "id": "core",
+      "label": "Cloudflare Core",
+      "members": [
+        "api",
+        "cron"
+      ]
+    },
+    {
+      "id": "server",
+      "label": "Cloudflare 서버",
+      "members": [
+        "quicksilver",
+        "dosd"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "Addressing API",
+      "kind": "src"
+    },
+    {
+      "id": "cron",
+      "col": 0,
+      "row": 1,
+      "label": "크론 잡",
+      "sub": "Kubernetes · 매시 10분",
+      "kind": "proc"
+    },
+    {
+      "id": "quicksilver",
+      "col": 1,
+      "row": 1,
+      "label": "Quicksilver",
+      "sub": "주소 설정",
+      "kind": "store"
+    },
+    {
+      "id": "dosd",
+      "col": 2,
+      "row": 1,
+      "label": "dosd",
+      "sub": "트래픽 분석",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "cron",
+      "label": "조회 결과"
+    },
+    {
+      "from": "cron",
+      "to": "quicksilver",
+      "label": "기록"
+    },
+    {
+      "from": "quicksilver",
+      "to": "dosd",
+      "label": "읽기"
+    }
+  ]
+}

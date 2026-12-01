@@ -1,0 +1,122 @@
+{
+  "caption": "변경별 전후 비교에서 공통 prefix 공유는 리뷰당 $0.45로 가장 큰 단일 절감을 보였으며, 이 비교는 통제 실험의 결과가 아닙니다.",
+  "note": "기준은 리뷰당 비용, 변경 막대는 증감액의 절댓값입니다; 9/24 절감에는 보안 미실행 $0.03이 포함됩니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 2.5,
+    "unit": "달러",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "변경 전",
+      "sub": "8/31~9/14",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.44,
+          "label": "리뷰당 $2.44",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "계측만 추가",
+      "sub": "9/14",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.03,
+          "label": "+$0.03",
+          "sub": "시작 비용의 +1%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "공통 prefix",
+      "sub": "9/16",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.45,
+          "label": "−$0.45",
+          "sub": "시작 비용의 −19%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "코디네이터",
+      "sub": "9/18 · 설정 통일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.19,
+          "label": "−$0.19",
+          "sub": "시작 비용의 −8%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "미사용 도구",
+      "sub": "9/21 · 제거",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.02,
+          "label": "+$0.02",
+          "sub": "시작 비용의 +1%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "Sonnet",
+      "sub": "9/23 · medium",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.32,
+          "label": "−$0.32",
+          "sub": "시작 비용의 −13%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "호출 수 축소",
+      "sub": "9/23",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.22,
+          "label": "−$0.22",
+          "sub": "시작 비용의 −9%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "코디네이터",
+      "sub": "9/24 · Opus 5.5",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.18,
+          "label": "−$0.18",
+          "sub": "시작 비용의 −7%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

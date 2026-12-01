@@ -1,0 +1,64 @@
+{
+  "caption": "Automatic SSL/TLS는 HTTP와 HTTPS의 콘텐츠 및 오리진 인증서를 검사해 더 강한 암호화 모드의 호환성을 확인합니다.",
+  "participants": [
+    {
+      "id": "scanner",
+      "label": "Automatic SSL/TLS"
+    },
+    {
+      "id": "origin",
+      "label": "오리진 서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "scanner"
+      ],
+      "lines": [
+        "지원 가능한 최고 모드까지",
+        "월 1회 스캔"
+      ]
+    },
+    {
+      "msg": [
+        "scanner",
+        "origin"
+      ],
+      "label": "1. HTTP 요청"
+    },
+    {
+      "msg": [
+        "origin",
+        "scanner"
+      ],
+      "label": "2. HTTP 콘텐츠",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "scanner",
+        "origin"
+      ],
+      "label": "3. HTTPS 요청"
+    },
+    {
+      "msg": [
+        "origin",
+        "scanner"
+      ],
+      "label": "4. 콘텐츠·TLS 인증서",
+      "dashed": true
+    },
+    {
+      "note": [
+        "scanner",
+        "origin"
+      ],
+      "lines": [
+        "콘텐츠와 콘텐츠 종류 비교",
+        "인증서 검증·TLS 오류 확인"
+      ]
+    }
+  ]
+}

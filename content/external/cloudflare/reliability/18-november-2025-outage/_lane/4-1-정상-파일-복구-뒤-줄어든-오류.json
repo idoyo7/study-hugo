@@ -1,0 +1,106 @@
+{
+  "caption": "HTTP 5xx는 13시대에도 초당 약 2,600만 건에 달했지만, 14:30 복구 이후 급감한 뒤 낮은 수준으로 돌아왔습니다.",
+  "note": "UTC 대표 시점 · 시각도 근사치 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 32,
+    "unit": "백만/초",
+    "ticks": [
+      0,
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "lanes": [
+    {
+      "label": "12:35",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "약 26백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:55",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "13:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "약 26백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:20",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "약 23백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:40",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "17:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.2,
+          "label": "약 0.2백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

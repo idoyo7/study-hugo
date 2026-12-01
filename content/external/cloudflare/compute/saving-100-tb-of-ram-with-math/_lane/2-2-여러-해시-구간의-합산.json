@@ -1,0 +1,90 @@
+{
+  "caption": "서버마다 세 해시의 담당 구간을 합친 원문 예시에서는 A·B·C의 비중이 약 35%·33%·32%로 가까워지지만, 해시 두 개 추가만으로 개선 폭이 보장되지는 않습니다.",
+  "note": "전체 해시 공간을 100%로 환산하고 C의 순환 구간도 합산했습니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "서버 A",
+      "sub": "합계 약 35%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "A1 약 13%",
+          "kind": "sink"
+        },
+        {
+          "start": 13,
+          "end": 30,
+          "label": "A2 약 17%",
+          "kind": "sink"
+        },
+        {
+          "start": 30,
+          "end": 35,
+          "label": "A3 약 5%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "서버 B",
+      "sub": "합계 약 33%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "B2 약 6%",
+          "kind": "proc"
+        },
+        {
+          "start": 6,
+          "end": 20,
+          "label": "B3 약 14%",
+          "kind": "proc"
+        },
+        {
+          "start": 20,
+          "end": 33,
+          "label": "B1 약 13%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서버 C",
+      "sub": "합계 약 32%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "C1 약 23%",
+          "kind": "store"
+        },
+        {
+          "start": 23,
+          "end": 29,
+          "label": "C2 약 6%",
+          "kind": "store"
+        },
+        {
+          "start": 29,
+          "end": 32,
+          "label": "C3 약 3%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

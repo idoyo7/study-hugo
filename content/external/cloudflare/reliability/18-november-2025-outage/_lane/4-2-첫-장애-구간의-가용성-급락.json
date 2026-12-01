@@ -1,0 +1,106 @@
+{
+  "caption": "대시보드에 영향을 준 첫 장애 구간에서 Cloudflare 내부 API 가용성은 회복과 하락을 반복하며 약 20%까지 떨어졌습니다.",
+  "note": "UTC 대표 시점 · 시각도 근사치 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "11:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "약 60%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:55",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "label": "약 37%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 82,
+          "label": "약 82%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:40",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:55",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "약 25%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

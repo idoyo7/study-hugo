@@ -1,0 +1,132 @@
+{
+  "caption": "CDCTS는 cfdb의 전송 이력과 dnsdb의 적용 이력을 남기고, 양쪽의 배치별 건수를 대조해 변경 이전을 검증합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cfdb",
+      "label": "cfdb",
+      "members": [
+        "log",
+        "transferred",
+        "sent-count"
+      ]
+    },
+    {
+      "id": "dnsdb",
+      "label": "dnsdb",
+      "members": [
+        "pending",
+        "records",
+        "applied",
+        "applied-count"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "log",
+      "col": 1,
+      "row": 0,
+      "label": "변경 로그",
+      "sub": "log_cf_rec",
+      "kind": "store"
+    },
+    {
+      "id": "transferred",
+      "col": 0,
+      "row": 1,
+      "label": "전송 이력",
+      "sub": "transferred_log_cf_rec",
+      "kind": "store"
+    },
+    {
+      "id": "sent-count",
+      "col": 1,
+      "row": 1,
+      "label": "전송 건수",
+      "sub": "log_change_action",
+      "kind": "store"
+    },
+    {
+      "id": "pending",
+      "col": 2,
+      "row": 0,
+      "label": "적용 대기",
+      "sub": "migrate_log_cf_rec",
+      "kind": "store"
+    },
+    {
+      "id": "records",
+      "col": 3,
+      "row": 0,
+      "label": "cf_rec",
+      "kind": "store"
+    },
+    {
+      "id": "applied",
+      "col": 3,
+      "row": 1,
+      "label": "적용 이력",
+      "sub": "applied_migrate_log_cf_rec",
+      "kind": "store"
+    },
+    {
+      "id": "applied-count",
+      "col": 2,
+      "row": 1,
+      "label": "적용 건수",
+      "sub": "log_change_action",
+      "kind": "store"
+    },
+    {
+      "id": "compare",
+      "col": 1,
+      "row": 3,
+      "label": "배치 건수 대조",
+      "sub": "batch_id · count",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "log",
+      "to": "transferred",
+      "label": "① 기록"
+    },
+    {
+      "from": "log",
+      "to": "sent-count",
+      "label": "① 집계"
+    },
+    {
+      "from": "log",
+      "to": "pending",
+      "label": "② 복사"
+    },
+    {
+      "from": "pending",
+      "to": "records",
+      "label": "③ 적용"
+    },
+    {
+      "from": "pending",
+      "to": "applied",
+      "label": "③ 기록"
+    },
+    {
+      "from": "pending",
+      "to": "applied-count",
+      "label": "③ 집계"
+    },
+    {
+      "from": "sent-count",
+      "to": "compare",
+      "label": "④ 대조"
+    },
+    {
+      "from": "applied-count",
+      "to": "compare",
+      "label": "④ 대조"
+    }
+  ]
+}

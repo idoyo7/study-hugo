@@ -1,0 +1,100 @@
+{
+  "caption": "Level 1 로컬 캐시에서 놓친 키는 릴레이를 통해 Level 2 샤딩 캐시를 조회하고, 거기에도 없을 때만 Level 3 replica에서 가져옵니다.",
+  "participants": [
+    {
+      "id": "proxy",
+      "label": "프록시 · Level 1"
+    },
+    {
+      "id": "relay",
+      "label": "릴레이"
+    },
+    {
+      "id": "shard",
+      "label": "캐시 샤드 · Level 2"
+    },
+    {
+      "id": "replica",
+      "label": "replica · Level 3"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "proxy"
+      ],
+      "lines": [
+        "서버별 로컬 캐시 미스"
+      ]
+    },
+    {
+      "msg": [
+        "proxy",
+        "relay"
+      ],
+      "label": "1. 미스 조회"
+    },
+    {
+      "msg": [
+        "relay",
+        "shard"
+      ],
+      "label": "2. 담당 샤드 조회"
+    },
+    {
+      "alt": "Level 2 캐시 적중",
+      "steps": [
+        {
+          "msg": [
+            "shard",
+            "relay"
+          ],
+          "label": "3. 캐시 값",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "relay",
+            "proxy"
+          ],
+          "label": "4. 조회 결과",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "Level 2에도 키 없음",
+      "elseSteps": [
+        {
+          "msg": [
+            "shard",
+            "relay"
+          ],
+          "label": "3. 캐시 미스",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "relay",
+            "replica"
+          ],
+          "label": "4. 전체 데이터 조회"
+        },
+        {
+          "msg": [
+            "replica",
+            "relay"
+          ],
+          "label": "5. 저장된 값",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "relay",
+            "proxy"
+          ],
+          "label": "6. 조회 결과",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

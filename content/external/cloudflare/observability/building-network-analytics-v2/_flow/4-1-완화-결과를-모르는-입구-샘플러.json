@@ -1,0 +1,94 @@
+{
+  "caption": "기존 샘플러는 l4drop의 완화 규칙보다 먼저 샘플을 내보내므로, 이후 패킷이 통과했는지 폐기됐는지 샘플에 기록할 수 없었습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "l4drop",
+      "label": "l4drop",
+      "members": [
+        "rules"
+      ]
+    },
+    {
+      "id": "l4lb",
+      "label": "L4LB",
+      "members": [
+        "lb"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "front",
+      "col": 0,
+      "row": 0,
+      "label": "샘플러",
+      "sub": "샘플 선정·방출",
+      "kind": "proc"
+    },
+    {
+      "id": "rules",
+      "col": 1,
+      "row": 0,
+      "label": "완화 규칙",
+      "sub": "TCP · UDP · IP",
+      "kind": "query"
+    },
+    {
+      "id": "lb",
+      "col": 2,
+      "row": 0,
+      "label": "4계층 분산",
+      "kind": "proc"
+    },
+    {
+      "id": "cloudflare",
+      "col": 3,
+      "row": 0,
+      "label": "Cloudflare",
+      "kind": "sink"
+    },
+    {
+      "id": "sample",
+      "col": 0,
+      "row": 3,
+      "label": "패킷 샘플",
+      "sub": "완화 결과 없음",
+      "kind": "sink"
+    },
+    {
+      "id": "drop",
+      "col": 1,
+      "row": 3,
+      "label": "패킷 폐기",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "front",
+      "to": "rules",
+      "label": "패킷"
+    },
+    {
+      "from": "front",
+      "to": "sample",
+      "label": "샘플 방출"
+    },
+    {
+      "from": "rules",
+      "to": "lb",
+      "label": "통과"
+    },
+    {
+      "from": "rules",
+      "to": "drop",
+      "label": "폐기"
+    },
+    {
+      "from": "lb",
+      "to": "cloudflare",
+      "label": "전달"
+    }
+  ]
+}

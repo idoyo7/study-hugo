@@ -1,0 +1,74 @@
+{
+  "caption": "각 파이프라인 단계의 Partition 워커는 내부의 Batch 워커로 데이터를 처리하며, 단계 사이는 RunInstance 채널로 연결됩니다.",
+  "groups": [
+    {
+      "id": "step-left",
+      "label": "파이프라인 단계",
+      "members": [
+        "left-worker-a",
+        "left-worker-b"
+      ]
+    },
+    {
+      "id": "step-right",
+      "label": "다음 파이프라인 단계",
+      "members": [
+        "right-worker-a",
+        "right-worker-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "left-worker-a",
+      "col": 0,
+      "row": 0,
+      "label": "Partition 워커",
+      "sub": "Batch 워커 포함",
+      "kind": "proc"
+    },
+    {
+      "id": "left-worker-b",
+      "col": 0,
+      "row": 1,
+      "label": "Partition 워커",
+      "sub": "Batch 워커 포함",
+      "kind": "proc"
+    },
+    {
+      "id": "channel",
+      "col": 1,
+      "row": 0,
+      "label": "RunInstance 채널",
+      "kind": "proc"
+    },
+    {
+      "id": "right-worker-a",
+      "col": 2,
+      "row": 0,
+      "label": "Partition 워커",
+      "sub": "Batch 워커 포함",
+      "kind": "proc"
+    },
+    {
+      "id": "right-worker-b",
+      "col": 2,
+      "row": 1,
+      "label": "Partition 워커",
+      "sub": "Batch 워커 포함",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step-left",
+      "to": "channel",
+      "label": "전달"
+    },
+    {
+      "from": "channel",
+      "to": "step-right",
+      "label": "전달"
+    }
+  ]
+}

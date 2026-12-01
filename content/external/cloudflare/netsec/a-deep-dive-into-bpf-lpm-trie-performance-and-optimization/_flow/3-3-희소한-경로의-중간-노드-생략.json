@@ -1,0 +1,66 @@
+{
+  "caption": "Path compression 덕분에 오른쪽 키를 1111로 바꿔도 중간 노드가 늘지 않으며, 리프에는 검증할 전체 키가 남습니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 1,
+      "label": "루트",
+      "kind": "query"
+    },
+    {
+      "id": "im",
+      "col": 1,
+      "row": 0,
+      "label": "중간 노드",
+      "sub": "IM",
+      "kind": "query"
+    },
+    {
+      "id": "right",
+      "col": 1,
+      "row": 2,
+      "label": "1111",
+      "sub": "전체 키 · 15",
+      "kind": "sink"
+    },
+    {
+      "id": "zero",
+      "col": 2,
+      "row": 0,
+      "label": "0000",
+      "sub": "전체 키 · 0",
+      "kind": "sink"
+    },
+    {
+      "id": "one",
+      "col": 2,
+      "row": 1,
+      "label": "0001",
+      "sub": "전체 키 · 1",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "im",
+      "label": "분기"
+    },
+    {
+      "from": "root",
+      "to": "right",
+      "label": "분기"
+    },
+    {
+      "from": "im",
+      "to": "zero",
+      "label": "분기"
+    },
+    {
+      "from": "im",
+      "to": "one",
+      "label": "분기"
+    }
+  ]
+}

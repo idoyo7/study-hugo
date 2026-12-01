@@ -1,0 +1,79 @@
+{
+  "caption": "물리 샤드 수를 두 배로 늘리면 각 서버의 새 담당 범위가 이전 범위의 부분집합이 되어 기존 캐시를 복사 없이 사용할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "old-1",
+      "col": 0,
+      "row": 0,
+      "label": "기존 샤드 1",
+      "sub": "서버 A·B의 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "new-1",
+      "col": 1,
+      "row": 0,
+      "label": "새 샤드 1",
+      "sub": "서버 A · 기존 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "new-2",
+      "col": 1,
+      "row": 1,
+      "label": "새 샤드 2",
+      "sub": "서버 B · 기존 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "old-2",
+      "col": 0,
+      "row": 2,
+      "label": "기존 샤드 2",
+      "sub": "서버 C·D의 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "new-3",
+      "col": 1,
+      "row": 2,
+      "label": "새 샤드 3",
+      "sub": "서버 C · 기존 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "new-4",
+      "col": 1,
+      "row": 3,
+      "label": "새 샤드 4",
+      "sub": "서버 D · 기존 캐시",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "old-1",
+      "to": "new-1",
+      "label": "범위 축소",
+      "dashed": true
+    },
+    {
+      "from": "old-1",
+      "to": "new-2",
+      "label": "범위 축소",
+      "dashed": true
+    },
+    {
+      "from": "old-2",
+      "to": "new-3",
+      "label": "범위 축소",
+      "dashed": true
+    },
+    {
+      "from": "old-2",
+      "to": "new-4",
+      "label": "범위 축소",
+      "dashed": true
+    }
+  ]
+}

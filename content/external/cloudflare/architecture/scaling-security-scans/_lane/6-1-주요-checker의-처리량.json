@@ -1,0 +1,75 @@
+{
+  "caption": "5월 11일 무렵 access·bots·dns·dns-large·general의 처리량 7일 이동평균은 초당 약 90~95건에 도달했습니다.",
+  "note": "5월 11일 눈금 기준 7일 이동평균이며 피크 처리량이 아닙니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 120,
+    "unit": "건/초",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+    ]
+  },
+  "lanes": [
+    {
+      "label": "access",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "약 90건/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "bots",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "약 90건/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "dns",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "약 90건/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "dns-large",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "약 90건/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "general",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95건/초",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

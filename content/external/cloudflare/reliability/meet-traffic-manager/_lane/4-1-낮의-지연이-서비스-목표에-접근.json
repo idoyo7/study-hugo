@@ -1,0 +1,107 @@
+{
+  "caption": "95번째 백분위 cfcheck latency는 낮에 약 20ms로 높아지고 순간적으로 SLO인 20ms를 넘습니다.",
+  "note": "시점별 대표값과 돌출값 표본; SLO 20ms는 목표치; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 26,
+    "unit": "ms",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      26
+    ]
+  },
+  "markers": [
+    {
+      "at": 20,
+      "label": "SLO 20ms",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "7/25 낮",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20ms",
+          "sub": "지속 구간 대표값",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/26 새벽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.5,
+          "label": "약 9.5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/26 낮",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20ms",
+          "sub": "지속 구간 대표값",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/27 새벽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.5,
+          "label": "약 9.5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/27 낮",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20ms",
+          "sub": "지속 구간 대표값",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/28 새벽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.5,
+          "label": "약 9.5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "낮의 돌출값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "약 25ms",
+          "sub": "SLO 초과 관측",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

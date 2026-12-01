@@ -1,0 +1,77 @@
+{
+  "caption": "Code Mode 이전에는 클라이언트가 182개 이상 도구의 스키마를 읽으며, GitLab의 34개 도구만으로도 요청당 약 15,000토큰을 소비했습니다.",
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "MCP 클라이언트",
+      "sub": "전체 스키마 로드",
+      "kind": "src"
+    },
+    {
+      "id": "portal",
+      "col": 1,
+      "row": 1,
+      "label": "MCP Portal",
+      "sub": "13개 서버 통합",
+      "kind": "proc"
+    },
+    {
+      "id": "gitlab",
+      "col": 2,
+      "row": 0,
+      "label": "GitLab MCP",
+      "sub": "34개 도구",
+      "kind": "proc"
+    },
+    {
+      "id": "jira",
+      "col": 2,
+      "row": 1,
+      "label": "Jira MCP",
+      "kind": "proc"
+    },
+    {
+      "id": "sentry",
+      "col": 2,
+      "row": 2,
+      "label": "Sentry MCP",
+      "kind": "proc"
+    },
+    {
+      "id": "backstage",
+      "col": 2,
+      "row": 3,
+      "label": "Backstage MCP",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "portal",
+      "label": "도구 호출"
+    },
+    {
+      "from": "portal",
+      "to": "gitlab",
+      "label": "실행"
+    },
+    {
+      "from": "portal",
+      "to": "jira",
+      "label": "실행"
+    },
+    {
+      "from": "portal",
+      "to": "sentry",
+      "label": "실행"
+    },
+    {
+      "from": "portal",
+      "to": "backstage",
+      "label": "실행"
+    }
+  ]
+}

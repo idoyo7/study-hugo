@@ -1,0 +1,97 @@
+{
+  "caption": "Automatic SSL/TLS는 트래픽 1%부터 전환을 검증하며, 오류 없이 100%에 도달하면 설정을 확정하고 연결에 실패하면 이전 설정으로 복귀합니다.",
+  "nodes": [
+    {
+      "id": "trial",
+      "col": 0,
+      "row": 0,
+      "label": "새 모드 연결",
+      "sub": "트래픽 1%",
+      "kind": "src"
+    },
+    {
+      "id": "connection",
+      "col": 1,
+      "row": 0,
+      "label": "연결 성공 여부",
+      "kind": "query"
+    },
+    {
+      "id": "coverage",
+      "col": 2,
+      "row": 0,
+      "label": "전환율 판정",
+      "sub": "100% 도달 여부",
+      "kind": "query"
+    },
+    {
+      "id": "failure",
+      "col": 0,
+      "row": 1,
+      "label": "실패 기록",
+      "sub": "컨트롤 플레인",
+      "kind": "store"
+    },
+    {
+      "id": "increase",
+      "col": 1,
+      "row": 1,
+      "label": "전환 비중 확대",
+      "sub": "일반 전환 10% 단위",
+      "kind": "proc"
+    },
+    {
+      "id": "permanent",
+      "col": 2,
+      "row": 1,
+      "label": "영구 설정",
+      "kind": "sink"
+    },
+    {
+      "id": "rollback",
+      "col": 0,
+      "row": 2,
+      "label": "이전 설정 복귀",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trial",
+      "to": "connection",
+      "label": "연결"
+    },
+    {
+      "from": "connection",
+      "to": "coverage",
+      "label": "성공"
+    },
+    {
+      "from": "connection",
+      "to": "failure",
+      "label": "실패",
+      "dashed": true
+    },
+    {
+      "from": "failure",
+      "to": "rollback",
+      "label": "즉시 복귀",
+      "dashed": true
+    },
+    {
+      "from": "coverage",
+      "to": "permanent",
+      "label": "도달"
+    },
+    {
+      "from": "coverage",
+      "to": "increase",
+      "label": "미도달"
+    },
+    {
+      "from": "increase",
+      "to": "connection",
+      "label": "재검사"
+    }
+  ]
+}

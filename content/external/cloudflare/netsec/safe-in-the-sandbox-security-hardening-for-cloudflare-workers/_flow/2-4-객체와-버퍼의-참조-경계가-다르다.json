@@ -1,0 +1,76 @@
+{
+  "caption": "Workers의 샌드박스에서는 객체 참조가 앞쪽 4 GiB의 pointer cage에 갇히고, 33비트 버퍼 참조는 전체 8 GiB 영역 안의 버퍼에 닿습니다.",
+  "groups": [
+    {
+      "id": "sandbox",
+      "label": "Sandbox · isolate group · 8 GiB",
+      "members": [
+        "heap-a",
+        "heap-b",
+        "buffer-a",
+        "buffer-b"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "cage",
+      "label": "pointer cage · 앞쪽 4 GiB",
+      "members": [
+        "heap-a",
+        "heap-b"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "heap-a",
+      "col": 0,
+      "row": 0,
+      "label": "V8 힙",
+      "sub": "동일 isolate",
+      "kind": "store"
+    },
+    {
+      "id": "heap-b",
+      "col": 0,
+      "row": 1,
+      "label": "V8 힙",
+      "sub": "동일 isolate",
+      "kind": "store"
+    },
+    {
+      "id": "buffer-a",
+      "col": 1,
+      "row": 0,
+      "label": "버퍼",
+      "sub": "뒤쪽 4 GiB",
+      "kind": "store"
+    },
+    {
+      "id": "buffer-b",
+      "col": 1,
+      "row": 1,
+      "label": "버퍼",
+      "sub": "뒤쪽 4 GiB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "heap-a",
+      "to": "heap-b",
+      "label": "32비트 참조"
+    },
+    {
+      "from": "heap-a",
+      "to": "buffer-a",
+      "label": "33비트"
+    },
+    {
+      "from": "heap-b",
+      "to": "buffer-b",
+      "label": "33비트"
+    }
+  ]
+}

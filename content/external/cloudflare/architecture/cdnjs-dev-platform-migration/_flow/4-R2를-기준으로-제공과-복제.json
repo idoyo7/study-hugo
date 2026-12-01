@@ -1,0 +1,54 @@
+{
+  "caption": "새 구성은 R2를 파일 내용의 단일 기준으로 삼아 CDN Worker와 S3 클라이언트에 파일을 제공하고 DigitalOcean Spaces에 재해 복구용 사본을 보관합니다.",
+  "nodes": [
+    {
+      "id": "r2",
+      "col": 0,
+      "row": 1,
+      "label": "R2",
+      "sub": "파일 내용의 단일 기준",
+      "kind": "store"
+    },
+    {
+      "id": "worker",
+      "col": 1,
+      "row": 0,
+      "label": "CDN Worker",
+      "sub": "파일 제공",
+      "kind": "proc"
+    },
+    {
+      "id": "s3",
+      "col": 1,
+      "row": 1,
+      "label": "S3 클라이언트",
+      "sub": "미러·일괄 다운로드",
+      "kind": "sink"
+    },
+    {
+      "id": "backup",
+      "col": 1,
+      "row": 2,
+      "label": "DigitalOcean Spaces",
+      "sub": "재해 복구용 사본",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r2",
+      "to": "worker",
+      "label": "파일"
+    },
+    {
+      "from": "r2",
+      "to": "s3",
+      "label": "S3 API"
+    },
+    {
+      "from": "r2",
+      "to": "backup",
+      "label": "복제"
+    }
+  ]
+}

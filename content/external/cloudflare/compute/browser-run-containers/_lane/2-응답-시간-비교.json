@@ -1,0 +1,116 @@
+{
+  "caption": "원문 차트에서 추출한 네 시점 모두 BRAPI(2026)의 평균 Quick Action 응답 시간이 BISO(2025)보다 짧습니다.",
+  "note": "4개 시점 표본 비교 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 6,
+    "unit": "초",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "lanes": [
+    {
+      "label": "BISO (2025)",
+      "sub": "04/03 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4.0초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "BRAPI (2026)",
+      "sub": "04/03 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.2,
+          "label": "약 3.2초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "BISO (2025)",
+      "sub": "04/05 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4.0초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "BRAPI (2026)",
+      "sub": "04/05 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3.0초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "BISO (2025)",
+      "sub": "04/07 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.7,
+          "label": "약 4.7초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "BRAPI (2026)",
+      "sub": "04/07 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.2,
+          "label": "약 3.2초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "BISO (2025)",
+      "sub": "04/08 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.8,
+          "label": "약 4.8초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "BRAPI (2026)",
+      "sub": "04/08 00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.3,
+          "label": "약 3.3초",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

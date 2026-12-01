@@ -1,0 +1,119 @@
+{
+  "caption": "스케줄러가 Kafka에 보낸 스캔을 checker들이 처리하며, 외부·내부 시스템에서 얻은 데이터로 찾은 인사이트는 API를 거쳐 Postgres에 저장됩니다.",
+  "groups": [
+    {
+      "id": "orchestrator",
+      "label": "Orchestrator",
+      "members": [
+        "state",
+        "scheduler"
+      ]
+    },
+    {
+      "id": "dependencies",
+      "label": "데이터 의존 시스템",
+      "members": [
+        "external",
+        "internal"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "state",
+      "col": 0,
+      "row": 0,
+      "label": "State Store",
+      "kind": "store"
+    },
+    {
+      "id": "scheduler",
+      "col": 0,
+      "row": 1,
+      "label": "스케줄러",
+      "kind": "proc"
+    },
+    {
+      "id": "external",
+      "col": 1,
+      "row": 0,
+      "label": "외부 시스템",
+      "kind": "src"
+    },
+    {
+      "id": "internal",
+      "col": 2,
+      "row": 0,
+      "label": "Cloudflare",
+      "sub": "내부 시스템",
+      "kind": "src"
+    },
+    {
+      "id": "kafka",
+      "col": 1,
+      "row": 1,
+      "label": "Apache Kafka",
+      "kind": "store"
+    },
+    {
+      "id": "checkers",
+      "col": 2,
+      "row": 1,
+      "label": "checker",
+      "sub": "DNS · Bots · SSL 등",
+      "kind": "proc"
+    },
+    {
+      "id": "api",
+      "col": 2,
+      "row": 2,
+      "label": "Insights API",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 2,
+      "row": 3,
+      "label": "Postgres",
+      "sub": "인사이트 저장소",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "state",
+      "to": "scheduler",
+      "label": "대상 조회"
+    },
+    {
+      "from": "scheduler",
+      "to": "kafka",
+      "label": "작업 발행"
+    },
+    {
+      "from": "kafka",
+      "to": "checkers",
+      "label": "소비"
+    },
+    {
+      "from": "external",
+      "to": "checkers",
+      "label": "데이터"
+    },
+    {
+      "from": "internal",
+      "to": "checkers",
+      "label": "데이터"
+    },
+    {
+      "from": "checkers",
+      "to": "api",
+      "label": "인사이트"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "저장"
+    }
+  ]
+}

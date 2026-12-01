@@ -1,0 +1,93 @@
+{
+  "caption": "개선한 흐름은 부품 갱신보다 먼저 부팅 순서를 선언하고 변경된 설정을 재적용해, 이후 재부팅에서 지정된 IPv6 인터페이스를 사용합니다.",
+  "nodes": [
+    {
+      "id": "boot",
+      "col": 0,
+      "row": 0,
+      "label": "네트워크 부팅",
+      "sub": "선언 전 탐색·후 IPv6",
+      "kind": "query"
+    },
+    {
+      "id": "settings",
+      "col": 1,
+      "row": 0,
+      "label": "UEFI 설정",
+      "sub": "부팅 순서 우선 선언",
+      "kind": "query"
+    },
+    {
+      "id": "firmware",
+      "col": 1,
+      "row": 1,
+      "label": "부품별 업그레이드",
+      "sub": "OBMC·HROT·UEFI 순",
+      "kind": "query"
+    },
+    {
+      "id": "validation",
+      "col": 1,
+      "row": 2,
+      "label": "설정 상태 검증",
+      "sub": "변경 시 재적용",
+      "kind": "query"
+    },
+    {
+      "id": "reboot",
+      "col": 0,
+      "row": 3,
+      "label": "서버 재부팅",
+      "kind": "proc"
+    },
+    {
+      "id": "started",
+      "col": 2,
+      "row": 2,
+      "label": "시스템 시작",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "boot",
+      "to": "settings",
+      "label": "부팅 성공"
+    },
+    {
+      "from": "settings",
+      "to": "reboot",
+      "label": "설정 변경"
+    },
+    {
+      "from": "settings",
+      "to": "firmware",
+      "label": "변경 없음"
+    },
+    {
+      "from": "firmware",
+      "to": "reboot",
+      "label": "부품 갱신"
+    },
+    {
+      "from": "firmware",
+      "to": "validation",
+      "label": "갱신할 부품 없음"
+    },
+    {
+      "from": "validation",
+      "to": "reboot",
+      "label": "재적용"
+    },
+    {
+      "from": "validation",
+      "to": "started",
+      "label": "설정 유지"
+    },
+    {
+      "from": "reboot",
+      "to": "boot",
+      "label": "다시 부팅"
+    }
+  ]
+}

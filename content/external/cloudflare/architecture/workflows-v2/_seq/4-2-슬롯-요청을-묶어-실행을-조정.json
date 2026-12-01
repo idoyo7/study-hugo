@@ -1,0 +1,84 @@
+{
+  "caption": "SousChef는 슬롯 요청을 1초 주기마다 JSRPC 호출 하나로 묶어 Account에 보내고, 슬롯을 받은 인스턴스만 실행합니다.",
+  "participants": [
+    {
+      "id": "account",
+      "label": "Account"
+    },
+    {
+      "id": "souschef",
+      "label": "SousChef"
+    },
+    {
+      "id": "engine",
+      "label": "Engine"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "engine",
+        "souschef"
+      ],
+      "label": "생성 통지",
+      "dashed": true
+    },
+    {
+      "note": [
+        "account",
+        "souschef"
+      ],
+      "lines": [
+        "Gatekeeper의 슬롯 배분",
+        "1초 주기당 JSRPC 호출 하나"
+      ]
+    },
+    {
+      "msg": [
+        "souschef",
+        "account"
+      ],
+      "label": "상태 보고·슬롯 요청 묶음"
+    },
+    {
+      "alt": "슬롯 확보",
+      "steps": [
+        {
+          "msg": [
+            "account",
+            "souschef"
+          ],
+          "label": "슬롯 할당",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "souschef",
+            "engine"
+          ],
+          "label": "비동기 실행",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "슬롯 미확보",
+      "elseSteps": [
+        {
+          "msg": [
+            "account",
+            "souschef"
+          ],
+          "label": "슬롯 없음",
+          "dashed": true
+        },
+        {
+          "note": [
+            "souschef"
+          ],
+          "lines": [
+            "인스턴스는 큐에서 대기"
+          ]
+        }
+      ]
+    }
+  ]
+}

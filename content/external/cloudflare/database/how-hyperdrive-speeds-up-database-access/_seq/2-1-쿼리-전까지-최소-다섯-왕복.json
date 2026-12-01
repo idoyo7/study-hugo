@@ -1,0 +1,110 @@
+{
+  "caption": "원문의 빠른 PostgreSQL 연결 예시에서도 TCP에 1회, 암호화에 2회, 인증에 2회로 최소 5회 왕복하며, 응답을 기다리지 않는 전송은 횟수에서 제외합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "Cloudflare 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "SYN"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "SYN + ACK",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "클라이언트의 ACK 전송",
+        "TCP 완료 · 누적 1회 왕복"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "SSLRequest"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "'Y' 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "ClientHello + 키 공유"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "키 공유·인증서 검증·완료",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "클라이언트의 Finished 전송",
+        "TLS 완료 · 누적 3회 왕복"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "StartupMessage"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "AuthenticationOk",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "PasswordMessage"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "ReadyForQuery",
+      "dashed": true
+    }
+  ]
+}

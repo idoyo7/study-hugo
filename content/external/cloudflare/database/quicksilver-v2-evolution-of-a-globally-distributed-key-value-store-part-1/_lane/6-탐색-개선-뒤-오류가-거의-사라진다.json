@@ -1,0 +1,103 @@
+{
+  "caption": "새 탐색 체계 도입 뒤인 9월 15일 이후에는 원문에 표시된 다섯 종류의 replica 요청 오류가 모두 거의 0으로 내려갑니다.",
+  "note": "최대값은 원문 범례의 전체 구간 max, 이후는 9/15 이후 수준이며 단위는 원문에 미표기; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 350,
+    "unit": "",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      350
+    ]
+  },
+  "lanes": [
+    {
+      "label": "unknown",
+      "segments": [
+        {
+          "start": 0,
+          "end": 322,
+          "kind": "query"
+        },
+        {
+          "start": 0,
+          "end": 0,
+          "label": "전체 최대 322",
+          "sub": "도입 이후 약 0",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "io_timeout",
+      "segments": [
+        {
+          "start": 0,
+          "end": 134,
+          "kind": "query"
+        },
+        {
+          "start": 0,
+          "end": 0,
+          "label": "전체 최대 134",
+          "sub": "도입 이후 약 0",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "mute_master",
+      "segments": [
+        {
+          "start": 0,
+          "end": 69.1,
+          "kind": "query"
+        },
+        {
+          "start": 0,
+          "end": 0,
+          "label": "전체 최대 69.1",
+          "sub": "도입 이후 약 0",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "delayed_entry",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.25,
+          "kind": "query"
+        },
+        {
+          "start": 0,
+          "end": 0,
+          "label": "전체 최대 5.25",
+          "sub": "도입 이후 약 0",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "self_connect",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.26,
+          "kind": "query"
+        },
+        {
+          "start": 0,
+          "end": 0,
+          "label": "전체 최대 2.26",
+          "sub": "도입 이후 약 0",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

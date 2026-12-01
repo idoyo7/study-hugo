@@ -1,0 +1,86 @@
+{
+  "caption": "고객 구성에서는 안쪽 Images 바인딩이 R2 원본을 JPEG로 합성하고, 바깥 URL 파이프라인이 그 결과를 다시 최적화해 브라우저로 반환합니다.",
+  "participants": [
+    {
+      "id": "browser",
+      "label": "브라우저"
+    },
+    {
+      "id": "outer",
+      "label": "바깥 파이프라인"
+    },
+    {
+      "id": "inner",
+      "label": "안쪽 파이프라인"
+    },
+    {
+      "id": "r2",
+      "label": "R2"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "browser",
+        "outer"
+      ],
+      "label": "변환 이미지 요청"
+    },
+    {
+      "msg": [
+        "outer",
+        "inner"
+      ],
+      "label": "worker에 원본 요청"
+    },
+    {
+      "msg": [
+        "inner",
+        "r2"
+      ],
+      "label": "원본 이미지 조회"
+    },
+    {
+      "msg": [
+        "r2",
+        "inner"
+      ],
+      "label": "JPEG 배경·PNG 레이어",
+      "dashed": true
+    },
+    {
+      "note": [
+        "inner"
+      ],
+      "lines": [
+        "Images 바인딩",
+        "레이어를 JPEG 하나로 합성"
+      ]
+    },
+    {
+      "msg": [
+        "inner",
+        "outer"
+      ],
+      "label": "합성 JPEG 반환",
+      "dashed": true
+    },
+    {
+      "note": [
+        "outer"
+      ],
+      "lines": [
+        "Images URL 인터페이스",
+        "압축·형식·크기 변경"
+      ]
+    },
+    {
+      "msg": [
+        "outer",
+        "browser"
+      ],
+      "label": "최종 이미지 반환",
+      "dashed": true
+    }
+  ]
+}

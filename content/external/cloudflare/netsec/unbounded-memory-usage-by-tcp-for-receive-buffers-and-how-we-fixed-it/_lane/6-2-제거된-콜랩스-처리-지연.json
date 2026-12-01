@@ -1,0 +1,42 @@
+{
+  "caption": "한 데이터센터에서 관측하던 TCP collapse 처리 지연은 패치 적용 후 제거됐습니다.",
+  "note": "적용 전은 그림에 보이는 지연 최고치이며 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 적용 후 0은 원문 설명 기준",
+  "axis": {
+    "kind": "linear",
+    "max": 16,
+    "unit": "ms",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "lanes": [
+    {
+      "label": "적용 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "관측 최고 약 14ms",
+          "sub": "TCP collapse 처리 지연",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "적용 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "처리 지연 0ms",
+          "sub": "TCP collapse 처리 제거",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

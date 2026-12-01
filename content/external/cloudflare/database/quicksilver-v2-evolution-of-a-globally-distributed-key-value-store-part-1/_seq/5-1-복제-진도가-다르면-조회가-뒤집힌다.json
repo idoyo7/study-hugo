@@ -1,0 +1,71 @@
+{
+  "caption": "인덱스 5의 proxy가 E~I를 연속 조회하면 앞선 replica는 모두 반환하고 뒤처진 replica는 모두 없다고 답하지만, 보존해야 할 동작은 두 번 모두 E만 반환하는 것입니다.",
+  "participants": [
+    {
+      "id": "replica-1",
+      "label": "replica_1"
+    },
+    {
+      "id": "proxy",
+      "label": "proxy"
+    },
+    {
+      "id": "replica-2",
+      "label": "replica_2"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "replica-1",
+        "proxy",
+        "replica-2"
+      ],
+      "lines": [
+        "A~K 순서로 쓰기 · 조회 결과 캐시 불가",
+        "복제 인덱스: replica_1은 2, proxy는 5, replica_2는 9"
+      ]
+    },
+    {
+      "msg": [
+        "proxy",
+        "replica-2"
+      ],
+      "label": "1. E~I 조회"
+    },
+    {
+      "msg": [
+        "replica-2",
+        "proxy"
+      ],
+      "label": "2. E~I 모두 반환",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "proxy",
+        "replica-1"
+      ],
+      "label": "3. E~I 재조회"
+    },
+    {
+      "msg": [
+        "replica-1",
+        "proxy"
+      ],
+      "label": "4. 모두 Not Found",
+      "dashed": true
+    },
+    {
+      "note": [
+        "replica-1",
+        "proxy",
+        "replica-2"
+      ],
+      "lines": [
+        "인덱스 5의 올바른 응답: 두 번 모두 E만 반환",
+        "F~I는 아직 없는 키"
+      ]
+    }
+  ]
+}

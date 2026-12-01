@@ -1,0 +1,75 @@
+{
+  "caption": "클라이언트 측 Code Mode에서는 에이전트가 제공하는 샌드박스에서 코드를 실행하고, 샌드박스의 RPC 호출을 에이전트가 MCP 서버로 연결합니다.",
+  "participants": [
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "agent",
+      "label": "에이전트"
+    },
+    {
+      "id": "server",
+      "label": "MCP 서버"
+    },
+    {
+      "id": "sandbox",
+      "label": "샌드박스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "server",
+        "agent"
+      ],
+      "label": "1. 도구 스키마 제공"
+    },
+    {
+      "msg": [
+        "agent",
+        "llm"
+      ],
+      "label": "2. TypeScript API 제공"
+    },
+    {
+      "msg": [
+        "llm",
+        "agent"
+      ],
+      "label": "3. API 사용 코드",
+      "dashed": true
+    },
+    {
+      "note": [
+        "sandbox"
+      ],
+      "lines": [
+        "클라이언트의",
+        "Dynamic Worker Loader"
+      ]
+    },
+    {
+      "msg": [
+        "agent",
+        "sandbox"
+      ],
+      "label": "4. 코드 실행"
+    },
+    {
+      "msg": [
+        "sandbox",
+        "agent"
+      ],
+      "label": "5. RPC 바인딩 호출"
+    },
+    {
+      "msg": [
+        "agent",
+        "server"
+      ],
+      "label": "6. MCP 도구 호출"
+    }
+  ]
+}

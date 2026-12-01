@@ -1,0 +1,37 @@
+{
+  "caption": "로컬 MCP 구성에서는 MCP client와 서버가 직원 기기 안에서 연결되며, 직원이 서버 선택과 업데이트를 책임집니다.",
+  "groups": [
+    {
+      "id": "device",
+      "label": "직원 기기",
+      "members": [
+        "client",
+        "server"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "MCP client",
+      "kind": "src"
+    },
+    {
+      "id": "server",
+      "col": 1,
+      "row": 0,
+      "label": "로컬 MCP 서버",
+      "sub": "직원별 선택·업데이트",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "server",
+      "label": "로컬 연결"
+    }
+  ]
+}

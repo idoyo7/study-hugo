@@ -1,0 +1,81 @@
+{
+  "caption": "conntrack은 기록된 연결 상태로 패킷을 검증하고, 무효한 패킷은 버리며 유효한 패킷은 상태 변화를 기록한 뒤 재작성해 전달합니다.",
+  "participants": [
+    {
+      "id": "network",
+      "label": "네트워크"
+    },
+    {
+      "id": "conntrack",
+      "label": "conntrack"
+    },
+    {
+      "id": "state",
+      "label": "연결 테이블"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "network",
+        "conntrack"
+      ],
+      "label": "1. 패킷 수신"
+    },
+    {
+      "msg": [
+        "conntrack",
+        "state"
+      ],
+      "label": "2. 기존 연결 조회"
+    },
+    {
+      "note": [
+        "conntrack",
+        "state"
+      ],
+      "lines": [
+        "로컬 10.0.0.2:35159 · 원격 203.0.113.1:443",
+        "기록 상태 예시: ESTABLISHED, TIME-WAIT"
+      ]
+    },
+    {
+      "msg": [
+        "state",
+        "conntrack"
+      ],
+      "label": "3. 연결 상태 반환",
+      "dashed": true
+    },
+    {
+      "alt": "무효한 패킷",
+      "steps": [
+        {
+          "note": [
+            "conntrack"
+          ],
+          "lines": [
+            "패킷 폐기"
+          ]
+        }
+      ],
+      "elseLabel": "유효한 패킷",
+      "elseSteps": [
+        {
+          "msg": [
+            "conntrack",
+            "state"
+          ],
+          "label": "4. 상태 변화 기록"
+        },
+        {
+          "msg": [
+            "conntrack",
+            "network"
+          ],
+          "label": "5. 재작성 후 전달"
+        }
+      ]
+    }
+  ]
+}

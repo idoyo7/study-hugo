@@ -1,0 +1,103 @@
+{
+  "caption": "AI 작업 공간은 스킬·컨텍스트 라이브러리를 활용하고, AI Gateway와 MCP Portal을 통해 추론과 업무 시스템에 연결되며 앱·에이전트를 배포합니다.",
+  "nodes": [
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 0,
+      "label": "AI Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "inference",
+      "col": 2,
+      "row": 0,
+      "label": "AI 추론",
+      "sub": "모델 선택",
+      "kind": "proc"
+    },
+    {
+      "id": "library",
+      "col": 0,
+      "row": 1,
+      "label": "콘텐츠 라이브러리",
+      "sub": "스킬·컨텍스트",
+      "kind": "store"
+    },
+    {
+      "id": "workspace",
+      "col": 1,
+      "row": 1,
+      "label": "AI 작업 공간",
+      "sub": "배포형·로컬 하니스",
+      "kind": "proc"
+    },
+    {
+      "id": "apps",
+      "col": 2,
+      "row": 1,
+      "label": "배포 앱·에이전트",
+      "sub": "원클릭 환경",
+      "kind": "sink"
+    },
+    {
+      "id": "records",
+      "col": 0,
+      "row": 2,
+      "label": "시스템 오브 레코드",
+      "sub": "업무 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "portal",
+      "col": 1,
+      "row": 2,
+      "label": "MCP Portal",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workspace",
+      "to": "library",
+      "label": "로드",
+      "dashed": true
+    },
+    {
+      "from": "library",
+      "to": "records",
+      "label": "맥락 보강",
+      "dashed": true
+    },
+    {
+      "from": "workspace",
+      "to": "gateway",
+      "label": "추론 연결",
+      "dashed": true
+    },
+    {
+      "from": "gateway",
+      "to": "inference",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "workspace",
+      "to": "portal",
+      "label": "데이터 연결",
+      "dashed": true
+    },
+    {
+      "from": "portal",
+      "to": "records",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "workspace",
+      "to": "apps",
+      "label": "배포",
+      "dashed": true
+    }
+  ]
+}

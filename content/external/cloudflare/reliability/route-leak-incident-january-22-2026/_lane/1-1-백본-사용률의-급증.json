@@ -1,0 +1,114 @@
+{
+  "caption": "마이애미 백본의 두 인터페이스 사용률은 경로 유출 중 각각 최대 99.9%와 98.6%에 도달했습니다.",
+  "note": "시각은 UTC이며 두 계열은 원문 선 색으로 구분합니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "노란 계열",
+      "sub": "20:25 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 66,
+          "label": "약 66%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "초록 계열",
+      "sub": "20:25 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62,
+          "label": "약 62%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "노란 계열",
+      "sub": "최대 사용률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9,
+          "label": "99.9%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "초록 계열",
+      "sub": "최대 사용률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98.6,
+          "label": "98.6%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "노란 계열",
+      "sub": "21:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "약 55%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "초록 계열",
+      "sub": "21:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 59,
+          "label": "약 59%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "노란 계열",
+      "sub": "마지막 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 64.6,
+          "label": "64.6%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "초록 계열",
+      "sub": "마지막 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 64.4,
+          "label": "64.4%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

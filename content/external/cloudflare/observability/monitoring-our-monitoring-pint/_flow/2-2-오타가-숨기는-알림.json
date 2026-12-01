@@ -1,0 +1,71 @@
+{
+  "caption": "실제 메트릭은 http_requests_total이지만 규칙이 http_requests_totals를 조회하면 문법 오류 없이 빈 결과가 되어 알림이 발생하지 않습니다.",
+  "nodes": [
+    {
+      "id": "series1",
+      "col": 0,
+      "row": 0,
+      "label": "요청 시계열 ①",
+      "sub": "http_requests_total",
+      "kind": "src"
+    },
+    {
+      "id": "series2",
+      "col": 0,
+      "row": 1,
+      "label": "요청 시계열 ②",
+      "sub": "http_requests_total",
+      "kind": "src"
+    },
+    {
+      "id": "series3",
+      "col": 0,
+      "row": 2,
+      "label": "요청 시계열 ③",
+      "sub": "http_requests_total",
+      "kind": "src"
+    },
+    {
+      "id": "rule",
+      "col": 1,
+      "row": 1,
+      "label": "HTTP 500 규칙",
+      "sub": "http_requests_totals",
+      "kind": "query"
+    },
+    {
+      "id": "alert",
+      "col": 2,
+      "row": 1,
+      "label": "알림 없음",
+      "kind": "sink",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "series1",
+      "to": "rule",
+      "label": "이름 불일치",
+      "dashed": true
+    },
+    {
+      "from": "series2",
+      "to": "rule",
+      "label": "이름 불일치",
+      "dashed": true
+    },
+    {
+      "from": "series3",
+      "to": "rule",
+      "label": "이름 불일치",
+      "dashed": true
+    },
+    {
+      "from": "rule",
+      "to": "alert",
+      "label": "빈 결과",
+      "dashed": true
+    }
+  ]
+}

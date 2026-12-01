@@ -1,0 +1,64 @@
+{
+  "caption": "AI Gateway는 MCP client에서 포털로 향하는 도구 경로와 별개인 LLM 연결 경로에서 직원별 토큰 사용량을 제한합니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 1,
+      "label": "MCP client",
+      "kind": "proc"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 0,
+      "label": "AI Gateway",
+      "sub": "직원별 토큰 한도",
+      "kind": "proc"
+    },
+    {
+      "id": "llm",
+      "col": 2,
+      "row": 0,
+      "label": "LLM",
+      "kind": "proc"
+    },
+    {
+      "id": "portal",
+      "col": 2,
+      "row": 1,
+      "label": "MCP server portal",
+      "sub": "내부·외부 MCP 연결",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "client",
+      "label": "요청"
+    },
+    {
+      "from": "client",
+      "to": "gateway",
+      "label": "모델 호출"
+    },
+    {
+      "from": "gateway",
+      "to": "llm",
+      "label": "모델 호출"
+    },
+    {
+      "from": "client",
+      "to": "portal",
+      "label": "도구 호출"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "caption": "키 해시의 1,024개 논리 샤드를 범위별 물리 샤드로 묶고, 서버마다 물리 샤드 하나를 배정합니다.",
+  "nodes": [
+    {
+      "id": "logical",
+      "col": 0,
+      "row": 1,
+      "label": "논리 샤드",
+      "sub": "키 해시 범위 1,024개",
+      "kind": "store"
+    },
+    {
+      "id": "physical-1",
+      "col": 1,
+      "row": 0,
+      "label": "물리 샤드 1",
+      "sub": "논리 샤드의 범위",
+      "kind": "store"
+    },
+    {
+      "id": "physical-2",
+      "col": 1,
+      "row": 2,
+      "label": "물리 샤드 2",
+      "sub": "논리 샤드의 범위",
+      "kind": "store"
+    },
+    {
+      "id": "server-a",
+      "col": 2,
+      "row": 0,
+      "label": "서버 A",
+      "sub": "물리 샤드 1",
+      "kind": "store"
+    },
+    {
+      "id": "server-b",
+      "col": 2,
+      "row": 1,
+      "label": "서버 B",
+      "sub": "물리 샤드 1",
+      "kind": "store"
+    },
+    {
+      "id": "server-c",
+      "col": 2,
+      "row": 2,
+      "label": "서버 C",
+      "sub": "물리 샤드 2",
+      "kind": "store"
+    },
+    {
+      "id": "server-d",
+      "col": 2,
+      "row": 3,
+      "label": "서버 D",
+      "sub": "물리 샤드 2",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "logical",
+      "to": "physical-1",
+      "label": "범위 묶음"
+    },
+    {
+      "from": "logical",
+      "to": "physical-2",
+      "label": "범위 묶음"
+    },
+    {
+      "from": "physical-1",
+      "to": "server-a",
+      "label": "배정"
+    },
+    {
+      "from": "physical-1",
+      "to": "server-b",
+      "label": "배정"
+    },
+    {
+      "from": "physical-2",
+      "to": "server-c",
+      "label": "배정"
+    },
+    {
+      "from": "physical-2",
+      "to": "server-d",
+      "label": "배정"
+    }
+  ]
+}

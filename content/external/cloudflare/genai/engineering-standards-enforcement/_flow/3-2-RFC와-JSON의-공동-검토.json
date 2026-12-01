@@ -1,0 +1,104 @@
+{
+  "caption": "RFC와 추출된 JSON은 함께 검토되며, 수정 요청을 반영하고 도메인 소유자의 최종 승인을 받아 Codex에 병합된 뒤 내부 사이트에 게시됩니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "proposal",
+      "col": 0,
+      "row": 1,
+      "label": "RFC 제안",
+      "sub": "작성·수정 후 MR",
+      "kind": "src"
+    },
+    {
+      "id": "ci",
+      "col": 1,
+      "row": 0,
+      "label": "CI 검증",
+      "sub": "구조·메타데이터·서명",
+      "kind": "query"
+    },
+    {
+      "id": "extraction",
+      "col": 1,
+      "row": 2,
+      "label": "추출 에이전트",
+      "sub": "SHOULD·MUST 추출",
+      "kind": "proc"
+    },
+    {
+      "id": "review",
+      "col": 2,
+      "row": 1,
+      "label": "RFC·JSON 검토",
+      "kind": "query"
+    },
+    {
+      "id": "owner",
+      "col": 2,
+      "row": 2,
+      "label": "도메인 소유자",
+      "sub": "최종 승인",
+      "kind": "query"
+    },
+    {
+      "id": "codex",
+      "col": 3,
+      "row": 1,
+      "label": "Codex 편입",
+      "sub": "RFC·JSON 병합",
+      "kind": "store"
+    },
+    {
+      "id": "site",
+      "col": 3,
+      "row": 2,
+      "label": "내부 사이트",
+      "sub": "Astro 기반",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "proposal",
+      "to": "ci",
+      "label": "검증"
+    },
+    {
+      "from": "proposal",
+      "to": "extraction",
+      "label": "추출"
+    },
+    {
+      "from": "ci",
+      "to": "review",
+      "label": "검증 결과"
+    },
+    {
+      "from": "extraction",
+      "to": "review",
+      "label": "JSON"
+    },
+    {
+      "from": "review",
+      "to": "proposal",
+      "label": "수정 요청",
+      "dashed": true
+    },
+    {
+      "from": "review",
+      "to": "owner",
+      "label": "승인 검토"
+    },
+    {
+      "from": "owner",
+      "to": "codex",
+      "label": "승인"
+    },
+    {
+      "from": "codex",
+      "to": "site",
+      "label": "게시"
+    }
+  ]
+}

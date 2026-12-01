@@ -1,0 +1,51 @@
+{
+  "caption": "자식 포인터를 세 개 허용하는 가상 구조에서는 중간 노드 없이 세 리프로 직접 분기할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 1,
+      "label": "루트",
+      "kind": "query"
+    },
+    {
+      "id": "right",
+      "col": 1,
+      "row": 2,
+      "label": "0010",
+      "sub": "본문의 3과 표기 차이",
+      "kind": "sink"
+    },
+    {
+      "id": "zero",
+      "col": 2,
+      "row": 0,
+      "label": "0000",
+      "kind": "sink"
+    },
+    {
+      "id": "one",
+      "col": 2,
+      "row": 1,
+      "label": "0001",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "zero",
+      "label": "분기"
+    },
+    {
+      "from": "root",
+      "to": "one",
+      "label": "분기"
+    },
+    {
+      "from": "root",
+      "to": "right",
+      "label": "분기"
+    }
+  ]
+}

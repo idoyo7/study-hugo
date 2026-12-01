@@ -1,0 +1,52 @@
+{
+  "caption": "CUBIC은 손실이 없으면 혼잡 윈도를 키우고, 손실을 감지하면 윈도를 줄입니다.",
+  "nodes": [
+    {
+      "id": "sender",
+      "col": 0,
+      "row": 1,
+      "label": "송신자",
+      "kind": "src"
+    },
+    {
+      "id": "loss",
+      "col": 1,
+      "row": 1,
+      "label": "패킷 손실 여부",
+      "kind": "query"
+    },
+    {
+      "id": "growth",
+      "col": 2,
+      "row": 0,
+      "label": "혼잡 윈도 증가",
+      "sub": "전송률 증가",
+      "kind": "sink"
+    },
+    {
+      "id": "backoff",
+      "col": 2,
+      "row": 2,
+      "label": "혼잡 윈도 감소",
+      "sub": "전송률 감소",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sender",
+      "to": "loss",
+      "label": "판정"
+    },
+    {
+      "from": "loss",
+      "to": "growth",
+      "label": "없음"
+    },
+    {
+      "from": "loss",
+      "to": "backoff",
+      "label": "있음"
+    }
+  ]
+}

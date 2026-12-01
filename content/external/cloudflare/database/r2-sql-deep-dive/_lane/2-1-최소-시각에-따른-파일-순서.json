@@ -1,0 +1,79 @@
+{
+  "caption": "원문 그림의 ts 오름차순 예시는 파일의 최소 ts 순서로 작업을 배치하며, 파일별 ts 범위가 겹쳐도 이 순서를 유지합니다.",
+  "note": "축은 2025-09-25 00:00 이후 분입니다. 막대는 실행 시간이 아닌 데이터의 ts 범위이며, 마지막 파일만 다음 날입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 1800,
+    "unit": "분",
+    "ticks": [
+      0,
+      360,
+      720,
+      1080,
+      1440,
+      1800
+    ]
+  },
+  "lanes": [
+    {
+      "label": "① 4.parquet",
+      "segments": [
+        {
+          "start": 132,
+          "end": 196,
+          "label": "02:12–03:16",
+          "sub": "2025-09-25",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "② 5.parquet",
+      "segments": [
+        {
+          "start": 142,
+          "end": 214,
+          "label": "02:22–03:34",
+          "sub": "2025-09-25",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "③ 3.parquet",
+      "segments": [
+        {
+          "start": 179,
+          "end": 187,
+          "label": "02:59–03:07",
+          "sub": "2025-09-25",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "④ 2.parquet",
+      "segments": [
+        {
+          "start": 190,
+          "end": 475,
+          "label": "03:10–07:55",
+          "sub": "2025-09-25",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "⑤ 16.parquet",
+      "segments": [
+        {
+          "start": 1445,
+          "end": 1662,
+          "label": "00:05–03:42",
+          "sub": "2025-09-26",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "caption": "수정 후 CUBIC은 실패 연결보다 누적 손실이 많아도 다운로드를 완료했으므로, 손실 수뿐 아니라 최소 윈도에서의 회복을 확인해야 합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 종료 시점이 다른 예시 연결이며 PTO는 마지막 표시 시각",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "개",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "수정 전 누적",
+      "sub": "약 10초까지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "label": "약 43개",
+          "sub": "누적 손실 패킷",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "수정 전 검출",
+      "sub": "이벤트 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5개",
+          "sub": "PTO 마지막 약 2.4초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "Reno 누적",
+      "sub": "약 4.3초까지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "약 34개",
+          "sub": "누적 손실 패킷",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Reno 검출",
+      "sub": "이벤트 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7개",
+          "sub": "PTO 마지막 약 2초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "수정 후 누적",
+      "sub": "약 4.3초까지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 57,
+          "label": "약 57개",
+          "sub": "누적 손실 패킷",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "수정 후 검출",
+      "sub": "이벤트 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4개",
+          "sub": "PTO 마지막 약 2초",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

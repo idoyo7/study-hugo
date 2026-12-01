@@ -1,0 +1,98 @@
+{
+  "caption": "Lisbon의 일별 지연 상단값은 자동 조정 전에는 SLO 20ms를 넘었지만, 7월 29일 이후 제시된 관측 구간에서는 그 아래에 머뭅니다.",
+  "note": "날짜별 그래프 상단값; SLO 20ms는 목표치; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 25,
+    "unit": "ms",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ]
+  },
+  "markers": [
+    {
+      "at": 20,
+      "label": "SLO 20ms",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "7/26",
+      "sub": "조정 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "약 23ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/27",
+      "sub": "조정 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "약 23ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/28",
+      "sub": "조정 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "약 24ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/29",
+      "sub": "조정 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19.7,
+          "label": "약 19.7ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/30",
+      "sub": "조정 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19.6,
+          "label": "약 19.6ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/31",
+      "sub": "조정 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19.7,
+          "label": "약 19.7ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

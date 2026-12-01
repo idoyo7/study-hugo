@@ -1,0 +1,74 @@
+{
+  "caption": "Cloudflare의 static_zone은 로컬에 보관한 루트 존 사본으로 리졸버에 응답해 루트 서버 의존도를 줄입니다.",
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "copy",
+        "static",
+        "resolver"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 0,
+      "label": "루트 서버",
+      "kind": "src"
+    },
+    {
+      "id": "copy",
+      "col": 1,
+      "row": 0,
+      "label": "루트 존 사본",
+      "sub": "보통 하루 두 번 갱신",
+      "kind": "store"
+    },
+    {
+      "id": "static",
+      "col": 1,
+      "row": 1,
+      "label": "static_zone",
+      "kind": "proc"
+    },
+    {
+      "id": "resolver",
+      "col": 1,
+      "row": 2,
+      "label": "리졸버",
+      "kind": "proc"
+    },
+    {
+      "id": "user",
+      "col": 0,
+      "row": 2,
+      "label": "사용자",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "copy",
+      "label": "수신"
+    },
+    {
+      "from": "copy",
+      "to": "static",
+      "label": "로드"
+    },
+    {
+      "from": "static",
+      "to": "resolver",
+      "label": "루트 존 응답"
+    },
+    {
+      "from": "resolver",
+      "to": "user",
+      "label": "해석 결과"
+    }
+  ]
+}

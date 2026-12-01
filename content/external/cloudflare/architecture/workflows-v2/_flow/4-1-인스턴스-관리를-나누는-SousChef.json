@@ -1,0 +1,91 @@
+{
+  "caption": "V2에서는 여러 SousChef가 워크플로별 일부 인스턴스의 메타데이터와 생명주기를 나누어 관리하고 Account에 보고합니다.",
+  "nodes": [
+    {
+      "id": "config",
+      "col": 0,
+      "row": 0,
+      "label": "Config",
+      "kind": "proc"
+    },
+    {
+      "id": "account",
+      "col": 0,
+      "row": 2,
+      "label": "Account",
+      "kind": "store"
+    },
+    {
+      "id": "souschef-a",
+      "col": 1,
+      "row": 0,
+      "label": "SousChef",
+      "sub": "일부 인스턴스 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "souschef-b",
+      "col": 1,
+      "row": 2,
+      "label": "SousChef",
+      "sub": "일부 인스턴스 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "engine-a",
+      "col": 2,
+      "row": 0,
+      "label": "Engine",
+      "kind": "proc"
+    },
+    {
+      "id": "engine-b",
+      "col": 2,
+      "row": 1,
+      "label": "Engine",
+      "kind": "proc"
+    },
+    {
+      "id": "engine-c",
+      "col": 2,
+      "row": 2,
+      "label": "Engine",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "souschef-a",
+      "label": "목록 조회"
+    },
+    {
+      "from": "souschef-a",
+      "to": "account",
+      "label": "상태 보고"
+    },
+    {
+      "from": "souschef-b",
+      "to": "account",
+      "label": "상태 보고"
+    },
+    {
+      "from": "souschef-a",
+      "to": "engine-a",
+      "label": "관리",
+      "dashed": true
+    },
+    {
+      "from": "souschef-a",
+      "to": "engine-b",
+      "label": "관리",
+      "dashed": true
+    },
+    {
+      "from": "souschef-b",
+      "to": "engine-c",
+      "label": "관리",
+      "dashed": true
+    }
+  ]
+}

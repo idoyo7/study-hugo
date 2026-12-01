@@ -1,0 +1,72 @@
+{
+  "caption": "예시의 데이터 센터 오류율 알림은 모든 인스턴스의 500 응답과 전체 요청을 각각 집계한 두 recording rule에 의존하며, 비율이 1%를 넘으면 하나의 알림을 만듭니다.",
+  "nodes": [
+    {
+      "id": "instances",
+      "col": 0,
+      "row": 1,
+      "label": "모든 서버 인스턴스",
+      "sub": "http_requests_total",
+      "kind": "src"
+    },
+    {
+      "id": "errors",
+      "col": 1,
+      "row": 0,
+      "label": "500 응답 발생률",
+      "sub": "job:http_requests_status500:rate2m",
+      "kind": "proc"
+    },
+    {
+      "id": "total",
+      "col": 1,
+      "row": 2,
+      "label": "전체 요청 발생률",
+      "sub": "job:http_requests_total:rate2m",
+      "kind": "proc"
+    },
+    {
+      "id": "ratio",
+      "col": 2,
+      "row": 1,
+      "label": "오류 비율 규칙",
+      "sub": "500 응답률 / 전체 요청률",
+      "kind": "query"
+    },
+    {
+      "id": "alert",
+      "col": 2,
+      "row": 2,
+      "label": "알림 하나",
+      "sub": "데이터 센터 단위",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "instances",
+      "to": "errors",
+      "label": "500 합산"
+    },
+    {
+      "from": "instances",
+      "to": "total",
+      "label": "전체 합산"
+    },
+    {
+      "from": "errors",
+      "to": "ratio",
+      "label": "분자 입력"
+    },
+    {
+      "from": "total",
+      "to": "ratio",
+      "label": "분모 입력"
+    },
+    {
+      "from": "ratio",
+      "to": "alert",
+      "label": "1% 초과"
+    }
+  ]
+}

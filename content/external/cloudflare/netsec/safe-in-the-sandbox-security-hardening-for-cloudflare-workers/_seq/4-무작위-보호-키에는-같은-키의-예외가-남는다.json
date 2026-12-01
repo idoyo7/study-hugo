@@ -1,0 +1,59 @@
+{
+  "caption": "보호 키 12개를 무작위 배정하면 다른 isolate 읽기는 키가 다른 약 11/12, 즉 92%의 경우 차단되지만 같은 키를 만나는 예외가 남습니다.",
+  "participants": [
+    {
+      "id": "attacker",
+      "label": "공격 isolate"
+    },
+    {
+      "id": "protection",
+      "label": "메모리 보호 키"
+    },
+    {
+      "id": "target",
+      "label": "대상 isolate"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "attacker",
+        "protection"
+      ],
+      "label": "다른 isolate 읽기"
+    },
+    {
+      "alt": "키 불일치 · 약 11/12",
+      "steps": [
+        {
+          "msg": [
+            "protection",
+            "attacker"
+          ],
+          "label": "하드웨어 트랩",
+          "dashed": true
+        },
+        {
+          "note": [
+            "attacker",
+            "protection"
+          ],
+          "lines": [
+            "공격 스크립트 종료",
+            "Cloudflare에 조사·대응 알림"
+          ]
+        }
+      ],
+      "elseLabel": "키 일치",
+      "elseSteps": [
+        {
+          "msg": [
+            "protection",
+            "target"
+          ],
+          "label": "읽기 접근 허용"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "하네스는 확인된 결함의 외부 도달 경로를 추적해 소비자 저장소의 새 탐색 작업으로 되돌리고, 결과를 구조화된 보고서로 남깁니다.",
+  "nodes": [
+    {
+      "id": "dedupe",
+      "col": 0,
+      "row": 0,
+      "label": "중복 제거",
+      "sub": "Dedupe",
+      "kind": "proc"
+    },
+    {
+      "id": "trace",
+      "col": 1,
+      "row": 0,
+      "label": "도달 경로 추적",
+      "sub": "Trace",
+      "kind": "query"
+    },
+    {
+      "id": "feedback",
+      "col": 2,
+      "row": 0,
+      "label": "탐색 환류",
+      "sub": "Feedback",
+      "kind": "proc"
+    },
+    {
+      "id": "hunt",
+      "col": 1,
+      "row": 1,
+      "label": "취약점 탐색",
+      "sub": "Hunt",
+      "kind": "proc"
+    },
+    {
+      "id": "report",
+      "col": 2,
+      "row": 1,
+      "label": "구조화 보고",
+      "sub": "Report",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dedupe",
+      "to": "trace",
+      "label": "확인 결함"
+    },
+    {
+      "from": "trace",
+      "to": "feedback",
+      "label": "도달 경로"
+    },
+    {
+      "from": "feedback",
+      "to": "hunt",
+      "label": "새 작업"
+    },
+    {
+      "from": "feedback",
+      "to": "report",
+      "label": "결과 전달"
+    }
+  ]
+}

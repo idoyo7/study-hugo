@@ -1,0 +1,101 @@
+{
+  "caption": "인증서를 업로드하면 기존 정책 키를 조회해 재사용하고, 해당 정책이 없을 때만 X25519 키 쌍을 만들어 정책 개인 키의 암호문을 추가합니다.",
+  "participants": [
+    {
+      "id": "customer",
+      "label": "고객"
+    },
+    {
+      "id": "core",
+      "label": "코어 데이터 센터"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL"
+    },
+    {
+      "id": "kv",
+      "label": "Quicksilver"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "customer",
+        "core"
+      ],
+      "label": "1. 정책·TLS 키 업로드"
+    },
+    {
+      "msg": [
+        "core",
+        "db"
+      ],
+      "label": "2. 정책 공개 키 조회"
+    },
+    {
+      "alt": "기존 정책 키 있음",
+      "steps": [
+        {
+          "msg": [
+            "db",
+            "core"
+          ],
+          "label": "3. 기존 정책 공개 키",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "기존 정책 키 없음",
+      "elseSteps": [
+        {
+          "msg": [
+            "db",
+            "core"
+          ],
+          "label": "3. 조회 결과 없음",
+          "dashed": true
+        },
+        {
+          "note": [
+            "core"
+          ],
+          "lines": [
+            "X25519 정책 키 쌍 생성",
+            "마스터 공개 키와 정책으로",
+            "정책 개인 키 암호화"
+          ]
+        },
+        {
+          "msg": [
+            "core",
+            "db"
+          ],
+          "label": "4. 정책·공개 키 등록"
+        },
+        {
+          "msg": [
+            "core",
+            "kv"
+          ],
+          "label": "5. 정책 키 암호문 저장"
+        }
+      ]
+    },
+    {
+      "note": [
+        "core"
+      ],
+      "lines": [
+        "정책 공개 키로",
+        "고객 TLS 개인 키 암호화"
+      ]
+    },
+    {
+      "msg": [
+        "core",
+        "kv"
+      ],
+      "label": "6. 고객 키 암호문 저장"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "caption": "인코딩된 응답은 Images의 hyper 내부 버퍼에서 커널이 관리하는 소켓의 송신·수신 버퍼를 거쳐 중개 서비스로 전달됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "images",
+      "label": "Images",
+      "members": [
+        "hyper"
+      ]
+    },
+    {
+      "id": "kernel",
+      "label": "소켓 연결 · 커널",
+      "members": [
+        "outbound",
+        "inbound"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hyper",
+      "col": 0,
+      "row": 0,
+      "label": "hyper 내부 버퍼",
+      "sub": "인코딩된 응답",
+      "kind": "store"
+    },
+    {
+      "id": "outbound",
+      "col": 1,
+      "row": 0,
+      "label": "송신 버퍼",
+      "sub": "Images 측",
+      "kind": "store"
+    },
+    {
+      "id": "inbound",
+      "col": 2,
+      "row": 0,
+      "label": "수신 버퍼",
+      "sub": "중개 서비스 측",
+      "kind": "store"
+    },
+    {
+      "id": "intermediary",
+      "col": 3,
+      "row": 0,
+      "label": "중개 서비스",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hyper",
+      "to": "outbound",
+      "label": "flush"
+    },
+    {
+      "from": "outbound",
+      "to": "inbound",
+      "label": "전달"
+    },
+    {
+      "from": "inbound",
+      "to": "intermediary",
+      "label": "읽기"
+    }
+  ]
+}

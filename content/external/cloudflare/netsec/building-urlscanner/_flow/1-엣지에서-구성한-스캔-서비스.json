@@ -1,0 +1,92 @@
+{
+  "caption": "URL Scanner는 Cloudflare 엣지 런타임의 서비스들을 연결해 공개 API, 스캔 조율, 브라우저 실행, 저장과 배치 작업을 구성합니다.",
+  "groups": [
+    {
+      "id": "edge",
+      "label": "Cloudflare 엣지 런타임",
+      "members": [
+        "api",
+        "orchestrator",
+        "r2",
+        "browser",
+        "queues"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 0,
+      "label": "API Worker",
+      "sub": "공개 API",
+      "kind": "proc"
+    },
+    {
+      "id": "orchestrator",
+      "col": 1,
+      "row": 1,
+      "label": "Durable Objects",
+      "sub": "스캔 조율",
+      "kind": "proc"
+    },
+    {
+      "id": "r2",
+      "col": 2,
+      "row": 0,
+      "label": "R2",
+      "sub": "주 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "browser",
+      "col": 2,
+      "row": 1,
+      "label": "Browser Rendering API",
+      "sub": "Chrome 운영",
+      "kind": "proc"
+    },
+    {
+      "id": "queues",
+      "col": 2,
+      "row": 2,
+      "label": "Queues",
+      "sub": "배치 작업",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "api",
+      "label": "요청"
+    },
+    {
+      "from": "api",
+      "to": "orchestrator",
+      "label": "스캔 접수"
+    },
+    {
+      "from": "orchestrator",
+      "to": "browser",
+      "label": "탐색"
+    },
+    {
+      "from": "orchestrator",
+      "to": "r2",
+      "label": "저장"
+    },
+    {
+      "from": "orchestrator",
+      "to": "queues",
+      "label": "등록"
+    }
+  ]
+}

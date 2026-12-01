@@ -1,0 +1,86 @@
+{
+  "caption": "MCP client와 기업 자원 사이에 원격 MCP 서버를 두어 AI와 기업 자원의 자격 증명·API를 분리합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "resources",
+      "label": "기업 자원",
+      "members": [
+        "clickhouse",
+        "snowflake"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 0,
+      "label": "MCP client",
+      "sub": "LLM·AI agent 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "server-a",
+      "col": 2,
+      "row": 0,
+      "label": "원격 MCP 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "server-b",
+      "col": 2,
+      "row": 1,
+      "label": "원격 MCP 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "clickhouse",
+      "col": 3,
+      "row": 0,
+      "label": "ClickHouse",
+      "kind": "store"
+    },
+    {
+      "id": "snowflake",
+      "col": 3,
+      "row": 1,
+      "label": "Snowflake",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "client",
+      "label": "요청"
+    },
+    {
+      "from": "client",
+      "to": "server-a",
+      "label": "도구 호출"
+    },
+    {
+      "from": "client",
+      "to": "server-b",
+      "label": "도구 호출"
+    },
+    {
+      "from": "server-a",
+      "to": "clickhouse",
+      "label": "API 호출"
+    },
+    {
+      "from": "server-b",
+      "to": "snowflake",
+      "label": "API 호출"
+    }
+  ]
+}

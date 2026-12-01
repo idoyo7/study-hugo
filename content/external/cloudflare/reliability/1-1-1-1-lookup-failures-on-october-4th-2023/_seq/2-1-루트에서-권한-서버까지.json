@@ -1,0 +1,87 @@
+{
+  "caption": "리졸버는 루트 서버와 TLD 서버의 안내를 차례로 받아 권한 네임서버에 질의하고, 얻은 주소를 사용자에게 반환합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "resolver",
+      "label": "리졸버"
+    },
+    {
+      "id": "root",
+      "label": "루트 서버"
+    },
+    {
+      "id": "tld",
+      "label": "TLD 서버"
+    },
+    {
+      "id": "auth",
+      "label": "권한 네임서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "resolver"
+      ],
+      "label": "1. 도메인 주소 질의"
+    },
+    {
+      "msg": [
+        "resolver",
+        "root"
+      ],
+      "label": "2. 도메인 주소 질의"
+    },
+    {
+      "msg": [
+        "root",
+        "resolver"
+      ],
+      "label": "3. TLD 서버 안내",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "resolver",
+        "tld"
+      ],
+      "label": "4. 도메인 주소 질의"
+    },
+    {
+      "msg": [
+        "tld",
+        "resolver"
+      ],
+      "label": "5. 권한 서버 안내",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "resolver",
+        "auth"
+      ],
+      "label": "6. 도메인 주소 질의"
+    },
+    {
+      "msg": [
+        "auth",
+        "resolver"
+      ],
+      "label": "7. 주소 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "resolver",
+        "user"
+      ],
+      "label": "8. 주소 응답",
+      "dashed": true
+    }
+  ]
+}

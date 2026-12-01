@@ -1,0 +1,102 @@
+{
+  "caption": "Promise pipelining은 Foo가 도착하기 전에 후속 호출을 보내 서버에서 기다리게 하므로, 클라이언트가 최종 결과를 받기까지 왕복 한 번을 줄입니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "Promise pipelining 미사용",
+      "steps": [
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "1. getFoo() 호출"
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "2. Foo 참조 반환",
+          "dashed": true
+        },
+        {
+          "note": [
+            "client"
+          ],
+          "lines": [
+            "Foo 도착 뒤 후속 호출",
+            "최종 결과를 위해 다시 대기"
+          ]
+        },
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "3. foo.bar() 호출"
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. 결과 반환",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "Promise pipelining 사용",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "1. getFoo() 호출"
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "2. Promise<Foo> 참조",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "3. foo.bar() 선요청"
+        },
+        {
+          "note": [
+            "client",
+            "server"
+          ],
+          "lines": [
+            "bar()는 서버에서 Foo 생성 대기",
+            "클라이언트는 최종 결과만 대기"
+          ]
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. 결과 반환",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

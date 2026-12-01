@@ -1,0 +1,79 @@
+{
+  "caption": "Town Lake는 Cloudflare Access와 Gateway를 거친 요청을 Apache Trino로 전달해 Postgres·ClickHouse·R2의 데이터를 하나의 SQL로 조회합니다.",
+  "nodes": [
+    {
+      "id": "access",
+      "col": 0,
+      "row": 0,
+      "label": "Cloudflare Access",
+      "kind": "query"
+    },
+    {
+      "id": "gateway",
+      "col": 0,
+      "row": 1,
+      "label": "Gateway",
+      "sub": "인증·라우팅·감사",
+      "kind": "proc"
+    },
+    {
+      "id": "trino",
+      "col": 1,
+      "row": 1,
+      "label": "Apache Trino",
+      "sub": "단일 SQL 인터페이스",
+      "kind": "query"
+    },
+    {
+      "id": "postgres",
+      "col": 2,
+      "row": 0,
+      "label": "Postgres",
+      "sub": "계정·제품 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "clickhouse",
+      "col": 2,
+      "row": 1,
+      "label": "ClickHouse",
+      "sub": "분석 이벤트",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 2,
+      "row": 2,
+      "label": "R2 Data Catalog",
+      "sub": "Iceberg·Parquet",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "access",
+      "to": "gateway",
+      "label": "인증"
+    },
+    {
+      "from": "gateway",
+      "to": "trino",
+      "label": "전달"
+    },
+    {
+      "from": "trino",
+      "to": "postgres",
+      "label": "조회"
+    },
+    {
+      "from": "trino",
+      "to": "clickhouse",
+      "label": "조회"
+    },
+    {
+      "from": "trino",
+      "to": "r2",
+      "label": "조회"
+    }
+  ]
+}

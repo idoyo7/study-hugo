@@ -1,0 +1,101 @@
+{
+  "caption": "사용자 질의는 데이터센터 안의 API Gateway나 Worker를 거쳐 Vectorize DB Service에 도달하며, 서비스는 Cache를 통해 R2의 인덱스를 읽습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "datacenter",
+      "label": "Cloudflare 데이터센터",
+      "members": [
+        "gateway",
+        "worker",
+        "service",
+        "cache"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api-user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "worker-user",
+      "col": 0,
+      "row": 2,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 0,
+      "label": "API Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "worker",
+      "col": 1,
+      "row": 2,
+      "label": "Worker",
+      "sub": "Vectorize 바인딩",
+      "kind": "proc"
+    },
+    {
+      "id": "service",
+      "col": 2,
+      "row": 0,
+      "label": "Vectorize DB Service",
+      "kind": "proc"
+    },
+    {
+      "id": "cache",
+      "col": 2,
+      "row": 2,
+      "label": "Cache",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 3,
+      "row": 2,
+      "label": "R2",
+      "sub": "인덱스 데이터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api-user",
+      "to": "gateway",
+      "label": "질의"
+    },
+    {
+      "from": "worker-user",
+      "to": "worker",
+      "label": "질의"
+    },
+    {
+      "from": "gateway",
+      "to": "service",
+      "label": "호출"
+    },
+    {
+      "from": "worker",
+      "to": "service",
+      "label": "호출"
+    },
+    {
+      "from": "service",
+      "to": "cache",
+      "label": "인덱스 읽기"
+    },
+    {
+      "from": "cache",
+      "to": "r2",
+      "label": "읽기"
+    }
+  ]
+}

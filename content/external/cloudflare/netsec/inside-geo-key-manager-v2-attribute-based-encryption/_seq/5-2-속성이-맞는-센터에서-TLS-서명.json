@@ -1,0 +1,117 @@
+{
+  "caption": "TLS 종단 서비스는 속성이 맞으면 정책 키와 고객 키를 차례로 복호화해 서명하고, 맞지 않으면 정책을 만족하는 가장 가까운 센터에 서명을 요청합니다.",
+  "participants": [
+    {
+      "id": "browser",
+      "label": "웹 브라우저"
+    },
+    {
+      "id": "local",
+      "label": "요청 수신 센터"
+    },
+    {
+      "id": "kv",
+      "label": "Quicksilver"
+    },
+    {
+      "id": "remote",
+      "label": "인근 허용 센터"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "browser",
+        "local"
+      ],
+      "label": "1. HTTPS 요청"
+    },
+    {
+      "msg": [
+        "local",
+        "kv"
+      ],
+      "label": "2. 암호화 키 조회"
+    },
+    {
+      "msg": [
+        "kv",
+        "local"
+      ],
+      "label": "3. 정책·고객 키 암호문",
+      "dashed": true
+    },
+    {
+      "alt": "수신 센터의 머신 속성이 정책 충족",
+      "steps": [
+        {
+          "note": [
+            "local"
+          ],
+          "lines": [
+            "속성 키로 정책 키 복호화",
+            "정책 키로 고객 키 복호화·서명"
+          ]
+        },
+        {
+          "msg": [
+            "local",
+            "browser"
+          ],
+          "label": "4. TLS 핸드셰이크 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "수신 센터의 머신 속성이 정책 불충족",
+      "elseSteps": [
+        {
+          "msg": [
+            "local",
+            "remote"
+          ],
+          "label": "4. 서명 요청 전달"
+        },
+        {
+          "msg": [
+            "remote",
+            "kv"
+          ],
+          "label": "5. 암호화 키 조회"
+        },
+        {
+          "msg": [
+            "kv",
+            "remote"
+          ],
+          "label": "6. 정책·고객 키 암호문",
+          "dashed": true
+        },
+        {
+          "note": [
+            "remote"
+          ],
+          "lines": [
+            "속성 키로 정책 키 복호화",
+            "정책 키로 고객 키 복호화·서명"
+          ]
+        },
+        {
+          "msg": [
+            "remote",
+            "local"
+          ],
+          "label": "7. TLS 서명",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "local",
+            "browser"
+          ],
+          "label": "8. TLS 핸드셰이크 응답",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

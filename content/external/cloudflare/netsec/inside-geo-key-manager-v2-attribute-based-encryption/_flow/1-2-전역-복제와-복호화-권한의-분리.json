@@ -1,0 +1,96 @@
+{
+  "caption": "정책 키 계층을 생략한 ABE 개념도에서는 EU 정책으로 암호화한 고객 키를 전 세계에 복제해도 EU 속성을 만족하는 머신만 복호화할 수 있습니다.",
+  "groups": [
+    {
+      "id": "core",
+      "label": "코어 데이터 센터",
+      "members": [
+        "encrypt",
+        "quicksilver"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "전 세계 데이터 센터",
+      "members": [
+        "eu",
+        "outside"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bank",
+      "col": 0,
+      "row": 0,
+      "label": "EU 은행",
+      "sub": "고객 TLS 개인 키",
+      "kind": "src"
+    },
+    {
+      "id": "master",
+      "col": 0,
+      "row": 2,
+      "label": "마스터 공개 키",
+      "kind": "store"
+    },
+    {
+      "id": "encrypt",
+      "col": 1,
+      "row": 0,
+      "label": "정책 기반 암호화",
+      "sub": "region: EU",
+      "kind": "proc"
+    },
+    {
+      "id": "quicksilver",
+      "col": 1,
+      "row": 1,
+      "label": "Quicksilver",
+      "kind": "store"
+    },
+    {
+      "id": "eu",
+      "col": 2,
+      "row": 0,
+      "label": "EU 머신",
+      "sub": "속성 충족 · 복호화 가능",
+      "kind": "sink"
+    },
+    {
+      "id": "outside",
+      "col": 2,
+      "row": 2,
+      "label": "비EU 머신",
+      "sub": "속성 불충족 · 복호화 불가",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bank",
+      "to": "encrypt",
+      "label": "업로드"
+    },
+    {
+      "from": "master",
+      "to": "encrypt",
+      "label": "키 제공"
+    },
+    {
+      "from": "encrypt",
+      "to": "quicksilver",
+      "label": "저장"
+    },
+    {
+      "from": "quicksilver",
+      "to": "eu",
+      "label": "복제"
+    },
+    {
+      "from": "quicksilver",
+      "to": "outside",
+      "label": "복제"
+    }
+  ]
+}

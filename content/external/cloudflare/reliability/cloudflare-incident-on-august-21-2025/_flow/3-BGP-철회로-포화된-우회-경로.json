@@ -1,0 +1,61 @@
+{
+  "caption": "AWS의 BGP 광고 철회로 응답이 오프사이트 스위치를 거치는 경로로 우회하면서 용량이 부족했던 우회 경로도 포화됐습니다.",
+  "nodes": [
+    {
+      "id": "edge",
+      "col": 0,
+      "row": 1,
+      "label": "엣지 라우터",
+      "sub": "edge01 · edge02",
+      "kind": "proc"
+    },
+    {
+      "id": "direct",
+      "col": 1,
+      "row": 0,
+      "label": "직접 피어링",
+      "sub": "한 링크는 절반 용량",
+      "kind": "proc"
+    },
+    {
+      "id": "offsite",
+      "col": 1,
+      "row": 2,
+      "label": "오프사이트 스위치",
+      "sub": "연결 DCI 증설 필요",
+      "kind": "proc"
+    },
+    {
+      "id": "aws",
+      "col": 2,
+      "row": 1,
+      "label": "AWS",
+      "sub": "us-east-1",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "edge",
+      "to": "direct",
+      "label": "응답"
+    },
+    {
+      "from": "direct",
+      "to": "aws",
+      "label": "포화"
+    },
+    {
+      "from": "edge",
+      "to": "offsite",
+      "label": "DCI 우회",
+      "dashed": true
+    },
+    {
+      "from": "offsite",
+      "to": "aws",
+      "label": "포화",
+      "dashed": true
+    }
+  ]
+}

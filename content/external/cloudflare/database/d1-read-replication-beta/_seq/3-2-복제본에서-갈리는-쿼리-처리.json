@@ -1,0 +1,82 @@
+{
+  "caption": "복제본에 도착한 요청도 쓰기나 first-primary이면 primary로 전달되며, 복제본에서 처리할 읽기는 요청한 북마크 조건을 충족한 뒤 실행됩니다.",
+  "participants": [
+    {
+      "id": "worker",
+      "label": "D1 Worker"
+    },
+    {
+      "id": "replica",
+      "label": "복제본 DO"
+    },
+    {
+      "id": "primary",
+      "label": "primary DO"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "worker",
+        "replica"
+      ],
+      "label": "1. 쿼리와 북마크"
+    },
+    {
+      "alt": "쓰기 또는 first-primary",
+      "steps": [
+        {
+          "msg": [
+            "replica",
+            "primary"
+          ],
+          "label": "2. 쿼리 전달"
+        },
+        {
+          "msg": [
+            "primary",
+            "replica"
+          ],
+          "label": "3. 결과와 북마크",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "replica",
+            "worker"
+          ],
+          "label": "4. 결과와 북마크",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "복제본에서 처리할 읽기",
+      "elseSteps": [
+        {
+          "note": [
+            "replica"
+          ],
+          "lines": [
+            "명시적 북마크까지 대기",
+            "first-unconstrained는 대기 없음"
+          ]
+        },
+        {
+          "note": [
+            "replica"
+          ],
+          "lines": [
+            "로컬 SQLite에서 읽기 실행"
+          ]
+        },
+        {
+          "msg": [
+            "replica",
+            "worker"
+          ],
+          "label": "2. 결과와 북마크",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

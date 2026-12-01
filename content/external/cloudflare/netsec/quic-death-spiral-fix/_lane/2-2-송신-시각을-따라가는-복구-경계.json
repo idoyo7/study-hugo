@@ -1,0 +1,86 @@
+{
+  "caption": "기존 계산에서는 복구 경계가 매 주기 약 14 ms씩 이동하여 송신 시각 이하 조건이 계속 참이 되고 윈도 성장이 차단됩니다.",
+  "note": "원문 설명용 시각 예시; 복구 판정은 송신 시각 ≤ 복구 경계",
+  "axis": {
+    "kind": "linear",
+    "max": 150,
+    "unit": " ms",
+    "ticks": [
+      0,
+      50,
+      100,
+      150
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1회 송신",
+      "segments": [
+        {
+          "start": 0,
+          "end": 114,
+          "label": "114 ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "1회 복구 경계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 114,
+          "label": "114 ms",
+          "sub": "114 ≤ 114 · 참",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "2회 송신",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128,
+          "label": "128 ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2회 복구 경계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128,
+          "label": "128 ms",
+          "sub": "128 ≤ 128 · 참",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "3회 송신",
+      "segments": [
+        {
+          "start": 0,
+          "end": 142,
+          "label": "142 ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "3회 복구 경계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 142,
+          "label": "142 ms",
+          "sub": "142 ≤ 142 · 참",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

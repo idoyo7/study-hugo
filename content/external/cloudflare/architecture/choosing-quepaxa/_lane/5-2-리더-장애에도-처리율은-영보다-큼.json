@@ -1,0 +1,108 @@
+{
+  "caption": "리더 장애로 결정 처리율이 기존의 약 65%까지 낮아져도 처리는 계속됐으며, 리더 교체 후 100% 수준을 회복했습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 110,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100,
+      110
+    ]
+  },
+  "markers": [
+    {
+      "at": 33,
+      "label": "33% 기준선",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "장애 전",
+      "sub": "15:00:32 이전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "장애 직후",
+      "sub": "15:00:32 이후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "약 90%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "장애 중 최저",
+      "sub": "교체 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "약 65%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "리더 교체",
+      "sub": "15:01:25 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "약 65%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "교체 후 회복",
+      "sub": "15:02경",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:06 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 105,
+          "label": "약 105%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:09 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 108,
+          "label": "약 108%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

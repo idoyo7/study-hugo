@@ -1,0 +1,55 @@
+{
+  "caption": "재귀 리졸버는 RRSIG의 암호 서명과 만료 시각을 모두 검사해 RRset의 유효성을 판단합니다.",
+  "nodes": [
+    {
+      "id": "rrsig",
+      "col": 0,
+      "row": 1,
+      "label": "RRSIG 레코드",
+      "kind": "src"
+    },
+    {
+      "id": "signature",
+      "col": 1,
+      "row": 0,
+      "label": "서명 검사",
+      "kind": "query"
+    },
+    {
+      "id": "expiration",
+      "col": 1,
+      "row": 2,
+      "label": "만료 시각 검사",
+      "kind": "query"
+    },
+    {
+      "id": "result",
+      "col": 2,
+      "row": 1,
+      "label": "RRset 검증 결과",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rrsig",
+      "to": "signature",
+      "label": "서명"
+    },
+    {
+      "from": "rrsig",
+      "to": "expiration",
+      "label": "만료값"
+    },
+    {
+      "from": "signature",
+      "to": "result",
+      "label": "판정"
+    },
+    {
+      "from": "expiration",
+      "to": "result",
+      "label": "판정"
+    }
+  ]
+}

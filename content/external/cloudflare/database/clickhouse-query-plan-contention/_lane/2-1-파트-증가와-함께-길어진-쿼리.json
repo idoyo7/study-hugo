@@ -1,0 +1,87 @@
+{
+  "caption": "파트 수가 증가한 같은 기간에 Ready-Analytics의 평균 SELECT 쿼리 시간은 약 27ms에서 약 130ms로 늘었습니다.",
+  "note": "2025년 대표 시점 6개 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 140,
+    "unit": "ms",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+    ]
+  },
+  "lanes": [
+    {
+      "label": "01/31",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "약 27ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "02/15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "약 28ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "03/02",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39,
+          "label": "약 39ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "03/17",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "label": "약 71ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "04/01",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99,
+          "label": "약 99ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "04/11",
+      "segments": [
+        {
+          "start": 0,
+          "end": 130,
+          "label": "약 130ms",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

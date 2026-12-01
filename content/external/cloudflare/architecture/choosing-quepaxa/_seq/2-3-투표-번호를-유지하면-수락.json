@@ -1,0 +1,55 @@
+{
+  "caption": "Paxos에서는 Prepare로 약속받은 투표 번호가 Accept까지 유지되면, 제안자가 과반수의 수락을 확인해 결정합니다.",
+  "participants": [
+    {
+      "id": "p",
+      "label": "제안자"
+    },
+    {
+      "id": "a",
+      "label": "수락자 3대"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "p",
+        "a"
+      ],
+      "label": "Prepare · 번호 1"
+    },
+    {
+      "msg": [
+        "a",
+        "p"
+      ],
+      "label": "번호 1 약속",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "p",
+        "a"
+      ],
+      "label": "Accept · 값과 번호 1"
+    },
+    {
+      "msg": [
+        "a",
+        "p"
+      ],
+      "label": "번호 유지·수락",
+      "dashed": true
+    },
+    {
+      "note": [
+        "p",
+        "a"
+      ],
+      "lines": [
+        "그림의 세 수락자가 모두 수락",
+        "제안자는 과반수 수락으로 결정"
+      ]
+    }
+  ]
+}

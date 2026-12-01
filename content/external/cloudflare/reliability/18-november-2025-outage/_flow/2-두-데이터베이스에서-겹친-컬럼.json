@@ -1,0 +1,54 @@
+{
+  "caption": "단순화한 조회 예시에서는 default와 r0의 같은 이름·타입의 컬럼이 함께 반환되어 피처 파일에 중복 항목이 들어갑니다.",
+  "nodes": [
+    {
+      "id": "default",
+      "col": 0,
+      "row": 0,
+      "label": "default",
+      "sub": "feature1 UInt64 · feature2 UInt32",
+      "kind": "store"
+    },
+    {
+      "id": "r0",
+      "col": 0,
+      "row": 2,
+      "label": "r0",
+      "sub": "feature1 UInt64 · feature2 UInt32",
+      "kind": "store"
+    },
+    {
+      "id": "columns",
+      "col": 1,
+      "row": 1,
+      "label": "system.columns",
+      "sub": "DB 이름 조건 누락",
+      "kind": "query"
+    },
+    {
+      "id": "file",
+      "col": 2,
+      "row": 1,
+      "label": "피처 파일",
+      "sub": "중복 피처 항목",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "default",
+      "to": "columns",
+      "label": "컬럼"
+    },
+    {
+      "from": "r0",
+      "to": "columns",
+      "label": "컬럼"
+    },
+    {
+      "from": "columns",
+      "to": "file",
+      "label": "생성"
+    }
+  ]
+}

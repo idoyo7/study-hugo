@@ -1,0 +1,83 @@
+{
+  "caption": "리전별 선정은 클라우드 IP 대역과 지연 탐사 데이터를 바탕으로 서로 다른 PoP의 기본·대체 upper tier를 정합니다.",
+  "groups": [
+    {
+      "id": "primary-pop",
+      "label": "기본 PoP",
+      "members": [
+        "primary"
+      ]
+    },
+    {
+      "id": "fallback-pop",
+      "label": "대체 PoP",
+      "members": [
+        "fallback"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prefixes",
+      "col": 0,
+      "row": 0,
+      "label": "리전별 IP 대역",
+      "sub": "몇 시간마다 수집",
+      "kind": "src"
+    },
+    {
+      "id": "probe-db",
+      "col": 0,
+      "row": 2,
+      "label": "upper tier DB",
+      "sub": "탐사 기반 · 15분 갱신",
+      "kind": "store"
+    },
+    {
+      "id": "selection",
+      "col": 1,
+      "row": 1,
+      "label": "리전별 선정",
+      "sub": "대조·투표·지리적 대체",
+      "kind": "proc"
+    },
+    {
+      "id": "primary",
+      "col": 2,
+      "row": 0,
+      "label": "upper tier",
+      "sub": "기본",
+      "kind": "sink"
+    },
+    {
+      "id": "fallback",
+      "col": 2,
+      "row": 2,
+      "label": "upper tier",
+      "sub": "대체",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prefixes",
+      "to": "selection",
+      "label": "서브넷"
+    },
+    {
+      "from": "probe-db",
+      "to": "selection",
+      "label": "현재 할당"
+    },
+    {
+      "from": "selection",
+      "to": "primary",
+      "label": "선정"
+    },
+    {
+      "from": "selection",
+      "to": "fallback",
+      "label": "선정"
+    }
+  ]
+}

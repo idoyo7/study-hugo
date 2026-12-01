@@ -1,0 +1,79 @@
+{
+  "caption": "Scanner는 요청을 자체 KV 저장소에 기록하고 1초 후 알람을 예약해, 실제 스캔을 시작하기 전에 사용자에게 접수 응답을 돌려줍니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "api",
+      "label": "API Worker"
+    },
+    {
+      "id": "scanner",
+      "label": "Scanner"
+    },
+    {
+      "id": "kv",
+      "label": "Scanner KV 저장소"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "api"
+      ],
+      "label": "1. 스캔 요청"
+    },
+    {
+      "msg": [
+        "api",
+        "scanner"
+      ],
+      "label": "2. 스캔별 객체 생성"
+    },
+    {
+      "msg": [
+        "scanner",
+        "kv"
+      ],
+      "label": "3. 요청 저장"
+    },
+    {
+      "note": [
+        "scanner",
+        "kv"
+      ],
+      "lines": [
+        "트랜잭션 KV 저장소",
+        "1초 후 알람 예약 · 설정값"
+      ]
+    },
+    {
+      "msg": [
+        "scanner",
+        "api"
+      ],
+      "label": "4. 대기 등록 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "api",
+        "user"
+      ],
+      "label": "5. 접수 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "scanner"
+      ],
+      "lines": [
+        "알람이 울리면",
+        "비동기 스캔 시작"
+      ]
+    }
+  ]
+}

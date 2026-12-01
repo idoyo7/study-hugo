@@ -1,0 +1,75 @@
+{
+  "caption": "owner가 질의 도메인과 같으면 힙 할당 없이 캐시 키에서 복원하고, 다를 때만 별도로 저장한 전체 이름을 읽습니다.",
+  "participants": [
+    {
+      "id": "response",
+      "label": "응답 생성"
+    },
+    {
+      "id": "key",
+      "label": "캐시 키"
+    },
+    {
+      "id": "heap",
+      "label": "owner 힙"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "질의 도메인과 같음 · owner: None",
+      "steps": [
+        {
+          "note": [
+            "response",
+            "key"
+          ],
+          "lines": [
+            "owner를 위한 힙 할당 없음"
+          ]
+        },
+        {
+          "msg": [
+            "response",
+            "key"
+          ],
+          "label": "질의 도메인 조회"
+        },
+        {
+          "msg": [
+            "key",
+            "response"
+          ],
+          "label": "qname으로 owner 복원",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "질의 도메인과 다름 · owner: Some",
+      "elseSteps": [
+        {
+          "note": [
+            "response",
+            "heap"
+          ],
+          "lines": [
+            "Some에 전체 이름의 힙 포인터 저장"
+          ]
+        },
+        {
+          "msg": [
+            "response",
+            "heap"
+          ],
+          "label": "포인터로 이름 조회"
+        },
+        {
+          "msg": [
+            "heap",
+            "response"
+          ],
+          "label": "저장된 전체 owner",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "caption": "항목 4만~10만 개에서 L1 데이터 캐시 미스율은 약 6~7%에 머물지만 dTLB 미스율은 약 0.2%에서 약 15.5%로 커집니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 20,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1만 · L1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.4,
+          "label": "약 5.4%",
+          "sub": "L1 데이터 캐시 미스율",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "1만 · dTLB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "약 0.1%",
+          "sub": "dTLB 미스율",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "4만 · L1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.3,
+          "label": "약 6.3%",
+          "sub": "L1 데이터 캐시 미스율",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "4만 · dTLB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.2,
+          "label": "약 0.2%",
+          "sub": "dTLB 미스율",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "8만 · L1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.6,
+          "label": "약 6.6%",
+          "sub": "L1 데이터 캐시 미스율",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8만 · dTLB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.2,
+          "label": "약 9.2%",
+          "sub": "dTLB 미스율",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "10만 · L1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.8,
+          "label": "약 6.8%",
+          "sub": "L1 데이터 캐시 미스율",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "10만 · dTLB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15.5,
+          "label": "약 15.5%",
+          "sub": "dTLB 미스율",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

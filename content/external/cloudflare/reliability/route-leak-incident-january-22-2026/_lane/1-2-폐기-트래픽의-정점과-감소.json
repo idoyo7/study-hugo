@@ -1,0 +1,92 @@
+{
+  "caption": "마이애미 라우터의 DENY-ALL 폐기 트래픽은 최대 12.7Gbps까지 증가했다가 21:00 무렵 거의 0으로 줄었습니다.",
+  "note": "시각은 UTC입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 15,
+    "unit": "Gbps",
+    "ticks": [
+      0,
+      2.5,
+      5,
+      7.5,
+      10,
+      12.5,
+      15
+    ]
+  },
+  "lanes": [
+    {
+      "label": "20:20 UTC",
+      "sub": "DENY-ALL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0Gbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "정점",
+      "sub": "DENY-ALL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12.7,
+          "label": "12.7Gbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20:40 UTC",
+      "sub": "DENY-ALL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10Gbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "20:50 UTC",
+      "sub": "DENY-ALL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.5,
+          "label": "약 8.5Gbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "21:00 UTC",
+      "sub": "DENY-ALL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0Gbps",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 표시값",
+      "sub": "DENY-ALL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.78e-06,
+          "label": "2.78kbps",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "원문의 가정에서는 복제본 A에서 B로 바뀐 두 번째 조회가 첫 조회의 9.9초 상태보다 오래된 8.5초 상태를 읽습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "애플리케이션"
+    },
+    {
+      "id": "a",
+      "label": "복제본 A"
+    },
+    {
+      "id": "b",
+      "label": "복제본 B"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "a",
+        "b"
+      ],
+      "lines": [
+        "기본 DB 대비 복제 지연 가정",
+        "A: 100ms · B: 2초"
+      ]
+    },
+    {
+      "msg": [
+        "user",
+        "a"
+      ],
+      "label": "① 조회 · t=10s"
+    },
+    {
+      "msg": [
+        "a",
+        "user"
+      ],
+      "label": "t=9.9s 상태",
+      "dashed": true
+    },
+    {
+      "note": [
+        "user"
+      ],
+      "lines": [
+        "첫 결과로 0.5초 계산"
+      ]
+    },
+    {
+      "msg": [
+        "user",
+        "b"
+      ],
+      "label": "② 조회 · t=10.5s"
+    },
+    {
+      "msg": [
+        "b",
+        "user"
+      ],
+      "label": "t=8.5s 상태",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "caption": "v1.5의 배치 예시에서는 서비스별 proxy가 다른 서버에 있는 같은 서비스의 replica로 캐시 미스 조회를 보냅니다.",
+  "groups": [
+    {
+      "id": "left-server",
+      "label": "왼쪽 서버",
+      "members": [
+        "dns-proxy",
+        "files-replica",
+        "rules-replica",
+        "ssl-proxy"
+      ]
+    },
+    {
+      "id": "right-server",
+      "label": "오른쪽 서버",
+      "members": [
+        "dns-replica",
+        "files-proxy",
+        "rules-proxy",
+        "ssl-replica"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dns-proxy",
+      "col": 0,
+      "row": 0,
+      "label": "DNS proxy",
+      "sub": "영속 캐시",
+      "kind": "query"
+    },
+    {
+      "id": "dns-replica",
+      "col": 1,
+      "row": 0,
+      "label": "DNS replica",
+      "sub": "전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "files-replica",
+      "col": 0,
+      "row": 1,
+      "label": "Files replica",
+      "sub": "전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "files-proxy",
+      "col": 1,
+      "row": 1,
+      "label": "Files proxy",
+      "sub": "영속 캐시",
+      "kind": "query"
+    },
+    {
+      "id": "rules-replica",
+      "col": 0,
+      "row": 2,
+      "label": "Rules replica",
+      "sub": "전체 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "rules-proxy",
+      "col": 1,
+      "row": 2,
+      "label": "Rules proxy",
+      "sub": "영속 캐시",
+      "kind": "query"
+    },
+    {
+      "id": "ssl-proxy",
+      "col": 0,
+      "row": 3,
+      "label": "SSL proxy",
+      "sub": "영속 캐시",
+      "kind": "query"
+    },
+    {
+      "id": "ssl-replica",
+      "col": 1,
+      "row": 3,
+      "label": "SSL replica",
+      "sub": "전체 데이터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dns-proxy",
+      "to": "dns-replica",
+      "label": "조회"
+    },
+    {
+      "from": "files-proxy",
+      "to": "files-replica",
+      "label": "조회"
+    },
+    {
+      "from": "rules-proxy",
+      "to": "rules-replica",
+      "label": "조회"
+    },
+    {
+      "from": "ssl-proxy",
+      "to": "ssl-replica",
+      "label": "조회"
+    }
+  ]
+}

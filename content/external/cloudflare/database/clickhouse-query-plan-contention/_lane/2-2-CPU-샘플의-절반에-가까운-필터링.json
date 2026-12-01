@@ -1,0 +1,30 @@
+{
+  "caption": "leaf SELECT 쿼리의 CPU 트레이스에서 파트 필터링 함수가 전체 샘플의 45.2%를 차지했습니다.",
+  "note": "CPU flame graph에 표시된 샘플 비중",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "파트 필터링",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45.2,
+          "label": "45.2%",
+          "sub": "filterPartsByPartition",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

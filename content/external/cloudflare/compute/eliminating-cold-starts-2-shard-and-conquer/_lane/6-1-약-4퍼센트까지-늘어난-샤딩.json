@@ -1,0 +1,64 @@
+{
+  "caption": "원문 유료 요청 차트에서 샤딩 비율은 8월 27일 약 0.1%에서 차트 끝부분 약 4%로 높아졌습니다.",
+  "note": "Sharded RPS (paid) 계열; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 5.5,
+    "unit": "%",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      5.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "08/27 시점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "약 0.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "차트 끝부분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기간 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.44,
+          "label": "1.44%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기간 최대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.97,
+          "label": "4.97%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

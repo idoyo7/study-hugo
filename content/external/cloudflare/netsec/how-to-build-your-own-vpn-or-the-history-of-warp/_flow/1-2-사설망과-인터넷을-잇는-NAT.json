@@ -1,0 +1,99 @@
+{
+  "caption": "라우터는 NAT 테이블의 대응 관계에 따라 각 기기의 사설 출발지 주소를 공인 주소로 바꿔 인터넷으로 전달합니다.",
+  "groups": [
+    {
+      "id": "private",
+      "label": "사설망 · 192.168.0.x",
+      "members": [
+        "laptop",
+        "phone"
+      ]
+    },
+    {
+      "id": "router",
+      "label": "라우터 · NAT 테이블",
+      "members": [
+        "mapping1",
+        "mapping2"
+      ]
+    },
+    {
+      "id": "public",
+      "label": "공용 인터넷",
+      "members": [
+        "destination1",
+        "destination2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "laptop",
+      "col": 0,
+      "row": 0,
+      "label": "노트북",
+      "sub": "192.168.0.4",
+      "kind": "src"
+    },
+    {
+      "id": "phone",
+      "col": 0,
+      "row": 1,
+      "label": "휴대전화",
+      "sub": "192.168.0.7",
+      "kind": "src"
+    },
+    {
+      "id": "mapping1",
+      "col": 1,
+      "row": 0,
+      "label": "출발지 주소 변환",
+      "sub": "사설 192.168.0.4\n공인 198.51.100.2",
+      "kind": "proc"
+    },
+    {
+      "id": "mapping2",
+      "col": 1,
+      "row": 1,
+      "label": "출발지 주소 변환",
+      "sub": "사설 192.168.0.7\n공인 198.51.100.3",
+      "kind": "proc"
+    },
+    {
+      "id": "destination1",
+      "col": 2,
+      "row": 0,
+      "label": "인터넷 목적지 1",
+      "kind": "sink"
+    },
+    {
+      "id": "destination2",
+      "col": 2,
+      "row": 1,
+      "label": "인터넷 목적지 2",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "laptop",
+      "to": "mapping1",
+      "label": "패킷 전달"
+    },
+    {
+      "from": "phone",
+      "to": "mapping2",
+      "label": "패킷 전달"
+    },
+    {
+      "from": "mapping1",
+      "to": "destination1",
+      "label": "변환 전달"
+    },
+    {
+      "from": "mapping2",
+      "to": "destination2",
+      "label": "변환 전달"
+    }
+  ]
+}

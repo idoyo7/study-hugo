@@ -1,0 +1,95 @@
+{
+  "caption": "원문 그림의 ts ASC LIMIT 5 예시에서는 누적 7행을 찾아도 계속 실행하며, 3.parquet 처리 뒤 상위 5개가 확정되어 나머지 파일을 읽지 않습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "planner",
+      "label": "Query Planner"
+    },
+    {
+      "id": "execution",
+      "label": "Query Execution"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "planner",
+        "execution"
+      ],
+      "label": "1. 4.parquet 실행"
+    },
+    {
+      "msg": [
+        "execution",
+        "planner"
+      ],
+      "label": "2. 일치 3행",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "planner",
+        "execution"
+      ],
+      "label": "3. 5.parquet 실행"
+    },
+    {
+      "msg": [
+        "execution",
+        "planner"
+      ],
+      "label": "4. 추가 4행 · 누적 7행",
+      "dashed": true
+    },
+    {
+      "note": [
+        "planner",
+        "execution"
+      ],
+      "lines": [
+        "원문 그림은 ts ASC LIMIT 5 예시",
+        "현재 5번째 ts > 다음 파일 최소 ts",
+        "상위 5개가 바뀔 수 있어 실행 계속"
+      ]
+    },
+    {
+      "msg": [
+        "planner",
+        "execution"
+      ],
+      "label": "5. 3.parquet 실행"
+    },
+    {
+      "msg": [
+        "execution",
+        "planner"
+      ],
+      "label": "6. 더 이른 일치 1행",
+      "dashed": true
+    },
+    {
+      "note": [
+        "user",
+        "planner",
+        "execution"
+      ],
+      "lines": [
+        "현재 5번째 ts < 미처리 파일의 최소 ts",
+        "2.parquet와 이후 파일은 미실행",
+        "확정 결과: Match 1.1, 2.1, 2.2, 1.2, 3.1"
+      ]
+    },
+    {
+      "msg": [
+        "planner",
+        "user"
+      ],
+      "label": "7. 확정된 5행 반환",
+      "dashed": true
+    }
+  ]
+}

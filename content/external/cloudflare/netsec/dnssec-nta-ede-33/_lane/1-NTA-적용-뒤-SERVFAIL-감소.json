@@ -1,0 +1,83 @@
+{
+  "caption": "17:15 UTC에 NTA를 적용한 뒤 SERVFAIL 비율은 17:00 무렵 약 35%에서 18:00 무렵 약 2%로 낮아졌습니다.",
+  "note": "2026-07-03 UTC 기준. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 회색 범례 항목은 비활성 상태로 수치가 표시되지 않습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "SERVFAIL",
+      "sub": "17:00 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35%",
+          "sub": "NTA 적용 전",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "SERVFAIL",
+      "sub": "18:00 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2%",
+          "sub": "NTA 적용 후",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "NOERROR",
+      "sub": "하루 전체",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
+          "label": "81%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "SERVFAIL",
+      "sub": "하루 전체",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "12%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "NXDOMAIN",
+      "sub": "비활성 · 수치 미표시",
+      "segments": []
+    },
+    {
+      "label": "REFUSED",
+      "sub": "비활성 · 수치 미표시",
+      "segments": []
+    },
+    {
+      "label": "NOTIMP",
+      "sub": "비활성 · 수치 미표시",
+      "segments": []
+    }
+  ]
+}

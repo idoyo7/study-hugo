@@ -1,0 +1,75 @@
+{
+  "caption": "서로 다른 데이터센터의 Worker와 Client는 Hyperdrive마다 원본 가까이 배치한 전역 Endpoint 하나로 쿼리를 보냅니다.",
+  "groups": [
+    {
+      "id": "endpoint-datacenter",
+      "label": "원본 근처 데이터센터",
+      "members": [
+        "endpoint"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client-one",
+      "col": 0,
+      "row": 0,
+      "label": "Worker·Client",
+      "sub": "서로 다른 데이터센터",
+      "kind": "src"
+    },
+    {
+      "id": "client-two",
+      "col": 0,
+      "row": 1,
+      "label": "Worker·Client",
+      "sub": "서로 다른 데이터센터",
+      "kind": "src"
+    },
+    {
+      "id": "client-three",
+      "col": 0,
+      "row": 2,
+      "label": "Worker·Client",
+      "sub": "서로 다른 데이터센터",
+      "kind": "src"
+    },
+    {
+      "id": "endpoint",
+      "col": 1,
+      "row": 1,
+      "label": "Endpoint",
+      "sub": "Hyperdrive당 하나",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 2,
+      "row": 1,
+      "label": "원본 데이터베이스",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client-one",
+      "to": "endpoint",
+      "label": "쿼리"
+    },
+    {
+      "from": "client-two",
+      "to": "endpoint",
+      "label": "쿼리"
+    },
+    {
+      "from": "client-three",
+      "to": "endpoint",
+      "label": "쿼리"
+    },
+    {
+      "from": "endpoint",
+      "to": "database",
+      "label": "쿼리"
+    }
+  ]
+}

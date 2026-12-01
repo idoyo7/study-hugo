@@ -1,0 +1,84 @@
+{
+  "caption": "원문 차트의 대표 지점에서 조회 처리량은 항목 1개일 때 약 27M ops/s에서 10만 개일 때 약 3.2M ops/s로 줄어듭니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 28,
+    "unit": "M ops/s",
+    "ticks": [
+      0,
+      7,
+      14,
+      21,
+      28
+    ]
+  },
+  "lanes": [
+    {
+      "label": "항목 1개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "약 27M ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "항목 1만 개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7.0M ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "항목 2만 개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.7,
+          "label": "약 5.7M ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "항목 4만 개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.8,
+          "label": "약 4.8M ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "항목 8만 개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.6,
+          "label": "약 3.6M ops/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "항목 10만 개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.2,
+          "label": "약 3.2M ops/s",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

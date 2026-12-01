@@ -1,0 +1,84 @@
+{
+  "caption": "출발 AS가 유효한 /24 경로도 AS262504가 다른 업스트림으로 넘기면 타입 1 라우트 릭이 되며, AS1031의 피어·라우트 서버 재배포로 영향이 커집니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "cloudflare",
+      "col": 0,
+      "row": 0,
+      "label": "Cloudflare",
+      "sub": "AS13335 · /24",
+      "kind": "src"
+    },
+    {
+      "id": "eletronet",
+      "col": 1,
+      "row": 0,
+      "label": "AS267613",
+      "sub": "Cloudflare의 피어",
+      "kind": "proc"
+    },
+    {
+      "id": "nova",
+      "col": 1,
+      "row": 1,
+      "label": "AS262504",
+      "sub": "AS267613의 고객",
+      "kind": "proc"
+    },
+    {
+      "id": "peer1",
+      "col": 2,
+      "row": 1,
+      "label": "AS1031",
+      "sub": "다른 업스트림",
+      "kind": "proc"
+    },
+    {
+      "id": "peer",
+      "col": 3,
+      "row": 0,
+      "label": "AS199524",
+      "sub": "AS1031의 피어",
+      "kind": "sink"
+    },
+    {
+      "id": "route-server",
+      "col": 3,
+      "row": 2,
+      "label": "라우트 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cloudflare",
+      "to": "eletronet",
+      "label": "피어 전달"
+    },
+    {
+      "from": "eletronet",
+      "to": "nova",
+      "label": "고객 전달"
+    },
+    {
+      "from": "nova",
+      "to": "peer1",
+      "label": "상위 릭",
+      "dashed": true,
+      "cross": true
+    },
+    {
+      "from": "peer1",
+      "to": "peer",
+      "label": "피어 전파",
+      "dashed": true
+    },
+    {
+      "from": "peer1",
+      "to": "route-server",
+      "label": "재배포",
+      "dashed": true
+    }
+  ]
+}

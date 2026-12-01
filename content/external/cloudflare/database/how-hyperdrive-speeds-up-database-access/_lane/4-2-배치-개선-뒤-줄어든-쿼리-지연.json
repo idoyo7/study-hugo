@@ -1,0 +1,86 @@
+{
+  "caption": "원문 그래프의 날짜 눈금별 표본에서 Endpoint와 원본 사이의 쿼리 지연은 Placement를 단계적으로 적용한 뒤 약 10ms 수준으로 낮아집니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 날짜 눈금 위치의 표본이며 일평균이 아님 · 적용일 02/22·02/25",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "ms",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "02/18",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "약 85ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "02/20",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "02/22",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "02/24",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "약 60ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "02/26",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "02/28",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

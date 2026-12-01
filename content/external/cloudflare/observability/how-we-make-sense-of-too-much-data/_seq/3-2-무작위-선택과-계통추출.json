@@ -1,0 +1,73 @@
+{
+  "caption": "이벤트마다 독립적으로 선택하는 무작위 샘플링과 달리, Logreceiver의 계통추출은 배치의 첫 이벤트부터 일정 간격으로 표본을 선택했습니다.",
+  "participants": [
+    {
+      "id": "batch",
+      "label": "이벤트 배치"
+    },
+    {
+      "id": "sampler",
+      "label": "샘플러"
+    },
+    {
+      "id": "sample",
+      "label": "표본"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "무작위 샘플링",
+      "steps": [
+        {
+          "msg": [
+            "batch",
+            "sampler"
+          ],
+          "label": "이벤트 전달"
+        },
+        {
+          "note": [
+            "sampler"
+          ],
+          "lines": [
+            "이벤트마다 독립적인",
+            "포함 여부 선택"
+          ]
+        },
+        {
+          "msg": [
+            "sampler",
+            "sample"
+          ],
+          "label": "선택된 이벤트 전달"
+        }
+      ],
+      "elseLabel": "Logreceiver의 계통추출",
+      "elseSteps": [
+        {
+          "msg": [
+            "batch",
+            "sampler"
+          ],
+          "label": "이벤트 전달"
+        },
+        {
+          "note": [
+            "sampler"
+          ],
+          "lines": [
+            "배치의 첫 이벤트부터",
+            "일정 간격으로 선택"
+          ]
+        },
+        {
+          "msg": [
+            "sampler",
+            "sample"
+          ],
+          "label": "선택된 이벤트 전달"
+        }
+      ]
+    }
+  ]
+}

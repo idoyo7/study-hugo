@@ -1,0 +1,102 @@
+{
+  "caption": "기존 구조에서는 파일 수집·업로드·정보 추가·완료 처리가 각각 별도의 큐와 Worker를 거치며 NCMEC 신고를 진행합니다.",
+  "nodes": [
+    {
+      "id": "report",
+      "col": 0,
+      "row": 0,
+      "label": "신고 API",
+      "sub": "Worker",
+      "kind": "src"
+    },
+    {
+      "id": "r2",
+      "col": 0,
+      "row": 1,
+      "label": "R2",
+      "sub": "보관 파일",
+      "kind": "store"
+    },
+    {
+      "id": "gather",
+      "col": 1,
+      "row": 0,
+      "label": "파일 수집",
+      "sub": "큐 · Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "upload",
+      "col": 1,
+      "row": 1,
+      "label": "파일 업로드",
+      "sub": "큐 · Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "metadata",
+      "col": 1,
+      "row": 2,
+      "label": "파일 정보 추가",
+      "sub": "큐 · Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "finalize",
+      "col": 1,
+      "row": 3,
+      "label": "신고 완료",
+      "sub": "큐 · Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "ncmec",
+      "col": 2,
+      "row": 2,
+      "label": "NCMEC API",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "report",
+      "to": "gather",
+      "label": "전달"
+    },
+    {
+      "from": "r2",
+      "to": "gather",
+      "label": "가져오기"
+    },
+    {
+      "from": "gather",
+      "to": "upload",
+      "label": "전달"
+    },
+    {
+      "from": "upload",
+      "to": "metadata",
+      "label": "전달"
+    },
+    {
+      "from": "metadata",
+      "to": "finalize",
+      "label": "전달"
+    },
+    {
+      "from": "upload",
+      "to": "ncmec",
+      "label": "업로드"
+    },
+    {
+      "from": "metadata",
+      "to": "ncmec",
+      "label": "정보 추가"
+    },
+    {
+      "from": "finalize",
+      "to": "ncmec",
+      "label": "완료 요청"
+    }
+  ]
+}

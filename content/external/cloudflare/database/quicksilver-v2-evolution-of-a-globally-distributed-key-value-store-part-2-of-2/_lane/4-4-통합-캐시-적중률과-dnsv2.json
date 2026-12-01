@@ -1,0 +1,73 @@
+{
+  "caption": "Level 1·2 통합 적중률의 4월 13일 18시 표본에서 dnsv2는 약 99.9975%이며, 함께 표시한 네 인스턴스는 그보다 높습니다.",
+  "note": "4/13 18시 표본이며 기간 평균이 아님; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "cache",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9997,
+          "label": "약 99.9997%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "dnsv2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9975,
+          "label": "약 99.9975%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "domainreps",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9999,
+          "label": "약 99.9999%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "files",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9999,
+          "label": "약 99.9999%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "macro",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99.9999,
+          "label": "약 99.9999%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

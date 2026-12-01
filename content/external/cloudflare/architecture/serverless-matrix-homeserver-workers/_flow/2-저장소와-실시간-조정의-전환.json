@@ -1,0 +1,90 @@
+{
+  "caption": "전통적인 홈서버의 PostgreSQL, Redis 캐시, Redis pub/sub, 파일 시스템은 각각 D1, KV, Durable Objects, R2로 대응됩니다.",
+  "nodes": [
+    {
+      "id": "postgres",
+      "col": 0,
+      "row": 0,
+      "label": "PostgreSQL",
+      "kind": "store"
+    },
+    {
+      "id": "d1",
+      "col": 1,
+      "row": 0,
+      "label": "D1",
+      "sub": "SQLite",
+      "kind": "store"
+    },
+    {
+      "id": "redis-cache",
+      "col": 0,
+      "row": 1,
+      "label": "Redis 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "kv",
+      "col": 1,
+      "row": 1,
+      "label": "KV",
+      "kind": "store"
+    },
+    {
+      "id": "redis-pubsub",
+      "col": 0,
+      "row": 2,
+      "label": "Redis pub/sub",
+      "kind": "proc"
+    },
+    {
+      "id": "durable",
+      "col": 1,
+      "row": 2,
+      "label": "Durable Objects",
+      "kind": "store"
+    },
+    {
+      "id": "filesystem",
+      "col": 0,
+      "row": 3,
+      "label": "파일 시스템",
+      "sub": "미디어",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 1,
+      "row": 3,
+      "label": "R2",
+      "sub": "미디어",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "postgres",
+      "to": "d1",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "redis-cache",
+      "to": "kv",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "redis-pubsub",
+      "to": "durable",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "filesystem",
+      "to": "r2",
+      "label": "전환",
+      "dashed": true
+    }
+  ]
+}

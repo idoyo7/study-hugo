@@ -1,0 +1,82 @@
+{
+  "caption": "기존 일별 파티션에는 여러 namespace의 데이터가 함께 들어 있어 파티션을 삭제하면 그날의 모든 namespace 데이터가 사라집니다.",
+  "nodes": [
+    {
+      "id": "partition",
+      "col": 0,
+      "row": 1,
+      "label": "일별 파티션",
+      "sub": "2025-03-22",
+      "kind": "store"
+    },
+    {
+      "id": "part1",
+      "col": 1,
+      "row": 0,
+      "label": "20250322_1_1_0",
+      "kind": "store"
+    },
+    {
+      "id": "part2",
+      "col": 1,
+      "row": 1,
+      "label": "20250322_2_2_0",
+      "kind": "store"
+    },
+    {
+      "id": "part3",
+      "col": 1,
+      "row": 2,
+      "label": "20250322_3_5_1",
+      "kind": "store"
+    },
+    {
+      "id": "ns1",
+      "col": 2,
+      "row": 0,
+      "label": "ns1 데이터",
+      "sub": "예시 파트의 3개 행",
+      "kind": "store"
+    },
+    {
+      "id": "others",
+      "col": 2,
+      "row": 1,
+      "label": "다른 namespace",
+      "sub": "ns2 · ns7 · ns8",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "partition",
+      "to": "part1",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition",
+      "to": "part2",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition",
+      "to": "part3",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "part1",
+      "to": "ns1",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "part1",
+      "to": "others",
+      "label": "포함",
+      "dashed": true
+    }
+  ]
+}

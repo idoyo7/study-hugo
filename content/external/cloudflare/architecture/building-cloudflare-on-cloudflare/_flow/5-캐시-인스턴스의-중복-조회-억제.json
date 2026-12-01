@@ -1,0 +1,113 @@
+{
+  "caption": "캐시에 값이 있으면 즉시 반환하고, 없으면 캐시 인스턴스마다 같은 키의 조회를 하나만 수행하며 나머지 호출은 캐시가 채워지기를 기다립니다.",
+  "nodes": [
+    {
+      "id": "lookup",
+      "col": 0,
+      "row": 0,
+      "label": "캐시 조회",
+      "sub": "키·콜백",
+      "kind": "src"
+    },
+    {
+      "id": "cached",
+      "col": 1,
+      "row": 0,
+      "label": "캐시의 키 존재 여부",
+      "kind": "query"
+    },
+    {
+      "id": "hit",
+      "col": 2,
+      "row": 0,
+      "label": "캐시 값 반환",
+      "kind": "sink"
+    },
+    {
+      "id": "fetching",
+      "col": 1,
+      "row": 1,
+      "label": "키 조회 진행 여부",
+      "kind": "query"
+    },
+    {
+      "id": "callback",
+      "col": 0,
+      "row": 1,
+      "label": "콜백",
+      "sub": "키 조회",
+      "kind": "proc"
+    },
+    {
+      "id": "populate",
+      "col": 0,
+      "row": 2,
+      "label": "캐시 채움",
+      "sub": "콜백 반환값",
+      "kind": "store"
+    },
+    {
+      "id": "fetched-result",
+      "col": 0,
+      "row": 3,
+      "label": "캐시 값 반환",
+      "kind": "sink"
+    },
+    {
+      "id": "wait",
+      "col": 2,
+      "row": 1,
+      "label": "캐시 채움 대기",
+      "kind": "proc"
+    },
+    {
+      "id": "waited-result",
+      "col": 2,
+      "row": 3,
+      "label": "캐시 값 반환",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lookup",
+      "to": "cached",
+      "label": "조회"
+    },
+    {
+      "from": "cached",
+      "to": "hit",
+      "label": "있음"
+    },
+    {
+      "from": "cached",
+      "to": "fetching",
+      "label": "없음"
+    },
+    {
+      "from": "fetching",
+      "to": "callback",
+      "label": "없음"
+    },
+    {
+      "from": "callback",
+      "to": "populate",
+      "label": "반환 대기"
+    },
+    {
+      "from": "populate",
+      "to": "fetched-result",
+      "label": "채움 완료"
+    },
+    {
+      "from": "fetching",
+      "to": "wait",
+      "label": "진행 중"
+    },
+    {
+      "from": "wait",
+      "to": "waited-result",
+      "label": "채움 완료"
+    }
+  ]
+}

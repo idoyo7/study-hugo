@@ -1,0 +1,93 @@
+{
+  "caption": "스크립트 가져오기·컴파일·최상위 실행을 TLS 핸드셰이크 중에 마치면 실제 요청은 준비된 Worker의 fetch 핸들러를 호출합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "server",
+      "label": "수신 서버"
+    },
+    {
+      "id": "worker",
+      "label": "Worker"
+    },
+    {
+      "id": "storage",
+      "label": "객체 저장소"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "server"
+      ],
+      "label": "TLS 첫 메시지·SNI"
+    },
+    {
+      "msg": [
+        "server",
+        "worker"
+      ],
+      "label": "사전 준비 요청"
+    },
+    {
+      "note": [
+        "user",
+        "server"
+      ],
+      "lines": [
+        "TLS 교환과 Worker 준비 병행"
+      ]
+    },
+    {
+      "msg": [
+        "worker",
+        "storage"
+      ],
+      "label": "스크립트 요청"
+    },
+    {
+      "msg": [
+        "storage",
+        "worker"
+      ],
+      "label": "스크립트 반환",
+      "dashed": true
+    },
+    {
+      "note": [
+        "worker"
+      ],
+      "lines": [
+        "스크립트 컴파일",
+        "JavaScript 최상위 실행"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "user"
+      ],
+      "label": "TLS 마지막 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "worker"
+      ],
+      "label": "실제 요청·fetch 호출"
+    },
+    {
+      "msg": [
+        "worker",
+        "user"
+      ],
+      "label": "응답",
+      "dashed": true
+    }
+  ]
+}

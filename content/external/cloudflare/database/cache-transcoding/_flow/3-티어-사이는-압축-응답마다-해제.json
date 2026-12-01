@@ -1,0 +1,97 @@
+{
+  "caption": "상위·하위 티어 모두 캐시 미스이면 상위 티어에서 한 번 압축해 두 티어에 zstd로 저장하지만, 하위 티어는 클라이언트에 응답할 때마다 압축을 풉니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "upper",
+      "label": "상위 티어",
+      "members": [
+        "encode",
+        "upper-cache"
+      ]
+    },
+    {
+      "id": "lower",
+      "label": "하위 티어",
+      "members": [
+        "lower-cache",
+        "decode"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "origin",
+      "col": 0,
+      "row": 0,
+      "label": "원본 서버",
+      "kind": "src"
+    },
+    {
+      "id": "encode",
+      "col": 1,
+      "row": 0,
+      "label": "zstd 인코딩",
+      "sub": "채울 때 한 번",
+      "kind": "proc"
+    },
+    {
+      "id": "upper-cache",
+      "col": 1,
+      "row": 1,
+      "label": "zstd 객체",
+      "sub": "디스크 저장",
+      "kind": "store"
+    },
+    {
+      "id": "lower-cache",
+      "col": 2,
+      "row": 1,
+      "label": "zstd 객체",
+      "sub": "디스크 저장",
+      "kind": "store"
+    },
+    {
+      "id": "decode",
+      "col": 2,
+      "row": 2,
+      "label": "zstd 디코딩",
+      "sub": "응답마다",
+      "kind": "proc"
+    },
+    {
+      "id": "client",
+      "col": 3,
+      "row": 2,
+      "label": "클라이언트",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "origin",
+      "to": "encode",
+      "label": "미압축"
+    },
+    {
+      "from": "encode",
+      "to": "upper-cache",
+      "label": "압축 저장"
+    },
+    {
+      "from": "upper-cache",
+      "to": "lower-cache",
+      "label": "zstd"
+    },
+    {
+      "from": "lower-cache",
+      "to": "decode",
+      "label": "압축 객체 읽기"
+    },
+    {
+      "from": "decode",
+      "to": "client",
+      "label": "미압축"
+    }
+  ]
+}

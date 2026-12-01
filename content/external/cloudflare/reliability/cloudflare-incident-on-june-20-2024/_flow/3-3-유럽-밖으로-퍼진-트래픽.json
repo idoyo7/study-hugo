@@ -1,0 +1,50 @@
+{
+  "caption": "18:09 UTC의 Traffic Manager 지도에서는 유럽에서 빠져나온 트래픽이 북미·남미·아시아의 데이터 센터로 재분배되는 모습을 볼 수 있습니다.",
+  "nodes": [
+    {
+      "id": "europe",
+      "col": 0,
+      "row": 1,
+      "label": "유럽 데이터 센터",
+      "kind": "src"
+    },
+    {
+      "id": "north-america",
+      "col": 1,
+      "row": 0,
+      "label": "북미 데이터 센터",
+      "kind": "sink"
+    },
+    {
+      "id": "south-america",
+      "col": 1,
+      "row": 1,
+      "label": "남미 데이터 센터",
+      "kind": "sink"
+    },
+    {
+      "id": "asia",
+      "col": 1,
+      "row": 2,
+      "label": "아시아 데이터 센터",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "europe",
+      "to": "north-america",
+      "label": "재분배"
+    },
+    {
+      "from": "europe",
+      "to": "south-america",
+      "label": "재분배"
+    },
+    {
+      "from": "europe",
+      "to": "asia",
+      "label": "재분배"
+    }
+  ]
+}

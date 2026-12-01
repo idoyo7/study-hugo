@@ -1,0 +1,54 @@
+{
+  "caption": "R2 가용성은 장애 전 약 100%에서 장애 중 0%로 떨어졌다가 복구 후 약 100%로 돌아왔습니다.",
+  "note": "2025-02-06 UTC 대표 시점 비교 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "장애 전",
+      "sub": "08:00 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "가용성 약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "장애 중",
+      "sub": "08:30 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "가용성 0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "복구 후",
+      "sub": "09:30 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "가용성 약 100%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

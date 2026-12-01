@@ -1,0 +1,103 @@
+{
+  "caption": "레코드 메타데이터는 구조체로 유지하고, 데이터는 각각 2바이트 길이를 붙여 하나의 연속 버퍼에 모아 순서대로 읽습니다.",
+  "groups": [
+    {
+      "id": "metadata",
+      "label": "Box<[Record]>",
+      "members": [
+        "record0",
+        "record1",
+        "record2"
+      ]
+    },
+    {
+      "id": "buffer",
+      "label": "Box<[u8]> 버퍼",
+      "members": [
+        "a",
+        "txt",
+        "cname"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "record0",
+      "col": 0,
+      "row": 0,
+      "label": "Record[0] · A",
+      "sub": "owner: None\nIN · TTL 300",
+      "kind": "store"
+    },
+    {
+      "id": "record1",
+      "col": 0,
+      "row": 1,
+      "label": "Record[1] · TXT",
+      "sub": "owner: None\nIN · TTL 300",
+      "kind": "store"
+    },
+    {
+      "id": "record2",
+      "col": 0,
+      "row": 2,
+      "label": "Record[2] · CNAME",
+      "sub": "owner: Some\nIN · TTL 300",
+      "kind": "store"
+    },
+    {
+      "id": "a",
+      "col": 1,
+      "row": 0,
+      "label": "A 바이트",
+      "sub": "길이 접두사 2B\n데이터 4B",
+      "kind": "store"
+    },
+    {
+      "id": "txt",
+      "col": 1,
+      "row": 1,
+      "label": "TXT 바이트",
+      "sub": "길이 접두사 2B\n인코딩된 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "cname",
+      "col": 1,
+      "row": 2,
+      "label": "CNAME 바이트",
+      "sub": "길이 접두사 2B\n인코딩된 데이터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "record0",
+      "to": "a",
+      "label": "대응",
+      "dashed": true
+    },
+    {
+      "from": "record1",
+      "to": "txt",
+      "label": "대응",
+      "dashed": true
+    },
+    {
+      "from": "record2",
+      "to": "cname",
+      "label": "대응",
+      "dashed": true
+    },
+    {
+      "from": "a",
+      "to": "txt",
+      "label": "순차 읽기"
+    },
+    {
+      "from": "txt",
+      "to": "cname",
+      "label": "순차 읽기"
+    }
+  ]
+}

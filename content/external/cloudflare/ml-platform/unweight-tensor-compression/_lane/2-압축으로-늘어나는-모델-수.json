@@ -1,0 +1,102 @@
+{
+  "caption": "원문의 H100 80 GB 배치 예시에서는 가중치 압축과 KV 캐시·런타임 공간 조정으로 모델 두 개 대신 세 개를 수용합니다.",
+  "note": "원문 그림의 약 20% 압축 예시이며, 본문의 추론용 묶음 실측 약 13%와 구분합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 80,
+    "unit": " GB",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "lanes": [
+    {
+      "label": "압축 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "Llama 3.1 8B",
+          "sub": "16 GB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "압축 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "Mistral 7B",
+          "sub": "15 GB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "압축 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "label": "KV 캐시·런타임",
+          "sub": "약 49 GB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "압축 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "Llama 3.1 8B",
+          "sub": "13 GB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "압축 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "Mistral 7B",
+          "sub": "12 GB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "압축 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "Qwen 2.5 7B",
+          "sub": "12 GB · 추가 모델",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "압축 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "label": "KV 캐시·런타임",
+          "sub": "약 43 GB",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

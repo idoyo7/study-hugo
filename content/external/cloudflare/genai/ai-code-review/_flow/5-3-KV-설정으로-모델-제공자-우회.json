@@ -1,0 +1,63 @@
+{
+  "caption": "CI는 설정 Worker를 통해 Workers KV의 모델 배정을 읽으며, 운영자가 제공자를 비활성화하면 실행 중인 CI도 5초 이내에 우회합니다.",
+  "groups": [
+    {
+      "id": "ci",
+      "label": "CI 작업",
+      "members": [
+        "plugin"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plugin",
+      "col": 0,
+      "row": 1,
+      "label": "설정 플러그인",
+      "sub": "비활성화 반영 ≤5초",
+      "kind": "src"
+    },
+    {
+      "id": "worker",
+      "col": 1,
+      "row": 1,
+      "label": "설정 Worker",
+      "sub": "reviewer-config · Hono",
+      "kind": "proc"
+    },
+    {
+      "id": "kv",
+      "col": 2,
+      "row": 1,
+      "label": "Workers KV",
+      "sub": "모델·제공자·대체 체인",
+      "kind": "store"
+    },
+    {
+      "id": "operator",
+      "col": 2,
+      "row": 0,
+      "label": "운영자",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plugin",
+      "to": "worker",
+      "label": "조회"
+    },
+    {
+      "from": "worker",
+      "to": "kv",
+      "label": "읽기"
+    },
+    {
+      "from": "operator",
+      "to": "kv",
+      "label": "설정 갱신",
+      "dashed": true
+    }
+  ]
+}

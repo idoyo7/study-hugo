@@ -1,0 +1,64 @@
+{
+  "caption": "기존 구조는 API와 큐 처리 Worker, PostgreSQL을 핵심 데이터센터에 두고 실제 객체 복사만 외부의 Cloudflare Worker에 맡겼습니다.",
+  "groups": [
+    {
+      "id": "core",
+      "label": "핵심 데이터센터",
+      "members": [
+        "api",
+        "db",
+        "worker"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "API",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 1,
+      "row": 0,
+      "label": "PostgreSQL",
+      "sub": "pg_queue",
+      "kind": "store"
+    },
+    {
+      "id": "worker",
+      "col": 1,
+      "row": 1,
+      "label": "Worker",
+      "sub": "Kubernetes",
+      "kind": "proc"
+    },
+    {
+      "id": "transfer",
+      "col": 2,
+      "row": 1,
+      "label": "Transfer",
+      "sub": "Cloudflare Worker",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "db",
+      "label": "접근"
+    },
+    {
+      "from": "worker",
+      "to": "db",
+      "label": "큐 접근"
+    },
+    {
+      "from": "worker",
+      "to": "transfer",
+      "label": "복사 요청"
+    }
+  ]
+}

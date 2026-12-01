@@ -1,0 +1,95 @@
+{
+  "caption": "CI의 TrackerClient는 별도 Worker로 추적 데이터를 보내며, 리뷰 기록은 D1에 저장되고 메트릭은 Workers Logging을 거쳐 Prometheus로 전달됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "ci",
+      "label": "CI 작업",
+      "members": [
+        "tracker"
+      ]
+    },
+    {
+      "id": "telemetry",
+      "label": "review-tracker Worker",
+      "members": [
+        "hono",
+        "d1",
+        "logging"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tracker",
+      "col": 0,
+      "row": 1,
+      "label": "TrackerClient",
+      "sub": "요청 제한 2초",
+      "kind": "src"
+    },
+    {
+      "id": "hono",
+      "col": 1,
+      "row": 1,
+      "label": "Hono",
+      "kind": "proc"
+    },
+    {
+      "id": "d1",
+      "col": 2,
+      "row": 0,
+      "label": "D1 SQLite",
+      "sub": "작업·지적·토큰·우회",
+      "kind": "store"
+    },
+    {
+      "id": "logging",
+      "col": 2,
+      "row": 2,
+      "label": "Workers Logging",
+      "kind": "proc"
+    },
+    {
+      "id": "prometheus",
+      "col": 3,
+      "row": 2,
+      "label": "Prometheus",
+      "kind": "store"
+    },
+    {
+      "id": "grafana",
+      "col": 3,
+      "row": 0,
+      "label": "Grafana",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tracker",
+      "to": "hono",
+      "label": "추적 전송"
+    },
+    {
+      "from": "hono",
+      "to": "d1",
+      "label": "기록"
+    },
+    {
+      "from": "hono",
+      "to": "logging",
+      "label": "묶음 전송"
+    },
+    {
+      "from": "logging",
+      "to": "prometheus",
+      "label": "메트릭"
+    },
+    {
+      "from": "prometheus",
+      "to": "grafana",
+      "label": "조회 결과"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "caption": "KV 값의 크기는 90백분위의 약 3KB에서 분포 끝의 약 26MB까지 급증해, 소수의 큰 객체를 위한 별도 저장 경로가 필요합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · MB는 1,000,000바이트",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "MB",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "90백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.003,
+          "label": "약 3,000B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "95백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.025,
+          "label": "약 25,000B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "99백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "label": "약 300,000B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "100백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "약 26MB",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

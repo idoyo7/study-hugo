@@ -1,0 +1,57 @@
+{
+  "caption": "처음 2초에만 30%의 무작위 손실을 주입하고, 예상 완료 시간인 4~5초보다 긴 10초를 제한 시간으로 설정했습니다.",
+  "note": "재현 설정: localhost의 quiche HTTP/3 클라이언트·서버, 파일 10 MB, RTT 10 ms, CUBIC",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "unit": "초",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "손실 주입",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "손실률 30%",
+          "sub": "설정 구간 0~2초",
+          "kind": "query"
+        },
+        {
+          "start": 2,
+          "end": 10,
+          "label": "손실 주입 중단",
+          "sub": "설정 구간 2~10초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "예상 완료",
+      "segments": [
+        {
+          "start": 4,
+          "end": 5,
+          "label": "4~5초",
+          "sub": "예상 완료 시점",
+          "kind": "sink"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "at": 10,
+      "label": "제한 시간",
+      "kind": "query"
+    }
+  ]
+}

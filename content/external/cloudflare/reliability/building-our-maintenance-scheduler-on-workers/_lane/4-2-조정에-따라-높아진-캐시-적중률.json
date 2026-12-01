@@ -1,0 +1,109 @@
+{
+  "caption": "선택한 시점에서 메모리 LRU 적중률은 약 30%에서 약 88%로, CDN 캐시 적중률은 약 85%에서 약 98%로 높아집니다.",
+  "note": "선택 시점의 표본이며 전체 요청의 통합 적중률과 구별 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "LRU · 09/23",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "CDN · 09/23",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "약 85%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "LRU · 10/05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "약 60%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "CDN · 10/05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97,
+          "label": "약 97%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "LRU · 10/07",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "약 80%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "CDN · 10/07",
+      "segments": [
+        {
+          "start": 0,
+          "end": 96,
+          "label": "약 96%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "LRU · 마지막",
+      "sub": "그래프 오른쪽 끝",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88,
+          "label": "약 88%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "CDN · 마지막",
+      "sub": "그래프 오른쪽 끝",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98,
+          "label": "약 98%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

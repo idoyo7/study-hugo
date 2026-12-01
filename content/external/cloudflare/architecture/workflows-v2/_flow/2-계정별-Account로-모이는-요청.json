@@ -1,0 +1,142 @@
+{
+  "caption": "V1에서는 계정별 Account 하나가 요청을 받아 모든 인스턴스를 관리하고, 각 인스턴스에는 실행을 담당하는 Engine 하나가 대응합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "entry",
+      "label": "요청 진입점",
+      "members": [
+        "api",
+        "worker"
+      ]
+    },
+    {
+      "id": "platform",
+      "label": "플랫폼 관리",
+      "members": [
+        "config",
+        "binding",
+        "account",
+        "engine-1",
+        "engine-n"
+      ]
+    },
+    {
+      "id": "instances",
+      "label": "계정 소유",
+      "members": [
+        "instance-1",
+        "instance-n"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "API Gateway 등",
+      "sub": "wrangler · Dashboard",
+      "kind": "src"
+    },
+    {
+      "id": "worker",
+      "col": 0,
+      "row": 2,
+      "label": "User Worker",
+      "kind": "src"
+    },
+    {
+      "id": "config",
+      "col": 1,
+      "row": 0,
+      "label": "Config API",
+      "kind": "proc"
+    },
+    {
+      "id": "binding",
+      "col": 1,
+      "row": 2,
+      "label": "Binding Shim",
+      "kind": "proc"
+    },
+    {
+      "id": "account",
+      "col": 2,
+      "row": 1,
+      "label": "Account",
+      "sub": "계정당 하나",
+      "kind": "store"
+    },
+    {
+      "id": "engine-1",
+      "col": 3,
+      "row": 0,
+      "label": "Engine 1",
+      "kind": "proc"
+    },
+    {
+      "id": "engine-n",
+      "col": 3,
+      "row": 2,
+      "label": "Engine N",
+      "kind": "proc"
+    },
+    {
+      "id": "instance-1",
+      "col": 4,
+      "row": 0,
+      "label": "인스턴스 1",
+      "kind": "sink"
+    },
+    {
+      "id": "instance-n",
+      "col": 4,
+      "row": 2,
+      "label": "인스턴스 N",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "config",
+      "label": "요청"
+    },
+    {
+      "from": "worker",
+      "to": "binding",
+      "label": "요청"
+    },
+    {
+      "from": "config",
+      "to": "account",
+      "label": "요청"
+    },
+    {
+      "from": "binding",
+      "to": "account",
+      "label": "요청"
+    },
+    {
+      "from": "account",
+      "to": "engine-1",
+      "label": "실행"
+    },
+    {
+      "from": "account",
+      "to": "engine-n",
+      "label": "실행"
+    },
+    {
+      "from": "engine-1",
+      "to": "instance-1",
+      "label": "실행"
+    },
+    {
+      "from": "engine-n",
+      "to": "instance-n",
+      "label": "실행"
+    }
+  ]
+}

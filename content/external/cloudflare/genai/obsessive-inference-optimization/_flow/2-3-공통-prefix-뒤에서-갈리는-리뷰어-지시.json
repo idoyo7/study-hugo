@@ -1,0 +1,93 @@
+{
+  "caption": "세 리뷰어는 도구·규칙·환경·패치까지의 prefix를 공유하고 각자 지시만 뒤에 붙이며, 후속 둘은 첫 리뷰어의 스트리밍 시작을 최대 20초 기다려 캐시를 읽습니다.",
+  "nodes": [
+    {
+      "id": "tools",
+      "col": 0,
+      "row": 0,
+      "label": "① 도구 정의",
+      "sub": "전 저장소 공통·경계점",
+      "kind": "src"
+    },
+    {
+      "id": "rules",
+      "col": 0,
+      "row": 1,
+      "label": "② 공통 규칙",
+      "sub": "전 저장소 공통·경계점",
+      "kind": "src"
+    },
+    {
+      "id": "environment",
+      "col": 0,
+      "row": 2,
+      "label": "③ 날짜·환경·경로",
+      "sub": "저장소·날짜·커밋별",
+      "kind": "src"
+    },
+    {
+      "id": "patches",
+      "col": 1,
+      "row": 2,
+      "label": "④ 요청·전체 패치",
+      "sub": "최대 150KB와 저장소 지시\n작업별 공통·경계점",
+      "kind": "src"
+    },
+    {
+      "id": "quality",
+      "col": 2,
+      "row": 0,
+      "label": "⑤ 코드 품질 지시",
+      "sub": "리뷰어별·경계점",
+      "kind": "sink"
+    },
+    {
+      "id": "security",
+      "col": 2,
+      "row": 1,
+      "label": "⑤ 보안 지시",
+      "sub": "리뷰어별·경계점",
+      "kind": "sink"
+    },
+    {
+      "id": "performance",
+      "col": 2,
+      "row": 2,
+      "label": "⑤ 성능 지시",
+      "sub": "리뷰어별·경계점",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tools",
+      "to": "rules",
+      "label": "뒤에 추가"
+    },
+    {
+      "from": "rules",
+      "to": "environment",
+      "label": "뒤에 추가"
+    },
+    {
+      "from": "environment",
+      "to": "patches",
+      "label": "추가"
+    },
+    {
+      "from": "patches",
+      "to": "quality",
+      "label": "추가"
+    },
+    {
+      "from": "patches",
+      "to": "security",
+      "label": "추가"
+    },
+    {
+      "from": "patches",
+      "to": "performance",
+      "label": "추가"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "caption": "WAL은 큐로 Executor의 작업을 조율하며, Executor가 R2 파일을 갱신한 뒤에도 WAL이 루트 매니페스트를 덮어써야 새 인덱스가 공개됩니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "service",
+      "col": 1,
+      "row": 0,
+      "label": "Vectorize Service",
+      "kind": "proc"
+    },
+    {
+      "id": "wal",
+      "col": 2,
+      "row": 0,
+      "label": "WAL",
+      "sub": "Durable Objects · SQLite",
+      "kind": "store"
+    },
+    {
+      "id": "queue",
+      "col": 2,
+      "row": 1,
+      "label": "Cloudflare Queues",
+      "kind": "store"
+    },
+    {
+      "id": "executor",
+      "col": 1,
+      "row": 2,
+      "label": "Executor",
+      "sub": "N 읽기 · N+1 쓰기",
+      "kind": "proc"
+    },
+    {
+      "id": "r2",
+      "col": 0,
+      "row": 2,
+      "label": "R2",
+      "sub": "업데이트 · 인덱스 저장",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "service",
+      "label": "쓰기"
+    },
+    {
+      "from": "service",
+      "to": "r2",
+      "label": "데이터 저장"
+    },
+    {
+      "from": "service",
+      "to": "wal",
+      "label": "ID 기록"
+    },
+    {
+      "from": "wal",
+      "to": "queue",
+      "label": "작업 등록"
+    },
+    {
+      "from": "executor",
+      "to": "queue",
+      "label": "폴링"
+    },
+    {
+      "from": "executor",
+      "to": "r2",
+      "label": "파일 갱신"
+    },
+    {
+      "from": "executor",
+      "to": "wal",
+      "label": "커밋 요청"
+    },
+    {
+      "from": "wal",
+      "to": "r2",
+      "label": "루트 갱신"
+    }
+  ]
+}

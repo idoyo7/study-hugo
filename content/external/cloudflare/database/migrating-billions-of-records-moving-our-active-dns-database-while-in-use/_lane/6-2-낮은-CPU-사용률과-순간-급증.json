@@ -1,0 +1,114 @@
+{
+  "caption": "이전 후 cfdb와 dnsdb의 CPU 사용률은 선택 시점에서 약 4~7%였지만, 관측 구간의 순간 최고치는 약 14~15%까지 올랐습니다.",
+  "note": "선택 시점 값과 관측 구간 최고치를 비교하며 평균값이 아님. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 16,
+    "unit": "%",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "lanes": [
+    {
+      "label": "cfdb",
+      "sub": "12:00 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "dnsdb",
+      "sub": "12:00 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "cfdb",
+      "sub": "20:00 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "dnsdb",
+      "sub": "20:00 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "cfdb",
+      "sub": "다음 날 08:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "dnsdb",
+      "sub": "다음 날 08:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "cfdb",
+      "sub": "관측 구간 최고",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "약 15%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "dnsdb",
+      "sub": "관측 구간 최고",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "약 14%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

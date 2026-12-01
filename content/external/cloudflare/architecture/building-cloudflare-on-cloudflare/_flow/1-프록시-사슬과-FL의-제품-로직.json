@@ -1,0 +1,115 @@
+{
+  "caption": "클라이언트와 오리진 사이에는 Cloudflare 네트워크의 프록시 사슬이 있으며, 여러 제품의 로직은 FL 내부 모듈에 모여 있습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "network",
+      "label": "Cloudflare 네트워크",
+      "members": [
+        "ingress",
+        "fl-before",
+        "workers",
+        "fl-after",
+        "cache",
+        "egress"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "ingress",
+      "col": 1,
+      "row": 0,
+      "label": "TLS 인그레스",
+      "sub": "TLS 종료",
+      "kind": "proc"
+    },
+    {
+      "id": "fl-before",
+      "col": 2,
+      "row": 0,
+      "label": "FL",
+      "sub": "제품별 내부 모듈",
+      "kind": "proc"
+    },
+    {
+      "id": "workers",
+      "col": 3,
+      "row": 0,
+      "label": "Workers",
+      "kind": "proc"
+    },
+    {
+      "id": "fl-after",
+      "col": 3,
+      "row": 1,
+      "label": "FL",
+      "kind": "proc"
+    },
+    {
+      "id": "cache",
+      "col": 3,
+      "row": 2,
+      "label": "캐시",
+      "kind": "store"
+    },
+    {
+      "id": "egress",
+      "col": 3,
+      "row": 3,
+      "label": "오리진 egress",
+      "kind": "proc"
+    },
+    {
+      "id": "origin",
+      "col": 4,
+      "row": 3,
+      "label": "오리진",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "ingress",
+      "label": "요청"
+    },
+    {
+      "from": "ingress",
+      "to": "fl-before",
+      "label": "HTTP"
+    },
+    {
+      "from": "fl-before",
+      "to": "workers",
+      "label": "HTTP"
+    },
+    {
+      "from": "workers",
+      "to": "fl-after",
+      "label": "HTTP"
+    },
+    {
+      "from": "fl-after",
+      "to": "cache",
+      "label": "HTTP"
+    },
+    {
+      "from": "cache",
+      "to": "egress",
+      "label": "HTTP"
+    },
+    {
+      "from": "egress",
+      "to": "origin",
+      "label": "요청"
+    }
+  ]
+}

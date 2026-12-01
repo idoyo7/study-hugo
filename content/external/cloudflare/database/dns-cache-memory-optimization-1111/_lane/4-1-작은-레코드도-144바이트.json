@@ -1,0 +1,71 @@
+{
+  "caption": "136바이트인 NAPTR 데이터 때문에 모든 RecordData가 144바이트를 차지하여 A에는 132바이트, AAAA에는 120바이트의 빈 공간이 생깁니다.",
+  "note": "각 변형의 사용 공간은 태그 8B와 데이터의 합입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 144,
+    "unit": "B",
+    "ticks": [
+      0,
+      24,
+      48,
+      72,
+      96,
+      120,
+      144
+    ]
+  },
+  "lanes": [
+    {
+      "label": "A · 144B",
+      "sub": "데이터 4B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "12B",
+          "kind": "store"
+        },
+        {
+          "start": 12,
+          "end": 144,
+          "label": "빈 공간 132B",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "AAAA · 144B",
+      "sub": "데이터 16B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "24B",
+          "kind": "store"
+        },
+        {
+          "start": 24,
+          "end": 144,
+          "label": "빈 공간 120B",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "NAPTR · 144B",
+      "sub": "데이터 136B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 144,
+          "label": "태그와 데이터 144B",
+          "sub": "태그 8B · 데이터 136B",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "caption": "캐시된 응답이 없으면 재귀 리졸버는 루트와 TLD 서버의 안내를 따라 권한 네임서버에서 오리진 IP를 얻습니다.",
+  "participants": [
+    {
+      "id": "resolver",
+      "label": "재귀 리졸버"
+    },
+    {
+      "id": "root",
+      "label": "루트 서버"
+    },
+    {
+      "id": "tld",
+      "label": "TLD 서버"
+    },
+    {
+      "id": "auth",
+      "label": "권한 네임서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "resolver"
+      ],
+      "lines": [
+        "Cloudflare의 오리진 조회",
+        "캐시된 DNS 응답 없음"
+      ]
+    },
+    {
+      "msg": [
+        "resolver",
+        "root"
+      ],
+      "label": "1. 오리진 주소 조회"
+    },
+    {
+      "msg": [
+        "root",
+        "resolver"
+      ],
+      "label": "2. TLD 서버 안내",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "resolver",
+        "tld"
+      ],
+      "label": "3. 오리진 주소 조회"
+    },
+    {
+      "msg": [
+        "tld",
+        "resolver"
+      ],
+      "label": "4. 권한 서버 안내",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "resolver",
+        "auth"
+      ],
+      "label": "5. 오리진 주소 조회"
+    },
+    {
+      "msg": [
+        "auth",
+        "resolver"
+      ],
+      "label": "6. 오리진 IP 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "resolver"
+      ],
+      "lines": [
+        "Cloudflare에 오리진 IP 반환"
+      ]
+    }
+  ]
+}

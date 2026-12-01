@@ -1,0 +1,105 @@
+{
+  "caption": "Atlantis는 GitLab 변경을 암호화된 Terraform 상태와 Cloudflare API 조회로 검토하고, 승인된 변경을 API로 적용한 뒤 상태를 저장합니다.",
+  "participants": [
+    {
+      "id": "gitlab",
+      "label": "GitLab"
+    },
+    {
+      "id": "atlantis",
+      "label": "Atlantis"
+    },
+    {
+      "id": "state",
+      "label": "암호화된 Terraform 상태"
+    },
+    {
+      "id": "api",
+      "label": "Cloudflare API"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "gitlab"
+      ],
+      "lines": [
+        "엔지니어의 MR 제출"
+      ]
+    },
+    {
+      "msg": [
+        "gitlab",
+        "atlantis"
+      ],
+      "label": "1. 변경 전달"
+    },
+    {
+      "msg": [
+        "state",
+        "atlantis"
+      ],
+      "label": "2. 기존 상태 로드"
+    },
+    {
+      "msg": [
+        "atlantis",
+        "api"
+      ],
+      "label": "3. GET 조회"
+    },
+    {
+      "msg": [
+        "api",
+        "atlantis"
+      ],
+      "label": "4. 현재 리소스",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "atlantis",
+        "gitlab"
+      ],
+      "label": "5. 변경 계획",
+      "dashed": true
+    },
+    {
+      "note": [
+        "gitlab"
+      ],
+      "lines": [
+        "동료 검토와 적용 승인"
+      ]
+    },
+    {
+      "msg": [
+        "gitlab",
+        "atlantis"
+      ],
+      "label": "6. 적용 요청"
+    },
+    {
+      "msg": [
+        "atlantis",
+        "api"
+      ],
+      "label": "7. POST 변경 적용"
+    },
+    {
+      "msg": [
+        "api",
+        "atlantis"
+      ],
+      "label": "8. 적용 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "atlantis",
+        "state"
+      ],
+      "label": "9. 변경된 상태 저장"
+    }
+  ]
+}

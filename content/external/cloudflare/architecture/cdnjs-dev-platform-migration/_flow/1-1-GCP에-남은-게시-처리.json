@@ -1,0 +1,103 @@
+{
+  "caption": "기존 게시 파이프라인은 GitHub와 npm의 패키지를 GCP 함수로 가져와 입력 버킷과 처리 함수를 거친 뒤 출력 버킷에 저장했습니다.",
+  "groups": [
+    {
+      "id": "gcp",
+      "label": "GCP",
+      "members": [
+        "cron",
+        "check",
+        "incoming",
+        "process",
+        "outgoing"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "github",
+      "col": 0,
+      "row": 0,
+      "label": "GitHub Packages",
+      "kind": "src"
+    },
+    {
+      "id": "npm",
+      "col": 0,
+      "row": 1,
+      "label": "npm Registry",
+      "kind": "src"
+    },
+    {
+      "id": "cron",
+      "col": 1,
+      "row": 0,
+      "label": "Cloud Scheduler",
+      "sub": "cron",
+      "kind": "src"
+    },
+    {
+      "id": "check",
+      "col": 1,
+      "row": 1,
+      "label": "check-pkg-updates",
+      "sub": "Cloud Function",
+      "kind": "query"
+    },
+    {
+      "id": "incoming",
+      "col": 1,
+      "row": 2,
+      "label": "GCS 입력 버킷",
+      "kind": "store"
+    },
+    {
+      "id": "process",
+      "col": 2,
+      "row": 2,
+      "label": "process-version",
+      "sub": "추출·검증·압축",
+      "kind": "proc"
+    },
+    {
+      "id": "outgoing",
+      "col": 2,
+      "row": 3,
+      "label": "GCS 출력 버킷",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "github",
+      "to": "check",
+      "label": "패키지"
+    },
+    {
+      "from": "npm",
+      "to": "check",
+      "label": "패키지"
+    },
+    {
+      "from": "cron",
+      "to": "check",
+      "label": "실행",
+      "dashed": true
+    },
+    {
+      "from": "check",
+      "to": "incoming",
+      "label": "저장"
+    },
+    {
+      "from": "incoming",
+      "to": "process",
+      "label": "파일"
+    },
+    {
+      "from": "process",
+      "to": "outgoing",
+      "label": "저장"
+    }
+  ]
+}

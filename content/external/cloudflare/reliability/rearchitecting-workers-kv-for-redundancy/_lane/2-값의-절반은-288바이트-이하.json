@@ -1,0 +1,63 @@
+{
+  "caption": "KV 값의 크기 중앙값은 288바이트이며, 75백분위에서도 약 1,000바이트에 머뭅니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 50백분위는 본문의 중앙값",
+  "axis": {
+    "kind": "linear",
+    "max": 1000,
+    "unit": "B",
+    "ticks": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "10백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "25백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45B",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "50백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 288,
+          "label": "288B",
+          "sub": "중앙값",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "75백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1000,
+          "label": "약 1,000B",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

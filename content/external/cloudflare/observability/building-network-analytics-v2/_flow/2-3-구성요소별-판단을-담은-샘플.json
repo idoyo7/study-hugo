@@ -1,0 +1,61 @@
+{
+  "caption": "Cloudflare는 DDoS 완화, Unimog, CDN/WAF 등 각 구성요소가 자기 맥락의 메타데이터를 담은 샘플을 Network Analytics로 보내도록 바꿨습니다.",
+  "groups": [
+    {
+      "id": "server",
+      "label": "Cloudflare 서버",
+      "members": [
+        "ddos",
+        "unimog",
+        "cdn"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ddos",
+      "col": 0,
+      "row": 0,
+      "label": "DDoS 완화",
+      "kind": "proc"
+    },
+    {
+      "id": "unimog",
+      "col": 0,
+      "row": 1,
+      "label": "Unimog",
+      "kind": "proc"
+    },
+    {
+      "id": "cdn",
+      "col": 0,
+      "row": 2,
+      "label": "CDN/WAF",
+      "kind": "proc"
+    },
+    {
+      "id": "analytics",
+      "col": 1,
+      "row": 1,
+      "label": "Network Analytics",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ddos",
+      "to": "analytics",
+      "label": "샘플"
+    },
+    {
+      "from": "unimog",
+      "to": "analytics",
+      "label": "샘플"
+    },
+    {
+      "from": "cdn",
+      "to": "analytics",
+      "label": "샘플"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "caption": "예시의 일반 IP 요청은 소유권 조회 뒤 Routing Rules의 zone 조건에 일치하면, 같은 계정의 기본 zone 설정 대신 버전 2의 설정으로 처리됩니다.",
+  "token": true,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "ownership",
+        "rules",
+        "lookup",
+        "config",
+        "process"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 0,
+      "label": "일반 IP 요청",
+      "sub": "대상 zone",
+      "kind": "src"
+    },
+    {
+      "id": "ownership",
+      "col": 1,
+      "row": 0,
+      "label": "소유권 조회",
+      "sub": "계정 · zone 설정",
+      "kind": "query"
+    },
+    {
+      "id": "rules",
+      "col": 1,
+      "row": 1,
+      "label": "Routing Rules",
+      "kind": "query"
+    },
+    {
+      "id": "lookup",
+      "col": 1,
+      "row": 2,
+      "label": "설정 조회 값",
+      "sub": "같은 계정 · 버전 2",
+      "kind": "proc"
+    },
+    {
+      "id": "config",
+      "col": 2,
+      "row": 2,
+      "label": "버전 2 설정",
+      "kind": "store"
+    },
+    {
+      "id": "process",
+      "col": 2,
+      "row": 3,
+      "label": "요청 처리",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "ownership",
+      "label": "요청"
+    },
+    {
+      "from": "ownership",
+      "to": "rules",
+      "label": "규칙 확인"
+    },
+    {
+      "from": "rules",
+      "to": "lookup",
+      "label": "zone 일치"
+    },
+    {
+      "from": "lookup",
+      "to": "config",
+      "label": "로드"
+    },
+    {
+      "from": "config",
+      "to": "process",
+      "label": "적용"
+    }
+  ]
+}

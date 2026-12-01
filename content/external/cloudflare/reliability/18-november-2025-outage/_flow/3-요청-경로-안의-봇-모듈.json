@@ -1,0 +1,90 @@
+{
+  "caption": "Cloudflare의 요청 경로에서 Bot Management는 HTTP·TLS 계층과 Pingora 사이의 FL에 있으며, FL은 Developer Platform으로도 요청을 라우팅합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "members": [
+        "http",
+        "fl",
+        "pingora",
+        "developer"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "http",
+      "col": 1,
+      "row": 1,
+      "label": "HTTP · TLS",
+      "sub": "연결 종료 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "fl",
+      "col": 2,
+      "row": 1,
+      "label": "FL",
+      "sub": "WAF · 속도 제한 · Bot Management",
+      "kind": "proc"
+    },
+    {
+      "id": "developer",
+      "col": 2,
+      "row": 0,
+      "label": "Developer Platform",
+      "kind": "proc"
+    },
+    {
+      "id": "pingora",
+      "col": 3,
+      "row": 1,
+      "label": "Pingora",
+      "sub": "캐시·원본 조회",
+      "kind": "proc"
+    },
+    {
+      "id": "origin",
+      "col": 4,
+      "row": 1,
+      "label": "고객 원본 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "http",
+      "label": "요청"
+    },
+    {
+      "from": "http",
+      "to": "fl",
+      "label": "전달"
+    },
+    {
+      "from": "fl",
+      "to": "pingora",
+      "label": "전달"
+    },
+    {
+      "from": "fl",
+      "to": "developer",
+      "label": "라우팅"
+    },
+    {
+      "from": "pingora",
+      "to": "origin",
+      "label": "조회"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "caption": "HTTP Application의 첫 버전은 기존 zone에서, 이후 버전은 직전 버전에서 설정을 복사해 만들며, 복사 이후에는 각각 독립적으로 관리됩니다.",
+  "groups": [
+    {
+      "id": "application",
+      "label": "HTTP Application · Marketing App",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zone",
+      "col": 0,
+      "row": 0,
+      "label": "기존 zone",
+      "sub": "현재 설정",
+      "kind": "store"
+    },
+    {
+      "id": "v1",
+      "col": 1,
+      "row": 0,
+      "label": "버전 1",
+      "sub": "독립된 설정 스냅샷",
+      "kind": "store"
+    },
+    {
+      "id": "v2",
+      "col": 2,
+      "row": 0,
+      "label": "버전 2",
+      "sub": "독립된 설정 스냅샷",
+      "kind": "store"
+    },
+    {
+      "id": "v3",
+      "col": 2,
+      "row": 1,
+      "label": "버전 3",
+      "sub": "독립된 설정 스냅샷",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "zone",
+      "to": "v1",
+      "label": "초기 복사",
+      "dashed": true
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "label": "초기 복사",
+      "dashed": true
+    },
+    {
+      "from": "v2",
+      "to": "v3",
+      "label": "초기 복사",
+      "dashed": true
+    }
+  ]
+}

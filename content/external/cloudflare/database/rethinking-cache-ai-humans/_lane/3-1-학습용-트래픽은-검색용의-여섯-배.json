@@ -1,0 +1,74 @@
+{
+  "caption": "Cloudflare Radar의 전 세계 AI 봇 트래픽에서 복합 목적과 학습용은 각각 45%이며, 학습용 비중은 검색용 7.5%의 여섯 배입니다.",
+  "note": "2026-02-10 00:45 UTC 기준 최근 7일의 하단 비중 막대 재구성 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "복합 목적",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "45%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "학습",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "45%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "검색",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.5,
+          "label": "7.5%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "목적 미신고",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "label": "약 0.3%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "사용자 동작",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.2,
+          "label": "약 2.2%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

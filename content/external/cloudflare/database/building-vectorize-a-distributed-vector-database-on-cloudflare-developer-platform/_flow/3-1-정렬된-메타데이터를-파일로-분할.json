@@ -1,0 +1,126 @@
+{
+  "caption": "원문의 category 색인 예시는 정렬된 값을 세 파일로 나누고, 각 값에 (벡터 ID, centroid 번호) 집합을 연결합니다.",
+  "groups": [
+    {
+      "id": "chunk1",
+      "label": "chunk1.bin",
+      "members": [
+        "blouse",
+        "coat",
+        "dress"
+      ]
+    },
+    {
+      "id": "chunk2",
+      "label": "chunk2.bin",
+      "members": [
+        "jacket",
+        "robe",
+        "shoes"
+      ]
+    },
+    {
+      "id": "chunk3",
+      "label": "chunk3.bin",
+      "members": [
+        "tshirt"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "blouse",
+      "col": 0,
+      "row": 0,
+      "label": "blouse",
+      "sub": "(32,2) (56,3) (69,4) (74,3) (132,1)",
+      "kind": "store"
+    },
+    {
+      "id": "coat",
+      "col": 0,
+      "row": 1,
+      "label": "coat",
+      "sub": "(12,3) (67,1) (120,1)",
+      "kind": "store"
+    },
+    {
+      "id": "dress",
+      "col": 0,
+      "row": 2,
+      "label": "dress",
+      "sub": "(28,2) (43,3)",
+      "kind": "store"
+    },
+    {
+      "id": "jacket",
+      "col": 1,
+      "row": 0,
+      "label": "jacket",
+      "sub": "(8,1) (42,3) (94,2)",
+      "kind": "store"
+    },
+    {
+      "id": "robe",
+      "col": 1,
+      "row": 1,
+      "label": "robe",
+      "sub": "(522,3) (554,3) (788,3)",
+      "kind": "store"
+    },
+    {
+      "id": "shoes",
+      "col": 1,
+      "row": 2,
+      "label": "shoes",
+      "sub": "(4,2)",
+      "kind": "store"
+    },
+    {
+      "id": "tshirt",
+      "col": 2,
+      "row": 0,
+      "label": "t-shirt",
+      "sub": "(16,2) (27,1) (41,1) (45,3) (1012,2)",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "blouse",
+      "to": "coat",
+      "label": "정렬 순서",
+      "dashed": true
+    },
+    {
+      "from": "coat",
+      "to": "dress",
+      "label": "정렬 순서",
+      "dashed": true
+    },
+    {
+      "from": "dress",
+      "to": "jacket",
+      "label": "정렬 순서",
+      "dashed": true
+    },
+    {
+      "from": "jacket",
+      "to": "robe",
+      "label": "정렬 순서",
+      "dashed": true
+    },
+    {
+      "from": "robe",
+      "to": "shoes",
+      "label": "정렬 순서",
+      "dashed": true
+    },
+    {
+      "from": "shoes",
+      "to": "tshirt",
+      "label": "정렬 순서",
+      "dashed": true
+    }
+  ]
+}

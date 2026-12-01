@@ -1,0 +1,83 @@
+{
+  "caption": "새 루트 존을 파싱하지 못한 일부 리졸버는 이전 사본으로 응답하다가, 10월 4일 DNSSEC 서명이 만료되자 유효한 질의에도 SERVFAIL을 반환했습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "resolver",
+      "label": "리졸버"
+    },
+    {
+      "id": "distribution",
+      "label": "루트 존 배포"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "distribution",
+        "resolver"
+      ],
+      "label": "새 루트 존 전달"
+    },
+    {
+      "note": [
+        "resolver",
+        "distribution"
+      ],
+      "lines": [
+        "ZONEMD 파싱 실패",
+        "9월 21일의 이전 사본 유지"
+      ]
+    },
+    {
+      "alt": "이전 사본의 DNSSEC 서명 만료 전",
+      "steps": [
+        {
+          "msg": [
+            "user",
+            "resolver"
+          ],
+          "label": "유효한 질의"
+        },
+        {
+          "msg": [
+            "resolver",
+            "user"
+          ],
+          "label": "해석 결과",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "10월 4일 07:00 UTC 이후",
+      "elseSteps": [
+        {
+          "note": [
+            "resolver"
+          ],
+          "lines": [
+            "이전 사본의 DNSSEC 서명 만료",
+            "사용 가능한 새 버전 없음"
+          ]
+        },
+        {
+          "msg": [
+            "user",
+            "resolver"
+          ],
+          "label": "유효한 질의"
+        },
+        {
+          "msg": [
+            "resolver",
+            "user"
+          ],
+          "label": "SERVFAIL",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

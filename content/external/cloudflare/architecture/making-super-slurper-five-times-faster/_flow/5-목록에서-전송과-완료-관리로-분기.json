@@ -1,0 +1,136 @@
+{
+  "caption": "목록 소비자는 전송 큐와 수명주기 큐로 작업을 나누고, 각 소비자는 객체 복사와 작업 완료 관리를 맡습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "processing-layer",
+      "label": "처리 계층",
+      "members": [
+        "api",
+        "list-queue",
+        "list-consumer",
+        "transfer-queue",
+        "transfer-consumer",
+        "lifecycle-queue",
+        "lifecycle-consumer"
+      ]
+    },
+    {
+      "id": "database-layer",
+      "label": "DB 계층",
+      "members": [
+        "db"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 0,
+      "label": "API Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "list-queue",
+      "col": 1,
+      "row": 1,
+      "label": "List Queue",
+      "kind": "store"
+    },
+    {
+      "id": "list-consumer",
+      "col": 1,
+      "row": 2,
+      "label": "목록 소비자",
+      "sub": "목록 조회·필터",
+      "kind": "proc"
+    },
+    {
+      "id": "transfer-queue",
+      "col": 2,
+      "row": 1,
+      "label": "Transfer Queue",
+      "kind": "store"
+    },
+    {
+      "id": "transfer-consumer",
+      "col": 3,
+      "row": 1,
+      "label": "전송 소비자",
+      "sub": "객체 복사",
+      "kind": "proc"
+    },
+    {
+      "id": "lifecycle-queue",
+      "col": 2,
+      "row": 3,
+      "label": "Lifecycle Queue",
+      "kind": "store"
+    },
+    {
+      "id": "lifecycle-consumer",
+      "col": 3,
+      "row": 3,
+      "label": "수명주기 소비자",
+      "sub": "완료 여부 확인",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 4,
+      "row": 3,
+      "label": "데이터베이스",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "api",
+      "label": "이전 요청"
+    },
+    {
+      "from": "api",
+      "to": "list-queue",
+      "label": "시작 메시지"
+    },
+    {
+      "from": "list-queue",
+      "to": "list-consumer",
+      "label": "메시지 소비"
+    },
+    {
+      "from": "list-consumer",
+      "to": "transfer-queue",
+      "label": "전송 작업"
+    },
+    {
+      "from": "transfer-queue",
+      "to": "transfer-consumer",
+      "label": "소비"
+    },
+    {
+      "from": "list-consumer",
+      "to": "lifecycle-queue",
+      "label": "완료 관리"
+    },
+    {
+      "from": "lifecycle-queue",
+      "to": "lifecycle-consumer",
+      "label": "소비"
+    },
+    {
+      "from": "lifecycle-consumer",
+      "to": "db",
+      "label": "상태 기록"
+    }
+  ]
+}

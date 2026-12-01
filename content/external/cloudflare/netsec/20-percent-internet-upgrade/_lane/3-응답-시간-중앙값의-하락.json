@@ -1,0 +1,106 @@
+{
+  "caption": "Cloudflare CDN의 응답 시간 중앙값은 중간에 반등하면서도 2025년 8월 20일 약 36ms에서 9월 17일 약 27ms로 낮아졌습니다.",
+  "note": "2025년 주요 시점(UTC) · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "ms",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "8월 20일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "label": "약 36ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 26일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8월 30일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "9월 3일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "약 28ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "9월 7일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "약 29ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "9월 11일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "약 27ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "9월 13일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "약 28ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "9월 17일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "약 27ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

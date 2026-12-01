@@ -1,0 +1,106 @@
+{
+  "caption": "장애 초기에는 HTTP 5xx가 초당 약 2,900만 건까지 치솟았다가 거의 사라지는 등 실패와 회복이 반복됐습니다.",
+  "note": "UTC 대표 시점 · 시각도 근사치 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 32,
+    "unit": "백만/초",
+    "ticks": [
+      0,
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "lanes": [
+    {
+      "label": "10:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "약 0.1백만 요청/초",
+          "kind": "observe"
+        }
+      ]
+    },
+    {
+      "label": "11:35",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "약 21백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:40",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "약 29백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "약 0.1백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:25",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20백만 요청/초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

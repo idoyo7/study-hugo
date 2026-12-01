@@ -1,0 +1,84 @@
+{
+  "caption": "cfcheck latency와 함께 관측한 CPU 사용률도 낮에는 약 75%, 새벽에는 약 18%로 반복해서 오르내립니다.",
+  "note": "img-07의 CPU 계열 구간별 대표값; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "7/25 낮",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "약 75%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/26 새벽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "약 18%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/26 낮",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "약 75%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/27 새벽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "약 18%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/27 낮",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "약 75%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7/28 새벽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "약 18%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

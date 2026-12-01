@@ -1,0 +1,82 @@
+{
+  "caption": "Jetflow는 Consumer 하나와 Loader 하나 이상 사이에 Transformer를 선택적으로 연결하며, 변환이 필요 없으면 Arrow를 Loader에 바로 전달합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "pipeline",
+      "label": "YAML로 구성하는 파이프라인",
+      "members": [
+        "consumer",
+        "transformer",
+        "loader"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "consumer",
+      "col": 0,
+      "row": 0,
+      "label": "Consumer",
+      "sub": "1개",
+      "kind": "src"
+    },
+    {
+      "id": "transformer",
+      "col": 1,
+      "row": 0,
+      "label": "Transformer",
+      "sub": "0개 이상",
+      "kind": "proc"
+    },
+    {
+      "id": "loader",
+      "col": 2,
+      "row": 1,
+      "label": "Loader",
+      "sub": "1개 이상",
+      "kind": "proc"
+    },
+    {
+      "id": "postgres",
+      "col": 3,
+      "row": 0,
+      "label": "Postgres",
+      "kind": "store"
+    },
+    {
+      "id": "clickhouse",
+      "col": 3,
+      "row": 2,
+      "label": "ClickHouse",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "consumer",
+      "to": "transformer",
+      "label": "Arrow"
+    },
+    {
+      "from": "transformer",
+      "to": "loader",
+      "label": "스트림"
+    },
+    {
+      "from": "consumer",
+      "to": "loader",
+      "label": "Arrow"
+    },
+    {
+      "from": "loader",
+      "to": "postgres",
+      "label": "저장"
+    },
+    {
+      "from": "loader",
+      "to": "clickhouse",
+      "label": "저장"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "caption": "Trie는 ABC 접두사를 공유하고 D와 EFGH를 경로에 이어 저장하여 ABC·ABCD·ABCDEFGH를 구분합니다.",
+  "nodes": [
+    {
+      "id": "root",
+      "col": 0,
+      "row": 1,
+      "label": "루트",
+      "kind": "query"
+    },
+    {
+      "id": "abc",
+      "col": 1,
+      "row": 0,
+      "label": "ABC",
+      "sub": "키 ABC",
+      "kind": "store"
+    },
+    {
+      "id": "def",
+      "col": 1,
+      "row": 2,
+      "label": "DEF",
+      "sub": "키 DEF",
+      "kind": "store"
+    },
+    {
+      "id": "d",
+      "col": 2,
+      "row": 0,
+      "label": "D",
+      "sub": "키 ABCD",
+      "kind": "store"
+    },
+    {
+      "id": "efgh",
+      "col": 2,
+      "row": 1,
+      "label": "EFGH",
+      "sub": "키 ABCDEFGH",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "abc",
+      "label": "ABC"
+    },
+    {
+      "from": "root",
+      "to": "def",
+      "label": "DEF"
+    },
+    {
+      "from": "abc",
+      "to": "d",
+      "label": "D"
+    },
+    {
+      "from": "d",
+      "to": "efgh",
+      "label": "EFGH"
+    }
+  ]
+}

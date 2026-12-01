@@ -1,0 +1,68 @@
+{
+  "caption": "OpenCode는 Worker에서 공통 설정과 인증 방법을 받은 뒤 Access 로그인으로 JWT를 얻으며, 공통 설정보다 로컬 설정을 우선합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "OpenCode"
+    },
+    {
+      "id": "worker",
+      "label": "프록시 Worker"
+    },
+    {
+      "id": "access",
+      "label": "Cloudflare Access"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "worker"
+      ],
+      "label": "1. 검색 엔드포인트 요청"
+    },
+    {
+      "msg": [
+        "worker",
+        "client"
+      ],
+      "label": "2. 인증 방법·공통 설정",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "worker"
+      ],
+      "lines": [
+        "공급자·모델·MCP 서버",
+        "에이전트·명령·기본 권한"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "access"
+      ],
+      "label": "3. SSO 로그인"
+    },
+    {
+      "msg": [
+        "access",
+        "client"
+      ],
+      "label": "4. 서명된 JWT",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client"
+      ],
+      "lines": [
+        "JWT 로컬 저장·요청에 첨부",
+        "설정 병합 시 로컬 설정 우선"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "caption": "Python 코드는 이미 차단된 공격의 변형과 응답 검토를 반복하며, 차단되지 않았다는 관측은 공격 성공의 증거가 아니라 사람의 검토 대상으로 남깁니다.",
+  "participants": [
+    {
+      "id": "model",
+      "label": "프런티어 LLM"
+    },
+    {
+      "id": "code",
+      "label": "Python 코드"
+    },
+    {
+      "id": "waf",
+      "label": "Cloudflare WAF"
+    },
+    {
+      "id": "human",
+      "label": "사람의 검토"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "code",
+        "model"
+      ],
+      "label": "1. 시작 요청·맥락·이력"
+    },
+    {
+      "msg": [
+        "model",
+        "code"
+      ],
+      "label": "2. 다음 변형 제안",
+      "dashed": true
+    },
+    {
+      "note": [
+        "code",
+        "waf"
+      ],
+      "lines": [
+        "대상 호스트 허용 목록 확인",
+        "리디렉션 비활성화",
+        "시도 기록 및 한도 적용"
+      ]
+    },
+    {
+      "msg": [
+        "code",
+        "waf"
+      ],
+      "label": "3. 변형 요청 전송"
+    },
+    {
+      "msg": [
+        "waf",
+        "code"
+      ],
+      "label": "4. 상태·일부 헤더·본문",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "code",
+        "model"
+      ],
+      "label": "5. 요청 맥락·응답 전달"
+    },
+    {
+      "msg": [
+        "model",
+        "code"
+      ],
+      "label": "6. 검토 결과",
+      "dashed": true
+    },
+    {
+      "alt": "예상한 차단이 관측되지 않음",
+      "steps": [
+        {
+          "msg": [
+            "code",
+            "human"
+          ],
+          "label": "7. 관측 증거 전달"
+        }
+      ]
+    },
+    {
+      "note": [
+        "model",
+        "code"
+      ],
+      "lines": [
+        "응답·평가 기록 및 이력 갱신",
+        "유용한 변형 부재 또는 한도 도달 시 종료",
+        "그 외에는 제안 호출부터 반복"
+      ]
+    }
+  ]
+}

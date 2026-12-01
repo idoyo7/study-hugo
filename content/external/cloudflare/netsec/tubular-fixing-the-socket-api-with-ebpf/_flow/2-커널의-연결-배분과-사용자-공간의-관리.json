@@ -1,0 +1,96 @@
+{
+  "caption": "커널의 tubular BPF는 들어오는 연결을 사용자 공간의 애플리케이션으로 배분하고, 사용자 공간의 tubectl은 이 BPF 프로그램을 관리합니다.",
+  "groups": [
+    {
+      "id": "kernel",
+      "label": "커널",
+      "members": [
+        "xdp",
+        "iptables",
+        "bpf"
+      ]
+    },
+    {
+      "id": "userspace",
+      "label": "사용자 공간",
+      "members": [
+        "tubectl",
+        "application"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "nic",
+      "col": 0,
+      "row": 0,
+      "label": "NIC의 패킷",
+      "kind": "src"
+    },
+    {
+      "id": "xdp",
+      "col": 1,
+      "row": 0,
+      "label": "XDP",
+      "sub": "DDoS 완화 · LB",
+      "kind": "proc"
+    },
+    {
+      "id": "iptables",
+      "col": 1,
+      "row": 1,
+      "label": "iptables",
+      "kind": "proc"
+    },
+    {
+      "id": "bpf",
+      "col": 1,
+      "row": 2,
+      "label": "tubular BPF",
+      "sub": "TCP / UDP",
+      "kind": "proc"
+    },
+    {
+      "id": "tubectl",
+      "col": 2,
+      "row": 0,
+      "label": "tubectl",
+      "kind": "src"
+    },
+    {
+      "id": "application",
+      "col": 2,
+      "row": 2,
+      "label": "애플리케이션",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "nic",
+      "to": "xdp",
+      "label": "패킷"
+    },
+    {
+      "from": "xdp",
+      "to": "iptables",
+      "label": "패킷"
+    },
+    {
+      "from": "iptables",
+      "to": "bpf",
+      "label": "패킷"
+    },
+    {
+      "from": "bpf",
+      "to": "application",
+      "label": "연결"
+    },
+    {
+      "from": "tubectl",
+      "to": "bpf",
+      "label": "관리",
+      "dashed": true
+    }
+  ]
+}

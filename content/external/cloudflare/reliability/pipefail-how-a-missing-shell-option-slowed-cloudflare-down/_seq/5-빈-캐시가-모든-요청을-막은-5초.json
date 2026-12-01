@@ -1,0 +1,109 @@
+{
+  "caption": "캐시가 비워진 Front Line은 멈춘 dosd에서 지문을 가져오려다 대기 중인 모든 요청을 막았고, 5초 타임아웃 뒤에야 요청 처리를 재개했습니다.",
+  "participants": [
+    {
+      "id": "users",
+      "label": "사용자"
+    },
+    {
+      "id": "handler",
+      "label": "Front Line 요청 처리"
+    },
+    {
+      "id": "cache",
+      "label": "Front Line 캐싱 계층"
+    },
+    {
+      "id": "dosd",
+      "label": "dosd"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "cache",
+        "dosd"
+      ],
+      "lines": [
+        "코드 재로드로 공격 지문 캐시 초기화",
+        "dosd는 이미 중단된 상태"
+      ]
+    },
+    {
+      "msg": [
+        "users",
+        "handler"
+      ],
+      "label": "1. GET 요청"
+    },
+    {
+      "msg": [
+        "handler",
+        "cache"
+      ],
+      "label": "2. 공격 지문 조회"
+    },
+    {
+      "msg": [
+        "cache",
+        "dosd"
+      ],
+      "label": "3. 캐시 미스로 지문 요청"
+    },
+    {
+      "msg": [
+        "users",
+        "handler"
+      ],
+      "label": "4. 후속 GET 요청"
+    },
+    {
+      "msg": [
+        "handler",
+        "cache"
+      ],
+      "label": "5. 공격 지문 조회"
+    },
+    {
+      "msg": [
+        "users",
+        "handler"
+      ],
+      "label": "6. POST 요청"
+    },
+    {
+      "msg": [
+        "handler",
+        "cache"
+      ],
+      "label": "7. 공격 지문 조회"
+    },
+    {
+      "note": [
+        "handler",
+        "cache",
+        "dosd"
+      ],
+      "lines": [
+        "모든 대기 요청 정체 · 5초 뒤 타임아웃",
+        "dosd 복구까지 5초마다 반복"
+      ]
+    },
+    {
+      "msg": [
+        "cache",
+        "handler"
+      ],
+      "label": "8. 타임아웃 · 대기 해제",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "handler",
+        "users"
+      ],
+      "label": "9. 처리 후 200 / 204 응답",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "caption": "수신 버퍼가 최댓값에 닿아도 ZeroWindow가 나가지 않아 송신자는 재전송을 반복하다가 약 15분 뒤 연결을 잃습니다.",
+  "participants": [
+    {
+      "id": "sender",
+      "label": "송신 호스트"
+    },
+    {
+      "id": "receiver",
+      "label": "수신 커널"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "sender",
+        "receiver"
+      ],
+      "label": "1. 데이터 패킷"
+    },
+    {
+      "note": [
+        "receiver"
+      ],
+      "lines": [
+        "수신 버퍼 최댓값 도달",
+        "패킷 폐기 · ZeroWindow 없음"
+      ]
+    },
+    {
+      "msg": [
+        "sender",
+        "receiver"
+      ],
+      "label": "2. 재전송"
+    },
+    {
+      "msg": [
+        "sender",
+        "receiver"
+      ],
+      "label": "3. 재전송 반복"
+    },
+    {
+      "note": [
+        "sender",
+        "receiver"
+      ],
+      "lines": [
+        "지수 백오프 후 약 15분에 연결 종료",
+        "Errno 110 Connection timed out"
+      ]
+    }
+  ]
+}

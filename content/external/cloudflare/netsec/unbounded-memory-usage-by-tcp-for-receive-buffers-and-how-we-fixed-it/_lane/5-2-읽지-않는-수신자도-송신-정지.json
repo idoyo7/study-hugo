@@ -1,0 +1,109 @@
+{
+  "caption": "소켓을 전혀 읽지 않는 시험에서 패치 전에는 수신이 계속되지만, 패치 후에는 작은 버퍼 한도 안에서 윈도를 닫고 송신을 멈춥니다.",
+  "note": "MB는 10⁶B; 패치 전 2,000초와 패치 후 20초의 관측값이며 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 9,
+    "unit": "MB",
+    "ticks": [
+      0,
+      3,
+      6,
+      9
+    ]
+  },
+  "lanes": [
+    {
+      "label": "패치 전 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "recvq 약 7MB",
+          "sub": "L7 읽기 0B/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.39,
+          "label": "skmem_r 약 8.39MB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.39,
+          "label": "skmem_rb 약 8.39MB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "패치 전 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.0643,
+          "label": "윈도 약 64.3KB",
+          "sub": "처리량 약 3,500B/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 수신 큐",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.04,
+          "label": "recvq 약 40KB",
+          "sub": "L7 읽기 0B/s",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 할당량",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.245,
+          "label": "skmem_r 약 245KB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.262,
+          "label": "skmem_rb 약 262KB",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "패치 후 윈도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "윈도 0B",
+          "sub": "처리량 0B/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

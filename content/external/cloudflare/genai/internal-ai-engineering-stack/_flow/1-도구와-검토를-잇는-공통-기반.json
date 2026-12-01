@@ -1,0 +1,85 @@
+{
+  "caption": "Cloudflare의 개발 도구와 CI 통합은 인증·모델·MCP의 공통 기반에 연결되고, 자체 호스팅 Backstage에서 시스템 맥락을 공급받습니다.",
+  "nodes": [
+    {
+      "id": "tools",
+      "col": 0,
+      "row": 0,
+      "label": "개발 도구",
+      "sub": "OpenCode·Windsurf",
+      "kind": "src"
+    },
+    {
+      "id": "access",
+      "col": 1,
+      "row": 0,
+      "label": "Cloudflare Access",
+      "sub": "인증·Zero Trust",
+      "kind": "query"
+    },
+    {
+      "id": "gateway",
+      "col": 2,
+      "row": 0,
+      "label": "AI Gateway",
+      "sub": "모델 라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "portal",
+      "col": 1,
+      "row": 1,
+      "label": "MCP Portal",
+      "sub": "Workers·Access",
+      "kind": "proc"
+    },
+    {
+      "id": "ci",
+      "col": 2,
+      "row": 1,
+      "label": "CI·Workers AI",
+      "sub": "코드 검토·지침 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "backstage",
+      "col": 1,
+      "row": 2,
+      "label": "Backstage",
+      "sub": "자체 호스팅",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tools",
+      "to": "access",
+      "label": "요청"
+    },
+    {
+      "from": "access",
+      "to": "gateway",
+      "label": "LLM 요청"
+    },
+    {
+      "from": "access",
+      "to": "portal",
+      "label": "MCP 요청"
+    },
+    {
+      "from": "backstage",
+      "to": "portal",
+      "label": "맥락"
+    },
+    {
+      "from": "backstage",
+      "to": "ci",
+      "label": "맥락"
+    },
+    {
+      "from": "ci",
+      "to": "gateway",
+      "label": "추론 요청"
+    }
+  ]
+}

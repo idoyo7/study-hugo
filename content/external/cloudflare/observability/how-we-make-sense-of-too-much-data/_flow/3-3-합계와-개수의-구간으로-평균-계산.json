@@ -1,0 +1,67 @@
+{
+  "caption": "분모 구간이 양수인 단순화 예시에서는 SUM과 COUNT의 97.5% 신뢰구간을 결합하고 양 끝의 비율을 구해 평균의 95% 신뢰구간을 만듭니다.",
+  "nodes": [
+    {
+      "id": "sum",
+      "col": 0,
+      "row": 0,
+      "label": "SUM 구간",
+      "sub": "T · 신뢰수준 97.5%",
+      "kind": "src"
+    },
+    {
+      "id": "count",
+      "col": 0,
+      "row": 2,
+      "label": "COUNT 구간",
+      "sub": "C · 신뢰수준 97.5%",
+      "kind": "src"
+    },
+    {
+      "id": "average",
+      "col": 1,
+      "row": 1,
+      "label": "평균 신뢰구간",
+      "sub": "95% · Bonferroni",
+      "kind": "proc"
+    },
+    {
+      "id": "lower",
+      "col": 2,
+      "row": 0,
+      "label": "평균 하한",
+      "sub": "T 하한 / C 상한",
+      "kind": "sink"
+    },
+    {
+      "id": "upper",
+      "col": 2,
+      "row": 2,
+      "label": "평균 상한",
+      "sub": "T 상한 / C 하한",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sum",
+      "to": "average",
+      "label": "결합"
+    },
+    {
+      "from": "count",
+      "to": "average",
+      "label": "결합"
+    },
+    {
+      "from": "average",
+      "to": "lower",
+      "label": "최솟값"
+    },
+    {
+      "from": "average",
+      "to": "upper",
+      "label": "최댓값"
+    }
+  ]
+}

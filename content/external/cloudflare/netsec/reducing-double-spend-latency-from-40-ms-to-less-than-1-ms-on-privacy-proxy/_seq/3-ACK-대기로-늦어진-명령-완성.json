@@ -1,0 +1,55 @@
+{
+  "caption": "Nagle’s algorithm이 토큰과 줄바꿈을 보류한 상태에서 mcrouter의 ACK가 약 40 ms 늦어져, 완성된 get 명령의 도착과 조회 응답도 늦어집니다.",
+  "participants": [
+    {
+      "id": "service",
+      "label": "프록시 서비스"
+    },
+    {
+      "id": "router",
+      "label": "mcrouter"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "service",
+        "router"
+      ],
+      "label": "1. \"get \""
+    },
+    {
+      "note": [
+        "service",
+        "router"
+      ],
+      "lines": [
+        "서비스: 토큰·줄바꿈을 커널 버퍼에 보류",
+        "mcrouter: 미완성 명령 수신, ACK 약 40 ms 지연"
+      ]
+    },
+    {
+      "msg": [
+        "router",
+        "service"
+      ],
+      "label": "2. ACK",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "service",
+        "router"
+      ],
+      "label": "3. <token>\\r\\n"
+    },
+    {
+      "msg": [
+        "router",
+        "service"
+      ],
+      "label": "4. 조회 응답 + ACK",
+      "dashed": true
+    }
+  ]
+}

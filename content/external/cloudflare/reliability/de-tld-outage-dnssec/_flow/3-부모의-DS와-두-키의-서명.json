@@ -1,0 +1,73 @@
+{
+  "caption": "부모 존의 DS는 KSK 공개 키의 해시로 신뢰를 연결하며, KSK가 서명한 DNSKEY 집합과 ZSK의 서명이 존 레코드 검증을 뒷받침합니다.",
+  "nodes": [
+    {
+      "id": "ds",
+      "col": 0,
+      "row": 0,
+      "label": "부모 존 DS",
+      "sub": "KSK 공개 키의 해시",
+      "kind": "store"
+    },
+    {
+      "id": "ksk",
+      "col": 0,
+      "row": 1,
+      "label": "KSK",
+      "sub": "키 서명 키 · SEP 설정",
+      "kind": "store"
+    },
+    {
+      "id": "dnskey",
+      "col": 1,
+      "row": 1,
+      "label": "DNSKEY 집합",
+      "kind": "store"
+    },
+    {
+      "id": "zsk",
+      "col": 2,
+      "row": 0,
+      "label": "ZSK",
+      "sub": "존 서명 키",
+      "kind": "store"
+    },
+    {
+      "id": "records",
+      "col": 2,
+      "row": 1,
+      "label": "존 레코드",
+      "sub": "A · MX · AAAA",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ksk",
+      "to": "ds",
+      "label": "해시",
+      "dashed": true
+    },
+    {
+      "from": "ds",
+      "to": "dnskey",
+      "label": "신뢰 위임",
+      "dashed": true
+    },
+    {
+      "from": "ksk",
+      "to": "dnskey",
+      "label": "서명"
+    },
+    {
+      "from": "zsk",
+      "to": "records",
+      "label": "서명"
+    },
+    {
+      "from": "dnskey",
+      "to": "records",
+      "label": "검증"
+    }
+  ]
+}

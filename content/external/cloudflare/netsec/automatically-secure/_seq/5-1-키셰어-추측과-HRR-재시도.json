@@ -1,0 +1,96 @@
+{
+  "caption": "TLS 1.3에서 미리 보낸 키셰어가 서버의 선택과 맞으면 바로 진행하지만, 틀리면 HRR과 ClientHello 재전송으로 왕복 한 번이 추가됩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "ClientHello: 지원 AEAD·서명 알고리즘",
+        "지원 키 합의·추측한 키셰어"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "1. ClientHello·키셰어"
+    },
+    {
+      "alt": "키셰어 추측 일치",
+      "steps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "2. ServerHello",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "키셰어 추측 불일치",
+      "elseSteps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "2. HRR·키 합의 지정",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "3. ClientHello·새 키셰어"
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. ServerHello",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "HRR: HelloRetryRequest",
+        "ServerHello: 선택 AEAD·서버 키셰어"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "인증서·서명·핸드셰이크 MAC",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "핸드셰이크 MAC·앱 데이터"
+    }
+  ]
+}

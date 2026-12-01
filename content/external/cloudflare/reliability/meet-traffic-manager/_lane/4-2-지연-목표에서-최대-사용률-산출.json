@@ -1,0 +1,44 @@
+{
+  "caption": "Barcelona에서 SLI가 목표인 20ms에 도달하는 모델 교점은 2차 곡선 맞춤에서 CPU 약 86%, 시험 중인 선형 회귀에서 약 88%입니다.",
+  "note": "SLO 20ms에서 산출한 최대 임계값 비교; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2차 곡선 맞춤",
+      "sub": "적용 모델",
+      "segments": [
+        {
+          "start": 0,
+          "end": 86,
+          "label": "CPU 약 86%",
+          "sub": "SLI 20ms의 모델 교점",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "선형 회귀",
+      "sub": "게시 시점 시험 중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88,
+          "label": "CPU 약 88%",
+          "sub": "SLI 20ms의 모델 교점",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

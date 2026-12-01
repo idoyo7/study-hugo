@@ -1,0 +1,122 @@
+{
+  "caption": "리더 장애 그래프에서는 Phase 0의 결정 비중이 0%까지 줄고 Phase 2가 결정을 이어받으며, 리더 교체 후 Phase 0 중심으로 돌아옵니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "장애 전",
+      "sub": "Phase 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "sub": "1회 왕복",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "장애 전",
+      "sub": "Phase 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "sub": "3회 왕복",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "장애 초기",
+      "sub": "Phase 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95%",
+          "sub": "1회 왕복",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "장애 초기",
+      "sub": "Phase 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5%",
+          "sub": "3회 왕복",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "빠른 경로 부재",
+      "sub": "Phase 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0%",
+          "sub": "1회 왕복",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "빠른 경로 부재",
+      "sub": "Phase 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "sub": "3회 왕복",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "교체 후 회복",
+      "sub": "Phase 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "sub": "1회 왕복",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "교체 후 회복",
+      "sub": "Phase 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "sub": "3회 왕복",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

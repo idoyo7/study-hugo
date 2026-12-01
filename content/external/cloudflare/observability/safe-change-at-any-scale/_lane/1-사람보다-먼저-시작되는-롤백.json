@@ -1,0 +1,91 @@
+{
+  "caption": "원문의 장애 예시에서 HMD는 엔지니어가 문제를 알아차리기 전에 롤백을 시작하며, 성공률 회복은 그 뒤에 나타납니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 90%는 이 그림의 예시 SLO 목표치",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "markers": [
+    {
+      "at": 90,
+      "label": "예시 SLO 90%",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "새 코드 배포",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "성공률 약 100%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "임계값 통과",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "성공률 약 90%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "HMD 롤백",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "성공률 약 60%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "이전 코드 재배포",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "성공률 약 10%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "엔지니어 인지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "성공률 약 30%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "성공률 회복",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "성공률 약 100%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

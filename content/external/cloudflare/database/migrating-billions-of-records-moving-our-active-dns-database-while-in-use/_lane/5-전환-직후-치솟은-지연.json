@@ -1,0 +1,96 @@
+{
+  "caption": "DNS Records API의 p99 지연은 전환 중 약 2.4초까지 치솟았고, 몇 분 뒤 약 0.2초 수준으로 돌아왔습니다.",
+  "note": "선택 시점의 p99 지연이며 쓰기 잠금 시간이 아님. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 2.5,
+    "unit": "초",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "15:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.25,
+          "label": "약 0.25초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "label": "약 0.3초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:03",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.4,
+          "label": "약 2.4초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.2,
+          "label": "약 2.2초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:08",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.2,
+          "label": "약 2.2초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.1,
+          "label": "약 2.1초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:12",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.2,
+          "label": "약 0.2초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

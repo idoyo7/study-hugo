@@ -1,0 +1,102 @@
+{
+  "caption": "호스트 이름으로 보낸 첫 요청에서는 DNS 해석이 끝난 뒤 원래 HTTP 요청이 Iris·Apollo·Tunnel Connector Service·Tunnel을 잇는 같은 경로를 지납니다.",
+  "participants": [
+    {
+      "id": "iris",
+      "label": "Iris"
+    },
+    {
+      "id": "apollo",
+      "label": "Apollo"
+    },
+    {
+      "id": "connector",
+      "label": "Tunnel Connector Service"
+    },
+    {
+      "id": "tunnel",
+      "label": "Cloudflare Tunnel"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "iris",
+        "tunnel"
+      ],
+      "lines": [
+        "첫 호스트 이름 요청: A·AAAA 질의",
+        "응답 화살표는 중계 경로 전체의 반환을 요약"
+      ]
+    },
+    {
+      "msg": [
+        "iris",
+        "apollo"
+      ],
+      "label": "1. HTTP CONNECT · DNS"
+    },
+    {
+      "msg": [
+        "apollo",
+        "connector"
+      ],
+      "label": "2. HTTP CONNECT · DNS"
+    },
+    {
+      "msg": [
+        "connector",
+        "tunnel"
+      ],
+      "label": "3. QUIC · DNS"
+    },
+    {
+      "note": [
+        "connector",
+        "tunnel"
+      ],
+      "lines": [
+        "Tunnel의 DNS 질의 대상: 사설망 resolver",
+        "HTTP 요청 대상: 해석된 IP와 포트",
+        "HTTP 송신 주소: Tunnel 자신의 IP"
+      ]
+    },
+    {
+      "msg": [
+        "tunnel",
+        "iris"
+      ],
+      "label": "4. DNS 응답 · 역경로",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "iris",
+        "apollo"
+      ],
+      "label": "5. HTTP CONNECT · 요청"
+    },
+    {
+      "msg": [
+        "apollo",
+        "connector"
+      ],
+      "label": "6. HTTP CONNECT · 요청"
+    },
+    {
+      "msg": [
+        "connector",
+        "tunnel"
+      ],
+      "label": "7. QUIC · HTTP 요청"
+    },
+    {
+      "msg": [
+        "tunnel",
+        "iris"
+      ],
+      "label": "8. HTTP 응답 · 역경로",
+      "dashed": true
+    }
+  ]
+}

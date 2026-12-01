@@ -1,0 +1,54 @@
+{
+  "caption": "Gateway가 MCP로 탐지한 요청은 Traffic Source가 mcp_portal이 아닐 때 차단되며, Portal 유입 요청은 이 규칙의 영향을 받지 않습니다.",
+  "nodes": [
+    {
+      "id": "detected",
+      "col": 0,
+      "row": 1,
+      "label": "탐지된 MCP 요청",
+      "sub": "Is MCP = True",
+      "kind": "src"
+    },
+    {
+      "id": "source",
+      "col": 1,
+      "row": 1,
+      "label": "Traffic Source",
+      "sub": "Portal 유입 여부",
+      "kind": "query"
+    },
+    {
+      "id": "blocked",
+      "col": 2,
+      "row": 0,
+      "label": "요청 차단",
+      "sub": "Block",
+      "kind": "sink"
+    },
+    {
+      "id": "unaffected",
+      "col": 2,
+      "row": 2,
+      "label": "이 규칙 영향 없음",
+      "sub": "Portal 유입",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "detected",
+      "to": "source",
+      "label": "조건 검사"
+    },
+    {
+      "from": "source",
+      "to": "blocked",
+      "label": "그 외"
+    },
+    {
+      "from": "source",
+      "to": "unaffected",
+      "label": "Portal"
+    }
+  ]
+}

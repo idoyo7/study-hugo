@@ -1,0 +1,116 @@
+{
+  "caption": "Atlantis는 PR의 plan에서 복호화한 state로 현재 설정을 조회하고, 승인 뒤 apply로 변경한 state를 다시 암호화해 보관합니다.",
+  "participants": [
+    {
+      "id": "repo",
+      "label": "Bitbucket"
+    },
+    {
+      "id": "atlantis",
+      "label": "Atlantis"
+    },
+    {
+      "id": "state",
+      "label": "내부 데이터 저장소"
+    },
+    {
+      "id": "api",
+      "label": "Cloudflare API"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "repo",
+        "atlantis"
+      ],
+      "label": "1. PR 웹훅 · plan 실행"
+    },
+    {
+      "note": [
+        "atlantis",
+        "state"
+      ],
+      "lines": [
+        "state 조회·복호화는 미들웨어 경유"
+      ]
+    },
+    {
+      "msg": [
+        "atlantis",
+        "state"
+      ],
+      "label": "2. state 조회"
+    },
+    {
+      "msg": [
+        "state",
+        "atlantis"
+      ],
+      "label": "3. 복호화한 state",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "atlantis",
+        "api"
+      ],
+      "label": "4. GET · 멤버 조회"
+    },
+    {
+      "msg": [
+        "api",
+        "atlantis"
+      ],
+      "label": "5. 현재 멤버 정보",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "atlantis",
+        "repo"
+      ],
+      "label": "6. plan 결과 코멘트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "repo",
+        "atlantis"
+      ],
+      "lines": [
+        "PR 승인 전에는 적용·머지 불가",
+        "승인 뒤 atlantis apply 코멘트"
+      ]
+    },
+    {
+      "msg": [
+        "repo",
+        "atlantis"
+      ],
+      "label": "7. apply 실행 요청"
+    },
+    {
+      "msg": [
+        "atlantis",
+        "api"
+      ],
+      "label": "8. POST · 멤버 추가"
+    },
+    {
+      "msg": [
+        "api",
+        "atlantis"
+      ],
+      "label": "9. 추가된 멤버 정보",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "atlantis",
+        "state"
+      ],
+      "label": "10. 암호화한 state 저장"
+    }
+  ]
+}

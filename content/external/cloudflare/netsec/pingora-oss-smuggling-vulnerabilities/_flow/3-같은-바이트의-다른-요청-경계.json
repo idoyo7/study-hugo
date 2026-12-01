@@ -1,0 +1,67 @@
+{
+  "caption": "Transfer-Encoding: identity, chunked가 포함된 HTTP/1.0 요청에서 Pingora는 후속 헤더까지 본문으로 읽지만, node.js 백엔드는 0 청크 뒤를 다음 요청으로 읽습니다.",
+  "nodes": [
+    {
+      "id": "bytes",
+      "col": 0,
+      "row": 0,
+      "label": "HTTP/1.0 바이트열",
+      "sub": "0 뒤에 불완전한 요청",
+      "kind": "src"
+    },
+    {
+      "id": "pingora",
+      "col": 1,
+      "row": 0,
+      "label": "Pingora",
+      "sub": "연결 종료까지 본문",
+      "kind": "proc"
+    },
+    {
+      "id": "backend",
+      "col": 1,
+      "row": 1,
+      "label": "node.js 백엔드",
+      "sub": "0 청크에서 본문 종료",
+      "kind": "proc"
+    },
+    {
+      "id": "body",
+      "col": 2,
+      "row": 0,
+      "label": "같은 요청의 본문",
+      "sub": "GET /admin",
+      "kind": "sink"
+    },
+    {
+      "id": "next",
+      "col": 2,
+      "row": 1,
+      "label": "다음 요청의 시작",
+      "sub": "GET /admin",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bytes",
+      "to": "pingora",
+      "label": "해석"
+    },
+    {
+      "from": "bytes",
+      "to": "backend",
+      "label": "해석"
+    },
+    {
+      "from": "pingora",
+      "to": "body",
+      "label": "후속분"
+    },
+    {
+      "from": "backend",
+      "to": "next",
+      "label": "후속분"
+    }
+  ]
+}

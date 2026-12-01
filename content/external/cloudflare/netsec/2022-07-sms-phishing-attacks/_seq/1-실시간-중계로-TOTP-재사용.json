@@ -1,0 +1,99 @@
+{
+  "caption": "원문이 추정한 공격 흐름에서는 피싱 페이지가 계정 정보와 TOTP 코드를 Telegram으로 실시간 중계해 공격자가 코드 만료 전에 실제 로그인에 재사용할 수 있습니다.",
+  "participants": [
+    {
+      "id": "employee",
+      "label": "직원"
+    },
+    {
+      "id": "phishing",
+      "label": "피싱 페이지"
+    },
+    {
+      "id": "attacker",
+      "label": "공격자"
+    },
+    {
+      "id": "idp",
+      "label": "실제 로그인"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "employee",
+        "idp"
+      ],
+      "lines": [
+        "실제 로그인과 코드 재사용은 원문의 추정",
+        "SMS로 인증 코드를 받는 조직의 예"
+      ]
+    },
+    {
+      "msg": [
+        "attacker",
+        "employee"
+      ],
+      "label": "1. 피싱 SMS"
+    },
+    {
+      "msg": [
+        "employee",
+        "phishing"
+      ],
+      "label": "2. 접속·계정 정보 입력"
+    },
+    {
+      "msg": [
+        "phishing",
+        "attacker"
+      ],
+      "label": "3. 계정 정보 · Telegram",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "attacker",
+        "idp"
+      ],
+      "label": "4. 계정 정보 입력"
+    },
+    {
+      "msg": [
+        "idp",
+        "employee"
+      ],
+      "label": "5. SMS 인증 코드",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "phishing",
+        "employee"
+      ],
+      "label": "6. TOTP 입력 요구"
+    },
+    {
+      "msg": [
+        "employee",
+        "phishing"
+      ],
+      "label": "7. TOTP 입력"
+    },
+    {
+      "msg": [
+        "phishing",
+        "attacker"
+      ],
+      "label": "8. TOTP · Telegram",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "attacker",
+        "idp"
+      ],
+      "label": "9. 만료 전 코드 재사용"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "caption": "16:27 UTC에 시작된 한 고객의 요청 급증으로 Cloudflare에서 AWS로 보내는 전체 트래픽이 급증 전의 두 배가 됐습니다.",
+  "note": "원문 텍스트 기준 · 급증 전 전체 트래픽을 1로 둔 상대값",
+  "axis": {
+    "kind": "linear",
+    "max": 2,
+    "unit": "배",
+    "ticks": [
+      0,
+      1,
+      2
+    ]
+  },
+  "lanes": [
+    {
+      "label": "급증 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "기준 1배",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "급증 시작",
+      "sub": "16:27 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "전체 트래픽 2배",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

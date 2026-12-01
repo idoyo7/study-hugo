@@ -1,0 +1,106 @@
+{
+  "caption": "R2 워커 오류는 초당 약 1만 건대를 유지하다 감소했지만, 19시 이후 다시 초당 약 5천 건까지 증가했습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 시각은 UTC이며, 원문 오류 곡선의 대표 시점을 표시함.",
+  "axis": {
+    "kind": "linear",
+    "max": 16000,
+    "unit": "건/초",
+    "ticks": [
+      0,
+      4000,
+      8000,
+      12000,
+      16000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "18:15",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:25",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11000,
+          "label": "약 11,000건/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:35",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11000,
+          "label": "약 11,000건/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12000,
+          "label": "약 12,000건/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:55",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10000,
+          "label": "약 10,000건/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "19:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1000,
+          "label": "약 1,000건/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "19:05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5000,
+          "label": "약 5,000건/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "19:12 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건/초",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

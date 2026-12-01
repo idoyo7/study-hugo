@@ -1,0 +1,151 @@
+{
+  "caption": "내부 전용 배포와 상태 확인 뒤 다음 브랜치 병합으로 그룹별 배포를 시작하며, 각 그룹의 상태를 확인한 뒤 다음 그룹으로 진행합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "internal",
+      "label": "내부 전용",
+      "members": [
+        "merge-internal",
+        "deploy-internal",
+        "health-internal"
+      ]
+    },
+    {
+      "id": "targets",
+      "label": "그룹별 배포 대상",
+      "members": [
+        "merge-release",
+        "deploy-1",
+        "health-1",
+        "deploy-2",
+        "health-2",
+        "deploy-n",
+        "health-n"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "merge-internal",
+      "col": 0,
+      "row": 0,
+      "label": "변경 병합",
+      "kind": "src"
+    },
+    {
+      "id": "deploy-internal",
+      "col": 0,
+      "row": 1,
+      "label": "내부 전용 배포",
+      "kind": "proc"
+    },
+    {
+      "id": "health-internal",
+      "col": 0,
+      "row": 2,
+      "label": "상태 확인",
+      "sub": "테스트·지표·대기",
+      "kind": "query"
+    },
+    {
+      "id": "merge-release",
+      "col": 1,
+      "row": 0,
+      "label": "다음 브랜치 병합",
+      "kind": "src"
+    },
+    {
+      "id": "deploy-1",
+      "col": 1,
+      "row": 1,
+      "label": "그룹 1 배포",
+      "kind": "proc"
+    },
+    {
+      "id": "health-1",
+      "col": 1,
+      "row": 2,
+      "label": "상태 확인",
+      "sub": "테스트·지표·대기",
+      "kind": "query"
+    },
+    {
+      "id": "deploy-2",
+      "col": 2,
+      "row": 1,
+      "label": "그룹 2 배포",
+      "kind": "proc"
+    },
+    {
+      "id": "health-2",
+      "col": 2,
+      "row": 2,
+      "label": "상태 확인",
+      "sub": "테스트·지표·대기",
+      "kind": "query"
+    },
+    {
+      "id": "deploy-n",
+      "col": 3,
+      "row": 1,
+      "label": "그룹 N 배포",
+      "kind": "proc"
+    },
+    {
+      "id": "health-n",
+      "col": 3,
+      "row": 2,
+      "label": "상태 확인",
+      "sub": "테스트·지표·대기",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "merge-internal",
+      "to": "deploy-internal",
+      "label": "배포"
+    },
+    {
+      "from": "deploy-internal",
+      "to": "health-internal",
+      "label": "검증"
+    },
+    {
+      "from": "health-internal",
+      "to": "merge-release",
+      "label": "통과 후"
+    },
+    {
+      "from": "merge-release",
+      "to": "deploy-1",
+      "label": "배포"
+    },
+    {
+      "from": "deploy-1",
+      "to": "health-1",
+      "label": "검증"
+    },
+    {
+      "from": "health-1",
+      "to": "deploy-2",
+      "label": "통과 후"
+    },
+    {
+      "from": "deploy-2",
+      "to": "health-2",
+      "label": "검증"
+    },
+    {
+      "from": "health-2",
+      "to": "deploy-n",
+      "label": "… 순차"
+    },
+    {
+      "from": "deploy-n",
+      "to": "health-n",
+      "label": "검증"
+    }
+  ]
+}

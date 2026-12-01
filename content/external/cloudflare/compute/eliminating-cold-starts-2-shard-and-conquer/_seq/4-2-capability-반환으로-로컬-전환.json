@@ -1,0 +1,92 @@
+{
+  "caption": "요청을 먼저 보내되 과부하로 로컬 capability가 돌아오면 추가 전송을 멈추고 기존 바이트를 회수해 shard server를 실행 경로에서 뺍니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "shard client"
+    },
+    {
+      "id": "server",
+      "label": "shard server"
+    },
+    {
+      "id": "local",
+      "label": "로컬 Worker"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "요청·로컬 capability"
+    },
+    {
+      "alt": "처리 가능",
+      "steps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "원격 실행 결과",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "과부하",
+      "elseSteps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "로컬 capability 반환",
+          "dashed": true
+        },
+        {
+          "note": [
+            "client"
+          ],
+          "lines": [
+            "RPC 계층의 로컬 객체 판별",
+            "추가 바이트 전송 중단"
+          ]
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "기전송 바이트 반환",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "client",
+            "local"
+          ],
+          "label": "첫 호출·Worker 시작"
+        },
+        {
+          "msg": [
+            "local",
+            "client"
+          ],
+          "label": "실행 결과",
+          "dashed": true
+        },
+        {
+          "note": [
+            "client",
+            "local"
+          ],
+          "lines": [
+            "후속 요청도 로컬 처리",
+            "트래픽 감소로 인스턴스가 제거될 때까지"
+          ]
+        }
+      ]
+    }
+  ]
+}

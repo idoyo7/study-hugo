@@ -1,0 +1,52 @@
+{
+  "caption": "탐색·분석 Workflow는 Cloudflare Sandbox에서 코드를 읽고, 모델 요청은 AI Gateway를 거쳐 Workers AI로 보냅니다.",
+  "nodes": [
+    {
+      "id": "workflows",
+      "col": 0,
+      "row": 1,
+      "label": "탐색·분석 Workflow",
+      "kind": "proc"
+    },
+    {
+      "id": "sandbox",
+      "col": 1,
+      "row": 0,
+      "label": "Cloudflare Sandbox",
+      "sub": "고정된 코드 스냅샷",
+      "kind": "store"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 2,
+      "label": "AI Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "models",
+      "col": 2,
+      "row": 2,
+      "label": "Workers AI",
+      "sub": "오픈 웨이트 모델",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workflows",
+      "to": "sandbox",
+      "label": "조회"
+    },
+    {
+      "from": "workflows",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "models",
+      "label": "추론"
+    }
+  ]
+}

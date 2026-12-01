@@ -1,0 +1,85 @@
+{
+  "caption": "데이터센터별 Querier가 부분 계산을 맡으면 중앙 Querier에는 원시 시계열 대신 집계 결과만 돌아옵니다.",
+  "participants": [
+    {
+      "id": "hmd",
+      "label": "HMD"
+    },
+    {
+      "id": "root",
+      "label": "중앙 Querier"
+    },
+    {
+      "id": "leaf",
+      "label": "데이터센터 Querier"
+    },
+    {
+      "id": "sources",
+      "label": "Sidecar·Store"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "hmd",
+        "root"
+      ],
+      "label": "1. 쿼리 요청"
+    },
+    {
+      "msg": [
+        "root",
+        "leaf"
+      ],
+      "label": "2. 데이터센터별 질의"
+    },
+    {
+      "msg": [
+        "leaf",
+        "sources"
+      ],
+      "label": "3. 원시 시계열 조회"
+    },
+    {
+      "msg": [
+        "sources",
+        "leaf"
+      ],
+      "label": "4. 원시 시계열",
+      "dashed": true
+    },
+    {
+      "note": [
+        "leaf"
+      ],
+      "lines": [
+        "각 데이터센터에서",
+        "부분 집계 계산"
+      ]
+    },
+    {
+      "msg": [
+        "leaf",
+        "root"
+      ],
+      "label": "5. 부분 집계 결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "root"
+      ],
+      "lines": [
+        "부분 집계 결과 결합"
+      ]
+    },
+    {
+      "msg": [
+        "root",
+        "hmd"
+      ],
+      "label": "6. 최종 결과",
+      "dashed": true
+    }
+  ]
+}

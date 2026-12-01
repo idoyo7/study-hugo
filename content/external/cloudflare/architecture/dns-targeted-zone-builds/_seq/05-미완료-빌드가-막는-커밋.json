@@ -1,0 +1,80 @@
+{
+  "caption": "메시지 2의 빌드가 끝나지 않으면 커밋은 메시지 1에 머무르며, 재시작 후에는 이미 처리한 메시지도 2부터 n까지 다시 전달됩니다.",
+  "participants": [
+    {
+      "id": "kafka",
+      "label": "Kafka"
+    },
+    {
+      "id": "builder",
+      "label": "Zone Builder"
+    },
+    {
+      "id": "quicksilver",
+      "label": "Quicksilver"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "kafka",
+        "builder"
+      ],
+      "label": "1. 메시지 1 전달"
+    },
+    {
+      "msg": [
+        "builder",
+        "quicksilver"
+      ],
+      "label": "2. 메시지 1 결과 쓰기"
+    },
+    {
+      "msg": [
+        "builder",
+        "kafka"
+      ],
+      "label": "3. 메시지 1까지 커밋"
+    },
+    {
+      "msg": [
+        "kafka",
+        "builder"
+      ],
+      "label": "4. 메시지 2~n 전달"
+    },
+    {
+      "msg": [
+        "builder",
+        "quicksilver"
+      ],
+      "label": "5. 메시지 3~n 결과 쓰기"
+    },
+    {
+      "note": [
+        "kafka",
+        "builder"
+      ],
+      "lines": [
+        "메시지 2는 빌드 중",
+        "3~n은 완료됐지만 커밋 불가"
+      ]
+    },
+    {
+      "note": [
+        "builder"
+      ],
+      "lines": [
+        "Zone Builder 재시작",
+        "메모리의 완료 표시 소실"
+      ]
+    },
+    {
+      "msg": [
+        "kafka",
+        "builder"
+      ],
+      "label": "6. 메시지 2~n 재전달"
+    }
+  ]
+}

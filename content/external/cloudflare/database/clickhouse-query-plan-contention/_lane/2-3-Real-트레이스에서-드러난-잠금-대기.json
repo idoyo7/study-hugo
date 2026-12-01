@@ -1,0 +1,31 @@
+{
+  "caption": "대기 스레드까지 포함한 Real 트레이스에서는 파트 목록을 얻는 경로의 mutex 잠금 대기가 전체 샘플의 63.2%를 차지했습니다.",
+  "note": "leaf SELECT 쿼리의 Real flame graph에 표시된 샘플 비중",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "잠금 대기",
+      "sub": "MergeTreeData",
+      "segments": [
+        {
+          "start": 0,
+          "end": 63.2,
+          "label": "63.2%",
+          "sub": "getStorageSnapshot · std::mutex::lock",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

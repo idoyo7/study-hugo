@@ -1,0 +1,66 @@
+{
+  "caption": "IPv4 HTTPS와 IPv4 iPXE 시도가 두 차례씩 실패하면서 약 20분을 기다린 뒤에야 다섯 번째 IPv6 HTTPS 부팅에 성공합니다.",
+  "note": "실패한 시도당 약 5분을 합산한 대기 시간이며, 성공한 부팅의 소요 시간은 포함하지 않습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 20,
+    "unit": "분",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "lanes": [
+    {
+      "label": "시도 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "IPv4 HTTPS",
+          "sub": "약 5분 · 타임아웃",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "시도 2",
+      "segments": [
+        {
+          "start": 5,
+          "end": 10,
+          "label": "IPv4 iPXE",
+          "sub": "약 5분 · 타임아웃",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "시도 3",
+      "segments": [
+        {
+          "start": 10,
+          "end": 15,
+          "label": "IPv4 HTTPS",
+          "sub": "약 5분 · 타임아웃",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "시도 4",
+      "segments": [
+        {
+          "start": 15,
+          "end": 20,
+          "label": "IPv4 iPXE",
+          "sub": "약 5분 · 타임아웃",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

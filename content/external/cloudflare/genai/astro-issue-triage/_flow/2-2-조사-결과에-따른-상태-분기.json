@@ -1,0 +1,119 @@
+{
+  "caption": "생성되거나 다시 열린 이슈는 재현·진단·검증·수정을 거쳐, 조사 결과에 따라 후속 대응을 정하는 일곱 상태로 갈립니다.",
+  "nodes": [
+    {
+      "id": "opened",
+      "col": 1,
+      "row": 0,
+      "label": "이슈 생성·재개",
+      "kind": "src"
+    },
+    {
+      "id": "triage",
+      "col": 1,
+      "row": 1,
+      "label": "재현·진단·검증·수정",
+      "sub": "triage_needed",
+      "kind": "query"
+    },
+    {
+      "id": "not-actionable",
+      "col": 0,
+      "row": 0,
+      "label": "처리 대상 아님",
+      "sub": "not_actionable",
+      "kind": "sink"
+    },
+    {
+      "id": "needs-reproduction",
+      "col": 0,
+      "row": 1,
+      "label": "재현 사례 필요",
+      "sub": "needs_reproduction",
+      "kind": "store"
+    },
+    {
+      "id": "unable-to-reproduce",
+      "col": 0,
+      "row": 2,
+      "label": "재현 불가",
+      "sub": "unable_to_reproduce",
+      "kind": "store"
+    },
+    {
+      "id": "skipped",
+      "col": 2,
+      "row": 0,
+      "label": "처리 생략",
+      "sub": "skipped",
+      "kind": "sink"
+    },
+    {
+      "id": "unable-to-fix",
+      "col": 2,
+      "row": 1,
+      "label": "수정안 없음",
+      "sub": "unable_to_fix",
+      "kind": "store"
+    },
+    {
+      "id": "failed",
+      "col": 2,
+      "row": 2,
+      "label": "분류 작업 실패",
+      "sub": "failed",
+      "kind": "store"
+    },
+    {
+      "id": "fix-pending",
+      "col": 1,
+      "row": 3,
+      "label": "제보자 확인 대기",
+      "sub": "fix_pending",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "opened",
+      "to": "triage",
+      "label": "분류 시작"
+    },
+    {
+      "from": "triage",
+      "to": "not-actionable",
+      "label": "버그 아님"
+    },
+    {
+      "from": "triage",
+      "to": "needs-reproduction",
+      "label": "사례 없음"
+    },
+    {
+      "from": "triage",
+      "to": "unable-to-reproduce",
+      "label": "재현 불가"
+    },
+    {
+      "from": "triage",
+      "to": "skipped",
+      "label": "환경 제약"
+    },
+    {
+      "from": "triage",
+      "to": "unable-to-fix",
+      "label": "수정 불가"
+    },
+    {
+      "from": "triage",
+      "to": "failed",
+      "label": "예외 발생",
+      "dashed": true
+    },
+    {
+      "from": "triage",
+      "to": "fix-pending",
+      "label": "재현·수정안 발견"
+    }
+  ]
+}

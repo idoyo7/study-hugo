@@ -1,0 +1,132 @@
+{
+  "caption": "Workers의 API와 라우팅을 거친 추론 요청은 Omni의 서버와 프로세스 관리자를 통해 모델별 프로세스로 전달되며, 여러 모델이 GPU를 공유합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "workers",
+      "label": "Workers",
+      "members": [
+        "api",
+        "routing"
+      ]
+    },
+    {
+      "id": "omni",
+      "label": "Omni",
+      "members": [
+        "server",
+        "manager",
+        "model-a",
+        "model-b",
+        "models"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "API",
+      "sub": "REST · Workers API",
+      "kind": "src"
+    },
+    {
+      "id": "routing",
+      "col": 0,
+      "row": 1,
+      "label": "라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 1,
+      "row": 1,
+      "label": "서버",
+      "sub": "검사·전처리·후처리",
+      "kind": "proc"
+    },
+    {
+      "id": "manager",
+      "col": 1,
+      "row": 2,
+      "label": "프로세스 관리자",
+      "kind": "proc"
+    },
+    {
+      "id": "model-a",
+      "col": 2,
+      "row": 1,
+      "label": "모델 A",
+      "kind": "proc"
+    },
+    {
+      "id": "model-b",
+      "col": 2,
+      "row": 2,
+      "label": "모델 B",
+      "kind": "proc"
+    },
+    {
+      "id": "models",
+      "col": 2,
+      "row": 3,
+      "label": "추가 모델",
+      "kind": "proc"
+    },
+    {
+      "id": "gpu",
+      "col": 3,
+      "row": 2,
+      "label": "GPU",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "routing",
+      "label": "추론 요청"
+    },
+    {
+      "from": "routing",
+      "to": "server",
+      "label": "전달"
+    },
+    {
+      "from": "server",
+      "to": "manager",
+      "label": "전달"
+    },
+    {
+      "from": "manager",
+      "to": "model-a",
+      "label": "전달"
+    },
+    {
+      "from": "manager",
+      "to": "model-b",
+      "label": "전달"
+    },
+    {
+      "from": "manager",
+      "to": "models",
+      "label": "전달"
+    },
+    {
+      "from": "model-a",
+      "to": "gpu",
+      "label": "추론"
+    },
+    {
+      "from": "model-b",
+      "to": "gpu",
+      "label": "추론"
+    },
+    {
+      "from": "models",
+      "to": "gpu",
+      "label": "추론"
+    }
+  ]
+}

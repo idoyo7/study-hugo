@@ -1,0 +1,72 @@
+{
+  "caption": "Worker의 요청은 Binding Worker를 통해 Iris에 도달하며, Iris는 전달받은 서비스 ID로 구성 저장소에서 연결할 Tunnel의 ID와 유형을 조회합니다.",
+  "participants": [
+    {
+      "id": "worker",
+      "label": "Worker"
+    },
+    {
+      "id": "binding",
+      "label": "Binding Worker"
+    },
+    {
+      "id": "iris",
+      "label": "Iris"
+    },
+    {
+      "id": "config",
+      "label": "구성 저장소"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "worker",
+        "binding"
+      ],
+      "label": "1. fetch() · RPC"
+    },
+    {
+      "note": [
+        "worker",
+        "binding"
+      ],
+      "lines": [
+        "Cap’n Proto RPC",
+        "원래 HTTP 요청과 바인딩 문맥"
+      ]
+    },
+    {
+      "msg": [
+        "binding",
+        "iris"
+      ],
+      "label": "2. HTTP CONNECT"
+    },
+    {
+      "note": [
+        "binding",
+        "iris"
+      ],
+      "lines": [
+        "서비스 ID를 포함한 메타데이터",
+        "원래 HTTP 요청"
+      ]
+    },
+    {
+      "msg": [
+        "iris",
+        "config"
+      ],
+      "label": "3. 서비스 ID로 조회"
+    },
+    {
+      "msg": [
+        "config",
+        "iris"
+      ],
+      "label": "4. Tunnel ID·유형",
+      "dashed": true
+    }
+  ]
+}

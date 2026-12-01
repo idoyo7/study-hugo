@@ -1,0 +1,64 @@
+{
+  "caption": "원문 제거 빈도 차트에서 9월 초 급락 뒤의 값은 이전 구간보다 크게 낮아집니다.",
+  "note": "Eviction rate (paid), 축 단위 미표기; 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 40000,
+    "unit": "",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000,
+      40000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "급락 전 구간",
+      "sub": "대표 시점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15000,
+          "label": "약 15,000",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "급락 후 구간",
+      "sub": "대표 시점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1000,
+          "label": "약 1,000",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기간 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11156,
+          "label": "11,156",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기간 최대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36425,
+          "label": "36,425",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

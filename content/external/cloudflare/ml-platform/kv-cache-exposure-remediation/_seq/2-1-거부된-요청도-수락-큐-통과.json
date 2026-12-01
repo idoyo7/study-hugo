@@ -1,0 +1,63 @@
+{
+  "caption": "거부 사유가 to_finish에 기록되어 완료 판정이 False로 남으면, 거부된 요청도 양쪽 수락 큐를 통과해 대체 프롬프트의 KV가 전달됩니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "prefill",
+      "label": "Prefill 노드"
+    },
+    {
+      "id": "decode",
+      "label": "Decode 노드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "prefill"
+      ],
+      "label": "1. 긴 프롬프트 요청"
+    },
+    {
+      "note": [
+        "prefill"
+      ],
+      "lines": [
+        "스케줄러의 요청 거부",
+        "to_finish에 거부 사유 기록",
+        "finished_reason은 미설정",
+        "req.finished() = False",
+        "수락 큐 통과",
+        "1토큰 대체 프롬프트 처리"
+      ]
+    },
+    {
+      "msg": [
+        "prefill",
+        "decode"
+      ],
+      "label": "2. KV 1페이지 전송"
+    },
+    {
+      "msg": [
+        "prefill",
+        "decode"
+      ],
+      "label": "3. 전송 완료 통지",
+      "dashed": true
+    },
+    {
+      "note": [
+        "decode"
+      ],
+      "lines": [
+        "req.finished() = False",
+        "같은 완료 판정으로 수락"
+      ]
+    }
+  ]
+}

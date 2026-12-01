@@ -1,0 +1,90 @@
+{
+  "caption": "트래픽이 적은 동일 Worker의 요청을 기존 인스턴스로 모으면 서버마다 새 인스턴스를 시작하는 일을 줄일 수 있습니다.",
+  "nodes": [
+    {
+      "id": "users",
+      "col": 0,
+      "row": 1,
+      "label": "사용자 요청",
+      "kind": "src"
+    },
+    {
+      "id": "server1",
+      "col": 1,
+      "row": 0,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "server2",
+      "col": 1,
+      "row": 1,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "server3",
+      "col": 1,
+      "row": 2,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "server4",
+      "col": 1,
+      "row": 3,
+      "label": "수신 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "worker",
+      "col": 2,
+      "row": 1,
+      "label": "기존 Worker",
+      "sub": "한 인스턴스 재사용",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "users",
+      "to": "server1",
+      "label": "요청"
+    },
+    {
+      "from": "users",
+      "to": "server2",
+      "label": "요청"
+    },
+    {
+      "from": "users",
+      "to": "server3",
+      "label": "요청"
+    },
+    {
+      "from": "users",
+      "to": "server4",
+      "label": "요청"
+    },
+    {
+      "from": "server1",
+      "to": "worker",
+      "label": "전달"
+    },
+    {
+      "from": "server2",
+      "to": "worker",
+      "label": "전달"
+    },
+    {
+      "from": "server3",
+      "to": "worker",
+      "label": "전달"
+    },
+    {
+      "from": "server4",
+      "to": "worker",
+      "label": "전달"
+    }
+  ]
+}

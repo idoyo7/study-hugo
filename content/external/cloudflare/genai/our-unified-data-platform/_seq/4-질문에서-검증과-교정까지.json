@@ -1,0 +1,121 @@
+{
+  "caption": "Skipper는 DataHub의 맥락으로 SQL을 작성하고 Trino 결과를 검증해 차트로 제공하며, 후속 질문의 맥락과 사용자 교정을 다음 답변에 반영합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "skipper",
+      "label": "Skipper"
+    },
+    {
+      "id": "datahub",
+      "label": "DataHub"
+    },
+    {
+      "id": "trino",
+      "label": "Trino"
+    },
+    {
+      "id": "tools",
+      "label": "차트·기억 도구"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "skipper"
+      ],
+      "label": "1. R2 비용 상위 고객 질문"
+    },
+    {
+      "msg": [
+        "skipper",
+        "datahub"
+      ],
+      "label": "2. 데이터셋 검색"
+    },
+    {
+      "msg": [
+        "datahub",
+        "skipper"
+      ],
+      "label": "3. 스키마·주석",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "skipper",
+        "trino"
+      ],
+      "label": "4. 맥락에 근거한 SQL"
+    },
+    {
+      "msg": [
+        "trino",
+        "skipper"
+      ],
+      "label": "5. 결과·샘플링 간격",
+      "dashed": true
+    },
+    {
+      "note": [
+        "skipper",
+        "trino"
+      ],
+      "lines": [
+        "실행 시 Lifeguard로 사용자 권한 확인",
+        "결과 이상 시 조사·SQL 수정·재실행"
+      ]
+    },
+    {
+      "msg": [
+        "skipper",
+        "tools"
+      ],
+      "label": "6. 차트 생성·세션 저장"
+    },
+    {
+      "msg": [
+        "tools",
+        "skipper"
+      ],
+      "label": "7. R2에 저장한 차트",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "skipper",
+        "user"
+      ],
+      "label": "8. 차트·공유 URL",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "skipper"
+      ],
+      "label": "9. 내부 계정 제외 요청"
+    },
+    {
+      "note": [
+        "user",
+        "skipper"
+      ],
+      "lines": [
+        "후속 질문에서도 앞선 맥락 유지",
+        "쿼리 수정 후 재실행"
+      ]
+    },
+    {
+      "msg": [
+        "skipper",
+        "tools"
+      ],
+      "label": "10. 교정 시 기억 저장"
+    }
+  ]
+}

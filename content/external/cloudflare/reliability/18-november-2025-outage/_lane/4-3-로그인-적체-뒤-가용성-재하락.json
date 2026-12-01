@@ -1,0 +1,106 @@
+{
+  "caption": "정상 파일 복구 뒤 밀린 로그인과 재시도로 내부 API 가용성이 다시 약 30%까지 내려갔으며, 동시성 확대 뒤 약 15:30에 회복됐습니다.",
+  "note": "UTC 대표 시점 · 시각도 근사치 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "13:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "label": "약 43%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:20",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "약 60%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "17:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

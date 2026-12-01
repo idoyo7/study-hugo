@@ -1,0 +1,58 @@
+{
+  "caption": "Sessions API 없이 쓰기 직후 복제본을 조회하면, primary에서 저장을 확인한 주문도 복제 지연 때문에 결과에서 빠질 수 있습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "primary",
+      "label": "primary"
+    },
+    {
+      "id": "replica",
+      "label": "읽기 복제본"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "primary"
+      ],
+      "label": "1. 주문 저장"
+    },
+    {
+      "msg": [
+        "primary",
+        "client"
+      ],
+      "label": "2. 쓰기 확인",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "replica"
+      ],
+      "label": "3. 주문 목록 조회"
+    },
+    {
+      "note": [
+        "replica"
+      ],
+      "lines": [
+        "앞선 쓰기가",
+        "아직 반영되지 않은 상태"
+      ]
+    },
+    {
+      "msg": [
+        "replica",
+        "client"
+      ],
+      "label": "4. 새 주문이 빠진 목록",
+      "dashed": true
+    }
+  ]
+}

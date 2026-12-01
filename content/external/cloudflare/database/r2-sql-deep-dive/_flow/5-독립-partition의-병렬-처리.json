@@ -1,0 +1,132 @@
+{
+  "caption": "DataFusion은 row group마다 독립 partition 스트림을 두어 병렬로 실행하고, 각 스트림에서 여러 행을 묶어 처리한 뒤 필터링된 행을 냅니다.",
+  "groups": [
+    {
+      "id": "p1",
+      "label": "Partition 1",
+      "members": [
+        "rg1",
+        "df1",
+        "out1"
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "Partition 2",
+      "members": [
+        "rg2",
+        "df2",
+        "out2"
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "Partition 3",
+      "members": [
+        "rg3",
+        "df3",
+        "out3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "rg1",
+      "col": 0,
+      "row": 0,
+      "label": "Parquet 행 묶음",
+      "kind": "src"
+    },
+    {
+      "id": "df1",
+      "col": 0,
+      "row": 1,
+      "label": "DataFusion",
+      "sub": "스트림 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "out1",
+      "col": 0,
+      "row": 2,
+      "label": "필터링된 행",
+      "kind": "sink"
+    },
+    {
+      "id": "rg2",
+      "col": 1,
+      "row": 0,
+      "label": "Parquet 행 묶음",
+      "kind": "src"
+    },
+    {
+      "id": "df2",
+      "col": 1,
+      "row": 1,
+      "label": "DataFusion",
+      "sub": "스트림 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "out2",
+      "col": 1,
+      "row": 2,
+      "label": "필터링된 행",
+      "kind": "sink"
+    },
+    {
+      "id": "rg3",
+      "col": 2,
+      "row": 0,
+      "label": "Parquet 행 묶음",
+      "kind": "src"
+    },
+    {
+      "id": "df3",
+      "col": 2,
+      "row": 1,
+      "label": "DataFusion",
+      "sub": "스트림 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "out3",
+      "col": 2,
+      "row": 2,
+      "label": "필터링된 행",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rg1",
+      "to": "df1",
+      "label": "행 묶음 입력"
+    },
+    {
+      "from": "df1",
+      "to": "out1",
+      "label": "필터 적용"
+    },
+    {
+      "from": "rg2",
+      "to": "df2",
+      "label": "행 묶음 입력"
+    },
+    {
+      "from": "df2",
+      "to": "out2",
+      "label": "필터 적용"
+    },
+    {
+      "from": "rg3",
+      "to": "df3",
+      "label": "행 묶음 입력"
+    },
+    {
+      "from": "df3",
+      "to": "out3",
+      "label": "필터 적용"
+    }
+  ]
+}

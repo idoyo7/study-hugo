@@ -1,0 +1,85 @@
+{
+  "caption": "원문 연표에서 1978년 RSA 이후 아이덴티티와 브로드캐스트를 활용한 방식들이 등장했으며, ABE는 26년 뒤인 2004년, CP-ABE는 30년 뒤인 2008년에 놓입니다.",
+  "note": "막대 길이는 1978년 RSA부터 원문에 표시된 각 연도까지의 경과 시간입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "년",
+    "ticks": [
+      0,
+      6,
+      15,
+      23,
+      26,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "RSA",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "1978년 · 기준 0년",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "아이덴티티 기반 서명",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "1984년 · 6년 뒤",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "브로드캐스트 암호화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "1993년 · 15년 뒤",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "아이덴티티 기반 암호화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "2001년 · 23년 뒤",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "ABE",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "2004년 · 26년 뒤",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "CP-ABE",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "2008년 · 30년 뒤",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

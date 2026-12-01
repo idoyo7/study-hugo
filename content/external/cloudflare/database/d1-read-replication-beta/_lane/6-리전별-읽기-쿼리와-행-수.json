@@ -1,0 +1,91 @@
+{
+  "caption": "원문 대시보드 예시에서 WNAM의 읽기 쿼리 수는 18.88k건이고 읽은 행 수는 50.93k행으로, 리전별 쿼리 수와 읽은 행 수는 서로 다른 지표입니다.",
+  "note": "원문 두 차트의 범례 합계를 비교합니다. 시간별 변동은 합산된 값으로 표시하며, k는 1,000을 뜻합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 110,
+    "unit": "k",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100,
+      110
+    ]
+  },
+  "lanes": [
+    {
+      "label": "WNAM",
+      "sub": "북미 서부",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18.88,
+          "label": "읽기 쿼리 18.88k건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "WNAM",
+      "sub": "북미 서부",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50.93,
+          "label": "읽은 행 50.93k행",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "WEUR",
+      "sub": "서유럽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 102.79,
+          "label": "읽기 쿼리 102.79k건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "WEUR",
+      "sub": "서유럽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 102.79,
+          "label": "읽은 행 102.79k행",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "EEUR",
+      "sub": "동유럽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62.19,
+          "label": "읽기 쿼리 62.19k건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "EEUR",
+      "sub": "동유럽",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62.19,
+          "label": "읽은 행 62.19k행",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

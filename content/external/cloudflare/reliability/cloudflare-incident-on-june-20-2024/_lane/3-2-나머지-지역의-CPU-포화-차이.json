@@ -1,0 +1,79 @@
+{
+  "caption": "나머지 다섯 지역의 HTTP 처리 프로세스 CPU 포화 최고 비율도 apac 7.49%부터 me 0.00348%까지 큰 차이를 보였습니다.",
+  "note": "원문 범례의 Max를 막대 길이로 표시하고 Mean을 병기 · 앞 도식과 동일한 0~10% 축",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "unit": "%",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "afr",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.357,
+          "label": "최고 0.357%",
+          "sub": "평균 0.153%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "apac",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.49,
+          "label": "최고 7.49%",
+          "sub": "평균 1.67%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "me",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.00348,
+          "label": "최고 0.00348%",
+          "sub": "평균 0.000970%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "oc",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.22,
+          "label": "최고 3.22%",
+          "sub": "평균 0.607%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "sam",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.3,
+          "label": "최고 4.30%",
+          "sub": "평균 0.808%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

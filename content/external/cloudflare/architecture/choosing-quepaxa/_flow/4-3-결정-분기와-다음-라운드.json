@@ -1,0 +1,85 @@
+{
+  "caption": "QuePaxa는 첫 라운드 리더의 빠른 결정이나 Phase 2의 일치 확인으로 결정하며, 미결정 제안자는 Phase 3을 거쳐 다음 라운드로 넘어갑니다.",
+  "nodes": [
+    {
+      "id": "p0",
+      "col": 1,
+      "row": 0,
+      "label": "Phase 0",
+      "sub": "제안·최댓값 채택",
+      "kind": "query"
+    },
+    {
+      "id": "fast",
+      "col": 2,
+      "row": 0,
+      "label": "빠른 결정",
+      "sub": "첫 라운드 리더만",
+      "kind": "sink"
+    },
+    {
+      "id": "p1",
+      "col": 1,
+      "row": 1,
+      "label": "Phase 1",
+      "sub": "채택한 제안 전파",
+      "kind": "proc"
+    },
+    {
+      "id": "p2",
+      "col": 1,
+      "row": 2,
+      "label": "Phase 2",
+      "sub": "응답 최댓값 비교",
+      "kind": "query"
+    },
+    {
+      "id": "decide",
+      "col": 2,
+      "row": 2,
+      "label": "결정",
+      "sub": "채택한 제안과 일치",
+      "kind": "sink"
+    },
+    {
+      "id": "p3",
+      "col": 0,
+      "row": 2,
+      "label": "Phase 3",
+      "sub": "최고 제안 이어받기",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p0",
+      "to": "fast",
+      "label": "선점"
+    },
+    {
+      "from": "p0",
+      "to": "p1",
+      "label": "과반수 응답"
+    },
+    {
+      "from": "p1",
+      "to": "p2",
+      "label": "과반수 응답"
+    },
+    {
+      "from": "p2",
+      "to": "decide",
+      "label": "일치"
+    },
+    {
+      "from": "p2",
+      "to": "p3",
+      "label": "미결정"
+    },
+    {
+      "from": "p3",
+      "to": "p0",
+      "label": "새 라운드"
+    }
+  ]
+}

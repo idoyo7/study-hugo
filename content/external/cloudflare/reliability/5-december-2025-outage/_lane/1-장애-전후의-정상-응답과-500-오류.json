@@ -1,0 +1,115 @@
+{
+  "caption": "장애 중 정상 응답은 초당 약 5,800만~6,100만 건으로 줄고 HTTP 500 오류는 약 2,000만~2,300만 건으로 늘었으며, 복구 후 오류는 거의 사라졌습니다.",
+  "note": "시각은 UTC이며 선택한 시점의 값입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "백만/초",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "08:40",
+      "sub": "정상 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 83,
+          "label": "약 8,300만 요청/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "08:40",
+      "sub": "HTTP 500",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 요청/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "08:50",
+      "sub": "정상 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 58,
+          "label": "약 5,800만 요청/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "08:50",
+      "sub": "HTTP 500",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "label": "약 2,300만 요청/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "09:05",
+      "sub": "정상 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 61,
+          "label": "약 6,100만 요청/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "09:05",
+      "sub": "HTTP 500",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 2,000만 요청/초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "09:20",
+      "sub": "정상 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 83,
+          "label": "약 8,300만 요청/초",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "09:20",
+      "sub": "HTTP 500",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 요청/초",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

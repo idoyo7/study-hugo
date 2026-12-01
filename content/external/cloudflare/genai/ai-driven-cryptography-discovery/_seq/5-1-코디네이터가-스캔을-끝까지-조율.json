@@ -1,0 +1,91 @@
+{
+  "caption": "저장소별 Durable Object 코디네이터는 탐색부터 병합·게시까지 Workflows에 맡기고, 결과는 inventory Worker로 돌아와 D1에 저장됩니다.",
+  "participants": [
+    {
+      "id": "inventory",
+      "label": "inventory Worker"
+    },
+    {
+      "id": "coordinator",
+      "label": "Durable Object"
+    },
+    {
+      "id": "workflows",
+      "label": "Cloudflare Workflows"
+    },
+    {
+      "id": "database",
+      "label": "D1"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "inventory",
+        "coordinator"
+      ],
+      "label": "1. 스캔 시작 요청"
+    },
+    {
+      "note": [
+        "coordinator"
+      ],
+      "lines": [
+        "저장소별 영속 코디네이터",
+        "진행·취소·재시도·복구 관리"
+      ]
+    },
+    {
+      "msg": [
+        "coordinator",
+        "workflows"
+      ],
+      "label": "2. 탐색 실행"
+    },
+    {
+      "msg": [
+        "coordinator",
+        "workflows"
+      ],
+      "label": "3. 관찰 결과별 심층 분석"
+    },
+    {
+      "note": [
+        "workflows"
+      ],
+      "lines": [
+        "탐색·분석 결과는 R2에 저장",
+        "실패한 단계는 자동 재시도"
+      ]
+    },
+    {
+      "msg": [
+        "coordinator",
+        "workflows"
+      ],
+      "label": "4. 발견 사항 병합"
+    },
+    {
+      "msg": [
+        "coordinator",
+        "workflows"
+      ],
+      "label": "5. 게시 실행"
+    },
+    {
+      "msg": [
+        "workflows",
+        "inventory"
+      ],
+      "label": "6. 결과 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "inventory",
+        "database"
+      ],
+      "label": "7. 결과 저장"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "caption": "초기 Worker의 메모리 사용량은 세 백분위 계열 모두 시간 평균 168MiB였으며, p999 계열은 순간적으로 약 256MiB에 도달합니다.",
+  "note": "168MiB는 원문 표의 시간 평균이며, 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 256,
+    "unit": "MiB",
+    "ticks": [
+      0,
+      64,
+      128,
+      192,
+      256
+    ]
+  },
+  "lanes": [
+    {
+      "label": "p90",
+      "sub": "시간 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 168,
+          "label": "168MiB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "p99",
+      "sub": "시간 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 168,
+          "label": "168MiB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "p999",
+      "sub": "시간 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 168,
+          "label": "168MiB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "p999",
+      "sub": "순간 상단값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 256,
+          "label": "약 256MiB",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

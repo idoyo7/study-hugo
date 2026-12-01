@@ -1,0 +1,86 @@
+{
+  "caption": "커널 배치 예시의 4 GiB·8 GiB 빈틈은 12 GiB 최초 요청에 쓰지 못하지만, V8이 큰 영역을 확보해 밀집 배치하면 샌드박스 사이의 빈틈이 사라집니다.",
+  "note": "원문의 기존 배치 예시와 같은 수의 샌드박스를 밀집 배치한 비교이며, 축은 각 배치 시작점부터의 상대 위치입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 52,
+    "unit": " GiB",
+    "ticks": [
+      0,
+      16,
+      32,
+      48
+    ]
+  },
+  "lanes": [
+    {
+      "label": "커널 배치",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "샌드박스 2개",
+          "sub": "각 8 GiB",
+          "kind": "store"
+        },
+        {
+          "start": 16,
+          "end": 20,
+          "label": "빈틈",
+          "sub": "4 GiB",
+          "kind": "query",
+          "empty": true
+        },
+        {
+          "start": 20,
+          "end": 36,
+          "label": "샌드박스 2개",
+          "sub": "각 8 GiB",
+          "kind": "store"
+        },
+        {
+          "start": 36,
+          "end": 44,
+          "label": "빈틈",
+          "sub": "8 GiB",
+          "kind": "query",
+          "empty": true
+        },
+        {
+          "start": 44,
+          "end": 52,
+          "label": "샌드박스",
+          "sub": "8 GiB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "V8 밀집 배치",
+      "sub": "큰 예약 영역의 일부",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "샌드박스 2개",
+          "sub": "각 8 GiB",
+          "kind": "store"
+        },
+        {
+          "start": 16,
+          "end": 32,
+          "label": "샌드박스 2개",
+          "sub": "각 8 GiB",
+          "kind": "store"
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "label": "샌드박스",
+          "sub": "8 GiB",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "caption": "예시에서 Netfilter가 표시한 마크 42 패킷은 라우팅 테이블 100의 TUN 경로로 향하고, 나머지 두 패킷은 인터넷 경로로 향합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "client-tcp",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트 TCP",
+      "sub": "출발 포트 35159\n목적 포트 443",
+      "kind": "src"
+    },
+    {
+      "id": "dns-udp",
+      "col": 0,
+      "row": 1,
+      "label": "DNS UDP",
+      "sub": "출발 포트 16553\n목적 포트 53",
+      "kind": "src"
+    },
+    {
+      "id": "other-tcp",
+      "col": 0,
+      "row": 2,
+      "label": "다른 TCP",
+      "sub": "출발 포트 58045\n목적 포트 443",
+      "kind": "src"
+    },
+    {
+      "id": "netfilter",
+      "col": 1,
+      "row": 1,
+      "label": "Netfilter",
+      "sub": "클라이언트 마크 42",
+      "kind": "proc"
+    },
+    {
+      "id": "routing",
+      "col": 2,
+      "row": 1,
+      "label": "라우팅 규칙",
+      "sub": "패킷 마크 판정",
+      "kind": "query"
+    },
+    {
+      "id": "tun",
+      "col": 3,
+      "row": 0,
+      "label": "TUN 장치",
+      "sub": "테이블 100 기본 경로",
+      "kind": "sink"
+    },
+    {
+      "id": "internet",
+      "col": 3,
+      "row": 2,
+      "label": "인터넷",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client-tcp",
+      "to": "netfilter",
+      "label": "TCP"
+    },
+    {
+      "from": "dns-udp",
+      "to": "netfilter",
+      "label": "UDP"
+    },
+    {
+      "from": "other-tcp",
+      "to": "netfilter",
+      "label": "TCP"
+    },
+    {
+      "from": "netfilter",
+      "to": "routing",
+      "label": "패킷 전달"
+    },
+    {
+      "from": "routing",
+      "to": "tun",
+      "label": "마크 42"
+    },
+    {
+      "from": "routing",
+      "to": "internet",
+      "label": "나머지"
+    }
+  ]
+}

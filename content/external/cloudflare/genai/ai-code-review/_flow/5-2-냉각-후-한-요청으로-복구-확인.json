@@ -1,0 +1,63 @@
+{
+  "caption": "Circuit breaker는 실패가 임계값에 도달하면 Open으로 전환하고, 2분 냉각 뒤 탐색 요청 하나가 성공하면 Closed로 복귀하며 실패하면 다시 Open이 됩니다.",
+  "nodes": [
+    {
+      "id": "closed",
+      "col": 0,
+      "row": 0,
+      "label": "Closed",
+      "sub": "정상 요청 허용",
+      "kind": "store"
+    },
+    {
+      "id": "open",
+      "col": 1,
+      "row": 0,
+      "label": "Open",
+      "sub": "요청 차단",
+      "kind": "store"
+    },
+    {
+      "id": "halfopen",
+      "col": 1,
+      "row": 2,
+      "label": "HalfOpen",
+      "sub": "탐색 요청 1개",
+      "kind": "query"
+    },
+    {
+      "id": "reopened",
+      "col": 2,
+      "row": 2,
+      "label": "Open",
+      "sub": "탐색 실패 후 재차 차단",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "closed",
+      "to": "open",
+      "label": "임계 도달",
+      "dashed": true
+    },
+    {
+      "from": "open",
+      "to": "halfopen",
+      "label": "2분 냉각 경과",
+      "dashed": true
+    },
+    {
+      "from": "halfopen",
+      "to": "closed",
+      "label": "탐색 성공",
+      "dashed": true
+    },
+    {
+      "from": "halfopen",
+      "to": "reopened",
+      "label": "탐색 실패",
+      "dashed": true
+    }
+  ]
+}

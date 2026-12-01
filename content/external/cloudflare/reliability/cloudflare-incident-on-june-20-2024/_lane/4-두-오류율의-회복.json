@@ -1,0 +1,90 @@
+{
+  "caption": "19:05부터 19:11까지 서비스 불가 오류율은 2.1%에서 1%로, 원 서버 응답을 포함한 전체 5xx 비율은 3.45%에서 1.96%로 낮아졌습니다.",
+  "note": "2024-06-20 UTC · 19:05·19:11 값은 원문 타임라인 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "%",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "서비스 불가",
+      "sub": "19:05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.1,
+          "label": "2.1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 5xx",
+      "sub": "19:05",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.45,
+          "label": "3.45%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서비스 불가",
+      "sub": "19:11",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 5xx",
+      "sub": "19:11",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.96,
+          "label": "1.96%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서비스 불가",
+      "sub": "19:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 5xx",
+      "sub": "19:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.9,
+          "label": "약 0.9%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

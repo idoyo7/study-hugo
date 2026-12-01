@@ -1,0 +1,117 @@
+{
+  "caption": "새 게시 파이프라인은 GitHub와 npm의 입력을 Workflows에서 확인·처리·게시하여 R2의 파일, KV의 메타데이터, Algolia 검색 인덱스에 반영합니다.",
+  "groups": [
+    {
+      "id": "workflows",
+      "label": "Workflows",
+      "members": [
+        "check",
+        "process",
+        "publish"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "github",
+      "col": 0,
+      "row": 0,
+      "label": "GitHub",
+      "sub": "패키지 정의",
+      "kind": "src"
+    },
+    {
+      "id": "npm",
+      "col": 0,
+      "row": 1,
+      "label": "npm Registry",
+      "sub": "버전·배포 압축 파일",
+      "kind": "src"
+    },
+    {
+      "id": "check",
+      "col": 1,
+      "row": 0,
+      "label": "업데이트 확인",
+      "sub": "새 버전 탐지",
+      "kind": "query"
+    },
+    {
+      "id": "process",
+      "col": 1,
+      "row": 1,
+      "label": "파일 처리",
+      "sub": "최소화·압축·SRI",
+      "kind": "proc"
+    },
+    {
+      "id": "publish",
+      "col": 1,
+      "row": 2,
+      "label": "게시",
+      "sub": "파일·메타데이터",
+      "kind": "proc"
+    },
+    {
+      "id": "r2",
+      "col": 2,
+      "row": 1,
+      "label": "R2",
+      "sub": "파일 내용의 단일 기준",
+      "kind": "store"
+    },
+    {
+      "id": "kv",
+      "col": 2,
+      "row": 2,
+      "label": "KV",
+      "sub": "패키지·버전·SRI",
+      "kind": "store"
+    },
+    {
+      "id": "algolia",
+      "col": 2,
+      "row": 3,
+      "label": "Algolia",
+      "sub": "검색 인덱스",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "github",
+      "to": "check",
+      "label": "정의"
+    },
+    {
+      "from": "npm",
+      "to": "check",
+      "label": "버전"
+    },
+    {
+      "from": "check",
+      "to": "process",
+      "label": "새 버전"
+    },
+    {
+      "from": "process",
+      "to": "publish",
+      "label": "처리 결과"
+    },
+    {
+      "from": "publish",
+      "to": "r2",
+      "label": "기록"
+    },
+    {
+      "from": "publish",
+      "to": "kv",
+      "label": "기록"
+    },
+    {
+      "from": "publish",
+      "to": "algolia",
+      "label": "갱신"
+    }
+  ]
+}

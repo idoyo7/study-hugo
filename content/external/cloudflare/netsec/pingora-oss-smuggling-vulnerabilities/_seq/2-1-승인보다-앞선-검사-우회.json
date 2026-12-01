@@ -1,0 +1,64 @@
+{
+  "caption": "취약한 Pingora는 Upgrade 승인 전에 불완전한 후속 요청을 검사 없이 전달하므로, 백엔드가 200 OK로 전환을 거절해도 검사 우회가 발생할 수 있습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "공격자"
+    },
+    {
+      "id": "pingora",
+      "label": "Pingora"
+    },
+    {
+      "id": "backend",
+      "label": "백엔드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "pingora"
+      ],
+      "label": "1. GET / · Upgrade: foo"
+    },
+    {
+      "msg": [
+        "pingora",
+        "backend"
+      ],
+      "label": "2. 첫 요청 전달"
+    },
+    {
+      "msg": [
+        "client",
+        "pingora"
+      ],
+      "label": "3. 불완전한 /admin 요청"
+    },
+    {
+      "note": [
+        "pingora"
+      ],
+      "lines": [
+        "101 승인 전 스트림 전환",
+        "후속 요청의 ACL·WAF 검사 생략"
+      ]
+    },
+    {
+      "msg": [
+        "pingora",
+        "backend"
+      ],
+      "label": "4. 후속 바이트 직접 전달"
+    },
+    {
+      "msg": [
+        "backend",
+        "pingora"
+      ],
+      "label": "5. 200 OK · 전환 거절",
+      "dashed": true
+    }
+  ]
+}

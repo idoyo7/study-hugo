@@ -1,0 +1,81 @@
+{
+  "caption": "원문 도식에서는 트래픽의 50%가 같은 계정의 현재 KV Worker로, 나머지 50%가 다음 버전 대신 다른 계정의 KV Worker로 잘못 향합니다.",
+  "groups": [
+    {
+      "id": "target-account",
+      "label": "배포 대상 계정",
+      "members": [
+        "target-router",
+        "target-current",
+        "target-next"
+      ]
+    },
+    {
+      "id": "referenced-account",
+      "label": "잘못 참조한 계정",
+      "members": [
+        "referenced-router",
+        "referenced-current"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "target-router",
+      "col": 1,
+      "row": 0,
+      "label": "Router Worker",
+      "kind": "src"
+    },
+    {
+      "id": "target-current",
+      "col": 0,
+      "row": 1,
+      "label": "KV Worker",
+      "sub": "현재 버전",
+      "kind": "proc"
+    },
+    {
+      "id": "target-next",
+      "col": 1,
+      "row": 1,
+      "label": "KV Worker",
+      "sub": "다음 버전",
+      "kind": "proc"
+    },
+    {
+      "id": "referenced-router",
+      "col": 2,
+      "row": 0,
+      "label": "Router Worker",
+      "kind": "src"
+    },
+    {
+      "id": "referenced-current",
+      "col": 2,
+      "row": 1,
+      "label": "KV Worker",
+      "sub": "현재 버전",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "target-router",
+      "to": "target-current",
+      "label": "50%"
+    },
+    {
+      "from": "target-router",
+      "to": "referenced-current",
+      "label": "50%",
+      "dashed": true,
+      "cross": true
+    },
+    {
+      "from": "referenced-router",
+      "to": "referenced-current",
+      "label": "요청"
+    }
+  ]
+}

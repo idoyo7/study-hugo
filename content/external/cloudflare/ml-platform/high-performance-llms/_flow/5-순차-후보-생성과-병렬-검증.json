@@ -1,0 +1,67 @@
+{
+  "caption": "작은 draft 모델이 후보를 순차 생성하면 target 모델이 한 번의 forward pass로 병렬 검증하며, 그림의 예에서는 upon·a·time을 수락하고 there를 거절합니다.",
+  "nodes": [
+    {
+      "id": "draft",
+      "col": 0,
+      "row": 0,
+      "label": "Draft 모델",
+      "sub": "입력 once",
+      "kind": "proc"
+    },
+    {
+      "id": "candidates",
+      "col": 0,
+      "row": 1,
+      "label": "후보 토큰",
+      "sub": "upon · a · time · there",
+      "kind": "src"
+    },
+    {
+      "id": "target",
+      "col": 1,
+      "row": 1,
+      "label": "Target 모델",
+      "sub": "한 번의 forward pass",
+      "kind": "query"
+    },
+    {
+      "id": "accepted",
+      "col": 2,
+      "row": 0,
+      "label": "수락 토큰",
+      "sub": "upon · a · time",
+      "kind": "sink"
+    },
+    {
+      "id": "rejected",
+      "col": 2,
+      "row": 2,
+      "label": "거절 토큰",
+      "sub": "there",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "draft",
+      "to": "candidates",
+      "label": "순차 생성"
+    },
+    {
+      "from": "candidates",
+      "to": "target",
+      "label": "검증"
+    },
+    {
+      "from": "target",
+      "to": "accepted",
+      "label": "수락"
+    },
+    {
+      "from": "target",
+      "to": "rejected",
+      "label": "거절"
+    }
+  ]
+}

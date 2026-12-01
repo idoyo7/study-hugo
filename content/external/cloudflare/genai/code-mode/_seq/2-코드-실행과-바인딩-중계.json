@@ -1,0 +1,115 @@
+{
+  "caption": "Code Mode는 LLM이 작성한 코드를 샌드박스에서 실행하고, 코드의 바인딩 RPC 호출을 에이전트를 통해 MCP 서버로 중계합니다.",
+  "participants": [
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "agent",
+      "label": "에이전트 Worker"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP 서버"
+    },
+    {
+      "id": "sandbox",
+      "label": "샌드박스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "mcp",
+        "agent"
+      ],
+      "label": "1. 도구 스키마 제공"
+    },
+    {
+      "note": [
+        "agent"
+      ],
+      "lines": [
+        "설명 주석을 포함한",
+        "TypeScript API로 변환"
+      ]
+    },
+    {
+      "msg": [
+        "agent",
+        "llm"
+      ],
+      "label": "2. TypeScript API"
+    },
+    {
+      "msg": [
+        "llm",
+        "agent"
+      ],
+      "label": "3. API 호출 코드"
+    },
+    {
+      "msg": [
+        "agent",
+        "sandbox"
+      ],
+      "label": "4. 생성 코드 실행"
+    },
+    {
+      "note": [
+        "sandbox"
+      ],
+      "lines": [
+        "V8 isolate"
+      ]
+    },
+    {
+      "msg": [
+        "sandbox",
+        "agent"
+      ],
+      "label": "5. 바인딩 RPC 호출"
+    },
+    {
+      "msg": [
+        "agent",
+        "mcp"
+      ],
+      "label": "6. MCP 도구 호출"
+    },
+    {
+      "msg": [
+        "mcp",
+        "agent"
+      ],
+      "label": "7. 도구 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "agent",
+        "sandbox"
+      ],
+      "label": "8. API 호출 결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "sandbox",
+        "agent"
+      ],
+      "lines": [
+        "스크립트 종료 후 console.log() 출력 전달"
+      ]
+    },
+    {
+      "msg": [
+        "sandbox",
+        "agent"
+      ],
+      "label": "9. 출력 로그",
+      "dashed": true
+    }
+  ]
+}

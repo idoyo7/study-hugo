@@ -1,0 +1,92 @@
+{
+  "caption": "원문의 비용 예시에서 fast lane은 비용 4000인 메시지 3을 건너뛰고, slow lane은 그 메시지만 처리해 빠른 메시지의 진행을 보호합니다.",
+  "nodes": [
+    {
+      "id": "kafka",
+      "col": 0,
+      "row": 1,
+      "label": "Apache Kafka",
+      "kind": "store"
+    },
+    {
+      "id": "fast",
+      "col": 1,
+      "row": 0,
+      "label": "fast lane",
+      "sub": "컨슈머 그룹",
+      "kind": "proc"
+    },
+    {
+      "id": "slow",
+      "col": 1,
+      "row": 2,
+      "label": "slow lane",
+      "sub": "컨슈머 그룹",
+      "kind": "proc"
+    },
+    {
+      "id": "fast-process",
+      "col": 2,
+      "row": 0,
+      "label": "메시지 1·2·4",
+      "sub": "비용 10·5·2",
+      "kind": "sink"
+    },
+    {
+      "id": "fast-skip",
+      "col": 2,
+      "row": 1,
+      "label": "메시지 3",
+      "sub": "비용 4000",
+      "kind": "sink"
+    },
+    {
+      "id": "slow-process",
+      "col": 2,
+      "row": 2,
+      "label": "메시지 3",
+      "sub": "비용 4000",
+      "kind": "sink"
+    },
+    {
+      "id": "slow-skip",
+      "col": 2,
+      "row": 3,
+      "label": "메시지 1·2·4",
+      "sub": "비용 10·5·2",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kafka",
+      "to": "fast",
+      "label": "소비"
+    },
+    {
+      "from": "kafka",
+      "to": "slow",
+      "label": "소비"
+    },
+    {
+      "from": "fast",
+      "to": "fast-process",
+      "label": "처리"
+    },
+    {
+      "from": "fast",
+      "to": "fast-skip",
+      "label": "건너뜀"
+    },
+    {
+      "from": "slow",
+      "to": "slow-process",
+      "label": "처리"
+    },
+    {
+      "from": "slow",
+      "to": "slow-skip",
+      "label": "건너뜀"
+    }
+  ]
+}

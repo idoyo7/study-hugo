@@ -1,0 +1,128 @@
+{
+  "caption": "사용자가 작성·설정한 워크플로는 배포 명령으로 Cloudflare에 전달되어 API Gateway, 구성 서비스, Quicksilver를 거쳐 요청 처리 준비를 마칩니다.",
+  "groups": [
+    {
+      "id": "user",
+      "label": "사용자 작업",
+      "members": [
+        "write",
+        "configure",
+        "handler",
+        "deploy"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare 배포",
+      "members": [
+        "gateway",
+        "bundle",
+        "quicksilver",
+        "ready"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "write",
+      "col": 0,
+      "row": 0,
+      "label": "워크플로 작성",
+      "sub": "Workflows API",
+      "kind": "src"
+    },
+    {
+      "id": "configure",
+      "col": 0,
+      "row": 1,
+      "label": "워크플로 설정",
+      "sub": "바인딩·트리거·환경 변수",
+      "kind": "proc"
+    },
+    {
+      "id": "handler",
+      "col": 0,
+      "row": 2,
+      "label": "fetch 핸들러",
+      "sub": "워크플로 실행 진입점",
+      "kind": "proc"
+    },
+    {
+      "id": "deploy",
+      "col": 0,
+      "row": 3,
+      "label": "빌드·배포",
+      "sub": "npx wrangler deploy",
+      "kind": "proc"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 0,
+      "label": "API Gateway",
+      "sub": "배포 요청 라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "bundle",
+      "col": 1,
+      "row": 1,
+      "label": "내부 구성 서비스",
+      "sub": "Workers 번들링·배포",
+      "kind": "proc"
+    },
+    {
+      "id": "quicksilver",
+      "col": 1,
+      "row": 2,
+      "label": "Quicksilver",
+      "sub": "전역 분산 키·값 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "ready",
+      "col": 1,
+      "row": 3,
+      "label": "요청 처리 준비",
+      "sub": "전 세계에서 실행 가능",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "write",
+      "to": "configure",
+      "label": "설정"
+    },
+    {
+      "from": "configure",
+      "to": "handler",
+      "label": "진입점 추가"
+    },
+    {
+      "from": "handler",
+      "to": "deploy",
+      "label": "명령 실행"
+    },
+    {
+      "from": "deploy",
+      "to": "gateway",
+      "label": "배포 요청"
+    },
+    {
+      "from": "gateway",
+      "to": "bundle",
+      "label": "전달"
+    },
+    {
+      "from": "bundle",
+      "to": "quicksilver",
+      "label": "배포"
+    },
+    {
+      "from": "quicksilver",
+      "to": "ready",
+      "label": "배포 완료"
+    }
+  ]
+}

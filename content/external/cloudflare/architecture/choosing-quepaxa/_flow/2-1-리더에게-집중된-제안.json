@@ -1,0 +1,51 @@
+{
+  "caption": "리더 기반 합의에서는 리더만 복제본들에 제안을 보내므로, 제안의 진행이 리더의 가용성에 달려 있습니다.",
+  "nodes": [
+    {
+      "id": "leader",
+      "col": 0,
+      "row": 1,
+      "label": "리더",
+      "sub": "유일한 제안자",
+      "kind": "src"
+    },
+    {
+      "id": "r1",
+      "col": 1,
+      "row": 0,
+      "label": "복제본 1",
+      "kind": "store"
+    },
+    {
+      "id": "r2",
+      "col": 1,
+      "row": 1,
+      "label": "복제본 2",
+      "kind": "store"
+    },
+    {
+      "id": "r3",
+      "col": 1,
+      "row": 2,
+      "label": "복제본 3",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "leader",
+      "to": "r1",
+      "label": "제안"
+    },
+    {
+      "from": "leader",
+      "to": "r2",
+      "label": "제안"
+    },
+    {
+      "from": "leader",
+      "to": "r3",
+      "label": "제안"
+    }
+  ]
+}

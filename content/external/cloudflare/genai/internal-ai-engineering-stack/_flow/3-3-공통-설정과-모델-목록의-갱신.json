@@ -1,0 +1,92 @@
+{
+  "caption": "프록시 Worker는 빌드한 공통 설정과 매시간 갱신하는 모델 목록을 제공해, 새 OpenCode 세션에 최신 설정과 보존 정책을 전달합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "markdown",
+      "col": 0,
+      "row": 0,
+      "label": "에이전트·명령",
+      "sub": "Markdown",
+      "kind": "src"
+    },
+    {
+      "id": "config",
+      "col": 1,
+      "row": 0,
+      "label": "공통 설정",
+      "sub": "스키마 검증 JSON",
+      "kind": "store"
+    },
+    {
+      "id": "models",
+      "col": 0,
+      "row": 2,
+      "label": "OpenAI 모델 목록",
+      "kind": "src"
+    },
+    {
+      "id": "refresh",
+      "col": 1,
+      "row": 2,
+      "label": "모델 목록 갱신",
+      "sub": "매시간",
+      "kind": "proc"
+    },
+    {
+      "id": "kv",
+      "col": 2,
+      "row": 2,
+      "label": "Workers KV",
+      "sub": "store: false",
+      "kind": "store"
+    },
+    {
+      "id": "worker",
+      "col": 2,
+      "row": 1,
+      "label": "프록시 Worker",
+      "kind": "proc"
+    },
+    {
+      "id": "client",
+      "col": 3,
+      "row": 1,
+      "label": "OpenCode",
+      "sub": "새 세션",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "markdown",
+      "to": "config",
+      "label": "컴파일"
+    },
+    {
+      "from": "config",
+      "to": "worker",
+      "label": "배포"
+    },
+    {
+      "from": "models",
+      "to": "refresh",
+      "label": "수집"
+    },
+    {
+      "from": "refresh",
+      "to": "kv",
+      "label": "캐시"
+    },
+    {
+      "from": "kv",
+      "to": "worker",
+      "label": "모델 목록"
+    },
+    {
+      "from": "worker",
+      "to": "client",
+      "label": "설정"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "caption": "원문의 예시에서는 세 데이터센터로 진단을 나누고 각 데이터센터의 minion 두 대를 조사하며, 각 계층의 작업은 병렬로 실행합니다.",
+  "nodes": [
+    {
+      "id": "group",
+      "col": 0,
+      "row": 1,
+      "label": "데이터센터 그룹",
+      "sub": "데이터센터 그룹 진단",
+      "kind": "src"
+    },
+    {
+      "id": "dc-a",
+      "col": 1,
+      "row": 0,
+      "label": "데이터센터 진단",
+      "kind": "proc"
+    },
+    {
+      "id": "dc-b",
+      "col": 1,
+      "row": 1,
+      "label": "데이터센터 진단",
+      "kind": "proc"
+    },
+    {
+      "id": "dc-c",
+      "col": 1,
+      "row": 2,
+      "label": "데이터센터 진단",
+      "kind": "proc"
+    },
+    {
+      "id": "minions-a",
+      "col": 2,
+      "row": 0,
+      "label": "minion 진단",
+      "sub": "2대 병렬",
+      "kind": "sink"
+    },
+    {
+      "id": "minions-b",
+      "col": 2,
+      "row": 1,
+      "label": "minion 진단",
+      "sub": "2대 병렬",
+      "kind": "sink"
+    },
+    {
+      "id": "minions-c",
+      "col": 2,
+      "row": 2,
+      "label": "minion 진단",
+      "sub": "2대 병렬",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "group",
+      "to": "dc-a",
+      "label": "병렬 실행"
+    },
+    {
+      "from": "group",
+      "to": "dc-b",
+      "label": "병렬 실행"
+    },
+    {
+      "from": "group",
+      "to": "dc-c",
+      "label": "병렬 실행"
+    },
+    {
+      "from": "dc-a",
+      "to": "minions-a",
+      "label": "병렬 실행"
+    },
+    {
+      "from": "dc-b",
+      "to": "minions-b",
+      "label": "병렬 실행"
+    },
+    {
+      "from": "dc-c",
+      "to": "minions-c",
+      "label": "병렬 실행"
+    }
+  ]
+}

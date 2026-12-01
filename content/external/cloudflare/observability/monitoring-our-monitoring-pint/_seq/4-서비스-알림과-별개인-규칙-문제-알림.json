@@ -1,0 +1,90 @@
+{
+  "caption": "pint를 데몬으로 실행하고 문제 메트릭에 알림을 설정하면, 오타 때문에 서비스 알림이 없어도 규칙의 문제를 별도로 알릴 수 있습니다.",
+  "participants": [
+    {
+      "id": "pint",
+      "label": "pint"
+    },
+    {
+      "id": "prometheus",
+      "label": "Prometheus"
+    },
+    {
+      "id": "engineer",
+      "label": "엔지니어"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "pint",
+        "prometheus"
+      ],
+      "lines": [
+        "오타 메트릭: http_requests_totals",
+        "원래 규칙의 서비스 알림 없음"
+      ]
+    },
+    {
+      "msg": [
+        "pint",
+        "prometheus"
+      ],
+      "label": "1. 규칙 쿼리 실행"
+    },
+    {
+      "msg": [
+        "prometheus",
+        "pint"
+      ],
+      "label": "2. 빈 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "pint",
+        "prometheus"
+      ],
+      "label": "3. 개별 메트릭 조회"
+    },
+    {
+      "msg": [
+        "prometheus",
+        "pint"
+      ],
+      "label": "4. 메트릭 없음",
+      "dashed": true
+    },
+    {
+      "note": [
+        "pint"
+      ],
+      "lines": [
+        "누락 메트릭 문제 감지",
+        "문제를 메트릭으로 노출"
+      ]
+    },
+    {
+      "msg": [
+        "prometheus",
+        "pint"
+      ],
+      "label": "5. 문제 메트릭 수집"
+    },
+    {
+      "msg": [
+        "pint",
+        "prometheus"
+      ],
+      "label": "6. 문제 메트릭 반환",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "prometheus",
+        "engineer"
+      ],
+      "label": "7. 규칙 문제 알림"
+    }
+  ]
+}

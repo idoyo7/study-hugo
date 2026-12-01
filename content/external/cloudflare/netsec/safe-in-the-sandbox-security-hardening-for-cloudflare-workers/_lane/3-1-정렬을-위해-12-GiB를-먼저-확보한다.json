@@ -1,0 +1,53 @@
+{
+  "caption": "4 GiB 경계에 정렬된 8 GiB 샌드박스를 얻으려면 먼저 12 GiB를 확보하고, 양 끝에서 남는 공간 합계 4 GiB를 반환해야 합니다.",
+  "note": "할당 방식의 설계값이며, 반환량은 양 끝의 합계입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 12,
+    "unit": " GiB",
+    "ticks": [
+      0,
+      4,
+      8,
+      12
+    ]
+  },
+  "lanes": [
+    {
+      "label": "최초 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "임시 할당 12 GiB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "유지 영역",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "샌드박스 8 GiB",
+          "sub": "시작 주소는 4 GiB 경계",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "반환 영역",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "남는 공간 4 GiB",
+          "sub": "운영체제에 반환",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

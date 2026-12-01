@@ -1,0 +1,75 @@
+{
+  "caption": "20바이트 입력이 16바이트 버퍼 뒤의 4바이트 오프셋을 덮어써도, 변조된 참조는 pointer cage 안에 머물러 바깥의 민감한 데이터에 닿지 못합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "cage",
+      "label": "pointer cage · 4 GiB",
+      "members": [
+        "buffer",
+        "offset",
+        "own-data"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 0,
+      "label": "악성 입력",
+      "sub": "20바이트",
+      "kind": "src"
+    },
+    {
+      "id": "buffer",
+      "col": 1,
+      "row": 0,
+      "label": "텍스트 버퍼",
+      "sub": "16바이트",
+      "kind": "store"
+    },
+    {
+      "id": "offset",
+      "col": 1,
+      "row": 1,
+      "label": "손상된 오프셋",
+      "sub": "32비트 · 4바이트",
+      "kind": "store"
+    },
+    {
+      "id": "own-data",
+      "col": 2,
+      "row": 1,
+      "label": "비민감 데이터",
+      "sub": "cage 내부",
+      "kind": "sink"
+    },
+    {
+      "id": "sensitive",
+      "col": 3,
+      "row": 1,
+      "label": "민감한 데이터",
+      "sub": "cage 밖 · 접근 불가",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "buffer",
+      "label": "앞 16B"
+    },
+    {
+      "from": "input",
+      "to": "offset",
+      "label": "뒤 4B"
+    },
+    {
+      "from": "offset",
+      "to": "own-data",
+      "label": "변조 참조",
+      "dashed": true
+    }
+  ]
+}

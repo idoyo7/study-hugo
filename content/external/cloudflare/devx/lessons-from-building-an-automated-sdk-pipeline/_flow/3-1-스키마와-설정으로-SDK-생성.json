@@ -1,0 +1,53 @@
+{
+  "caption": "Stainless는 OpenAPI 스키마와 메서드 매핑 설정을 입력받아 언어별 SDK를 생성합니다.",
+  "nodes": [
+    {
+      "id": "schema",
+      "col": 0,
+      "row": 0,
+      "label": "OpenAPI 스키마",
+      "kind": "src"
+    },
+    {
+      "id": "config",
+      "col": 0,
+      "row": 2,
+      "label": "매핑 설정",
+      "sub": "get /zones · zones.list",
+      "kind": "src"
+    },
+    {
+      "id": "generator",
+      "col": 1,
+      "row": 1,
+      "label": "Stainless",
+      "sub": "SDK 생성 엔진",
+      "kind": "proc"
+    },
+    {
+      "id": "sdk",
+      "col": 2,
+      "row": 1,
+      "label": "언어별 SDK",
+      "sub": "client.zones.list()",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "schema",
+      "to": "generator",
+      "label": "입력"
+    },
+    {
+      "from": "config",
+      "to": "generator",
+      "label": "입력"
+    },
+    {
+      "from": "generator",
+      "to": "sdk",
+      "label": "생성"
+    }
+  ]
+}

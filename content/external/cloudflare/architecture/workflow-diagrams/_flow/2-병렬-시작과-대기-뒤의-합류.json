@@ -1,0 +1,137 @@
+{
+  "caption": "task a·b와 task c는 함께 시작하고 task d는 이벤트 대기 뒤에 이어지며, branchA와 branchB가 모두 끝나야 최종 대기로 넘어갑니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "branch-a",
+      "label": "branchA()",
+      "members": [
+        "ab",
+        "c",
+        "d",
+        "join-a"
+      ]
+    },
+    {
+      "id": "branch-b",
+      "label": "branchB()",
+      "members": [
+        "ef",
+        "join-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "row": 1,
+      "label": "병렬 호출",
+      "sub": "Promise.all",
+      "kind": "src"
+    },
+    {
+      "id": "ab",
+      "col": 1,
+      "row": 0,
+      "label": "task a · task b",
+      "sub": "병렬 · starts:1",
+      "kind": "proc"
+    },
+    {
+      "id": "c",
+      "col": 1,
+      "row": 1,
+      "label": "task c",
+      "sub": "이벤트 대기 · starts:1",
+      "kind": "proc"
+    },
+    {
+      "id": "d",
+      "col": 2,
+      "row": 1,
+      "label": "task d",
+      "sub": "starts:2 · resolves:3",
+      "kind": "proc"
+    },
+    {
+      "id": "join-a",
+      "col": 2,
+      "row": 0,
+      "label": "branchA 완료",
+      "sub": "a·b 합류 · resolves:3",
+      "kind": "proc"
+    },
+    {
+      "id": "ef",
+      "col": 1,
+      "row": 3,
+      "label": "task e · task f",
+      "sub": "병렬 · starts:1",
+      "kind": "proc"
+    },
+    {
+      "id": "join-b",
+      "col": 2,
+      "row": 3,
+      "label": "branchB 완료",
+      "sub": "e·f 합류 · resolves:2",
+      "kind": "proc"
+    },
+    {
+      "id": "sleep",
+      "col": 3,
+      "row": 1,
+      "label": "최종 대기",
+      "sub": "final sleep · 1초",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "ab",
+      "label": "시작"
+    },
+    {
+      "from": "start",
+      "to": "c",
+      "label": "시작"
+    },
+    {
+      "from": "start",
+      "to": "ef",
+      "label": "시작"
+    },
+    {
+      "from": "ab",
+      "to": "join-a",
+      "label": "둘 완료"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "label": "종료 2"
+    },
+    {
+      "from": "d",
+      "to": "join-a",
+      "label": "완료"
+    },
+    {
+      "from": "ef",
+      "to": "join-b",
+      "label": "둘 완료"
+    },
+    {
+      "from": "join-a",
+      "to": "sleep",
+      "label": "합류"
+    },
+    {
+      "from": "join-b",
+      "to": "sleep",
+      "label": "합류"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "caption": "키를 EU에만 배포하거나 코어에만 보관하는 대안에서는 키가 없는 비EU 센터가 서명 요청을 키 보유 센터로 넘겨야 합니다.",
+  "participants": [
+    {
+      "id": "browser",
+      "label": "웹 브라우저"
+    },
+    {
+      "id": "edge",
+      "label": "비EU 센터"
+    },
+    {
+      "id": "eu",
+      "label": "EU 센터"
+    },
+    {
+      "id": "core",
+      "label": "코어 데이터 센터"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "browser",
+        "edge"
+      ],
+      "label": "1. HTTPS 요청"
+    },
+    {
+      "alt": "대안 1 · EU에만 키 배포",
+      "steps": [
+        {
+          "note": [
+            "eu"
+          ],
+          "lines": [
+            "EU에만 고객 키 사본 보관"
+          ]
+        },
+        {
+          "msg": [
+            "edge",
+            "eu"
+          ],
+          "label": "2. TLS 요청 전달"
+        },
+        {
+          "msg": [
+            "eu",
+            "edge"
+          ],
+          "label": "3. TLS 서명",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "대안 2 · 코어에만 키 보관",
+      "elseSteps": [
+        {
+          "msg": [
+            "edge",
+            "core"
+          ],
+          "label": "2. 권한·서명 요청"
+        },
+        {
+          "note": [
+            "core"
+          ],
+          "lines": [
+            "요청마다 접근 정책 검사",
+            "코어의 고객 키로 서명"
+          ]
+        },
+        {
+          "msg": [
+            "core",
+            "edge"
+          ],
+          "label": "3. TLS 서명",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "msg": [
+        "edge",
+        "browser"
+      ],
+      "label": "4. TLS 핸드셰이크 응답",
+      "dashed": true
+    }
+  ]
+}

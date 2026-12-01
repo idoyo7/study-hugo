@@ -1,0 +1,89 @@
+{
+  "caption": "Tiered Cache는 원본 서버와 여러 하위 데이터 센터 사이에 상위 계층을 두어 캐시된 자산을 전달합니다.",
+  "nodes": [
+    {
+      "id": "origin",
+      "col": 0,
+      "row": 1,
+      "label": "원본 서버",
+      "kind": "src"
+    },
+    {
+      "id": "upper-1",
+      "col": 1,
+      "row": 0,
+      "label": "상위 계층 1",
+      "kind": "proc"
+    },
+    {
+      "id": "upper-2",
+      "col": 1,
+      "row": 1,
+      "label": "상위 계층 2",
+      "kind": "proc"
+    },
+    {
+      "id": "upper-3",
+      "col": 1,
+      "row": 2,
+      "label": "상위 계층 3",
+      "kind": "proc"
+    },
+    {
+      "id": "lower-4-6",
+      "col": 2,
+      "row": 0,
+      "label": "하위 계층",
+      "sub": "4 · 5 · 6",
+      "kind": "sink"
+    },
+    {
+      "id": "lower-7-9",
+      "col": 2,
+      "row": 1,
+      "label": "하위 계층",
+      "sub": "7 · 8 · 9",
+      "kind": "sink"
+    },
+    {
+      "id": "lower-10-13",
+      "col": 2,
+      "row": 2,
+      "label": "하위 계층",
+      "sub": "10 · 11 · 12 · 13",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "origin",
+      "to": "upper-1",
+      "label": "자산 전달"
+    },
+    {
+      "from": "origin",
+      "to": "upper-2",
+      "label": "자산 전달"
+    },
+    {
+      "from": "origin",
+      "to": "upper-3",
+      "label": "자산 전달"
+    },
+    {
+      "from": "upper-1",
+      "to": "lower-4-6",
+      "label": "자산 전달"
+    },
+    {
+      "from": "upper-2",
+      "to": "lower-7-9",
+      "label": "자산 전달"
+    },
+    {
+      "from": "upper-3",
+      "to": "lower-10-13",
+      "label": "자산 전달"
+    }
+  ]
+}

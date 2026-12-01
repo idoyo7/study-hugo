@@ -1,0 +1,148 @@
+{
+  "caption": "여러 완화 시스템의 샘플은 네트워크 쪽 samplerd에서 정규화된 뒤 로그 전달 경로를 넘어 코어의 Kafka와 샘플 삽입기를 거쳐 ClickHouse에 저장됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "network",
+      "label": "네트워크",
+      "members": [
+        "l4drop",
+        "iptables",
+        "flowtrackd",
+        "firewall",
+        "samplerd",
+        "forwarder"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "코어",
+      "members": [
+        "receiver",
+        "kafka",
+        "inserter",
+        "clickhouse"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l4drop",
+      "col": 0,
+      "row": 0,
+      "label": "l4drop",
+      "kind": "proc"
+    },
+    {
+      "id": "iptables",
+      "col": 0,
+      "row": 1,
+      "label": "iptables",
+      "kind": "proc"
+    },
+    {
+      "id": "flowtrackd",
+      "col": 0,
+      "row": 2,
+      "label": "flowtrackd",
+      "kind": "proc"
+    },
+    {
+      "id": "firewall",
+      "col": 0,
+      "row": 3,
+      "label": "Magic Firewall",
+      "kind": "proc"
+    },
+    {
+      "id": "samplerd",
+      "col": 1,
+      "row": 1,
+      "label": "samplerd",
+      "sub": "샘플 정규화",
+      "kind": "proc"
+    },
+    {
+      "id": "forwarder",
+      "col": 2,
+      "row": 1,
+      "label": "로그 전달기",
+      "kind": "proc"
+    },
+    {
+      "id": "receiver",
+      "col": 3,
+      "row": 1,
+      "label": "로그 수신기",
+      "kind": "proc"
+    },
+    {
+      "id": "kafka",
+      "col": 3,
+      "row": 2,
+      "label": "Kafka",
+      "kind": "store"
+    },
+    {
+      "id": "inserter",
+      "col": 4,
+      "row": 2,
+      "label": "샘플 삽입기",
+      "kind": "proc"
+    },
+    {
+      "id": "clickhouse",
+      "col": 4,
+      "row": 3,
+      "label": "ClickHouse",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "l4drop",
+      "to": "samplerd",
+      "label": "샘플"
+    },
+    {
+      "from": "iptables",
+      "to": "samplerd",
+      "label": "샘플"
+    },
+    {
+      "from": "flowtrackd",
+      "to": "samplerd",
+      "label": "샘플"
+    },
+    {
+      "from": "firewall",
+      "to": "samplerd",
+      "label": "샘플"
+    },
+    {
+      "from": "samplerd",
+      "to": "forwarder",
+      "label": "전달"
+    },
+    {
+      "from": "forwarder",
+      "to": "receiver",
+      "label": "전송"
+    },
+    {
+      "from": "receiver",
+      "to": "kafka",
+      "label": "전달"
+    },
+    {
+      "from": "kafka",
+      "to": "inserter",
+      "label": "전달"
+    },
+    {
+      "from": "inserter",
+      "to": "clickhouse",
+      "label": "저장"
+    }
+  ]
+}
