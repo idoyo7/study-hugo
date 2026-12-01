@@ -1,0 +1,183 @@
+{
+  "caption": "위쪽은 QLC 계층이 없을 때, 아래쪽은 QLC 계층을 넣은 뒤의 배치입니다. 위에서는 약 10MB/s/TB 워크로드가 대역폭 때문에 HDD를 덜 채워 쓰고, 15~20MB/s/TB 배치 워크로드는 비싼 TLC에 올라갑니다. 아래에서는 두 워크로드가 QLC로 모입니다. 워크로드 구간은 Meta 글의 분류이고 Ⓥ, 배치 그림은 그 설명을 이은 종합입니다 Σ.",
+  "font": 1.1,
+  "nodes": [
+    {
+      "id": "B_HOT",
+      "col": 0,
+      "row": 0,
+      "label": "쓰기 많은 hot 데이터",
+      "sub": "20MB/s/TB 이상",
+      "kind": "src"
+    },
+    {
+      "id": "B_BATCH",
+      "col": 0,
+      "row": 1,
+      "label": "대형 배치 I/O",
+      "sub": "15~20MB/s/TB · 읽기 위주",
+      "kind": "src"
+    },
+    {
+      "id": "B_MID",
+      "col": 0,
+      "row": 2,
+      "label": "읽기 위주 워크로드",
+      "sub": "약 10MB/s/TB",
+      "kind": "src"
+    },
+    {
+      "id": "B_COLD",
+      "col": 0,
+      "row": 3,
+      "label": "대용량 저대역폭 데이터",
+      "sub": "몇 MB/s/TB 이하",
+      "kind": "src"
+    },
+    {
+      "id": "B_TLC",
+      "col": 1,
+      "row": 0,
+      "label": "TLC NVMe",
+      "sub": "충분히 빠르지만 TB당 비쌈",
+      "kind": "store"
+    },
+    {
+      "id": "B_HDD",
+      "col": 1,
+      "row": 2,
+      "label": "HDD",
+      "sub": "용량 일부만 사용(stranded)",
+      "kind": "store"
+    },
+    {
+      "id": "A_HOT",
+      "col": 0,
+      "row": 5,
+      "label": "쓰기 많은 hot 데이터",
+      "sub": "20MB/s/TB 이상",
+      "kind": "src"
+    },
+    {
+      "id": "A_BATCH",
+      "col": 0,
+      "row": 6,
+      "label": "대형 배치 I/O",
+      "sub": "15~20MB/s/TB · 읽기 위주",
+      "kind": "src"
+    },
+    {
+      "id": "A_MID",
+      "col": 0,
+      "row": 7,
+      "label": "읽기 위주 워크로드",
+      "sub": "약 10MB/s/TB",
+      "kind": "src"
+    },
+    {
+      "id": "A_COLD",
+      "col": 0,
+      "row": 8,
+      "label": "대용량 저대역폭 데이터",
+      "sub": "몇 MB/s/TB 이하",
+      "kind": "src"
+    },
+    {
+      "id": "A_TLC",
+      "col": 1,
+      "row": 5,
+      "label": "TLC NVMe",
+      "sub": "쓰기 많은 데이터만",
+      "kind": "store"
+    },
+    {
+      "id": "A_QLC",
+      "col": 1,
+      "row": 6,
+      "label": "QLC NVMe",
+      "sub": "새 계층 · 읽기 ≥ 쓰기의 4배",
+      "kind": "proc"
+    },
+    {
+      "id": "A_HDD",
+      "col": 1,
+      "row": 8,
+      "label": "HDD",
+      "sub": "용량을 끝까지 채움",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "B_HOT",
+      "to": "B_TLC",
+      "rate": 600
+    },
+    {
+      "from": "B_BATCH",
+      "to": "B_TLC",
+      "label": "과한 비용",
+      "rate": 600,
+      "kind": "query"
+    },
+    {
+      "from": "B_MID",
+      "to": "B_HDD",
+      "label": "대역폭 부족",
+      "rate": 600,
+      "kind": "query"
+    },
+    {
+      "from": "B_COLD",
+      "to": "B_HDD",
+      "rate": 900
+    },
+    {
+      "from": "A_HOT",
+      "to": "A_TLC",
+      "rate": 600
+    },
+    {
+      "from": "A_BATCH",
+      "to": "A_QLC",
+      "rate": 600
+    },
+    {
+      "from": "A_MID",
+      "to": "A_QLC",
+      "rate": 600
+    },
+    {
+      "from": "A_COLD",
+      "to": "A_HDD",
+      "rate": 900
+    }
+  ],
+  "groups": [
+    {
+      "id": "before",
+      "label": "QLC 계층 없음",
+      "members": [
+        "B_HOT",
+        "B_BATCH",
+        "B_MID",
+        "B_COLD",
+        "B_TLC",
+        "B_HDD"
+      ]
+    },
+    {
+      "id": "after",
+      "label": "QLC 계층 추가",
+      "members": [
+        "A_HOT",
+        "A_BATCH",
+        "A_MID",
+        "A_COLD",
+        "A_TLC",
+        "A_QLC",
+        "A_HDD"
+      ]
+    }
+  ]
+}

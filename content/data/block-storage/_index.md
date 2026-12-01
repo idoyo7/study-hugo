@@ -25,6 +25,7 @@ linkTitle: "블록 스토리지"
 - [09 Mayastor·LINSTOR·SupremeRAID 최대 성능]({{< relref "/data/block-storage/09-mayastor-linstor-supremeraid/index.md" >}})
 - [부록 A NVMe HDD]({{< relref "/data/block-storage/a1-nvme-hdd/index.md" >}})
 - [부록 B NFS]({{< relref "/data/block-storage/a2-nfs/index.md" >}})
+- [부록 C QLC 계층]({{< relref "/data/block-storage/a3-storage-tiering-qlc/index.md" >}})
 
 NVMe SSD가 많이 꽂힌 스토리지 서버의 용량을 여러 호스트와 VM에 나눠 줄 때, 내보내는 방식에 따라 I/O 경로와 오버헤드가 달라집니다. 같은 SSD라도 SCSI 명령으로 바꿔 싣는지, NVMe 명령을 capsule로 싣는지, 호스트에는 어떤 모양의 장치로 보이는지에 따라 요청 하나가 거치는 계층이 달라지기 때문입니다.
 
@@ -51,6 +52,7 @@ iSCSI와 NVMe-oF의 비교는 01, VM 디스크 전달 방식은 02부터 읽으�
 | [09 Mayastor·LINSTOR·SupremeRAID 최대 성능]({{< relref "/data/block-storage/09-mayastor-linstor-supremeraid/index.md" >}}) | 세 제품의 쓰기 경로와 장애 뒤 사본 판정, 볼륨 하나와 클러스터 합계로 나눈 공개 IOPS·스루풋, Graid의 1억 IOPS 발표 조건, 노드 안 RAID와 노드 간 복제의 조합 |
 | [부록 A NVMe HDD]({{< relref "/data/block-storage/a1-nvme-hdd/index.md" >}}) | HDD를 NVMe로 붙이는 두 경로, 규격·제품 상태, 기구 시간 대비 프로토콜 오버헤드, 큐와 액추에이터 |
 | [부록 B NFS]({{< relref "/data/block-storage/a2-nfs/index.md" >}}) | NFS를 iSCSI·NVMe-oF와 한 표에 놓을 수 있는 전송 구조, 놓을 수 없는 쓰기 의미와 캐시, 2004년 실측과 최근 자료의 한계, VM 디스크·볼륨으로 쓸 때, NFS가 맞는 경우 |
+| [부록 C QLC 계층]({{< relref "/data/block-storage/a3-storage-tiering-qlc/index.md" >}}) | HDD 용량 증가로 떨어지는 TB당 대역폭, HDD와 TLC 사이 빈 구간, Meta의 QLC 계층 구성(U.2·DirectFlash·ublk)과 한계, 이후 Pure 실적과 고용량 QLC 흐름 |
 
 ## 비교할 때 함께 볼 조건
 
