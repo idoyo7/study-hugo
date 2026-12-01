@@ -1,0 +1,143 @@
+{
+  "caption": "Slack 인시던트와 Datadog 알림이 메일로 모여 SES, SNS, SQS를 거쳐 Lambda에 닿고, Lambda는 Amazon Connect 전화와 Amazon SNS 문자를 함께 보냅니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "oc",
+      "label": "Olive Connect",
+      "members": [
+        "gg",
+        "ses",
+        "sns",
+        "sqs",
+        "lam",
+        "conn",
+        "sms"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "slack",
+      "col": 0,
+      "row": 0,
+      "label": "Slack 인시던트",
+      "sub": "선언",
+      "kind": "src"
+    },
+    {
+      "id": "dd",
+      "col": 0,
+      "row": 1,
+      "label": "Datadog",
+      "sub": "모니터링 이슈 발견",
+      "kind": "src"
+    },
+    {
+      "id": "gg",
+      "col": 1,
+      "row": 0,
+      "label": "Google Groups",
+      "kind": "proc"
+    },
+    {
+      "id": "ses",
+      "col": 2,
+      "row": 0,
+      "label": "SES",
+      "kind": "proc"
+    },
+    {
+      "id": "sns",
+      "col": 3,
+      "row": 0,
+      "label": "SNS",
+      "kind": "proc"
+    },
+    {
+      "id": "sqs",
+      "col": 3,
+      "row": 1,
+      "label": "SQS",
+      "kind": "store"
+    },
+    {
+      "id": "lam",
+      "col": 2,
+      "row": 1,
+      "label": "Lambda",
+      "kind": "proc"
+    },
+    {
+      "id": "conn",
+      "col": 1,
+      "row": 1,
+      "label": "Amazon Connect",
+      "kind": "proc"
+    },
+    {
+      "id": "sms",
+      "col": 1,
+      "row": 2,
+      "label": "Amazon SNS",
+      "kind": "proc"
+    },
+    {
+      "id": "dev",
+      "col": 0,
+      "row": 2,
+      "label": "담당 개발팀",
+      "sub": "온콜·문자 수신",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "slack",
+      "to": "gg",
+      "label": "메일"
+    },
+    {
+      "from": "dd",
+      "to": "gg",
+      "label": "메일"
+    },
+    {
+      "from": "gg",
+      "to": "ses",
+      "label": "수신"
+    },
+    {
+      "from": "ses",
+      "to": "sns"
+    },
+    {
+      "from": "sns",
+      "to": "sqs",
+      "label": "적재"
+    },
+    {
+      "from": "sqs",
+      "to": "lam",
+      "label": "소비"
+    },
+    {
+      "from": "lam",
+      "to": "conn",
+      "label": "전화"
+    },
+    {
+      "from": "lam",
+      "to": "sms",
+      "label": "문자"
+    },
+    {
+      "from": "conn",
+      "to": "dev"
+    },
+    {
+      "from": "sms",
+      "to": "dev"
+    }
+  ]
+}
