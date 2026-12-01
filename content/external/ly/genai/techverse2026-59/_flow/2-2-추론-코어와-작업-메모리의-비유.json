@@ -1,0 +1,54 @@
+{
+  "caption": "원문의 CPU·램 비유는 LLM 코어와 작업 메모리를 대응시키며, 컨텍스트 용량의 예시로 128K·256K 토큰을 제시합니다.",
+  "nodes": [
+    {
+      "id": "core",
+      "col": 0,
+      "row": 1,
+      "label": "LLM 코어",
+      "sub": "CPU 비유",
+      "kind": "proc"
+    },
+    {
+      "id": "window1",
+      "col": 1,
+      "row": 0,
+      "label": "컨텍스트 창",
+      "sub": "램 비유 · 128K 토큰",
+      "kind": "store"
+    },
+    {
+      "id": "window2",
+      "col": 1,
+      "row": 1,
+      "label": "컨텍스트 창",
+      "sub": "램 비유 · 128K 토큰",
+      "kind": "store"
+    },
+    {
+      "id": "window3",
+      "col": 1,
+      "row": 2,
+      "label": "컨텍스트 창",
+      "sub": "램 비유 · 256K 토큰",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "core",
+      "to": "window1",
+      "label": "참조"
+    },
+    {
+      "from": "core",
+      "to": "window2",
+      "label": "참조"
+    },
+    {
+      "from": "core",
+      "to": "window3",
+      "label": "참조"
+    }
+  ]
+}

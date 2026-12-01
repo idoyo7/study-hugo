@@ -1,0 +1,96 @@
+{
+  "caption": "공통 events·http 설정은 마스터 파일에서 관리하고 http 아래의 server 블록은 서비스와 환경별 파일로 분리합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "master",
+      "col": 0,
+      "row": 1,
+      "label": "마스터 설정",
+      "kind": "store"
+    },
+    {
+      "id": "events",
+      "col": 1,
+      "row": 0,
+      "label": "events 블록",
+      "kind": "store"
+    },
+    {
+      "id": "http",
+      "col": 1,
+      "row": 2,
+      "label": "http 블록",
+      "sub": "공통 HTTP 설정",
+      "kind": "store"
+    },
+    {
+      "id": "server-a",
+      "col": 2,
+      "row": 1,
+      "label": "server 블록 1",
+      "sub": "서비스·환경별 파일",
+      "kind": "store"
+    },
+    {
+      "id": "server-b",
+      "col": 2,
+      "row": 3,
+      "label": "server 블록 2",
+      "sub": "서비스·환경별 파일",
+      "kind": "store"
+    },
+    {
+      "id": "location-a",
+      "col": 3,
+      "row": 0,
+      "label": "location 블록 1",
+      "kind": "store"
+    },
+    {
+      "id": "location-b",
+      "col": 3,
+      "row": 2,
+      "label": "location 블록 2",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "master",
+      "to": "events",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "master",
+      "to": "http",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "http",
+      "to": "server-a",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "http",
+      "to": "server-b",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "server-a",
+      "to": "location-a",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "server-a",
+      "to": "location-b",
+      "label": "포함",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "caption": "기존 방식에서는 각 리전이 같은 데이터 소스에서 작업을 독립적으로 가져왔습니다.",
+  "nodes": [
+    {
+      "id": "source",
+      "col": 0,
+      "row": 0,
+      "label": "데이터 소스",
+      "kind": "store"
+    },
+    {
+      "id": "region-a",
+      "col": 1,
+      "row": 0,
+      "label": "리전 A",
+      "kind": "sink"
+    },
+    {
+      "id": "region-b",
+      "col": 1,
+      "row": 1,
+      "label": "리전 B",
+      "kind": "sink"
+    },
+    {
+      "id": "region-c",
+      "col": 1,
+      "row": 2,
+      "label": "리전 C",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "region-a",
+      "label": "pull"
+    },
+    {
+      "from": "source",
+      "to": "region-b",
+      "label": "pull"
+    },
+    {
+      "from": "source",
+      "to": "region-c",
+      "label": "pull"
+    }
+  ]
+}

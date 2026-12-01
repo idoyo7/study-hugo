@@ -1,0 +1,106 @@
+{
+  "caption": "원문에서 7분으로 설명한 작업은 6개 패키지의 13개 태스크를 모두 캐시로 처리한 재실행에서 0.64초 만에 끝났습니다.",
+  "note": "기존 화면의 pretest 합계는 7분 16초이며, 단계별 시간과 합계는 별도 항목입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 450,
+    "unit": "초",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      450
+    ]
+  },
+  "lanes": [
+    {
+      "label": "기존 합계",
+      "sub": "pretest",
+      "segments": [
+        {
+          "start": 0,
+          "end": 436,
+          "label": "436초",
+          "sub": "7분 16초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "복제",
+      "sub": "clone",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "6초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "설정",
+      "sub": "Setup",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97,
+          "label": "97초",
+          "sub": "1분 37초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "린트",
+      "sub": "Lint",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "9초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "스냅샷",
+      "sub": "Snapshots",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "44초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cypress",
+      "segments": [
+        {
+          "start": 0,
+          "end": 272,
+          "label": "272초",
+          "sub": "4분 32초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "캐시 재실행",
+      "sub": "13개 태스크",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.64,
+          "label": "0.64초",
+          "sub": "캐시 활용률 100%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

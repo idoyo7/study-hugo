@@ -1,0 +1,89 @@
+{
+  "caption": "Endpoint가 저장한 R_hyperdrive를 Client가 공유 캐시에서 읽어 변환 없이 반환하면, Worker는 협상한 capability와 다른 형식의 응답을 받습니다.",
+  "participants": [
+    {
+      "id": "worker",
+      "label": "Worker"
+    },
+    {
+      "id": "client",
+      "label": "Hyperdrive Client"
+    },
+    {
+      "id": "cache",
+      "label": "공유 캐시"
+    },
+    {
+      "id": "endpoint",
+      "label": "Hyperdrive Endpoint"
+    },
+    {
+      "id": "origin",
+      "label": "원본 MySQL 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "endpoint",
+        "origin"
+      ],
+      "label": "1. 요청 1 · 쿼리 Q"
+    },
+    {
+      "msg": [
+        "origin",
+        "endpoint"
+      ],
+      "label": "2. R_hyperdrive",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "endpoint",
+        "cache"
+      ],
+      "label": "3. R_hyperdrive 저장"
+    },
+    {
+      "msg": [
+        "worker",
+        "client"
+      ],
+      "label": "4. 요청 2 · 쿼리 Q"
+    },
+    {
+      "msg": [
+        "client",
+        "cache"
+      ],
+      "label": "5. Q 조회"
+    },
+    {
+      "msg": [
+        "cache",
+        "client"
+      ],
+      "label": "6. R_hyperdrive 적중",
+      "dashed": true
+    },
+    {
+      "note": [
+        "worker",
+        "client"
+      ],
+      "lines": [
+        "Worker capability로 변환 누락",
+        "협상한 형식과 다른 응답"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "worker"
+      ],
+      "label": "7. R_hyperdrive",
+      "dashed": true
+    }
+  ]
+}

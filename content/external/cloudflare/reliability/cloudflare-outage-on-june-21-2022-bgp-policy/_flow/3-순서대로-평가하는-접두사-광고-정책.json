@@ -1,0 +1,84 @@
+{
+  "caption": "BGP 광고 정책은 항목을 순서대로 평가하며, 일치한 항목의 허용·거부 결정에 따라 접두사의 피어 광고 여부가 갈립니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "prefix",
+      "col": 0,
+      "row": 0,
+      "label": "네트워크 접두사",
+      "kind": "src"
+    },
+    {
+      "id": "term1",
+      "col": 1,
+      "row": 0,
+      "label": "항목 1",
+      "sub": "조건 X · 허용",
+      "kind": "query"
+    },
+    {
+      "id": "term2",
+      "col": 1,
+      "row": 1,
+      "label": "항목 2",
+      "sub": "조건 Y · 허용",
+      "kind": "query"
+    },
+    {
+      "id": "termn",
+      "col": 1,
+      "row": 2,
+      "label": "항목 n",
+      "sub": "조건 Z · 거부",
+      "kind": "query"
+    },
+    {
+      "id": "peers",
+      "col": 2,
+      "row": 0,
+      "label": "피어",
+      "sub": "허용 접두사 광고",
+      "kind": "sink"
+    },
+    {
+      "id": "rejected",
+      "col": 2,
+      "row": 2,
+      "label": "광고 제외",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prefix",
+      "to": "term1",
+      "label": "평가"
+    },
+    {
+      "from": "term1",
+      "to": "peers",
+      "label": "X 일치"
+    },
+    {
+      "from": "term1",
+      "to": "term2",
+      "label": "불일치"
+    },
+    {
+      "from": "term2",
+      "to": "peers",
+      "label": "Y 일치"
+    },
+    {
+      "from": "term2",
+      "to": "termn",
+      "label": "후속 항목 평가"
+    },
+    {
+      "from": "termn",
+      "to": "rejected",
+      "label": "Z 일치"
+    }
+  ]
+}

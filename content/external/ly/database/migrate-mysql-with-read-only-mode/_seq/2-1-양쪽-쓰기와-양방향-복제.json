@@ -1,0 +1,87 @@
+{
+  "caption": "양쪽 IDC에 쓰기를 허용하는 검토안에서는 각 DB의 변경을 서로 복제하지만, 복제가 지연되면 서로 다른 데이터를 읽을 수 있습니다.",
+  "participants": [
+    {
+      "id": "old-api",
+      "label": "기존 IDC API"
+    },
+    {
+      "id": "old-db",
+      "label": "기존 IDC DB"
+    },
+    {
+      "id": "new-db",
+      "label": "신규 IDC DB"
+    },
+    {
+      "id": "new-api",
+      "label": "신규 IDC API"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "old-api",
+        "new-api"
+      ],
+      "lines": [
+        "양쪽 IDC로 트래픽 분산",
+        "이전 중 요청과 복제의 예시"
+      ]
+    },
+    {
+      "msg": [
+        "old-api",
+        "old-db"
+      ],
+      "label": "쓰기"
+    },
+    {
+      "msg": [
+        "old-db",
+        "new-db"
+      ],
+      "label": "변경 데이터 복제",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "쓰기"
+    },
+    {
+      "msg": [
+        "new-db",
+        "old-db"
+      ],
+      "label": "변경 데이터 복제",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "old-api",
+        "old-db"
+      ],
+      "label": "읽기"
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "읽기"
+    },
+    {
+      "note": [
+        "old-db",
+        "new-db"
+      ],
+      "lines": [
+        "복제 지연 시 서로 다른 데이터 조회 가능",
+        "데이터 정합성 보장 불가"
+      ]
+    }
+  ]
+}

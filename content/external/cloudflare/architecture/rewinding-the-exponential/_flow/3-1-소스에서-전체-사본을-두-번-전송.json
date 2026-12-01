@@ -1,0 +1,112 @@
+{
+  "caption": "기존 방식에서는 Logfwdr가 리전 비종속 원시 이벤트를 US와 EU에 각각 전송하고, 두 리전이 독립적으로 샘플링해 전체 데이터셋을 저장합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "us",
+      "label": "US 중앙 리전",
+      "members": [
+        "us-receiver",
+        "us-buftee",
+        "us-clickhouse"
+      ]
+    },
+    {
+      "id": "eu",
+      "label": "EU 중앙 리전",
+      "members": [
+        "eu-receiver",
+        "eu-buftee",
+        "eu-clickhouse"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "logfwdr",
+      "col": 0,
+      "row": 1,
+      "label": "Logfwdr",
+      "sub": "원시 이벤트",
+      "kind": "src"
+    },
+    {
+      "id": "us-receiver",
+      "col": 1,
+      "row": 0,
+      "label": "US 수신기",
+      "sub": "샘플링",
+      "kind": "proc"
+    },
+    {
+      "id": "us-buftee",
+      "col": 2,
+      "row": 0,
+      "label": "US Buftee",
+      "kind": "store"
+    },
+    {
+      "id": "us-clickhouse",
+      "col": 3,
+      "row": 0,
+      "label": "US ClickHouse",
+      "sub": "전체 데이터셋",
+      "kind": "store"
+    },
+    {
+      "id": "eu-receiver",
+      "col": 1,
+      "row": 3,
+      "label": "EU 수신기",
+      "sub": "샘플링",
+      "kind": "proc"
+    },
+    {
+      "id": "eu-buftee",
+      "col": 2,
+      "row": 3,
+      "label": "EU Buftee",
+      "kind": "store"
+    },
+    {
+      "id": "eu-clickhouse",
+      "col": 3,
+      "row": 3,
+      "label": "EU ClickHouse",
+      "sub": "전체 데이터셋",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "logfwdr",
+      "to": "us-receiver",
+      "label": "100%"
+    },
+    {
+      "from": "logfwdr",
+      "to": "eu-receiver",
+      "label": "100%"
+    },
+    {
+      "from": "us-receiver",
+      "to": "us-buftee",
+      "label": "저장"
+    },
+    {
+      "from": "eu-receiver",
+      "to": "eu-buftee",
+      "label": "저장"
+    },
+    {
+      "from": "us-buftee",
+      "to": "us-clickhouse",
+      "label": "적재"
+    },
+    {
+      "from": "eu-buftee",
+      "to": "eu-clickhouse",
+      "label": "적재"
+    }
+  ]
+}

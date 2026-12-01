@@ -1,0 +1,86 @@
+{
+  "caption": "14:40 UTC 무렵에는 p99와 p50이 대시보드에 표시된 구간 평균을 크게 웃도는 수준으로 급등했습니다.",
+  "note": "평균은 원문 차트 범례의 값이며, 14:40 무렵의 급등값은 원문 설명을 따릅니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 7000,
+    "unit": "ms",
+    "ticks": [
+      0,
+      1000,
+      3000,
+      5000,
+      7000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "p99 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 502,
+          "label": "502ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p90 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42.8,
+          "label": "42.8ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p75 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15.1,
+          "label": "15.1ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p50 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.46,
+          "label": "4.46ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99 급등",
+      "sub": "14:40 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6500,
+          "label": "6,500ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p50 급등",
+      "sub": "14:40 무렵",
+      "segments": [
+        {
+          "start": 0,
+          "end": 600,
+          "label": "600ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "caption": "톱니 메모리 모델은 실행 중 토큰을 누적하다가 포화 임계값에서 가지치기와 시맨틱 통합으로 안전한 수준을 회복하는 순환으로 설계됐습니다.",
+  "nodes": [
+    {
+      "id": "active",
+      "col": 0,
+      "row": 0,
+      "label": "활성 토큰",
+      "sub": "실행 중 누적",
+      "kind": "store"
+    },
+    {
+      "id": "threshold",
+      "col": 1,
+      "row": 0,
+      "label": "포화 임계값",
+      "sub": "의사 코드 기본값 0.70",
+      "kind": "query"
+    },
+    {
+      "id": "pruning",
+      "col": 1,
+      "row": 1,
+      "label": "토큰 가지치기",
+      "sub": "낮은 가중치 토큰 제거",
+      "kind": "proc"
+    },
+    {
+      "id": "consolidation",
+      "col": 0,
+      "row": 1,
+      "label": "시맨틱 통합",
+      "sub": "안전한 토큰 수준 회복",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "active",
+      "to": "threshold",
+      "label": "사용률"
+    },
+    {
+      "from": "threshold",
+      "to": "pruning",
+      "label": "임계값 도달",
+      "dashed": true
+    },
+    {
+      "from": "pruning",
+      "to": "consolidation",
+      "label": "잔여 이력"
+    },
+    {
+      "from": "consolidation",
+      "to": "active",
+      "label": "압축 결과"
+    }
+  ]
+}

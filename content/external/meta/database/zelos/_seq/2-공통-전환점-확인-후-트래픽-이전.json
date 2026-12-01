@@ -1,0 +1,96 @@
+{
+  "caption": "이전 클라이언트는 barrier 노드를 계기로 ZooKeeper에서 Zelos로 재접속하고, Zelos도 같은 전환점을 관찰했음을 확인한 뒤 트래픽을 보냅니다.",
+  "participants": [
+    {
+      "id": "zk",
+      "label": "ZooKeeper"
+    },
+    {
+      "id": "client",
+      "label": "이전 클라이언트"
+    },
+    {
+      "id": "zelos",
+      "label": "Zelos"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "zk"
+      ],
+      "label": "연결·barrier watch"
+    },
+    {
+      "msg": [
+        "zk",
+        "zelos"
+      ],
+      "label": "ZAB 상태 복제"
+    },
+    {
+      "note": [
+        "zk",
+        "zelos"
+      ],
+      "lines": [
+        "Zelos는 팔로어로 디스크 상태를 갱신",
+        "ZooKeeper에 barrier 노드 생성"
+      ]
+    },
+    {
+      "msg": [
+        "zk",
+        "zelos"
+      ],
+      "label": "barrier 생성 복제"
+    },
+    {
+      "note": [
+        "zelos"
+      ],
+      "lines": [
+        "barrier 관찰",
+        "자체 합의 프로토콜로 전환"
+      ]
+    },
+    {
+      "msg": [
+        "zk",
+        "client"
+      ],
+      "label": "barrier watch 알림",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "zk"
+      ],
+      "label": "기존 연결 종료"
+    },
+    {
+      "msg": [
+        "client",
+        "zelos"
+      ],
+      "label": "접속·barrier 확인"
+    },
+    {
+      "msg": [
+        "zelos",
+        "client"
+      ],
+      "label": "barrier 관찰 확인",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "zelos"
+      ],
+      "label": "트래픽 전송"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "caption": "Cloudflare는 CA가 갱신 시간 구간을 바꾸면 이를 주기적으로 조회하는 ACME 클라이언트들이 따라 교체하여, 전체 인증서를 중단 없이 갱신하도록 설계할 계획입니다.",
+  "nodes": [
+    {
+      "id": "ca",
+      "col": 0,
+      "row": 1,
+      "label": "인증 기관",
+      "sub": "갱신 시간 구간 게시",
+      "kind": "src"
+    },
+    {
+      "id": "client-1",
+      "col": 1,
+      "row": 0,
+      "label": "ACME 클라이언트",
+      "sub": "주기적 ARI 조회",
+      "kind": "proc"
+    },
+    {
+      "id": "client-2",
+      "col": 1,
+      "row": 1,
+      "label": "ACME 클라이언트",
+      "sub": "주기적 ARI 조회",
+      "kind": "proc"
+    },
+    {
+      "id": "client-3",
+      "col": 1,
+      "row": 2,
+      "label": "ACME 클라이언트",
+      "sub": "주기적 ARI 조회",
+      "kind": "proc"
+    },
+    {
+      "id": "rotation",
+      "col": 2,
+      "row": 1,
+      "label": "전체 인증서 교체",
+      "sub": "중단 없는 교체 목표",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ca",
+      "to": "client-1",
+      "label": "조회 응답"
+    },
+    {
+      "from": "ca",
+      "to": "client-2",
+      "label": "조회 응답"
+    },
+    {
+      "from": "ca",
+      "to": "client-3",
+      "label": "조회 응답"
+    },
+    {
+      "from": "client-1",
+      "to": "rotation",
+      "label": "교체"
+    },
+    {
+      "from": "client-2",
+      "to": "rotation",
+      "label": "교체"
+    },
+    {
+      "from": "client-3",
+      "to": "rotation",
+      "label": "교체"
+    }
+  ]
+}

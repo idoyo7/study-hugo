@@ -1,0 +1,86 @@
+{
+  "caption": "zstd 적용으로 압축 처리량은 약 70GB/s에서 약 44GB/s로 낮아졌으며, 적용 후 성장 추세에 따른 전망도 낮아졌습니다.",
+  "note": "2026년 말 값은 전망입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 350,
+    "unit": "GB/s",
+    "ticks": [
+      0,
+      70,
+      140,
+      210,
+      280,
+      350
+    ]
+  },
+  "lanes": [
+    {
+      "label": "zstd 적용 전",
+      "sub": "2024년 중반",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "약 70GB/s",
+          "sub": "압축 처리량 관측",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "zstd 적용 후",
+      "sub": "2024년 중반",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "약 44GB/s",
+          "sub": "압축 처리량 관측",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "이후 증가",
+      "sub": "2026년 5월",
+      "segments": [
+        {
+          "start": 0,
+          "end": 135,
+          "label": "약 135GB/s",
+          "sub": "압축 처리량 관측",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "적용 전 추세",
+      "sub": "2026년 말 전망",
+      "segments": [
+        {
+          "start": 0,
+          "end": 315,
+          "label": "약 315GB/s",
+          "sub": "연 78.8% 성장 전망",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "적용 후 추세",
+      "sub": "2026년 말 전망",
+      "segments": [
+        {
+          "start": 0,
+          "end": 185,
+          "label": "약 185GB/s",
+          "sub": "연 75.1% 성장 전망",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

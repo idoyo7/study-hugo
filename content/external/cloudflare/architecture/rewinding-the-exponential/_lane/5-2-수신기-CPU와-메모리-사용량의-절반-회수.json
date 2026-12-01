@@ -1,0 +1,70 @@
+{
+  "caption": "Ready-Analytics 수신기의 CPU와 메모리 사용량은 각각 약 절반으로 줄어, CPU 약 750개와 메모리 3.5TiB를 다시 사용할 수 있게 됐습니다.",
+  "note": "각 자원의 변경 전 사용량을 100%로 정규화했습니다. 감소율과 회수량은 원문 본문 수치입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "CPU",
+      "sub": "변경 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "sub": "비교 기준",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "CPU",
+      "sub": "변경 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50%",
+          "sub": "CPU 약 750개 회수",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "메모리",
+      "sub": "변경 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "sub": "비교 기준",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "메모리",
+      "sub": "변경 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50%",
+          "sub": "메모리 3.5TiB 회수",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

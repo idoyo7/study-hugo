@@ -1,0 +1,94 @@
+{
+  "caption": "캐시가 비면 글로벌 락을 얻은 요청이 대표로 캐시를 채우며, 나머지는 설정 시간 동안 기다리다가 캐시가 생성되지 않으면 백엔드를 조회합니다.",
+  "participants": [
+    {
+      "id": "leader",
+      "label": "대표 요청"
+    },
+    {
+      "id": "others",
+      "label": "나머지 요청"
+    },
+    {
+      "id": "cache",
+      "label": "Redis"
+    },
+    {
+      "id": "backend",
+      "label": "MySQL"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "leader",
+        "others"
+      ],
+      "lines": [
+        "캐시 미스 · 글로벌 락 사용",
+        "대표 요청만 락 취득"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "backend"
+      ],
+      "label": "데이터 조회"
+    },
+    {
+      "msg": [
+        "backend",
+        "leader"
+      ],
+      "label": "조회 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "leader",
+        "cache"
+      ],
+      "label": "비동기 캐시 생성",
+      "dashed": true
+    },
+    {
+      "alt": "설정 시간 안에 캐시 생성",
+      "steps": [
+        {
+          "msg": [
+            "others",
+            "cache"
+          ],
+          "label": "생성된 캐시 조회"
+        },
+        {
+          "msg": [
+            "cache",
+            "others"
+          ],
+          "label": "캐시 값",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "설정 시간 안에 생성되지 않음",
+      "elseSteps": [
+        {
+          "msg": [
+            "others",
+            "backend"
+          ],
+          "label": "백엔드 직접 조회"
+        },
+        {
+          "msg": [
+            "backend",
+            "others"
+          ],
+          "label": "조회 결과",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

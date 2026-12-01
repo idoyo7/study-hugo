@@ -1,0 +1,81 @@
+{
+  "caption": "Ready-Analytics는 로드 밸런싱 뒤 다시 늘어난 전송량을 샘플링으로 약 8GB/s까지 낮췄으며, 두 변경이 없었다면 9월에 60GB/s를 넘었을 것으로 추정됩니다.",
+  "note": "수치는 원문 본문 기준이며, 미적용 추정의 막대는 60GB/s 하한까지만 표시합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 70,
+    "unit": "GB/s",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+    ]
+  },
+  "lanes": [
+    {
+      "label": "5월 전환 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "약 26GB/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "로드 밸런싱 후",
+      "sub": "5월 중순",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "약 13GB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "두 달 뒤",
+      "sub": "샘플링 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20GB/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "샘플링 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "약 8GB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "두 변경 미적용",
+      "sub": "9월 추정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60GB/s 초과",
+          "sub": "관측이 아닌 재구성 추정",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "caption": "이중 샘플링을 적용한 세 데이터셋 모두 압축 전송량이 최소 절반으로 줄었으며, 전체 절감량은 25GB/s였습니다.",
+  "note": "막대는 전환 전후 대표 수준이며 합계 산출용 평균이 아닙니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "GB/s",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "방화벽 분석",
+      "sub": "샘플링 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5GB/s",
+          "sub": "firewall-analytics",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "방화벽 분석",
+      "sub": "샘플링 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2GB/s",
+          "sub": "firewall-analytics",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "HTTP 분석",
+      "sub": "샘플링 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "약 25GB/s",
+          "sub": "http-analytics",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "HTTP 분석",
+      "sub": "샘플링 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10GB/s",
+          "sub": "http-analytics",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "Ready-Analytics",
+      "sub": "샘플링 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20GB/s",
+          "sub": "ready-analytics",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Ready-Analytics",
+      "sub": "샘플링 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "약 8GB/s",
+          "sub": "ready-analytics",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

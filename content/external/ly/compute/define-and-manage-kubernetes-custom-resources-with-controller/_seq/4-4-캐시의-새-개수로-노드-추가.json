@@ -1,0 +1,86 @@
+{
+  "caption": "Redis Service의 replicas를 2에서 3으로 바꾸면 캐시가 먼저 갱신되고, 큐에서 이름을 받은 Reconcile이 새 스펙을 읽어 부족한 노드 하나를 생성합니다.",
+  "participants": [
+    {
+      "id": "api",
+      "label": "API 서버"
+    },
+    {
+      "id": "informer",
+      "label": "Informer"
+    },
+    {
+      "id": "queue",
+      "label": "WorkQueue"
+    },
+    {
+      "id": "reconcile",
+      "label": "Reconcile"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "api",
+        "informer"
+      ],
+      "label": "replicas: 3 변경 이벤트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "informer"
+      ],
+      "lines": [
+        "DeltaFIFO 처리 후 캐시 갱신",
+        "캐시 replicas: 3",
+        "이후 OnUpdate 호출"
+      ]
+    },
+    {
+      "msg": [
+        "informer",
+        "queue"
+      ],
+      "label": "이름과 네임스페이스"
+    },
+    {
+      "msg": [
+        "queue",
+        "reconcile"
+      ],
+      "label": "요청 인자 전달"
+    },
+    {
+      "msg": [
+        "reconcile",
+        "informer"
+      ],
+      "label": "이름으로 캐시 조회"
+    },
+    {
+      "msg": [
+        "informer",
+        "reconcile"
+      ],
+      "label": "replicas: 3 오브젝트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "reconcile"
+      ],
+      "lines": [
+        "현재 노드 2개",
+        "스펙보다 1개 부족"
+      ]
+    },
+    {
+      "msg": [
+        "reconcile",
+        "api"
+      ],
+      "label": "POST · 노드 1개 생성"
+    }
+  ]
+}

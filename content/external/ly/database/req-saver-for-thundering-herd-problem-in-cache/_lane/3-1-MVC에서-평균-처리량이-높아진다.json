@@ -1,0 +1,91 @@
+{
+  "caption": "Spring MVC 부하 테스트에서 req-shield의 평균 TPS는 sync=false보다 55.31%, sync=true보다 102.88% 높았습니다.",
+  "note": "원문 화면의 실측 요약값입니다. 모든 경우 vUser 100, 오류 0건, 실행 시간 5분이며 실행·성공 건수는 서로 같습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 20000,
+    "unit": " TPS",
+    "ticks": [
+      0,
+      5000,
+      10000,
+      15000,
+      20000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "sync=false",
+      "sub": "@Cacheable",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10815.6,
+          "label": "평균 10,815.6 TPS",
+          "sub": "평균 테스트 시간 8.51ms · 실행·성공 3,164,499건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "sync=false",
+      "sub": "@Cacheable",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15009,
+          "label": "최대 15,009.0 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "sync=true",
+      "sub": "@Cacheable",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8280.2,
+          "label": "평균 8,280.2 TPS",
+          "sub": "평균 테스트 시간 11.36ms · 실행·성공 2,456,223건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "sync=true",
+      "sub": "@Cacheable",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18546.5,
+          "label": "최대 18,546.5 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "req-shield",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16799.2,
+          "label": "평균 16,799.2 TPS",
+          "sub": "평균 테스트 시간 5.34ms · 실행·성공 4,981,623건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "req-shield",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18594.5,
+          "label": "최대 18,594.5 TPS",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

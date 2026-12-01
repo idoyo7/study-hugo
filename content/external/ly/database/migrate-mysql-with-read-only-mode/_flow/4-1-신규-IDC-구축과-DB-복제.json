@@ -1,0 +1,117 @@
+{
+  "caption": "신규 IDC에 게이트웨이·API·DB를 구축하고, 기존 IDC에서 요청을 처리하는 동안 기존 DB의 데이터를 신규 DB로 복제합니다.",
+  "groups": [
+    {
+      "id": "old-idc",
+      "label": "기존 IDC",
+      "members": [
+        "old-gateway",
+        "old-api",
+        "old-db"
+      ]
+    },
+    {
+      "id": "new-idc",
+      "label": "신규 IDC",
+      "members": [
+        "new-gateway",
+        "new-api",
+        "new-db"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "legy",
+      "col": 1,
+      "row": 0,
+      "label": "LEGY",
+      "kind": "src"
+    },
+    {
+      "id": "old-gateway",
+      "col": 0,
+      "row": 1,
+      "label": "게이트웨이",
+      "kind": "proc"
+    },
+    {
+      "id": "new-gateway",
+      "col": 2,
+      "row": 1,
+      "label": "게이트웨이",
+      "sub": "트래픽 이전 전",
+      "kind": "proc"
+    },
+    {
+      "id": "old-api",
+      "col": 0,
+      "row": 2,
+      "label": "API",
+      "kind": "proc"
+    },
+    {
+      "id": "new-api",
+      "col": 2,
+      "row": 2,
+      "label": "API",
+      "kind": "proc"
+    },
+    {
+      "id": "old-db",
+      "col": 0,
+      "row": 3,
+      "label": "DB",
+      "sub": "쓰기 대상",
+      "kind": "store"
+    },
+    {
+      "id": "new-db",
+      "col": 2,
+      "row": 3,
+      "label": "DB",
+      "sub": "복제 대상",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "legy",
+      "to": "old-gateway",
+      "label": "요청"
+    },
+    {
+      "from": "old-gateway",
+      "to": "old-api",
+      "label": "전달"
+    },
+    {
+      "from": "old-api",
+      "to": "old-db",
+      "label": "읽기·쓰기"
+    },
+    {
+      "from": "new-gateway",
+      "to": "new-api",
+      "label": "전달",
+      "dashed": true
+    },
+    {
+      "from": "new-api",
+      "to": "new-db",
+      "label": "읽기",
+      "dashed": true
+    },
+    {
+      "from": "new-api",
+      "to": "old-db",
+      "label": "쓰기",
+      "dashed": true
+    },
+    {
+      "from": "old-db",
+      "to": "new-db",
+      "label": "복제"
+    }
+  ]
+}

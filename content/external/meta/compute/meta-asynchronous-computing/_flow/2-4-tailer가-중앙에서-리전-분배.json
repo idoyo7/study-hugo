@@ -1,0 +1,63 @@
+{
+  "caption": "변경된 방식에서는 tailer가 소스의 작업을 읽고 리전 간 분배를 중앙에서 제어합니다.",
+  "nodes": [
+    {
+      "id": "source",
+      "col": 0,
+      "row": 0,
+      "label": "데이터 소스",
+      "kind": "store"
+    },
+    {
+      "id": "tailer",
+      "col": 0,
+      "row": 1,
+      "label": "tailer",
+      "sub": "중앙 분배 제어",
+      "kind": "proc"
+    },
+    {
+      "id": "region-a",
+      "col": 1,
+      "row": 0,
+      "label": "리전 A",
+      "kind": "sink"
+    },
+    {
+      "id": "region-b",
+      "col": 1,
+      "row": 1,
+      "label": "리전 B",
+      "kind": "sink"
+    },
+    {
+      "id": "region-c",
+      "col": 1,
+      "row": 2,
+      "label": "리전 C",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "tailer",
+      "label": "읽기"
+    },
+    {
+      "from": "tailer",
+      "to": "region-a",
+      "label": "분배"
+    },
+    {
+      "from": "tailer",
+      "to": "region-b",
+      "label": "분배"
+    },
+    {
+      "from": "tailer",
+      "to": "region-c",
+      "label": "분배"
+    }
+  ]
+}

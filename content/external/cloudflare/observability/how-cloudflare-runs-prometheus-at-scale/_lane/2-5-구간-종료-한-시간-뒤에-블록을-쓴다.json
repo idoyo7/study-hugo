@@ -1,0 +1,111 @@
+{
+  "caption": "기본 설정에서 각 2시간 구간의 청크는 구간 종료보다 1시간 늦게 디스크 블록으로 기록됩니다.",
+  "note": "축은 전날 22:00부터의 경과 시간이며, 기록 시점은 01:00·03:00·05:00·07:00·09:00입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 12,
+    "unit": "시간",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ]
+  },
+  "lanes": [
+    {
+      "label": "22:00~23:59",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "청크 · 2시간",
+          "kind": "store"
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "label": "기록 대기 1시간",
+          "sub": "01:00 블록 기록",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "00:00~01:59",
+      "segments": [
+        {
+          "start": 2,
+          "end": 4,
+          "label": "청크 · 2시간",
+          "kind": "store"
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "label": "기록 대기 1시간",
+          "sub": "03:00 블록 기록",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "02:00~03:59",
+      "segments": [
+        {
+          "start": 4,
+          "end": 6,
+          "label": "청크 · 2시간",
+          "kind": "store"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "label": "기록 대기 1시간",
+          "sub": "05:00 블록 기록",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "04:00~05:59",
+      "segments": [
+        {
+          "start": 6,
+          "end": 8,
+          "label": "청크 2개",
+          "sub": "합계 2시간 구간",
+          "kind": "store"
+        },
+        {
+          "start": 8,
+          "end": 9,
+          "label": "기록 대기 1시간",
+          "sub": "07:00 블록 기록",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "06:00~07:59",
+      "segments": [
+        {
+          "start": 8,
+          "end": 10,
+          "label": "청크 · 2시간",
+          "kind": "store"
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "label": "기록 대기 1시간",
+          "sub": "09:00 블록 기록",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

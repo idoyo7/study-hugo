@@ -1,0 +1,66 @@
+{
+  "caption": "Deployment의 replicas를 2에서 3으로 바꾸면 컨트롤러가 기존 파드 두 개에 하나를 더해 원하는 개수를 맞춥니다.",
+  "nodes": [
+    {
+      "id": "deployment",
+      "col": 0,
+      "row": 1,
+      "label": "Deployment",
+      "sub": "replicas: 2에서 3",
+      "kind": "src"
+    },
+    {
+      "id": "controller",
+      "col": 1,
+      "row": 1,
+      "label": "컨트롤러",
+      "kind": "proc"
+    },
+    {
+      "id": "pod-a",
+      "col": 2,
+      "row": 0,
+      "label": "파드",
+      "sub": "기존 파드",
+      "kind": "sink"
+    },
+    {
+      "id": "pod-b",
+      "col": 2,
+      "row": 1,
+      "label": "파드",
+      "sub": "기존 파드",
+      "kind": "sink"
+    },
+    {
+      "id": "pod-c",
+      "col": 2,
+      "row": 2,
+      "label": "파드",
+      "sub": "추가 파드",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "deployment",
+      "to": "controller",
+      "label": "이벤트"
+    },
+    {
+      "from": "controller",
+      "to": "pod-a",
+      "label": "관리"
+    },
+    {
+      "from": "controller",
+      "to": "pod-b",
+      "label": "관리"
+    },
+    {
+      "from": "controller",
+      "to": "pod-c",
+      "label": "생성"
+    }
+  ]
+}

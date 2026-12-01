@@ -1,0 +1,79 @@
+{
+  "caption": "편집용 admin-langflow와 실행용 executor는 application-core를 통해 같은 Langflow와 openpyxl 의존성을 공유하도록 설계했습니다.",
+  "groups": [
+    {
+      "id": "admin-langflow",
+      "label": "admin-langflow v1.0.0",
+      "members": [
+        "custom"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "custom",
+      "col": 0,
+      "row": 0,
+      "label": "커스텀 컴포넌트",
+      "kind": "proc"
+    },
+    {
+      "id": "executor",
+      "col": 0,
+      "row": 2,
+      "label": "executor",
+      "sub": "v1.0.0 · 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "core",
+      "col": 1,
+      "row": 1,
+      "label": "application-core",
+      "sub": "v1.0.0 · 공통 의존성",
+      "kind": "proc"
+    },
+    {
+      "id": "langflow",
+      "col": 2,
+      "row": 0,
+      "label": "Langflow",
+      "sub": "v1.0.5 · 수정본",
+      "kind": "proc"
+    },
+    {
+      "id": "openpyxl",
+      "col": 2,
+      "row": 2,
+      "label": "openpyxl",
+      "sub": "v3.1.3",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "admin-langflow",
+      "to": "core",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "executor",
+      "to": "core",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "core",
+      "to": "langflow",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "core",
+      "to": "openpyxl",
+      "label": "의존",
+      "dashed": true
+    }
+  ]
+}

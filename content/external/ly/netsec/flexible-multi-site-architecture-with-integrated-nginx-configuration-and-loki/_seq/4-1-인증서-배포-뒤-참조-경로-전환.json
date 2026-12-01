@@ -1,0 +1,94 @@
+{
+  "caption": "갱신 인증서를 S3에서 대상 서버로 배포한 뒤 Nginx의 참조 경로를 바꾸고 서버별 검사와 리로드로 적용합니다.",
+  "participants": [
+    {
+      "id": "voyager",
+      "label": "Voyager"
+    },
+    {
+      "id": "s3",
+      "label": "S3 저장소"
+    },
+    {
+      "id": "ansible",
+      "label": "Ansible"
+    },
+    {
+      "id": "nginx",
+      "label": "대상 Nginx"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "voyager",
+        "s3"
+      ],
+      "label": "1. 갱신 인증서 업로드"
+    },
+    {
+      "msg": [
+        "ansible",
+        "s3"
+      ],
+      "label": "2. 대상 인증서 조회"
+    },
+    {
+      "msg": [
+        "s3",
+        "ansible"
+      ],
+      "label": "3. 인증서 파일",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "ansible",
+        "nginx"
+      ],
+      "label": "4. 새 경로에 인증서 배포"
+    },
+    {
+      "note": [
+        "ansible",
+        "nginx"
+      ],
+      "lines": [
+        "인증서는 도메인·갱신일별 디렉터리로 구분",
+        "Nginx 설정의 인증서·키 참조 경로 변경"
+      ]
+    },
+    {
+      "msg": [
+        "ansible",
+        "nginx"
+      ],
+      "label": "5. 변경된 설정 배포"
+    },
+    {
+      "msg": [
+        "ansible",
+        "nginx"
+      ],
+      "label": "6. 문법 검사·리로드"
+    },
+    {
+      "msg": [
+        "nginx",
+        "ansible"
+      ],
+      "label": "7. 실행 결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "ansible",
+        "nginx"
+      ],
+      "lines": [
+        "각 서버에서 순차 실행",
+        "nginx -t && nginx -s reload"
+      ]
+    }
+  ]
+}

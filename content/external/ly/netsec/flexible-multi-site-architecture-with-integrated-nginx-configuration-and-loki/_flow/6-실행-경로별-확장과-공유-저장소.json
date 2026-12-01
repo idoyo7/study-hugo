@@ -1,0 +1,54 @@
+{
+  "caption": "Simple Scalable은 쓰기·읽기·백엔드 실행 경로를 각각 독립적으로 확장하면서 S3 호환 오브젝트 스토리지를 공유합니다.",
+  "nodes": [
+    {
+      "id": "write",
+      "col": 0,
+      "row": 0,
+      "label": "쓰기 경로",
+      "sub": "독립 배포·확장",
+      "kind": "proc"
+    },
+    {
+      "id": "read",
+      "col": 0,
+      "row": 1,
+      "label": "읽기 경로",
+      "sub": "독립 배포·확장",
+      "kind": "query"
+    },
+    {
+      "id": "backend",
+      "col": 0,
+      "row": 2,
+      "label": "백엔드 경로",
+      "sub": "독립 배포·확장",
+      "kind": "proc"
+    },
+    {
+      "id": "storage",
+      "col": 1,
+      "row": 1,
+      "label": "오브젝트 저장소",
+      "sub": "S3 호환 VOS",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "write",
+      "to": "storage",
+      "label": "쓰기"
+    },
+    {
+      "from": "read",
+      "to": "storage",
+      "label": "읽기"
+    },
+    {
+      "from": "backend",
+      "to": "storage",
+      "label": "읽기·쓰기"
+    }
+  ]
+}

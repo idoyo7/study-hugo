@@ -1,0 +1,70 @@
+{
+  "caption": "IaC 도입으로 기대한 운영 검증은 담당자의 기억과 사후 공유에 의존하던 방식을 Git 이력·매일의 차이 감지·PR 사전 리뷰로 바꾸는 것입니다.",
+  "nodes": [
+    {
+      "id": "history-before",
+      "col": 0,
+      "row": 0,
+      "label": "변경 이력",
+      "sub": "콘솔 상태·담당자 기억",
+      "kind": "src"
+    },
+    {
+      "id": "history-after",
+      "col": 1,
+      "row": 0,
+      "label": "변경 이력",
+      "sub": "Git 커밋에\n작성자·시간·사유",
+      "kind": "sink"
+    },
+    {
+      "id": "state-before",
+      "col": 0,
+      "row": 1,
+      "label": "형상 관리",
+      "sub": "현재 상태만 확인",
+      "kind": "src"
+    },
+    {
+      "id": "state-after",
+      "col": 1,
+      "row": 1,
+      "label": "형상 관리",
+      "sub": "Drift Detection\n매일 자동 감지",
+      "kind": "sink"
+    },
+    {
+      "id": "review-before",
+      "col": 0,
+      "row": 2,
+      "label": "리뷰 프로세스",
+      "sub": "구두 확인·사후 공유",
+      "kind": "src"
+    },
+    {
+      "id": "review-after",
+      "col": 1,
+      "row": 2,
+      "label": "리뷰 프로세스",
+      "sub": "PR 사전 리뷰\nCODEOWNERS 지정",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "history-before",
+      "to": "history-after",
+      "label": "전환"
+    },
+    {
+      "from": "state-before",
+      "to": "state-after",
+      "label": "전환"
+    },
+    {
+      "from": "review-before",
+      "to": "review-after",
+      "label": "전환"
+    }
+  ]
+}

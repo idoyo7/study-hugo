@@ -1,0 +1,54 @@
+{
+  "caption": "표준 Prometheus는 sample_limit이 100인 스크레이프에서 샘플 101개를 받으면 전체를 실패시키고 하나도 수집하지 않습니다.",
+  "nodes": [
+    {
+      "id": "response",
+      "col": 0,
+      "row": 0,
+      "label": "샘플 응답",
+      "kind": "src"
+    },
+    {
+      "id": "limit",
+      "col": 1,
+      "row": 0,
+      "label": "응답 샘플 수",
+      "sub": "sample_limit = 100",
+      "kind": "query"
+    },
+    {
+      "id": "append",
+      "col": 2,
+      "row": 0,
+      "label": "전체 샘플 추가",
+      "sub": "TSDB에 저장",
+      "kind": "sink"
+    },
+    {
+      "id": "failure",
+      "col": 2,
+      "row": 1,
+      "label": "스크레이프 실패",
+      "sub": "수집 0개 · 오류 반환",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "response",
+      "to": "limit",
+      "label": "계수"
+    },
+    {
+      "from": "limit",
+      "to": "append",
+      "label": "≤100"
+    },
+    {
+      "from": "limit",
+      "to": "failure",
+      "label": ">100",
+      "dashed": true
+    }
+  ]
+}

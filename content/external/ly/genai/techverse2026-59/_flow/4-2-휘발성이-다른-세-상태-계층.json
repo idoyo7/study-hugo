@@ -1,0 +1,57 @@
+{
+  "caption": "ContextHub의 3계층 설계는 상태를 캐시되는 영속 기반, 적극적으로 가지치는 활성 정보, 읽기 전용으로 검색하는 과거 이력으로 구분합니다.",
+  "nodes": [
+    {
+      "id": "state",
+      "col": 0,
+      "row": 1,
+      "label": "에이전트 상태",
+      "sub": "ContextHub",
+      "kind": "store"
+    },
+    {
+      "id": "historical",
+      "col": 1,
+      "row": 0,
+      "label": "3계층 · 과거",
+      "sub": "티켓·PR·저장소 검색\n벡터 검색·읽기 전용",
+      "kind": "store"
+    },
+    {
+      "id": "active",
+      "col": 1,
+      "row": 1,
+      "label": "2계층 · 활성",
+      "sub": "PR 차이·대화·초안\n휘발성·적극적 가지치기",
+      "kind": "store"
+    },
+    {
+      "id": "foundation",
+      "col": 1,
+      "row": 2,
+      "label": "1계층 · 기반",
+      "sub": "시스템 지시·규칙·도구 스키마\n캐시·영속 보관",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "state",
+      "to": "historical",
+      "label": "과거",
+      "dashed": true
+    },
+    {
+      "from": "state",
+      "to": "active",
+      "label": "현재",
+      "dashed": true
+    },
+    {
+      "from": "state",
+      "to": "foundation",
+      "label": "기반",
+      "dashed": true
+    }
+  ]
+}

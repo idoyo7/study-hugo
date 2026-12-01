@@ -1,0 +1,100 @@
+{
+  "caption": "NGINX에서는 워커마다 연결 풀이 분리되어 다른 워커의 풀에 있는 기존 연결을 재사용할 수 없습니다.",
+  "groups": [
+    {
+      "id": "nginx",
+      "label": "Cloudflare · NGINX",
+      "members": [
+        "pool1",
+        "pool3",
+        "pool2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client1",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "client2",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "client3",
+      "col": 0,
+      "row": 2,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "pool1",
+      "col": 1,
+      "row": 0,
+      "label": "연결 풀 1",
+      "sub": "새 핸드셰이크",
+      "kind": "store"
+    },
+    {
+      "id": "pool3",
+      "col": 1,
+      "row": 1,
+      "label": "연결 풀 3",
+      "sub": "기존 연결",
+      "kind": "store"
+    },
+    {
+      "id": "pool2",
+      "col": 1,
+      "row": 2,
+      "label": "연결 풀 2",
+      "sub": "새 핸드셰이크",
+      "kind": "store"
+    },
+    {
+      "id": "origin",
+      "col": 2,
+      "row": 1,
+      "label": "원본 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client1",
+      "to": "pool1",
+      "label": "요청"
+    },
+    {
+      "from": "client2",
+      "to": "pool3",
+      "label": "요청"
+    },
+    {
+      "from": "client3",
+      "to": "pool2",
+      "label": "요청"
+    },
+    {
+      "from": "pool1",
+      "to": "origin",
+      "label": "새 연결"
+    },
+    {
+      "from": "pool3",
+      "to": "origin",
+      "label": "재사용"
+    },
+    {
+      "from": "pool2",
+      "to": "origin",
+      "label": "새 연결"
+    }
+  ]
+}

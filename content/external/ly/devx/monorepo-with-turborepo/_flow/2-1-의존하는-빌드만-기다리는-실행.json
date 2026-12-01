@@ -1,0 +1,122 @@
+{
+  "caption": "원문의 Turborepo 예시에서는 A·C 빌드가 B 빌드를 기다리고, 린트와 테스트는 빌드와 병렬로 진행해 각 패키지의 배포 조건을 채웁니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "build-b",
+      "col": 0,
+      "row": 1,
+      "label": "B 빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "build-a",
+      "col": 1,
+      "row": 0,
+      "label": "A 빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "build-c",
+      "col": 1,
+      "row": 2,
+      "label": "C 빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "deploy-a",
+      "col": 2,
+      "row": 0,
+      "label": "A 배포",
+      "kind": "sink"
+    },
+    {
+      "id": "deploy-b",
+      "col": 1,
+      "row": 1,
+      "label": "B 배포",
+      "kind": "sink"
+    },
+    {
+      "id": "deploy-c",
+      "col": 2,
+      "row": 2,
+      "label": "C 배포",
+      "kind": "sink"
+    },
+    {
+      "id": "checks-a",
+      "col": 3,
+      "row": 0,
+      "label": "A 점검",
+      "sub": "lint · test",
+      "kind": "proc"
+    },
+    {
+      "id": "checks-b",
+      "col": 2,
+      "row": 1,
+      "label": "B 점검",
+      "sub": "lint · test",
+      "kind": "proc"
+    },
+    {
+      "id": "checks-c",
+      "col": 3,
+      "row": 2,
+      "label": "C 점검",
+      "sub": "lint · test",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "build-b",
+      "to": "build-a",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "build-b",
+      "to": "build-c",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "build-a",
+      "to": "deploy-a",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "build-b",
+      "to": "deploy-b",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "build-c",
+      "to": "deploy-c",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "checks-a",
+      "to": "deploy-a",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "checks-b",
+      "to": "deploy-b",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "checks-c",
+      "to": "deploy-c",
+      "label": "선행",
+      "dashed": true
+    }
+  ]
+}

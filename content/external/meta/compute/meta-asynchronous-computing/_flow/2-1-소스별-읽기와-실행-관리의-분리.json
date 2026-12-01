@@ -1,0 +1,100 @@
+{
+  "caption": "소스별 tailer가 원본 저장소에서 읽은 작업을 공통 scheduler에 전달하고, scheduler가 실행 계층으로 보냅니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "blob",
+      "col": 0,
+      "row": 0,
+      "label": "블롭 스토리지",
+      "kind": "store"
+    },
+    {
+      "id": "stream",
+      "col": 0,
+      "row": 1,
+      "label": "스트림",
+      "kind": "store"
+    },
+    {
+      "id": "warehouse",
+      "col": 0,
+      "row": 2,
+      "label": "데이터 웨어하우스",
+      "kind": "store"
+    },
+    {
+      "id": "blob-tailer",
+      "col": 1,
+      "row": 0,
+      "label": "블롭 tailer",
+      "kind": "proc"
+    },
+    {
+      "id": "stream-tailer",
+      "col": 1,
+      "row": 1,
+      "label": "스트림 tailer",
+      "kind": "proc"
+    },
+    {
+      "id": "warehouse-tailer",
+      "col": 1,
+      "row": 2,
+      "label": "DW tailer",
+      "kind": "proc"
+    },
+    {
+      "id": "scheduler",
+      "col": 2,
+      "row": 1,
+      "label": "scheduler",
+      "sub": "실행 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "compute",
+      "col": 3,
+      "row": 1,
+      "label": "실행 계층",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "blob",
+      "to": "blob-tailer",
+      "label": "읽기"
+    },
+    {
+      "from": "stream",
+      "to": "stream-tailer",
+      "label": "읽기"
+    },
+    {
+      "from": "warehouse",
+      "to": "warehouse-tailer",
+      "label": "읽기"
+    },
+    {
+      "from": "blob-tailer",
+      "to": "scheduler",
+      "label": "작업"
+    },
+    {
+      "from": "stream-tailer",
+      "to": "scheduler",
+      "label": "작업"
+    },
+    {
+      "from": "warehouse-tailer",
+      "to": "scheduler",
+      "label": "작업"
+    },
+    {
+      "from": "scheduler",
+      "to": "compute",
+      "label": "작업"
+    }
+  ]
+}

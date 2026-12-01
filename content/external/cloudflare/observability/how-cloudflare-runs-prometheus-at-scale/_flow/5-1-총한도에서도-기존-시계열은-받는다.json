@@ -1,0 +1,73 @@
+{
+  "caption": "Cloudflare의 자체 패치는 TSDB 총한도에 도달해도 기존 시계열의 샘플은 추가하고, 새 시계열을 만드는 샘플만 건너뜁니다.",
+  "nodes": [
+    {
+      "id": "sample",
+      "col": 0,
+      "row": 0,
+      "label": "수집 샘플",
+      "sub": "샘플마다 판정",
+      "kind": "src"
+    },
+    {
+      "id": "limit",
+      "col": 1,
+      "row": 0,
+      "label": "총수 한도",
+      "sub": "TSDB 시계열 총수",
+      "kind": "query"
+    },
+    {
+      "id": "append",
+      "col": 2,
+      "row": 0,
+      "label": "샘플 추가",
+      "sub": "TSDB에 저장",
+      "kind": "sink"
+    },
+    {
+      "id": "existing",
+      "col": 1,
+      "row": 1,
+      "label": "기존 시계열",
+      "sub": "TSDB 저장 여부",
+      "kind": "query"
+    },
+    {
+      "id": "skip",
+      "col": 2,
+      "row": 2,
+      "label": "샘플 건너뜀",
+      "sub": "새 시계열 생성 억제",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sample",
+      "to": "limit",
+      "label": "추가 요청"
+    },
+    {
+      "from": "limit",
+      "to": "append",
+      "label": "미만"
+    },
+    {
+      "from": "limit",
+      "to": "existing",
+      "label": "도달"
+    },
+    {
+      "from": "existing",
+      "to": "append",
+      "label": "있음"
+    },
+    {
+      "from": "existing",
+      "to": "skip",
+      "label": "없음",
+      "dashed": true
+    }
+  ]
+}

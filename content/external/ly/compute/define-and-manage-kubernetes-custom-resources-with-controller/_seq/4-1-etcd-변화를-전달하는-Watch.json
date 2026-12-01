@@ -1,0 +1,58 @@
+{
+  "caption": "API 서버는 etcd의 변경 이벤트를 타입과 오브젝트로 변환하고, watchEncoder를 통해 자신을 Watch하는 Informer에 전달합니다.",
+  "participants": [
+    {
+      "id": "etcd",
+      "label": "etcd"
+    },
+    {
+      "id": "api",
+      "label": "API 서버"
+    },
+    {
+      "id": "informer",
+      "label": "Informer"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "api",
+        "etcd"
+      ],
+      "label": "Watch · protobuf"
+    },
+    {
+      "msg": [
+        "informer",
+        "api"
+      ],
+      "label": "Watch"
+    },
+    {
+      "msg": [
+        "etcd",
+        "api"
+      ],
+      "label": "etcd 변경 이벤트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "api"
+      ],
+      "lines": [
+        "parseEvent · transform",
+        "이벤트 타입과 오브젝트로 변환"
+      ]
+    },
+    {
+      "msg": [
+        "api",
+        "informer"
+      ],
+      "label": "watchEncoder로 전달",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "caption": "새 라우팅을 적용한 개발자 문서의 평균 페이지 로드 시간은 원문 설명 기준 약 3,000ms에서 약 1,500ms로 줄었습니다.",
+  "note": "페이지 로드는 원문 설명의 전후 평균이며, 나머지 여섯 항목은 화면 상단 요약값입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 3500,
+    "unit": "ms",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000,
+      3500
+    ]
+  },
+  "lanes": [
+    {
+      "label": "페이지 로드",
+      "sub": "전환 전 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3000,
+          "label": "약 3,000ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "페이지 로드",
+      "sub": "전환 뒤 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1500,
+          "label": "약 1,500ms",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "DNS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TCP",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 718,
+          "label": "718ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "처리",
+      "segments": [
+        {
+          "start": 0,
+          "end": 870,
+          "label": "870ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "로드 이벤트",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

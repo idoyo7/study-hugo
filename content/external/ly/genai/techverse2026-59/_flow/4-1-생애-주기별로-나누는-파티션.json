@@ -1,0 +1,78 @@
+{
+  "caption": "VFS는 실행 이력, 보호할 규칙, 임시 초안, 환경 정보를 네 파티션에 분리해 각 정보의 생애 주기를 따로 관리하도록 설계됐습니다.",
+  "groups": [
+    {
+      "id": "vfs",
+      "label": "VFS · 루트 /",
+      "members": [
+        "memory",
+        "rules",
+        "scratchpad",
+        "environment"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "context",
+      "col": 0,
+      "row": 1,
+      "label": "실행 컨텍스트",
+      "kind": "src"
+    },
+    {
+      "id": "memory",
+      "col": 1,
+      "row": 0,
+      "label": "/memory",
+      "sub": "실행 이력·반환 로그",
+      "kind": "store"
+    },
+    {
+      "id": "rules",
+      "col": 1,
+      "row": 1,
+      "label": "/rules",
+      "sub": "제약·보안 정책·목표",
+      "kind": "store"
+    },
+    {
+      "id": "scratchpad",
+      "col": 1,
+      "row": 2,
+      "label": "/scratchpad",
+      "sub": "임시 계획·계산·초안",
+      "kind": "store"
+    },
+    {
+      "id": "environment",
+      "col": 1,
+      "row": 3,
+      "label": "/environment",
+      "sub": "환경·의존성·스키마",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "context",
+      "to": "memory",
+      "label": "이력"
+    },
+    {
+      "from": "context",
+      "to": "rules",
+      "label": "규칙"
+    },
+    {
+      "from": "context",
+      "to": "scratchpad",
+      "label": "초안"
+    },
+    {
+      "from": "context",
+      "to": "environment",
+      "label": "환경"
+    }
+  ]
+}

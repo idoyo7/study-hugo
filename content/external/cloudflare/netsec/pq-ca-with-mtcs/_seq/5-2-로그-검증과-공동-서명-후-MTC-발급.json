@@ -1,0 +1,69 @@
+{
+  "caption": "독립형 MTC는 CA가 검증한 데이터를 로그에 추가하고 체크포인트에 서명한 뒤, 미러링 코사이너의 로그 검증과 공동 서명을 거쳐 서버에 전달됩니다.",
+  "participants": [
+    {
+      "id": "server",
+      "label": "TLS 서버"
+    },
+    {
+      "id": "ca",
+      "label": "MTC CA"
+    },
+    {
+      "id": "cosigner",
+      "label": "미러링 코사이너"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "server",
+        "ca"
+      ],
+      "label": "1. ACME 인증서 요청"
+    },
+    {
+      "note": [
+        "ca"
+      ],
+      "lines": [
+        "도메인 통제 확인",
+        "검증 데이터의 로그 추가",
+        "체크포인트 서명"
+      ]
+    },
+    {
+      "msg": [
+        "ca",
+        "cosigner"
+      ],
+      "label": "2. 로그 상태·체크포인트"
+    },
+    {
+      "note": [
+        "cosigner"
+      ],
+      "lines": [
+        "로그 사본 보관",
+        "추가 전용·일관성·구성 검증",
+        "검증한 로그 상태 서명"
+      ]
+    },
+    {
+      "msg": [
+        "cosigner",
+        "ca"
+      ],
+      "label": "3. 공동 서명 반환",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "ca",
+        "server"
+      ],
+      "label": "4. 독립형 MTC 발급",
+      "dashed": true
+    }
+  ]
+}

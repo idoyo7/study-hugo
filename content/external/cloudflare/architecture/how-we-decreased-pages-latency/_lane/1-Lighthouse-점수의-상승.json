@@ -1,0 +1,84 @@
+{
+  "caption": "개발자 문서의 Lighthouse 점수는 이전 평균 78점에서 전환 뒤 시험한 다섯 경로 모두 98~100점으로 높아졌습니다.",
+  "note": "이전 평균과 전환 뒤 개별 경로 점수의 비교이며, 경로별 전후 측정 쌍은 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "점",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "이전 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "label": "78점",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "DNS 프록시 레코드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99,
+          "label": "99점",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "학습 시작",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98,
+          "label": "98점",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "인증서 관리",
+      "segments": [
+        {
+          "start": 0,
+          "end": 98,
+          "label": "98점",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "Workers 프로파일링",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99,
+          "label": "99점",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "문서 첫 화면",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100점",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

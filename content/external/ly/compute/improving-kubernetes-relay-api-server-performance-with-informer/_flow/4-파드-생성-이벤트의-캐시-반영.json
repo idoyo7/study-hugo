@@ -1,0 +1,75 @@
+{
+  "caption": "파드 생성 이벤트를 Informer가 감지해 RateLimitQueue에 넣으면, Syncer가 이벤트를 꺼내 Informer 캐시를 갱신합니다.",
+  "groups": [
+    {
+      "id": "controller",
+      "label": "Controller",
+      "members": [
+        "informer",
+        "queue",
+        "syncer",
+        "cache"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "Kubernetes API",
+      "sub": "1. 파드 신규 배포",
+      "kind": "src"
+    },
+    {
+      "id": "informer",
+      "col": 1,
+      "row": 0,
+      "label": "Informer",
+      "kind": "proc"
+    },
+    {
+      "id": "queue",
+      "col": 1,
+      "row": 1,
+      "label": "RateLimitQueue",
+      "kind": "store"
+    },
+    {
+      "id": "syncer",
+      "col": 2,
+      "row": 1,
+      "label": "Syncer",
+      "kind": "proc"
+    },
+    {
+      "id": "cache",
+      "col": 2,
+      "row": 2,
+      "label": "Informer 캐시",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "informer",
+      "label": "2. 감지"
+    },
+    {
+      "from": "informer",
+      "to": "queue",
+      "label": "3. 생성 이벤트 발행"
+    },
+    {
+      "from": "queue",
+      "to": "syncer",
+      "label": "4. 꺼냄"
+    },
+    {
+      "from": "syncer",
+      "to": "cache",
+      "label": "5. 갱신"
+    }
+  ]
+}

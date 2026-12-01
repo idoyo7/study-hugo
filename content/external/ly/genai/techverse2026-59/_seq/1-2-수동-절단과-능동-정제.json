@@ -1,0 +1,79 @@
+{
+  "caption": "저자들은 네이티브 관리의 수동 절단과 Context OS의 VFS 할당·어텐션 감사·통합을 대비하며, 후자는 의미 보존을 목표로 설계했다고 설명합니다.",
+  "participants": [
+    {
+      "id": "agent",
+      "label": "에이전트"
+    },
+    {
+      "id": "native",
+      "label": "네이티브 관리"
+    },
+    {
+      "id": "os",
+      "label": "Context OS"
+    },
+    {
+      "id": "model",
+      "label": "LLM API"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "네이티브 관리에 의존하는 경우",
+      "steps": [
+        {
+          "msg": [
+            "agent",
+            "native"
+          ],
+          "label": "평면 텍스트 전달"
+        },
+        {
+          "note": [
+            "native",
+            "model"
+          ],
+          "lines": [
+            "토큰 버퍼 경고 후 강제 절단",
+            "원문이 지적한 결과: 중간 정보 유실·구조 단절"
+          ]
+        },
+        {
+          "msg": [
+            "native",
+            "model"
+          ],
+          "label": "절단된 페이로드"
+        }
+      ],
+      "elseLabel": "Context OS를 적용하는 경우",
+      "elseSteps": [
+        {
+          "msg": [
+            "agent",
+            "os"
+          ],
+          "label": "컨텍스트 전달"
+        },
+        {
+          "note": [
+            "os",
+            "model"
+          ],
+          "lines": [
+            "VFS 할당·실행 중 어텐션 감사·통합",
+            "설계 목표: 의미 보존·높은 신호 대 잡음비"
+          ]
+        },
+        {
+          "msg": [
+            "os",
+            "model"
+          ],
+          "label": "정제된 페이로드"
+        }
+      ]
+    }
+  ]
+}

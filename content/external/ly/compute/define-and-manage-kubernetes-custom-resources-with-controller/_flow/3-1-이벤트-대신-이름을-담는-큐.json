@@ -1,0 +1,64 @@
+{
+  "caption": "OnAdd·OnUpdate·OnDelete는 모두 NamespacedName만 WorkQueue에 넣으며, goroutine은 이를 Reconcile의 파라미터로 전달합니다.",
+  "nodes": [
+    {
+      "id": "add",
+      "col": 0,
+      "row": 0,
+      "label": "OnAdd",
+      "kind": "proc"
+    },
+    {
+      "id": "update",
+      "col": 0,
+      "row": 1,
+      "label": "OnUpdate",
+      "kind": "proc"
+    },
+    {
+      "id": "delete",
+      "col": 0,
+      "row": 2,
+      "label": "OnDelete",
+      "kind": "proc"
+    },
+    {
+      "id": "queue",
+      "col": 1,
+      "row": 1,
+      "label": "WorkQueue",
+      "sub": "NamespacedName",
+      "kind": "store"
+    },
+    {
+      "id": "reconcile",
+      "col": 2,
+      "row": 1,
+      "label": "Reconcile",
+      "sub": "goroutine에서 실행",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "add",
+      "to": "queue",
+      "label": "이름"
+    },
+    {
+      "from": "update",
+      "to": "queue",
+      "label": "이름"
+    },
+    {
+      "from": "delete",
+      "to": "queue",
+      "label": "이름"
+    },
+    {
+      "from": "queue",
+      "to": "reconcile",
+      "label": "인자"
+    }
+  ]
+}

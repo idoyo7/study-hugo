@@ -1,0 +1,104 @@
+{
+  "caption": "Hubot은 Jenkins 잡의 상태를 폴링하고 성공 또는 실패 결과를 Slack에 전달합니다.",
+  "participants": [
+    {
+      "id": "slack",
+      "label": "Slack"
+    },
+    {
+      "id": "hubot",
+      "label": "Hubot"
+    },
+    {
+      "id": "jenkins",
+      "label": "Jenkins"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "slack",
+        "hubot"
+      ],
+      "label": "선택한 작업 실행 요청"
+    },
+    {
+      "msg": [
+        "hubot",
+        "jenkins"
+      ],
+      "label": "API로 잡 실행"
+    },
+    {
+      "msg": [
+        "hubot",
+        "jenkins"
+      ],
+      "label": "잡 상태 조회"
+    },
+    {
+      "msg": [
+        "jenkins",
+        "hubot"
+      ],
+      "label": "실행 중",
+      "dashed": true
+    },
+    {
+      "note": [
+        "hubot",
+        "jenkins"
+      ],
+      "lines": [
+        "실행 중에는 상태 조회 반복"
+      ]
+    },
+    {
+      "msg": [
+        "hubot",
+        "jenkins"
+      ],
+      "label": "잡 상태 재조회"
+    },
+    {
+      "alt": "작업 성공",
+      "steps": [
+        {
+          "msg": [
+            "jenkins",
+            "hubot"
+          ],
+          "label": "성공 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "hubot",
+            "slack"
+          ],
+          "label": "작업 완료·대상 안내",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "작업 실패",
+      "elseSteps": [
+        {
+          "msg": [
+            "jenkins",
+            "hubot"
+          ],
+          "label": "실패 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "hubot",
+            "slack"
+          ],
+          "label": "작업 실패·대상 안내",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

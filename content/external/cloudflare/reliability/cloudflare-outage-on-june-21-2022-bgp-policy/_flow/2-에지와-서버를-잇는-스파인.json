@@ -1,0 +1,124 @@
+{
+  "caption": "MCP에서는 두 에지가 세 스파인 모두와 연결되며, 각 스파인 아래의 sw01·sw02가 서버들을 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "mcp",
+      "label": "MCP",
+      "members": [
+        "edge01",
+        "edge02",
+        "spines",
+        "sw01",
+        "sw02",
+        "metals01",
+        "metals02"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "internet",
+      "col": 0,
+      "row": 1,
+      "label": "Internet",
+      "kind": "src"
+    },
+    {
+      "id": "edge01",
+      "col": 1,
+      "row": 0,
+      "label": "edge01",
+      "kind": "proc"
+    },
+    {
+      "id": "edge02",
+      "col": 1,
+      "row": 2,
+      "label": "edge02",
+      "kind": "proc"
+    },
+    {
+      "id": "spines",
+      "col": 2,
+      "row": 1,
+      "label": "스파인 3대",
+      "sub": "spine01·02·03",
+      "kind": "proc"
+    },
+    {
+      "id": "sw01",
+      "col": 3,
+      "row": 0,
+      "label": "sw01",
+      "sub": "스파인마다 1대",
+      "kind": "proc"
+    },
+    {
+      "id": "sw02",
+      "col": 3,
+      "row": 2,
+      "label": "sw02",
+      "sub": "스파인마다 1대",
+      "kind": "proc"
+    },
+    {
+      "id": "metals01",
+      "col": 4,
+      "row": 0,
+      "label": "Metals",
+      "sub": "각 sw01의 서버",
+      "kind": "sink"
+    },
+    {
+      "id": "metals02",
+      "col": 4,
+      "row": 2,
+      "label": "Metals",
+      "sub": "각 sw02의 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "internet",
+      "to": "edge01",
+      "label": "트래픽"
+    },
+    {
+      "from": "internet",
+      "to": "edge02",
+      "label": "트래픽"
+    },
+    {
+      "from": "edge01",
+      "to": "spines",
+      "label": "트래픽"
+    },
+    {
+      "from": "edge02",
+      "to": "spines",
+      "label": "트래픽"
+    },
+    {
+      "from": "spines",
+      "to": "sw01",
+      "label": "트래픽"
+    },
+    {
+      "from": "spines",
+      "to": "sw02",
+      "label": "트래픽"
+    },
+    {
+      "from": "sw01",
+      "to": "metals01",
+      "label": "트래픽"
+    },
+    {
+      "from": "sw02",
+      "to": "metals02",
+      "label": "트래픽"
+    }
+  ]
+}

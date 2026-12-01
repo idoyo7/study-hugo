@@ -1,0 +1,108 @@
+{
+  "caption": "Gen 12의 포트당 P95 대역폭 사용률은 원문 그래프의 표시 구간에서 최고 약 97%에 달합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 날짜별 표시 구간의 최고치이며, 3월 6일과 13일은 하루 일부만 포함합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "3월 6일",
+      "sub": "일부 구간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "최고 약 90%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3월 7일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97,
+          "label": "최고 약 97%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3월 8일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 86,
+          "label": "최고 약 86%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3월 9일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 91,
+          "label": "최고 약 91%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3월 10일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "최고 약 85%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3월 11일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "최고 약 95%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3월 12일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88,
+          "label": "최고 약 88%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3월 13일",
+      "sub": "일부 구간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 61,
+          "label": "최고 약 61%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

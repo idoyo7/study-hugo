@@ -1,0 +1,70 @@
+{
+  "caption": "로드 밸런싱 전환으로 HTTP 분석 전송량은 약 20GB/s 줄었고, Ready-Analytics는 약 28GB/s에서 약 16GB/s로 줄었습니다.",
+  "note": "Ready-Analytics 값은 원문 설명 기준입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "GB/s",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "HTTP 분석",
+      "sub": "기존 두 사본",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "약 40GB/s",
+          "sub": "전환 전 대표 수준",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "HTTP 분석",
+      "sub": "로드 밸런싱",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20GB/s",
+          "sub": "전환 후 대표 수준",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "Ready-Analytics",
+      "sub": "기존 두 사본",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "약 28GB/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Ready-Analytics",
+      "sub": "로드 밸런싱",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "약 16GB/s",
+          "sub": "약 43% 감소",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

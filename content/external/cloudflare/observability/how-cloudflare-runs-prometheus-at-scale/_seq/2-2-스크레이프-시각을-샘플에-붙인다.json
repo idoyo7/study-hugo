@@ -1,0 +1,48 @@
+{
+  "caption": "Prometheus는 애플리케이션에 메트릭을 요청하고, 응답에 타임스탬프가 없는 샘플에는 스크레이프 시작 시각을 붙입니다.",
+  "participants": [
+    {
+      "id": "prom",
+      "label": "Prometheus"
+    },
+    {
+      "id": "app",
+      "label": "애플리케이션"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "prom"
+      ],
+      "lines": [
+        "스크레이프 시작 시각 기록"
+      ]
+    },
+    {
+      "msg": [
+        "prom",
+        "app"
+      ],
+      "label": "1. GET /metrics"
+    },
+    {
+      "msg": [
+        "app",
+        "prom"
+      ],
+      "label": "2. 샘플 3개 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "prom",
+        "app"
+      ],
+      "lines": [
+        "뜨거운 커피 2 · 차가운 커피 1 · 뜨거운 차 1",
+        "타임스탬프가 없으므로 수집 시작 시각 부여"
+      ]
+    }
+  ]
+}

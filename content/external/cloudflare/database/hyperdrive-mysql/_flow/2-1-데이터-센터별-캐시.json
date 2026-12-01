@@ -1,0 +1,103 @@
+{
+  "caption": "Worker와 같은 머신의 Client와 원본 DB 가까이에 있는 Endpoint는 각각 자신이 실행되는 데이터 센터의 캐시를 사용합니다.",
+  "groups": [
+    {
+      "id": "dc-a",
+      "label": "데이터 센터 A",
+      "members": [
+        "worker",
+        "client",
+        "cache-a"
+      ]
+    },
+    {
+      "id": "dc-b",
+      "label": "데이터 센터 B",
+      "members": [
+        "endpoint",
+        "cache-b"
+      ]
+    },
+    {
+      "id": "machine",
+      "label": "같은 머신",
+      "members": [
+        "worker",
+        "client"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "worker",
+      "col": 0,
+      "row": 0,
+      "label": "Worker",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "Hyperdrive Client",
+      "kind": "proc"
+    },
+    {
+      "id": "endpoint",
+      "col": 1,
+      "row": 1,
+      "label": "Hyperdrive Endpoint",
+      "sub": "커넥션 풀",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 2,
+      "row": 1,
+      "label": "원본 DB",
+      "kind": "store"
+    },
+    {
+      "id": "cache-a",
+      "col": 0,
+      "row": 3,
+      "label": "데이터 센터 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "cache-b",
+      "col": 1,
+      "row": 3,
+      "label": "데이터 센터 캐시",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "worker",
+      "to": "client",
+      "label": "쿼리"
+    },
+    {
+      "from": "client",
+      "to": "endpoint",
+      "label": "전달"
+    },
+    {
+      "from": "endpoint",
+      "to": "database",
+      "label": "쿼리"
+    },
+    {
+      "from": "client",
+      "to": "cache-a",
+      "label": "캐시 조회"
+    },
+    {
+      "from": "endpoint",
+      "to": "cache-b",
+      "label": "캐시 조회"
+    }
+  ]
+}

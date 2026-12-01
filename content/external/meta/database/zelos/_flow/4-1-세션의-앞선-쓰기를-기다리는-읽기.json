@@ -1,0 +1,74 @@
+{
+  "caption": "RequestProcessor의 스케줄러는 세션별 큐와 적용할 쓰기를 함께 다루며, 같은 세션의 앞선 쓰기가 로컬에 적용된 뒤 뒤따르는 읽기를 진행합니다.",
+  "groups": [
+    {
+      "id": "processor",
+      "label": "RequestProcessor",
+      "members": [
+        "queues",
+        "scheduler"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "reads",
+      "col": 0,
+      "row": 2,
+      "label": "들어오는 읽기",
+      "kind": "src"
+    },
+    {
+      "id": "queues",
+      "col": 1,
+      "row": 0,
+      "label": "세션별 큐",
+      "sub": "세션 0 · 1 · n",
+      "kind": "store"
+    },
+    {
+      "id": "scheduler",
+      "col": 1,
+      "row": 2,
+      "label": "스케줄러",
+      "sub": "세션 내 읽기·쓰기 순서",
+      "kind": "proc"
+    },
+    {
+      "id": "writes",
+      "col": 1,
+      "row": 3,
+      "label": "적용할 쓰기",
+      "kind": "src"
+    },
+    {
+      "id": "local",
+      "col": 2,
+      "row": 2,
+      "label": "로컬 상태",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "reads",
+      "to": "scheduler",
+      "label": "읽기 전달"
+    },
+    {
+      "from": "queues",
+      "to": "scheduler",
+      "label": "세션별 요청"
+    },
+    {
+      "from": "writes",
+      "to": "scheduler",
+      "label": "쓰기 전달"
+    },
+    {
+      "from": "scheduler",
+      "to": "local",
+      "label": "변경 적용"
+    }
+  ]
+}

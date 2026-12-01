@@ -1,0 +1,115 @@
+{
+  "caption": "Worker와 원본 MySQL 서버에 사용하는 capability가 다를 수 있으므로, Client는 원본 응답을 Worker와 협상한 형식으로 변환합니다.",
+  "participants": [
+    {
+      "id": "worker",
+      "label": "Worker"
+    },
+    {
+      "id": "client",
+      "label": "Hyperdrive Client"
+    },
+    {
+      "id": "endpoint",
+      "label": "Hyperdrive Endpoint"
+    },
+    {
+      "id": "origin",
+      "label": "원본 MySQL 서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "worker",
+        "client"
+      ],
+      "lines": [
+        "연결 단계 · 인증·기능 협상",
+        "Worker용 capability 확정"
+      ]
+    },
+    {
+      "msg": [
+        "worker",
+        "client"
+      ],
+      "label": "1. COM_QUERY"
+    },
+    {
+      "msg": [
+        "client",
+        "endpoint"
+      ],
+      "label": "2. 쿼리 전달"
+    },
+    {
+      "alt": "풀에 열린 연결이 없는 경우",
+      "steps": [
+        {
+          "msg": [
+            "origin",
+            "endpoint"
+          ],
+          "label": "3. 초기 핸드셰이크",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "endpoint",
+            "origin"
+          ],
+          "label": "4. Hyperdrive 기능·인증"
+        },
+        {
+          "msg": [
+            "origin",
+            "endpoint"
+          ],
+          "label": "5. OK",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "msg": [
+        "endpoint",
+        "origin"
+      ],
+      "label": "6. COM_QUERY"
+    },
+    {
+      "msg": [
+        "origin",
+        "endpoint"
+      ],
+      "label": "7. 쿼리 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "endpoint",
+        "client"
+      ],
+      "label": "8. 응답 전달",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client"
+      ],
+      "lines": [
+        "응답을 Worker용",
+        "capability로 변환"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "worker"
+      ],
+      "label": "9. 변환된 응답",
+      "dashed": true
+    }
+  ]
+}

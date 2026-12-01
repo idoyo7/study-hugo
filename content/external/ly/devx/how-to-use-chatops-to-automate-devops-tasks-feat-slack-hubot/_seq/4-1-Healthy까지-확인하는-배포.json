@@ -1,0 +1,124 @@
+{
+  "caption": "Hubot은 선택한 애플리케이션마다 동기화와 헬스 확인을 반복하며, Healthy까지 확인한 뒤 Slack에 배포 완료를 알립니다.",
+  "participants": [
+    {
+      "id": "slack",
+      "label": "Slack 스레드"
+    },
+    {
+      "id": "hubot",
+      "label": "Hubot"
+    },
+    {
+      "id": "argo",
+      "label": "ArgoCD"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "hubot",
+        "slack"
+      ],
+      "label": "배포 시작 공지",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "hubot",
+        "argo"
+      ],
+      "label": "로그인·변경 버전 조회"
+    },
+    {
+      "msg": [
+        "argo",
+        "hubot"
+      ],
+      "label": "OutOfSync·버전",
+      "dashed": true
+    },
+    {
+      "note": [
+        "hubot",
+        "argo"
+      ],
+      "lines": [
+        "선택한 각 애플리케이션에",
+        "동기화와 헬스 확인 반복"
+      ]
+    },
+    {
+      "msg": [
+        "hubot",
+        "argo"
+      ],
+      "label": "Sync 요청"
+    },
+    {
+      "msg": [
+        "argo",
+        "hubot"
+      ],
+      "label": "Synced · Progressing",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "hubot",
+        "argo"
+      ],
+      "label": "헬스 상태 조회"
+    },
+    {
+      "note": [
+        "hubot",
+        "argo"
+      ],
+      "lines": [
+        "Progressing이면 준비 대기",
+        "헬스 상태를 다시 확인"
+      ]
+    },
+    {
+      "alt": "배포 성공",
+      "steps": [
+        {
+          "msg": [
+            "argo",
+            "hubot"
+          ],
+          "label": "Healthy",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "hubot",
+            "slack"
+          ],
+          "label": "전체 대상 배포 완료",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "배포 실패",
+      "elseSteps": [
+        {
+          "msg": [
+            "argo",
+            "hubot"
+          ],
+          "label": "실패 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "hubot",
+            "slack"
+          ],
+          "label": "실패 대상 안내",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

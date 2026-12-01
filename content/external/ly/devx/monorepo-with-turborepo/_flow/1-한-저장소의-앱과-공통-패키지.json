@@ -1,0 +1,106 @@
+{
+  "caption": "UVP는 하나의 저장소에서 앱과 공통 패키지를 관리하며, 스토리북과 데모 웹은 uvp를, uvp는 uvp-core를 의존합니다.",
+  "groups": [
+    {
+      "id": "repository",
+      "label": "UVP 모노레포",
+      "members": [
+        "storybook",
+        "web",
+        "scripts",
+        "tsconfig",
+        "uvp",
+        "core"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "apps",
+      "label": "apps",
+      "members": [
+        "storybook",
+        "web"
+      ],
+      "pad": 8
+    },
+    {
+      "id": "packages",
+      "label": "packages",
+      "members": [
+        "scripts",
+        "tsconfig",
+        "uvp",
+        "core"
+      ],
+      "pad": 8
+    }
+  ],
+  "nodes": [
+    {
+      "id": "storybook",
+      "col": 0,
+      "row": 0,
+      "label": "스토리북",
+      "kind": "sink"
+    },
+    {
+      "id": "web",
+      "col": 0,
+      "row": 1,
+      "label": "데모 웹",
+      "kind": "sink"
+    },
+    {
+      "id": "scripts",
+      "col": 1,
+      "row": 0,
+      "label": "scripts",
+      "sub": "Babel · ESLint",
+      "kind": "proc"
+    },
+    {
+      "id": "tsconfig",
+      "col": 2,
+      "row": 0,
+      "label": "tsconfig",
+      "sub": "타입스크립트 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "uvp",
+      "col": 1,
+      "row": 1,
+      "label": "uvp",
+      "sub": "UI 컴포넌트",
+      "kind": "proc"
+    },
+    {
+      "id": "core",
+      "col": 2,
+      "row": 1,
+      "label": "uvp-core",
+      "sub": "동영상 기본 기능",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "storybook",
+      "to": "uvp",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "web",
+      "to": "uvp",
+      "label": "의존",
+      "dashed": true
+    },
+    {
+      "from": "uvp",
+      "to": "core",
+      "label": "의존",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "caption": "컨트롤러는 스펙에 맞는 VM의 UUID를 기록한 뒤 상태를 반복 조회하며, ACTIVE에 도달하면 VerdaVM에 그 결과를 기록합니다.",
+  "participants": [
+    {
+      "id": "resource",
+      "label": "VerdaVM"
+    },
+    {
+      "id": "controller",
+      "label": "컨트롤러"
+    },
+    {
+      "id": "verda",
+      "label": "Verda API"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "resource",
+        "controller",
+        "verda"
+      ],
+      "lines": [
+        "생성과 상태 확인 함수는 함께 수행",
+        "UUID가 있으면 생성 생략, 없으면 상태 확인 대기",
+        "생성 스펙: flavor · image"
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "verda"
+      ],
+      "label": "UUID 없을 때 VM 생성"
+    },
+    {
+      "msg": [
+        "verda",
+        "controller"
+      ],
+      "label": "생성된 VM의 UUID",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "controller",
+        "resource"
+      ],
+      "label": "UUID 기록"
+    },
+    {
+      "msg": [
+        "controller",
+        "verda"
+      ],
+      "label": "UUID로 상태 조회"
+    },
+    {
+      "msg": [
+        "verda",
+        "controller"
+      ],
+      "label": "서버 상태",
+      "dashed": true
+    },
+    {
+      "alt": "ACTIVE 도달",
+      "steps": [
+        {
+          "msg": [
+            "controller",
+            "resource"
+          ],
+          "label": "ACTIVE 기록 후 종료"
+        }
+      ],
+      "elseLabel": "ACTIVE 미도달",
+      "elseSteps": [
+        {
+          "msg": [
+            "controller",
+            "resource"
+          ],
+          "label": "현재 상태 기록"
+        },
+        {
+          "note": [
+            "controller",
+            "verda"
+          ],
+          "lines": [
+            "일정 간격으로 조회와 상태 기록 반복"
+          ]
+        }
+      ]
+    }
+  ]
+}

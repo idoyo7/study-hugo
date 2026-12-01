@@ -1,0 +1,47 @@
+{
+  "caption": "지연 시간은 호출자가 작업을 시작하고 응답으로 완료를 확인할 때까지의 경과 시간으로, 서버 처리 시간만을 뜻하지 않습니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client"
+      ],
+      "lines": [
+        "작업 시작",
+        "지연 시간 측정 시작"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "작업 요청"
+    },
+    {
+      "note": [
+        "server"
+      ],
+      "lines": [
+        "요청 처리"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "완료 응답 · 측정 종료",
+      "dashed": true
+    }
+  ]
+}

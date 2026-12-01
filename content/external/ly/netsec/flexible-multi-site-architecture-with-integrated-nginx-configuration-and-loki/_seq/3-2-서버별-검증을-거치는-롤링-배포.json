@@ -1,0 +1,117 @@
+{
+  "caption": "Jenkins가 실행한 Ansible은 환경별 설정을 골라 서버마다 검증하며 순차 배포하고 문제가 발생한 시점에 중단합니다.",
+  "participants": [
+    {
+      "id": "jenkins",
+      "label": "Jenkins"
+    },
+    {
+      "id": "git",
+      "label": "Git 저장소"
+    },
+    {
+      "id": "ansible",
+      "label": "Ansible"
+    },
+    {
+      "id": "nginx",
+      "label": "대상 Nginx"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "jenkins",
+        "ansible"
+      ],
+      "label": "1. 환경·대상 지정과 실행"
+    },
+    {
+      "msg": [
+        "ansible",
+        "git"
+      ],
+      "label": "2. 최신 저장소 클론"
+    },
+    {
+      "msg": [
+        "git",
+        "ansible"
+      ],
+      "label": "3. 설정 파일",
+      "dashed": true
+    },
+    {
+      "note": [
+        "ansible"
+      ],
+      "lines": [
+        "환경별 마스터 설정과",
+        "서비스 설정 선택"
+      ]
+    },
+    {
+      "msg": [
+        "ansible",
+        "nginx"
+      ],
+      "label": "4. 설정 배포"
+    },
+    {
+      "msg": [
+        "ansible",
+        "nginx"
+      ],
+      "label": "5. 설정 문법 검사"
+    },
+    {
+      "alt": "문법 검사 정상",
+      "steps": [
+        {
+          "msg": [
+            "nginx",
+            "ansible"
+          ],
+          "label": "6. 검사 통과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "ansible",
+            "nginx"
+          ],
+          "label": "7. 리로드·상태 확인"
+        },
+        {
+          "msg": [
+            "nginx",
+            "ansible"
+          ],
+          "label": "8. 구동 상태",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "문법 검사 오류",
+      "elseSteps": [
+        {
+          "msg": [
+            "nginx",
+            "ansible"
+          ],
+          "label": "6. 오류",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "ansible",
+        "nginx"
+      ],
+      "lines": [
+        "서버별 순차 반복",
+        "문법·구동 문제가 발생하면 배포 중단"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "caption": "각 Nginx 서버의 Promtail이 JSON 접속 로그에 공통 라벨을 붙여 Kubernetes의 Loki로 보내고 Grafana가 수집한 로그를 조회합니다.",
+  "groups": [
+    {
+      "id": "server-a",
+      "label": "Nginx 서버 A",
+      "members": [
+        "nginx-a",
+        "promtail-a"
+      ]
+    },
+    {
+      "id": "server-b",
+      "label": "Nginx 서버 B",
+      "members": [
+        "nginx-b",
+        "promtail-b"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "members": [
+        "loki"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "nginx-a",
+      "col": 0,
+      "row": 0,
+      "label": "Nginx",
+      "sub": "JSON 접속 로그",
+      "kind": "src"
+    },
+    {
+      "id": "nginx-b",
+      "col": 0,
+      "row": 2,
+      "label": "Nginx",
+      "sub": "JSON 접속 로그",
+      "kind": "src"
+    },
+    {
+      "id": "promtail-a",
+      "col": 1,
+      "row": 0,
+      "label": "Promtail",
+      "sub": "공통 라벨",
+      "kind": "proc"
+    },
+    {
+      "id": "promtail-b",
+      "col": 1,
+      "row": 2,
+      "label": "Promtail",
+      "sub": "공통 라벨",
+      "kind": "proc"
+    },
+    {
+      "id": "loki",
+      "col": 2,
+      "row": 1,
+      "label": "Loki",
+      "kind": "store"
+    },
+    {
+      "id": "grafana",
+      "col": 2,
+      "row": 3,
+      "label": "Grafana",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "nginx-a",
+      "to": "promtail-a",
+      "label": "파일 읽기"
+    },
+    {
+      "from": "nginx-b",
+      "to": "promtail-b",
+      "label": "파일 읽기"
+    },
+    {
+      "from": "promtail-a",
+      "to": "loki",
+      "label": "로그 전송"
+    },
+    {
+      "from": "promtail-b",
+      "to": "loki",
+      "label": "로그 전송"
+    },
+    {
+      "from": "loki",
+      "to": "grafana",
+      "label": "조회 결과"
+    }
+  ]
+}

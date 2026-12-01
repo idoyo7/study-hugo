@@ -1,0 +1,126 @@
+{
+  "caption": "2026년 개선을 반영하면 2031년 비압축 환산 처리량 전망은 약 28TB/s에서 약 14TB/s로 낮아집니다.",
+  "note": "과거는 비압축 환산값, 미래는 전망입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "TB/s",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "과거 muxed",
+      "sub": "2021년 말",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.2,
+          "label": "약 0.2TB/s",
+          "sub": "과거 평균의 환산 추정",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "과거 demuxed",
+      "sub": "2024년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "label": "약 0.3TB/s",
+          "sub": "gzip 평균의 환산 추정",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "최근 평균",
+      "sub": "2026년 5월",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "label": "약 1.4TB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "改善 반영",
+      "sub": "2026년 9월",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.2,
+          "label": "약 1.2TB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "개선 전 전망",
+      "sub": "2028년 중반",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "약 6TB/s",
+          "sub": "연 90.3% · 배증 12.9개월",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "개선 후 전망",
+      "sub": "2028년 중반",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4TB/s",
+          "sub": "연 66.4% · 배증 16.3개월",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "개선 전 전망",
+      "sub": "2031년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "약 28TB/s",
+          "sub": "2026년 5월 추세 기준",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "개선 후 전망",
+      "sub": "2031년",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "약 14TB/s",
+          "sub": "2026년 9월까지 개선 반영",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

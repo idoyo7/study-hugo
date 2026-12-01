@@ -1,0 +1,75 @@
+{
+  "caption": "CRD를 등록하면 쿠버네티스 API 서버가 기존 Pod API와 함께 VerdaVM API를 제공해 컨트롤러와 클라이언트의 요청을 받습니다.",
+  "nodes": [
+    {
+      "id": "controller",
+      "col": 0,
+      "row": 0,
+      "label": "컨트롤러",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 0,
+      "row": 2,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 1,
+      "label": "요청 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "pod-api",
+      "col": 2,
+      "row": 0,
+      "label": "Pod API",
+      "sub": "기존 리소스",
+      "kind": "proc"
+    },
+    {
+      "id": "vm-api",
+      "col": 2,
+      "row": 2,
+      "label": "VerdaVM API",
+      "sub": "CRD로 등록",
+      "kind": "proc"
+    }
+  ],
+  "groups": [
+    {
+      "id": "api-server",
+      "label": "쿠버네티스 API 서버",
+      "members": [
+        "api",
+        "pod-api",
+        "vm-api"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "controller",
+      "to": "api",
+      "label": "요청"
+    },
+    {
+      "from": "client",
+      "to": "api",
+      "label": "요청"
+    },
+    {
+      "from": "api",
+      "to": "pod-api",
+      "label": "CRUD"
+    },
+    {
+      "from": "api",
+      "to": "vm-api",
+      "label": "CRUD"
+    }
+  ]
+}

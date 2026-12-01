@@ -1,0 +1,103 @@
+{
+  "caption": "단일 메시지에는 요청·응답·캐시 필드가 함께 들어 있었으며, edge 묶음만으로도 45개 필드를 포함했습니다.",
+  "note": "별도 단일 필드: timestamp, zoneId, zonePlan, ownerId, zoneName, hosterId, brandId, rayId",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "개",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "클라이언트 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "clientRequest",
+          "sub": "26개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "엣지 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "edgeResponse",
+          "sub": "10개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "엣지",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "edge",
+          "sub": "45개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "엣지 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "edgeRequest",
+          "sub": "8개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "캐시 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "cacheResponse",
+          "sub": "12개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "캐시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "cache",
+          "sub": "18개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "캐시 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "cacheRequest",
+          "sub": "2개 필드",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "caption": "신규 IDC에만 쓰기를 허용하는 검토안에서는 초기 복제를 완료해도 이후 변경이 신규 DB에만 쌓이므로 두 IDC의 데이터가 달라집니다.",
+  "participants": [
+    {
+      "id": "old-api",
+      "label": "기존 IDC API"
+    },
+    {
+      "id": "old-db",
+      "label": "기존 IDC DB"
+    },
+    {
+      "id": "new-db",
+      "label": "신규 IDC DB"
+    },
+    {
+      "id": "new-api",
+      "label": "신규 IDC API"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "old-db",
+        "new-db"
+      ],
+      "label": "기존 데이터 복제",
+      "dashed": true
+    },
+    {
+      "note": [
+        "old-api",
+        "new-api"
+      ],
+      "lines": [
+        "복제 완료 후 트래픽 이전",
+        "기존 IDC 쓰기 차단 · 신규 IDC 쓰기 허용"
+      ]
+    },
+    {
+      "msg": [
+        "old-api",
+        "old-db"
+      ],
+      "label": "읽기"
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "쓰기"
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "읽기"
+    },
+    {
+      "note": [
+        "old-db",
+        "new-db"
+      ],
+      "lines": [
+        "새 데이터는 신규 DB에만 누적",
+        "롤백 시 기존 DB로 변경 데이터 이전 필요"
+      ]
+    }
+  ]
+}

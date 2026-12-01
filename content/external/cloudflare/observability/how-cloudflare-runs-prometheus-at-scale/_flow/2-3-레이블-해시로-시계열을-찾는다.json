@@ -1,0 +1,81 @@
+{
+  "caption": "TSDB의 Head 맵은 메트릭 이름까지 포함한 레이블 집합의 해시로 memSeries를 찾으며, memSeries는 레이블 사본과 샘플 청크를 보관합니다.",
+  "groups": [
+    {
+      "id": "head",
+      "label": "TSDB · Head",
+      "members": [
+        "map",
+        "series",
+        "labels",
+        "chunks"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 1,
+      "label": "이름·레이블",
+      "sub": "__name__ 포함",
+      "kind": "src"
+    },
+    {
+      "id": "map",
+      "col": 1,
+      "row": 1,
+      "label": "Head 맵",
+      "sub": "키: 레이블 해시",
+      "kind": "store"
+    },
+    {
+      "id": "series",
+      "col": 2,
+      "row": 1,
+      "label": "memSeries",
+      "kind": "store"
+    },
+    {
+      "id": "labels",
+      "col": 2,
+      "row": 0,
+      "label": "레이블 사본",
+      "sub": "시계열마다 한 번 저장",
+      "kind": "store"
+    },
+    {
+      "id": "chunks",
+      "col": 2,
+      "row": 2,
+      "label": "샘플 청크",
+      "sub": "타임스탬프·값 쌍",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "map",
+      "label": "해시 조회"
+    },
+    {
+      "from": "map",
+      "to": "series",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "series",
+      "to": "labels",
+      "label": "보관",
+      "dashed": true
+    },
+    {
+      "from": "series",
+      "to": "chunks",
+      "label": "보관",
+      "dashed": true
+    }
+  ]
+}

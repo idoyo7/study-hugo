@@ -1,0 +1,102 @@
+{
+  "caption": "쿠버네티스에서는 DB의 Flow를 읽는 오케스트레이터가 Flow별 파드를 관리하고, Ingress Router가 외부 시스템의 요청을 해당 파드로 전달합니다.",
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "쿠버네티스",
+      "members": [
+        "orchestrator",
+        "ingress",
+        "pod1",
+        "pod2"
+      ],
+      "pad": 24
+    },
+    {
+      "id": "deployments",
+      "label": "디플로이먼트",
+      "members": [
+        "ingress",
+        "pod1",
+        "pod2"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "db",
+      "col": 0,
+      "row": 0,
+      "label": "DB",
+      "sub": "Flow 구성",
+      "kind": "store"
+    },
+    {
+      "id": "orchestrator",
+      "col": 1,
+      "row": 0,
+      "label": "오케스트레이터",
+      "kind": "proc"
+    },
+    {
+      "id": "external",
+      "col": 0,
+      "row": 2,
+      "label": "외부 시스템",
+      "kind": "src"
+    },
+    {
+      "id": "ingress",
+      "col": 1,
+      "row": 2,
+      "label": "Ingress Router",
+      "kind": "proc"
+    },
+    {
+      "id": "pod1",
+      "col": 2,
+      "row": 2,
+      "label": "FastAPI 파드",
+      "sub": "Flow 1",
+      "kind": "proc"
+    },
+    {
+      "id": "pod2",
+      "col": 2,
+      "row": 3,
+      "label": "FastAPI 파드",
+      "sub": "Flow 2",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "orchestrator",
+      "to": "db",
+      "label": "조회",
+      "dashed": true
+    },
+    {
+      "from": "orchestrator",
+      "to": "deployments",
+      "label": "생성·관리",
+      "dashed": true
+    },
+    {
+      "from": "external",
+      "to": "ingress",
+      "label": "API 호출"
+    },
+    {
+      "from": "ingress",
+      "to": "pod1",
+      "label": "전달"
+    },
+    {
+      "from": "ingress",
+      "to": "pod2",
+      "label": "전달"
+    }
+  ]
+}

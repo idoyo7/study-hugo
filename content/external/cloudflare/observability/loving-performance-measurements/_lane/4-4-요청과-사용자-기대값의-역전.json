@@ -1,0 +1,65 @@
+{
+  "caption": "같은 표본에서도 개별 요청 지연의 기대값은 경쟁 CDN이 낮지만, 90개 요청을 고려한 사용자 지연의 기대값은 Cloudflare가 낮습니다.",
+  "note": "원문 후속 표의 기대값 · 사용자 지연은 90개 요청 필요 가정으로 계산한 값",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "ms",
+    "ticks": [
+      0,
+      100,
+      200,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Cloudflare",
+      "sub": "개별 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 141.9,
+          "label": "141.9ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "개별 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 129.9,
+          "label": "129.9ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloudflare",
+      "sub": "90개 요청 사용자",
+      "segments": [
+        {
+          "start": 0,
+          "end": 207.9,
+          "label": "207.9ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "90개 요청 사용자",
+      "segments": [
+        {
+          "start": 0,
+          "end": 281.8,
+          "label": "281.8ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

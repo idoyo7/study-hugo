@@ -1,0 +1,101 @@
+{
+  "caption": "서비스마다 사용하는 관리 도구가 달라 설정 기록이 Ticket·위키·GitHub로 흩어졌고, 모니터링 변경에는 이유가 남지 않았습니다.",
+  "nodes": [
+    {
+      "id": "manual",
+      "col": 0,
+      "row": 0,
+      "label": "위키 매뉴얼",
+      "sub": "Service C",
+      "kind": "proc"
+    },
+    {
+      "id": "verda",
+      "col": 0,
+      "row": 1,
+      "label": "Verda 대시보드",
+      "sub": "Service A·B·C",
+      "kind": "proc"
+    },
+    {
+      "id": "script",
+      "col": 0,
+      "row": 2,
+      "label": "Shell·Python",
+      "sub": "Service A·B",
+      "kind": "proc"
+    },
+    {
+      "id": "monitor",
+      "col": 0,
+      "row": 3,
+      "label": "모니터링 대시보드",
+      "sub": "Service D",
+      "kind": "proc"
+    },
+    {
+      "id": "ticket",
+      "col": 1,
+      "row": 0,
+      "label": "Ticket",
+      "kind": "store"
+    },
+    {
+      "id": "wiki",
+      "col": 1,
+      "row": 1,
+      "label": "위키·메모",
+      "kind": "store"
+    },
+    {
+      "id": "github",
+      "col": 1,
+      "row": 2,
+      "label": "GitHub 저장소",
+      "sub": "스크립트 일부만",
+      "kind": "store"
+    },
+    {
+      "id": "missing",
+      "col": 1,
+      "row": 3,
+      "label": "변경 이유 기록",
+      "sub": "없음",
+      "kind": "store",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "manual",
+      "to": "ticket",
+      "label": "기록"
+    },
+    {
+      "from": "verda",
+      "to": "ticket",
+      "label": "기록"
+    },
+    {
+      "from": "verda",
+      "to": "wiki",
+      "label": "기록"
+    },
+    {
+      "from": "script",
+      "to": "wiki",
+      "label": "기록"
+    },
+    {
+      "from": "script",
+      "to": "github",
+      "label": "저장"
+    },
+    {
+      "from": "monitor",
+      "to": "missing",
+      "label": "누락",
+      "dashed": true
+    }
+  ]
+}

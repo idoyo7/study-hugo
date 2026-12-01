@@ -1,0 +1,112 @@
+{
+  "caption": "Python 구현의 응답 측정 화면에서는 전송 시작까지의 시간이 10.60초로 전체 소요 시간 대부분을 차지합니다.",
+  "note": "각 항목은 상세 시간 창의 표시값이며, Total은 단계별 시간과 별도로 표시한 전체 시간입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 11000,
+    "unit": "ms",
+    "ticks": [
+      0,
+      2000,
+      4000,
+      6000,
+      8000,
+      10000,
+      11000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "준비",
+      "sub": "Prepare",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.08,
+          "label": "2.08ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "소켓 초기화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.53,
+          "label": "0.53ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "DNS 조회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.16,
+          "label": "0.16ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TCP 연결",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.73,
+          "label": "2.73ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전송 시작",
+      "sub": "Transfer Start",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10600,
+          "label": "10.60초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "다운로드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.73,
+          "label": "5.73ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "처리",
+      "sub": "Process",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.49,
+          "label": "0.49ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체",
+      "sub": "Total",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10600,
+          "label": "10.60초",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

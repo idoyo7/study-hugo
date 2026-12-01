@@ -1,0 +1,85 @@
+{
+  "caption": "제품별 스키마로 분리한 직후 압축 처리량은 약 35GB/s에서 약 22GB/s로 낮아졌지만, 이후 다시 증가했습니다.",
+  "note": "전망은 관측값과 구분합니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 160,
+    "unit": "GB/s",
+    "ticks": [
+      0,
+      40,
+      80,
+      120,
+      160
+    ]
+  },
+  "lanes": [
+    {
+      "label": "분리 전",
+      "sub": "2021년 말",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35GB/s",
+          "sub": "muxed/gzip 관측",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "분리 직후",
+      "sub": "2022년 초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22,
+          "label": "약 22GB/s",
+          "sub": "demuxed/gzip 관측",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "이후 증가",
+      "sub": "2024년 중반",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "label": "약 74GB/s",
+          "sub": "demuxed/gzip 관측",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "2021년 추세",
+      "sub": "2024년 말 전망",
+      "segments": [
+        {
+          "start": 0,
+          "end": 156,
+          "label": "약 156GB/s",
+          "sub": "연 65.0% 성장 전망",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "2024년 추세",
+      "sub": "2024년 말 전망",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97,
+          "label": "약 97GB/s",
+          "sub": "연 78.8% 성장 전망",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

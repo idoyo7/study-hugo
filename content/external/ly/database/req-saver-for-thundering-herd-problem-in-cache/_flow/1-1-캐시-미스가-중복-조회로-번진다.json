@@ -1,0 +1,54 @@
+{
+  "caption": "별도 제어가 없는 캐시 미스에서는 같은 값을 찾는 N개 요청이 백엔드 조회와 캐시 기록을 각각 N번 일으킵니다.",
+  "nodes": [
+    {
+      "id": "clients",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "sub": "같은 값의 N개 요청",
+      "kind": "src"
+    },
+    {
+      "id": "app",
+      "col": 1,
+      "row": 0,
+      "label": "애플리케이션",
+      "sub": "중복 요청 제어 없음",
+      "kind": "proc"
+    },
+    {
+      "id": "backend",
+      "col": 2,
+      "row": 0,
+      "label": "MySQL",
+      "sub": "백엔드 예시",
+      "kind": "store"
+    },
+    {
+      "id": "cache",
+      "col": 1,
+      "row": 1,
+      "label": "Redis",
+      "sub": "캐시",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "clients",
+      "to": "app",
+      "label": "요청"
+    },
+    {
+      "from": "app",
+      "to": "backend",
+      "label": "N번 조회"
+    },
+    {
+      "from": "app",
+      "to": "cache",
+      "label": "조회 후 N번 기록"
+    }
+  ]
+}

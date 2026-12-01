@@ -1,0 +1,91 @@
+{
+  "caption": "각 게임은 LINE GAME PLATFORM의 플랫폼 기능 중 필요한 것만 선택해 도입합니다.",
+  "groups": [
+    {
+      "id": "platform",
+      "label": "LINE GAME PLATFORM",
+      "members": [
+        "platform1",
+        "platform2",
+        "platform3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "game1",
+      "col": 0,
+      "row": 0,
+      "label": "Game 1",
+      "kind": "src"
+    },
+    {
+      "id": "game2",
+      "col": 0,
+      "row": 1,
+      "label": "Game 2",
+      "kind": "src"
+    },
+    {
+      "id": "game3",
+      "col": 0,
+      "row": 2,
+      "label": "Game 3",
+      "kind": "src"
+    },
+    {
+      "id": "game4",
+      "col": 0,
+      "row": 3,
+      "label": "Game 4",
+      "kind": "src"
+    },
+    {
+      "id": "platform1",
+      "col": 1,
+      "row": 0,
+      "label": "Platform 1",
+      "kind": "proc"
+    },
+    {
+      "id": "platform2",
+      "col": 1,
+      "row": 1,
+      "label": "Platform 2",
+      "kind": "proc"
+    },
+    {
+      "id": "platform3",
+      "col": 1,
+      "row": 2,
+      "label": "Platform 3",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "game1",
+      "to": "platform",
+      "label": "선택",
+      "dashed": true
+    },
+    {
+      "from": "game2",
+      "to": "platform",
+      "label": "선택",
+      "dashed": true
+    },
+    {
+      "from": "game3",
+      "to": "platform",
+      "label": "선택",
+      "dashed": true
+    },
+    {
+      "from": "game4",
+      "to": "platform",
+      "label": "선택",
+      "dashed": true
+    }
+  ]
+}

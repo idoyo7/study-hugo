@@ -1,0 +1,67 @@
+{
+  "caption": "90개 요청이 필요하다고 가정한 사용자별 최악 요청 지연은 중앙값에서 거의 같지만, p99에서는 Cloudflare가 훨씬 짧습니다.",
+  "note": "페이지 요청 180개 초과 중 90개 필요 가정 · 원문의 확률 모형으로 환산한 값",
+  "axis": {
+    "kind": "linear",
+    "max": 5000,
+    "unit": "ms",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Cloudflare",
+      "sub": "사용자 p50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 198.4,
+          "label": "198.4ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "사용자 p50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 196.5692,
+          "label": "196.5692ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloudflare",
+      "sub": "사용자 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1907.0208,
+          "label": "1,907.0208ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "사용자 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4664.6367,
+          "label": "4,664.6367ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

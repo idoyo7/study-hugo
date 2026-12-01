@@ -1,0 +1,63 @@
+{
+  "caption": "개발 팀의 직접 코드 작성과 다른 팀의 AI 에이전트 요청은 같은 GitOps 파이프라인의 PR·리뷰·배포 절차로 모입니다.",
+  "nodes": [
+    {
+      "id": "developers",
+      "col": 0,
+      "row": 0,
+      "label": "A 서비스 개발 팀",
+      "kind": "src"
+    },
+    {
+      "id": "code",
+      "col": 1,
+      "row": 0,
+      "label": "Terragrunt 코드",
+      "kind": "store"
+    },
+    {
+      "id": "teams",
+      "col": 0,
+      "row": 2,
+      "label": "다른 팀",
+      "kind": "src"
+    },
+    {
+      "id": "agent",
+      "col": 1,
+      "row": 2,
+      "label": "AI 에이전트",
+      "kind": "proc"
+    },
+    {
+      "id": "pipeline",
+      "col": 2,
+      "row": 1,
+      "label": "GitOps 파이프라인",
+      "sub": "PR·리뷰·배포",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "developers",
+      "to": "code",
+      "label": "작성"
+    },
+    {
+      "from": "code",
+      "to": "pipeline",
+      "label": "PR 제출"
+    },
+    {
+      "from": "teams",
+      "to": "agent",
+      "label": "요청"
+    },
+    {
+      "from": "agent",
+      "to": "pipeline",
+      "label": "PR 생성"
+    }
+  ]
+}

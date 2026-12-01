@@ -1,0 +1,129 @@
+{
+  "caption": "사용자 요청은 Slack과 Hubot을 거쳐 인프라스트럭처 레이어의 도구로 전달됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "request-layer",
+      "label": "요청 레이어",
+      "members": [
+        "user"
+      ]
+    },
+    {
+      "id": "bot-layer",
+      "label": "Slack · Hubot",
+      "members": [
+        "slack",
+        "hubot"
+      ]
+    },
+    {
+      "id": "infra-layer",
+      "label": "인프라스트럭처 레이어",
+      "members": [
+        "elastic",
+        "jenkins",
+        "argo",
+        "jira",
+        "verda"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "sub": "실행 권한 보유",
+      "kind": "src"
+    },
+    {
+      "id": "slack",
+      "col": 1,
+      "row": 1,
+      "label": "Slack",
+      "kind": "proc"
+    },
+    {
+      "id": "hubot",
+      "col": 1,
+      "row": 2,
+      "label": "Hubot",
+      "kind": "proc"
+    },
+    {
+      "id": "elastic",
+      "col": 2,
+      "row": 0,
+      "label": "Elasticsearch",
+      "kind": "query"
+    },
+    {
+      "id": "jenkins",
+      "col": 2,
+      "row": 1,
+      "label": "Jenkins",
+      "kind": "proc"
+    },
+    {
+      "id": "argo",
+      "col": 3,
+      "row": 1,
+      "label": "ArgoCD",
+      "kind": "proc"
+    },
+    {
+      "id": "jira",
+      "col": 2,
+      "row": 2,
+      "label": "Jira",
+      "kind": "store"
+    },
+    {
+      "id": "verda",
+      "col": 2,
+      "row": 3,
+      "label": "Verda",
+      "sub": "사내 클라우드",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "slack",
+      "label": "요청"
+    },
+    {
+      "from": "slack",
+      "to": "hubot",
+      "label": "메시지 전달"
+    },
+    {
+      "from": "hubot",
+      "to": "elastic",
+      "label": "로그조회"
+    },
+    {
+      "from": "hubot",
+      "to": "jenkins",
+      "label": "배포"
+    },
+    {
+      "from": "jenkins",
+      "to": "argo",
+      "label": "배포연계"
+    },
+    {
+      "from": "hubot",
+      "to": "jira",
+      "label": "일감관리"
+    },
+    {
+      "from": "hubot",
+      "to": "verda",
+      "label": "인프라"
+    }
+  ]
+}

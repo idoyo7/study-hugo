@@ -1,0 +1,74 @@
+{
+  "caption": "Redis Service도 컨트롤러가 replicas에 맞춰 관리하며, 그림의 세 인스턴스는 파드 대신 Verda의 VM으로 만들어집니다.",
+  "nodes": [
+    {
+      "id": "redis",
+      "col": 0,
+      "row": 1,
+      "label": "Redis Service",
+      "sub": "replicas: 3",
+      "kind": "src"
+    },
+    {
+      "id": "controller",
+      "col": 1,
+      "row": 1,
+      "label": "컨트롤러",
+      "kind": "proc"
+    },
+    {
+      "id": "vm-a",
+      "col": 2,
+      "row": 0,
+      "label": "VM",
+      "kind": "sink"
+    },
+    {
+      "id": "vm-b",
+      "col": 2,
+      "row": 1,
+      "label": "VM",
+      "kind": "sink"
+    },
+    {
+      "id": "vm-c",
+      "col": 2,
+      "row": 2,
+      "label": "VM",
+      "kind": "sink"
+    }
+  ],
+  "groups": [
+    {
+      "id": "verda",
+      "label": "Verda",
+      "members": [
+        "vm-a",
+        "vm-b",
+        "vm-c"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "redis",
+      "to": "controller",
+      "label": "이벤트"
+    },
+    {
+      "from": "controller",
+      "to": "vm-a",
+      "label": "생성"
+    },
+    {
+      "from": "controller",
+      "to": "vm-b",
+      "label": "생성"
+    },
+    {
+      "from": "controller",
+      "to": "vm-c",
+      "label": "생성"
+    }
+  ]
+}

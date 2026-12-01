@@ -1,0 +1,70 @@
+{
+  "caption": "IaC 도입으로 기대한 변화는 콘솔의 수동 생성·환경 재생성·개별 수정을 코드 선언·재사용·일괄 반영으로 바꾸는 것입니다.",
+  "nodes": [
+    {
+      "id": "create-before",
+      "col": 0,
+      "row": 0,
+      "label": "리소스 생성",
+      "sub": "콘솔에서 수동 생성",
+      "kind": "src"
+    },
+    {
+      "id": "create-after",
+      "col": 1,
+      "row": 0,
+      "label": "리소스 생성",
+      "sub": "코드 선언 후\nPR·리뷰·Apply",
+      "kind": "sink"
+    },
+    {
+      "id": "clone-before",
+      "col": 0,
+      "row": 1,
+      "label": "환경 복제",
+      "sub": "기존 환경 참고 후\n수동 재생성",
+      "kind": "src"
+    },
+    {
+      "id": "clone-after",
+      "col": 1,
+      "row": 1,
+      "label": "환경 복제",
+      "sub": "코드 복사·값 변경",
+      "kind": "sink"
+    },
+    {
+      "id": "bulk-before",
+      "col": 0,
+      "row": 2,
+      "label": "일괄 변경",
+      "sub": "콘솔에서 하나씩 수정",
+      "kind": "src"
+    },
+    {
+      "id": "bulk-after",
+      "col": 1,
+      "row": 2,
+      "label": "일괄 변경",
+      "sub": "코드 수정 한 번으로\n일괄 반영",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "create-before",
+      "to": "create-after",
+      "label": "전환"
+    },
+    {
+      "from": "clone-before",
+      "to": "clone-after",
+      "label": "전환"
+    },
+    {
+      "from": "bulk-before",
+      "to": "bulk-after",
+      "label": "전환"
+    }
+  ]
+}

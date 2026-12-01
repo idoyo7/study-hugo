@@ -1,0 +1,74 @@
+{
+  "caption": "Context OS는 에이전트 애플리케이션과 모델 API 사이에서 VFS, MVC, 메모리 가지치기, AST 격리를 담당하는 커널로 설계됐습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "os",
+      "label": "Context OS",
+      "members": [
+        "vfs",
+        "mvc",
+        "pruning",
+        "ast"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "col": 0,
+      "row": 0,
+      "label": "Agent App",
+      "sub": "비즈니스 로직",
+      "kind": "src"
+    },
+    {
+      "id": "vfs",
+      "col": 1,
+      "row": 0,
+      "label": "VFS",
+      "kind": "store"
+    },
+    {
+      "id": "mvc",
+      "col": 2,
+      "row": 0,
+      "label": "MVC 파이프라인",
+      "kind": "proc"
+    },
+    {
+      "id": "pruning",
+      "col": 1,
+      "row": 1,
+      "label": "메모리 가지치기",
+      "kind": "proc"
+    },
+    {
+      "id": "ast",
+      "col": 2,
+      "row": 1,
+      "label": "AST 격리",
+      "kind": "proc"
+    },
+    {
+      "id": "model",
+      "col": 3,
+      "row": 0,
+      "label": "LLM API",
+      "sub": "파운데이션 모델",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "os",
+      "label": "요청"
+    },
+    {
+      "from": "os",
+      "to": "model",
+      "label": "전송"
+    }
+  ]
+}

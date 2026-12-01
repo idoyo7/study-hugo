@@ -1,0 +1,127 @@
+{
+  "caption": "도메인 전문가가 진행하는 데이터 준비부터 테스트까지의 다섯 단계는 데이터셋·모델·RAG·오케스트레이션·평가 지표의 지원을 받습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "dataset",
+      "col": 0,
+      "row": 0,
+      "label": "데이터셋",
+      "sub": "Crawler 연계",
+      "kind": "store"
+    },
+    {
+      "id": "model",
+      "col": 1,
+      "row": 0,
+      "label": "모델",
+      "kind": "proc"
+    },
+    {
+      "id": "rag",
+      "col": 2,
+      "row": 0,
+      "label": "RAG",
+      "sub": "Parser 연계",
+      "kind": "proc"
+    },
+    {
+      "id": "orchestration",
+      "col": 3,
+      "row": 0,
+      "label": "오케스트레이션",
+      "kind": "proc"
+    },
+    {
+      "id": "metric",
+      "col": 4,
+      "row": 0,
+      "label": "평가 지표",
+      "kind": "query"
+    },
+    {
+      "id": "input",
+      "col": 0,
+      "row": 1,
+      "label": "데이터 준비",
+      "kind": "src"
+    },
+    {
+      "id": "prompt",
+      "col": 1,
+      "row": 1,
+      "label": "프롬프트 작성",
+      "kind": "proc"
+    },
+    {
+      "id": "application",
+      "col": 2,
+      "row": 1,
+      "label": "애플리케이션",
+      "sub": "제작",
+      "kind": "proc"
+    },
+    {
+      "id": "deployment",
+      "col": 3,
+      "row": 1,
+      "label": "배포",
+      "kind": "proc"
+    },
+    {
+      "id": "test",
+      "col": 4,
+      "row": 1,
+      "label": "테스트",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dataset",
+      "to": "input",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "model",
+      "to": "prompt",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "rag",
+      "to": "application",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "orchestration",
+      "to": "deployment",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "metric",
+      "to": "test",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "input",
+      "to": "prompt"
+    },
+    {
+      "from": "prompt",
+      "to": "application"
+    },
+    {
+      "from": "application",
+      "to": "deployment"
+    },
+    {
+      "from": "deployment",
+      "to": "test"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "caption": "Client와 Endpoint가 같은 데이터 센터에 있으면 서로 다른 머신에서 실행되더라도 하나의 데이터 센터 캐시를 공유합니다.",
+  "groups": [
+    {
+      "id": "datacenter",
+      "label": "같은 데이터 센터",
+      "members": [
+        "worker",
+        "client",
+        "endpoint",
+        "cache"
+      ]
+    },
+    {
+      "id": "machine-1",
+      "label": "머신 1",
+      "members": [
+        "worker",
+        "client"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "machine-2",
+      "label": "머신 2",
+      "members": [
+        "endpoint"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "worker",
+      "col": 0,
+      "row": 0,
+      "label": "Worker",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "Hyperdrive Client",
+      "kind": "proc"
+    },
+    {
+      "id": "endpoint",
+      "col": 1,
+      "row": 1,
+      "label": "Hyperdrive Endpoint",
+      "sub": "커넥션 풀",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 2,
+      "row": 1,
+      "label": "원본 DB",
+      "kind": "store"
+    },
+    {
+      "id": "cache",
+      "col": 0,
+      "row": 3,
+      "label": "공유 캐시",
+      "sub": "데이터 센터 캐시",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "worker",
+      "to": "client",
+      "label": "쿼리"
+    },
+    {
+      "from": "client",
+      "to": "endpoint",
+      "label": "전달"
+    },
+    {
+      "from": "endpoint",
+      "to": "database",
+      "label": "쿼리"
+    },
+    {
+      "from": "client",
+      "to": "cache",
+      "label": "캐시 조회"
+    },
+    {
+      "from": "endpoint",
+      "to": "cache",
+      "label": "조회"
+    }
+  ]
+}

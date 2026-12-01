@@ -1,0 +1,91 @@
+{
+  "caption": "같은 단일 메시지에는 오리진·백엔드·Worker·Argo의 필드까지 함께 들어 있었습니다.",
+  "note": "별도 단일 필드: securityLevel, flags, unstable, unstablePublic, rayId2, tenantId, connectionId, ratePlan",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "개",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "오리진 응답",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "originResponse",
+          "sub": "8개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "오리진",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "origin",
+          "sub": "19개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "백엔드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "backend",
+          "sub": "10개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "엣지 Worker",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "edgeWorker",
+          "sub": "13개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Argo 라우팅",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "argoSmartRouteConfig",
+          "sub": "3개 필드",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Argo 터널",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "argoTunnel",
+          "sub": "3개 필드",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

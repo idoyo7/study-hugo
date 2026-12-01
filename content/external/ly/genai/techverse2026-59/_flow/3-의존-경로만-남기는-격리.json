@@ -1,0 +1,75 @@
+{
+  "caption": "PathAlign은 AST에서 의존 경로를 보존한 실행 서브그래프를 VFS에 배치하고, 무관한 주석과 보조 함수 및 연결되지 않은 코드를 제거합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "vfs",
+      "label": "VFS",
+      "members": [
+        "memory"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "col": 0,
+      "row": 1,
+      "label": "소스 파일",
+      "kind": "src"
+    },
+    {
+      "id": "ast",
+      "col": 1,
+      "row": 1,
+      "label": "AST 노드 맵",
+      "kind": "proc"
+    },
+    {
+      "id": "subgraph",
+      "col": 2,
+      "row": 0,
+      "label": "실행 서브그래프",
+      "sub": "의존 관계 보존",
+      "kind": "proc"
+    },
+    {
+      "id": "discard",
+      "col": 2,
+      "row": 2,
+      "label": "제거 대상",
+      "sub": "주석·보조 함수·단절 코드",
+      "kind": "sink"
+    },
+    {
+      "id": "memory",
+      "col": 3,
+      "row": 0,
+      "label": "/memory",
+      "sub": "원문 그림의 저장 경로",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "ast",
+      "label": "파싱"
+    },
+    {
+      "from": "ast",
+      "to": "subgraph",
+      "label": "의존 경로"
+    },
+    {
+      "from": "ast",
+      "to": "discard",
+      "label": "무관 코드"
+    },
+    {
+      "from": "subgraph",
+      "to": "memory",
+      "label": "배치"
+    }
+  ]
+}

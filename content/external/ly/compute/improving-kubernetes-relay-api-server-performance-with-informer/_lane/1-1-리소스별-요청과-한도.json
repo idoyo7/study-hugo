@@ -1,0 +1,103 @@
+{
+  "caption": "첫 리소스 조회 예시에서 CPU 요청은 64%, 한도는 101%이며, 임시 저장소와 두 hugepages 항목의 요청·한도는 모두 0입니다.",
+  "note": "CPU·메모리는 첫 조회 화면의 값입니다. 마지막 세 항목은 Python 구현 결과 화면에서도 동일합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 110,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100,
+      110
+    ]
+  },
+  "lanes": [
+    {
+      "label": "CPU 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 64,
+          "label": "64%",
+          "sub": "23704m",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "CPU 한도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 101,
+          "label": "101%",
+          "sub": "37604m",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "메모리 요청",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "16%",
+          "sub": "원문 표기 43861049856",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "메모리 한도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 31,
+          "label": "31%",
+          "sub": "원문 표기 82830566195200m",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "ephemeral-storage",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "요청 0 · 한도 0",
+          "sub": "요청 0% · 한도 0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "hugepages-1Gi",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "요청 0 · 한도 0",
+          "sub": "요청 0% · 한도 0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "hugepages-2Mi",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "요청 0 · 한도 0",
+          "sub": "요청 0% · 한도 0%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "caption": "Reflector는 이벤트를 Delta로 바꿔 namespacedName별 맵에 저장하며, 해당 ID가 큐에 없을 때만 큐에도 추가합니다.",
+  "nodes": [
+    {
+      "id": "reflector",
+      "col": 0,
+      "row": 1,
+      "label": "Reflector",
+      "sub": "streamWatcher 수신",
+      "kind": "proc"
+    },
+    {
+      "id": "items",
+      "col": 1,
+      "row": 0,
+      "label": "Delta 맵",
+      "sub": "키: namespacedName",
+      "kind": "store"
+    },
+    {
+      "id": "queue",
+      "col": 1,
+      "row": 2,
+      "label": "ID 큐",
+      "sub": "큐에 없는 ID만 추가",
+      "kind": "store"
+    }
+  ],
+  "groups": [
+    {
+      "id": "deltafifo",
+      "label": "DeltaFIFO",
+      "members": [
+        "items",
+        "queue"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "reflector",
+      "to": "items",
+      "label": "Delta"
+    },
+    {
+      "from": "reflector",
+      "to": "queue",
+      "label": "새 ID"
+    }
+  ]
+}

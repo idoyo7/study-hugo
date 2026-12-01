@@ -1,0 +1,72 @@
+{
+  "caption": "Pingora에서는 모든 스레드가 연결 풀을 공유하여 원본 서버와 이미 맺어 둔 연결을 함께 재사용합니다.",
+  "groups": [
+    {
+      "id": "pingora",
+      "label": "Cloudflare · Pingora",
+      "members": [
+        "pool"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client1",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "client2",
+      "col": 0,
+      "row": 1,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "client3",
+      "col": 0,
+      "row": 2,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "pool",
+      "col": 1,
+      "row": 1,
+      "label": "공유 연결 풀",
+      "sub": "모든 스레드",
+      "kind": "store"
+    },
+    {
+      "id": "origin",
+      "col": 2,
+      "row": 1,
+      "label": "원본 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client1",
+      "to": "pool",
+      "label": "요청"
+    },
+    {
+      "from": "client2",
+      "to": "pool",
+      "label": "요청"
+    },
+    {
+      "from": "client3",
+      "to": "pool",
+      "label": "요청"
+    },
+    {
+      "from": "pool",
+      "to": "origin",
+      "label": "재사용"
+    }
+  ]
+}

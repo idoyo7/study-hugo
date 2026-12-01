@@ -1,0 +1,88 @@
+{
+  "caption": "원문의 설명용 곡선은 앞·끝에서 약 100%인 회수 정확도가 64K 위치에서 약 10%까지 낮아지는 중간 정보 유실을 나타냅니다.",
+  "font": 1.1,
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값이며, 실측 결과가 아닌 설명용 곡선입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "0 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16K 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "약 92%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "32K 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "label": "약 48%",
+          "sub": "희석 구간 시작",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "64K 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10%",
+          "sub": "희석 구간 내부",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "128K 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50%",
+          "sub": "희석 구간 끝",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "200K 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

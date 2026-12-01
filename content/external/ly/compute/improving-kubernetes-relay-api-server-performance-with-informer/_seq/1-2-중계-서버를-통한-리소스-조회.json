@@ -1,0 +1,49 @@
+{
+  "caption": "사용자는 중계 API 서버를 통해 리소스 현황을 요청하고, 중계 서버는 kube-apiserver에서 가져온 정보로 JSON 응답을 반환합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "relay",
+      "label": "중계 API 서버"
+    },
+    {
+      "id": "api",
+      "label": "kube-apiserver"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "relay"
+      ],
+      "label": "1. 리소스 현황 요청"
+    },
+    {
+      "msg": [
+        "relay",
+        "api"
+      ],
+      "label": "2. 리소스 정보 조회"
+    },
+    {
+      "msg": [
+        "api",
+        "relay"
+      ],
+      "label": "3. 조회 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "relay",
+        "user"
+      ],
+      "label": "4. 리소스 현황 JSON",
+      "dashed": true
+    }
+  ]
+}

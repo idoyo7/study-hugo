@@ -1,0 +1,66 @@
+{
+  "caption": "zstd 변경 전후 두 버전의 메시지당 CPU 시간은 일시적인 피크를 제외하면 약 80ns 안팎으로 비슷했습니다.",
+  "note": "평상시 값은 대표 수준이며 기간 평균이 아닙니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 200,
+    "unit": "ns",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ]
+  },
+  "lanes": [
+    {
+      "label": "변경 전 평상시",
+      "sub": "2024.6.2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "약 80ns",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "변경 후 평상시",
+      "sub": "2024.7.1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "약 75ns",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "변경 전 피크",
+      "sub": "2024.6.2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 140,
+          "label": "약 140ns",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "변경 후 피크",
+      "sub": "2024.7.1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 190,
+          "label": "약 190ns",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

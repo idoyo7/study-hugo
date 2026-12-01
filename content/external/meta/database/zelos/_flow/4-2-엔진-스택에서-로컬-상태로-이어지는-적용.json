@@ -1,0 +1,88 @@
+{
+  "caption": "Zelos의 세션·순서·배치 기능은 엔진 스택에 놓이며, 공유 로그의 변경은 RequestProcessor와 LocalView를 거쳐 로컬 상태에 반영됩니다.",
+  "nodes": [
+    {
+      "id": "lsm",
+      "col": 0,
+      "row": 0,
+      "label": "LSM",
+      "sub": "로컬 세션 관리자",
+      "kind": "proc"
+    },
+    {
+      "id": "engines",
+      "col": 0,
+      "row": 2,
+      "label": "엔진 스택",
+      "sub": "GSM·세션 순서·배치·공통",
+      "kind": "proc"
+    },
+    {
+      "id": "log",
+      "col": 0,
+      "row": 3,
+      "label": "공유 로그",
+      "kind": "store"
+    },
+    {
+      "id": "processor",
+      "col": 1,
+      "row": 2,
+      "label": "RequestProcessor",
+      "kind": "proc"
+    },
+    {
+      "id": "view",
+      "col": 2,
+      "row": 2,
+      "label": "LocalView",
+      "kind": "proc"
+    },
+    {
+      "id": "watch",
+      "col": 2,
+      "row": 0,
+      "label": "Watch Manager",
+      "kind": "proc"
+    },
+    {
+      "id": "storage",
+      "col": 2,
+      "row": 3,
+      "label": "로컬 저장소",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lsm",
+      "to": "engines",
+      "label": "세션 생성"
+    },
+    {
+      "from": "log",
+      "to": "engines",
+      "label": "ログ適用"
+    },
+    {
+      "from": "engines",
+      "to": "processor",
+      "label": "적용 항목"
+    },
+    {
+      "from": "processor",
+      "to": "view",
+      "label": "변경 전달"
+    },
+    {
+      "from": "view",
+      "to": "watch",
+      "label": "변경 전달"
+    },
+    {
+      "from": "view",
+      "to": "storage",
+      "label": "상태 반영"
+    }
+  ]
+}

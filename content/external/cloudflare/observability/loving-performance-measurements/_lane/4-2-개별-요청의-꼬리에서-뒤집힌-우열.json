@@ -1,0 +1,91 @@
+{
+  "caption": "같은 요청 분포의 p50과 p99에서는 경쟁 CDN이 빠르지만, p100에서는 Cloudflare의 지연 시간이 훨씬 짧습니다.",
+  "note": "제공자별 90,000개 표본 · Connect + TLS + Wait · 동일 분포의 QQ plot에 표시된 값",
+  "axis": {
+    "kind": "linear",
+    "max": 5000,
+    "unit": "ms",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Cloudflare",
+      "sub": "요청 p50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 137.937,
+          "label": "137.937ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "요청 p50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 127.8355,
+          "label": "127.8355ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloudflare",
+      "sub": "요청 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 195.94176,
+          "label": "195.94176ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "요청 p99",
+      "segments": [
+        {
+          "start": 0,
+          "end": 184.3685,
+          "label": "184.3685ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloudflare",
+      "sub": "요청 p100",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2068.584,
+          "label": "2,068.584ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "요청 p100",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4785.452,
+          "label": "4,785.452ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

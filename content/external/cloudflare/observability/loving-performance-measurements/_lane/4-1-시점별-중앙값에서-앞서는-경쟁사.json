@@ -1,0 +1,90 @@
+{
+  "caption": "원문 시계열에서 뽑은 세 시점의 5분 단위 중앙값은 모두 경쟁 CDN의 지연 시간이 더 짧습니다.",
+  "note": "지표: Connect + TLS + Wait. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 180,
+    "unit": "ms",
+    "ticks": [
+      0,
+      45,
+      90,
+      135,
+      180
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Cloudflare",
+      "sub": "약 500분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 135,
+          "label": "약 135ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "약 500분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 130,
+          "label": "약 130ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloudflare",
+      "sub": "약 1,000분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "약 150ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "약 1,000분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 125,
+          "label": "약 125ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Cloudflare",
+      "sub": "약 1,250분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 155,
+          "label": "약 155ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "경쟁 CDN",
+      "sub": "약 1,250분",
+      "segments": [
+        {
+          "start": 0,
+          "end": 125,
+          "label": "약 125ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

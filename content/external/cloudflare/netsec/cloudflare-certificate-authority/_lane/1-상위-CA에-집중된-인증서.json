@@ -1,0 +1,107 @@
+{
+  "caption": "2026년 6월 미만료 사전 인증서 비중은 Let's Encrypt가 39.2%, 상위 3개 발급 기관이 68.8%, 상위 5개가 89.4%로 소수 CA에 집중돼 있습니다.",
+  "note": "원문 차트 기준 · CCADB 소유자별로 집계한 미만료 사전 인증서 비중",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Let's Encrypt",
+      "sub": "ISRG",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39.2,
+          "label": "39.2%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Google Trust Services",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18.5,
+          "label": "18.5%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Sectigo",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11.1,
+          "label": "11.1%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "GoDaddy",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11,
+          "label": "11.0%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Amazon Trust Services",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.6,
+          "label": "9.6%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Microsoft",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.6,
+          "label": "4.6%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "DigiCert",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.9,
+          "label": "3.9%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "기타 활성 CA",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.1,
+          "label": "2.1%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "caption": "실제 작업에서는 트래픽을 신규 IDC로 모두 옮긴 후 읽기 전용 모드에서 소스 DB를 전환하여, 이후 읽기와 쓰기를 신규 IDC에서 처리했습니다.",
+  "participants": [
+    {
+      "id": "old-db",
+      "label": "기존 IDC DB"
+    },
+    {
+      "id": "new-api",
+      "label": "신규 IDC API"
+    },
+    {
+      "id": "new-db",
+      "label": "신규 IDC DB"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "new-api",
+        "old-db"
+      ],
+      "label": "소스 전환 전 쓰기"
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "소스 전환 전 읽기"
+    },
+    {
+      "note": [
+        "old-db",
+        "new-db"
+      ],
+      "lines": [
+        "트래픽의 신규 IDC 이전 완료",
+        "읽기 전용 모드 설정"
+      ]
+    },
+    {
+      "note": [
+        "old-db",
+        "new-db"
+      ],
+      "lines": [
+        "소스 DB를 신규 IDC로 변경",
+        "쓰기 재개"
+      ]
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "소스 전환 후 읽기·쓰기"
+    }
+  ]
+}

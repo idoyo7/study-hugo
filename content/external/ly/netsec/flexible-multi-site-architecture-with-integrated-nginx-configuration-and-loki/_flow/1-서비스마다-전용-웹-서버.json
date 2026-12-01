@@ -1,0 +1,117 @@
+{
+  "caption": "초기에는 서비스마다 전용 로드 밸런서와 Nginx 서버 두 대를 마련하고 Kubernetes의 각 애플리케이션으로 요청을 전달했습니다.",
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "members": [
+        "app-a",
+        "app-b",
+        "app-c"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lb-a",
+      "col": 0,
+      "row": 0,
+      "label": "전용 로드 밸런서",
+      "sub": "DApp Portal",
+      "kind": "src"
+    },
+    {
+      "id": "lb-b",
+      "col": 0,
+      "row": 1,
+      "label": "전용 로드 밸런서",
+      "sub": "Molts",
+      "kind": "src"
+    },
+    {
+      "id": "lb-c",
+      "col": 0,
+      "row": 2,
+      "label": "전용 로드 밸런서",
+      "sub": "Next Market",
+      "kind": "src"
+    },
+    {
+      "id": "nginx-a",
+      "col": 1,
+      "row": 0,
+      "label": "Nginx 서버 2대",
+      "kind": "proc"
+    },
+    {
+      "id": "nginx-b",
+      "col": 1,
+      "row": 1,
+      "label": "Nginx 서버 2대",
+      "kind": "proc"
+    },
+    {
+      "id": "nginx-c",
+      "col": 1,
+      "row": 2,
+      "label": "Nginx 서버 2대",
+      "kind": "proc"
+    },
+    {
+      "id": "app-a",
+      "col": 2,
+      "row": 0,
+      "label": "DApp Portal",
+      "sub": "Service · Pod",
+      "kind": "sink"
+    },
+    {
+      "id": "app-b",
+      "col": 2,
+      "row": 1,
+      "label": "Molts",
+      "sub": "Service · Pod",
+      "kind": "sink"
+    },
+    {
+      "id": "app-c",
+      "col": 2,
+      "row": 2,
+      "label": "Next Market",
+      "sub": "Service · Pod",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lb-a",
+      "to": "nginx-a",
+      "label": "분산"
+    },
+    {
+      "from": "lb-b",
+      "to": "nginx-b",
+      "label": "분산"
+    },
+    {
+      "from": "lb-c",
+      "to": "nginx-c",
+      "label": "분산"
+    },
+    {
+      "from": "nginx-a",
+      "to": "app-a",
+      "label": "전달"
+    },
+    {
+      "from": "nginx-b",
+      "to": "app-b",
+      "label": "전달"
+    },
+    {
+      "from": "nginx-c",
+      "to": "app-c",
+      "label": "전달"
+    }
+  ]
+}

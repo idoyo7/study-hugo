@@ -1,0 +1,65 @@
+{
+  "caption": "Reconcile은 Informer 캐시에서 이름으로 오브젝트를 읽고 스펙과 상태를 비교한 뒤, 필요한 변경을 API 서버에 기록합니다.",
+  "participants": [
+    {
+      "id": "api",
+      "label": "API 서버"
+    },
+    {
+      "id": "cache",
+      "label": "Informer 캐시"
+    },
+    {
+      "id": "controller",
+      "label": "Reconcile"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "cache",
+        "api"
+      ],
+      "label": "Watch"
+    },
+    {
+      "msg": [
+        "api",
+        "cache"
+      ],
+      "label": "변경 이벤트",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "controller",
+        "cache"
+      ],
+      "label": "이름으로 오브젝트 조회"
+    },
+    {
+      "msg": [
+        "cache",
+        "controller"
+      ],
+      "label": "캐시의 오브젝트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "controller"
+      ],
+      "lines": [
+        "스펙과 상태 비교",
+        "필요한 작업 수행"
+      ]
+    },
+    {
+      "msg": [
+        "controller",
+        "api"
+      ],
+      "label": "POST / PUT · 상태 갱신"
+    }
+  ]
+}

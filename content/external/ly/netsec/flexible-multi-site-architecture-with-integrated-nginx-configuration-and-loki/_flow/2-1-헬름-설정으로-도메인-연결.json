@@ -1,0 +1,106 @@
+{
+  "caption": "Ingress Nginx 구성에서는 고정 로드 밸런서와 NodePort를 거친 요청을 헬름 설정에 따라 대상 서비스로 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "members": [
+        "nodeport",
+        "ingress",
+        "service-a",
+        "service-bc"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dns",
+      "col": 0,
+      "row": 1,
+      "label": "서비스별 DNS",
+      "sub": "도메인 A·B·C",
+      "kind": "src"
+    },
+    {
+      "id": "lb",
+      "col": 1,
+      "row": 1,
+      "label": "로드 밸런서",
+      "sub": "프로덕션 4개",
+      "kind": "proc"
+    },
+    {
+      "id": "helm",
+      "col": 1,
+      "row": 3,
+      "label": "헬름 설정",
+      "sub": "values.yaml",
+      "kind": "src"
+    },
+    {
+      "id": "nodeport",
+      "col": 2,
+      "row": 1,
+      "label": "NodePort",
+      "kind": "proc"
+    },
+    {
+      "id": "ingress",
+      "col": 2,
+      "row": 2,
+      "label": "Ingress Nginx",
+      "sub": "SSL 오프로딩",
+      "kind": "proc"
+    },
+    {
+      "id": "service-a",
+      "col": 3,
+      "row": 1,
+      "label": "서비스 A",
+      "sub": "Service · Pod",
+      "kind": "sink"
+    },
+    {
+      "id": "service-bc",
+      "col": 3,
+      "row": 3,
+      "label": "공유 서비스",
+      "sub": "도메인 B·C",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dns",
+      "to": "lb",
+      "label": "연결"
+    },
+    {
+      "from": "lb",
+      "to": "nodeport",
+      "label": "전달"
+    },
+    {
+      "from": "nodeport",
+      "to": "ingress",
+      "label": "전달"
+    },
+    {
+      "from": "helm",
+      "to": "ingress",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "ingress",
+      "to": "service-a",
+      "label": "A 요청"
+    },
+    {
+      "from": "ingress",
+      "to": "service-bc",
+      "label": "B·C 요청"
+    }
+  ]
+}

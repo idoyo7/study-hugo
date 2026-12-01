@@ -1,0 +1,108 @@
+{
+  "caption": "Slack 요청을 받은 AI 에이전트는 저장소의 기존 패턴으로 PR을 준비하고, 사람이 Plan을 검토해 승인·머지하면 CI/CD가 인프라에 반영합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자·Slack"
+    },
+    {
+      "id": "agent",
+      "label": "AI 에이전트"
+    },
+    {
+      "id": "git",
+      "label": "Git 저장소·PR"
+    },
+    {
+      "id": "ci",
+      "label": "CI/CD"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "agent"
+      ],
+      "label": "1. 자연어 변경 요청"
+    },
+    {
+      "msg": [
+        "agent",
+        "git"
+      ],
+      "label": "2. MCP로 코드 조회"
+    },
+    {
+      "msg": [
+        "git",
+        "agent"
+      ],
+      "label": "3. 기존 코드 패턴",
+      "dashed": true
+    },
+    {
+      "note": [
+        "agent",
+        "git"
+      ],
+      "lines": [
+        "모듈·CI 템플릿과",
+        "라이브 인프라 설정 참조"
+      ]
+    },
+    {
+      "msg": [
+        "agent",
+        "git"
+      ],
+      "label": "4. 코드·PR 생성"
+    },
+    {
+      "msg": [
+        "git",
+        "ci"
+      ],
+      "label": "5. PR의 Plan 실행"
+    },
+    {
+      "msg": [
+        "ci",
+        "user"
+      ],
+      "label": "6. Plan 결과 공유",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "git"
+      ],
+      "label": "7. 리뷰·승인·머지"
+    },
+    {
+      "msg": [
+        "git",
+        "ci"
+      ],
+      "label": "8. 머지 후 Apply"
+    },
+    {
+      "note": [
+        "ci"
+      ],
+      "lines": [
+        "승인된 변경을",
+        "실제 인프라에 적용"
+      ]
+    },
+    {
+      "msg": [
+        "ci",
+        "user"
+      ],
+      "label": "9. 배포 결과 알림",
+      "dashed": true
+    }
+  ]
+}

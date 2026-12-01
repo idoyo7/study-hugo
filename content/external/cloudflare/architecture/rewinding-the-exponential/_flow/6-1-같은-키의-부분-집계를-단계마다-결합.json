@@ -1,0 +1,107 @@
+{
+  "caption": "같은 키의 부분 집계는 Logfwdr에서 수신기와 Buftee로 모이며, 인서터에서 합쳐진 뒤 ClickHouse 집계 테이블 엔진에 저장됩니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "logfwdr-1",
+      "col": 0,
+      "row": 0,
+      "label": "Logfwdr 1",
+      "sub": "키 1 · 개수 1",
+      "kind": "src"
+    },
+    {
+      "id": "logfwdr-2",
+      "col": 0,
+      "row": 1,
+      "label": "Logfwdr 2",
+      "sub": "키 1 · 개수 1",
+      "kind": "src"
+    },
+    {
+      "id": "logfwdr-3",
+      "col": 0,
+      "row": 2,
+      "label": "Logfwdr 3",
+      "sub": "키 1 · 개수 1",
+      "kind": "src"
+    },
+    {
+      "id": "receiver-1",
+      "col": 1,
+      "row": 0,
+      "label": "수신기 1",
+      "sub": "키 1 · 개수 1",
+      "kind": "proc"
+    },
+    {
+      "id": "receiver-2",
+      "col": 1,
+      "row": 2,
+      "label": "수신기 2",
+      "sub": "키 1 · 개수 2",
+      "kind": "proc"
+    },
+    {
+      "id": "buftee",
+      "col": 2,
+      "row": 1,
+      "label": "Buftee",
+      "sub": "키 1 · 개수 1과 2",
+      "kind": "store"
+    },
+    {
+      "id": "inserter",
+      "col": 3,
+      "row": 1,
+      "label": "인서터",
+      "sub": "키 1 · 개수 3",
+      "kind": "proc"
+    },
+    {
+      "id": "clickhouse",
+      "col": 4,
+      "row": 1,
+      "label": "ClickHouse",
+      "sub": "집계 테이블 엔진",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "logfwdr-1",
+      "to": "receiver-1",
+      "label": "전송"
+    },
+    {
+      "from": "logfwdr-2",
+      "to": "receiver-2",
+      "label": "전송"
+    },
+    {
+      "from": "logfwdr-3",
+      "to": "receiver-2",
+      "label": "전송"
+    },
+    {
+      "from": "receiver-1",
+      "to": "buftee",
+      "label": "키 분할"
+    },
+    {
+      "from": "receiver-2",
+      "to": "buftee",
+      "label": "키 분할"
+    },
+    {
+      "from": "buftee",
+      "to": "inserter",
+      "label": "배치 읽기"
+    },
+    {
+      "from": "inserter",
+      "to": "clickhouse",
+      "label": "적재"
+    }
+  ]
+}

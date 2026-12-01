@@ -1,0 +1,57 @@
+{
+  "caption": "같은 주소 설정을 동시에 받지만 새 시스템은 상태를 확인하며 단계적으로 배포하고, 레거시 시스템은 전 세계 위치에 한꺼번에 반영합니다.",
+  "nodes": [
+    {
+      "id": "config",
+      "col": 0,
+      "row": 1,
+      "label": "IP 주소 설정",
+      "kind": "src"
+    },
+    {
+      "id": "new",
+      "col": 1,
+      "row": 0,
+      "label": "새 시스템",
+      "sub": "상태 확인·점진 전파",
+      "kind": "proc"
+    },
+    {
+      "id": "legacy",
+      "col": 1,
+      "row": 2,
+      "label": "레거시 시스템",
+      "sub": "카나리 배포 없음",
+      "kind": "proc"
+    },
+    {
+      "id": "locations",
+      "col": 2,
+      "row": 1,
+      "label": "전 세계 위치",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "new",
+      "label": "동시 전달"
+    },
+    {
+      "from": "config",
+      "to": "legacy",
+      "label": "동시 전달"
+    },
+    {
+      "from": "new",
+      "to": "locations",
+      "label": "단계 확대"
+    },
+    {
+      "from": "legacy",
+      "to": "locations",
+      "label": "일괄 갱신"
+    }
+  ]
+}

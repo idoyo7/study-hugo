@@ -1,0 +1,109 @@
+{
+  "caption": "최댓값까지 살펴보면 약 30초의 지연이 여러 시점에 나타나므로 14:40 무렵의 급등만 유별난 현상으로 보기 어렵습니다.",
+  "note": "평균은 차트 범례의 값입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 35000,
+    "unit": "ms",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000,
+      35000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "최댓값 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4750,
+          "label": "4,750ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p99 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 502,
+          "label": "502ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p90 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42.8,
+          "label": "42.8ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p75 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15.1,
+          "label": "15.1ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "p50 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.46,
+          "label": "4.46ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "최댓값",
+      "sub": "약 12:40 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30000,
+          "label": "약 30,000ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "최댓값",
+      "sub": "약 14:40 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30000,
+          "label": "약 30,000ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "최댓값",
+      "sub": "약 15:50 UTC",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30000,
+          "label": "약 30,000ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

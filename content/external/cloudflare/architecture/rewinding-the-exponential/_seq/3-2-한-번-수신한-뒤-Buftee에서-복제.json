@@ -1,0 +1,74 @@
+{
+  "caption": "새 방식에서는 각 이벤트를 한 리전에만 전송하고, 샘플링 후 Buftee에 저장된 데이터를 인서터가 양쪽 ClickHouse로 전달합니다.",
+  "participants": [
+    {
+      "id": "logfwdr",
+      "label": "Logfwdr"
+    },
+    {
+      "id": "receiver",
+      "label": "US 수신기"
+    },
+    {
+      "id": "buftee",
+      "label": "US Buftee"
+    },
+    {
+      "id": "local",
+      "label": "US ClickHouse"
+    },
+    {
+      "id": "remote",
+      "label": "EU ClickHouse"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "logfwdr",
+        "remote"
+      ],
+      "lines": [
+        "US로 보낸 이벤트의 예시",
+        "EU로 보낸 이벤트도 반대 방향으로 복제"
+      ]
+    },
+    {
+      "msg": [
+        "logfwdr",
+        "receiver"
+      ],
+      "label": "1. 이벤트 한 번 전송"
+    },
+    {
+      "msg": [
+        "receiver",
+        "buftee"
+      ],
+      "label": "2. 샘플링 후 저장"
+    },
+    {
+      "msg": [
+        "buftee",
+        "local"
+      ],
+      "label": "3. 로컬 인서터 적재"
+    },
+    {
+      "msg": [
+        "buftee",
+        "remote"
+      ],
+      "label": "4. 원격 인서터 적재"
+    },
+    {
+      "note": [
+        "local",
+        "remote"
+      ],
+      "lines": [
+        "두 클러스터에 전체 데이터셋 유지"
+      ]
+    }
+  ]
+}

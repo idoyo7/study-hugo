@@ -1,0 +1,71 @@
+{
+  "caption": "검토한 읽기 전용 시나리오는 양쪽 쓰기를 차단하고 동기화한 상태로 트래픽을 옮긴 뒤 신규 IDC의 쓰기를 재개합니다.",
+  "participants": [
+    {
+      "id": "old-api",
+      "label": "기존 IDC API"
+    },
+    {
+      "id": "old-db",
+      "label": "기존 IDC DB"
+    },
+    {
+      "id": "new-db",
+      "label": "신규 IDC DB"
+    },
+    {
+      "id": "new-api",
+      "label": "신규 IDC API"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "old-api",
+        "new-api"
+      ],
+      "lines": [
+        "양쪽 IDC 쓰기 차단"
+      ]
+    },
+    {
+      "msg": [
+        "old-db",
+        "new-db"
+      ],
+      "label": "기존 데이터 복제",
+      "dashed": true
+    },
+    {
+      "note": [
+        "old-api",
+        "new-api"
+      ],
+      "lines": [
+        "동기화 완료 후 복제 구성 제거",
+        "읽기 전용 상태로 트래픽을 점진 이전"
+      ]
+    },
+    {
+      "msg": [
+        "old-api",
+        "old-db"
+      ],
+      "label": "이전 중 읽기"
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "이전 중 읽기"
+    },
+    {
+      "msg": [
+        "new-api",
+        "new-db"
+      ],
+      "label": "트래픽 이전 후 쓰기 재개"
+    }
+  ]
+}

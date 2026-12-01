@@ -1,0 +1,103 @@
+{
+  "caption": "만료가 임박해도 현재 캐시 값으로 바로 응답하며, 갱신 락을 얻은 요청만 백엔드 데이터를 비동기로 가져와 캐시를 갱신합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "app",
+      "label": "애플리케이션"
+    },
+    {
+      "id": "cache",
+      "label": "Redis"
+    },
+    {
+      "id": "backend",
+      "label": "MySQL"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "app"
+      ],
+      "label": "데이터 요청"
+    },
+    {
+      "msg": [
+        "app",
+        "cache"
+      ],
+      "label": "캐시 조회"
+    },
+    {
+      "msg": [
+        "cache",
+        "app"
+      ],
+      "label": "현재 값과 남은 TTL",
+      "dashed": true
+    },
+    {
+      "note": [
+        "app",
+        "cache"
+      ],
+      "lines": [
+        "만료가 임박하면 갱신 락 판정",
+        "임박하지 않으면 현재 값으로 응답"
+      ]
+    },
+    {
+      "alt": "만료 임박 · 갱신 락 취득",
+      "steps": [
+        {
+          "msg": [
+            "app",
+            "client"
+          ],
+          "label": "현재 값으로 즉시 응답",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "app",
+            "backend"
+          ],
+          "label": "비동기 데이터 조회",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "backend",
+            "app"
+          ],
+          "label": "새 데이터",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "app",
+            "cache"
+          ],
+          "label": "비동기 캐시 갱신",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "만료 임박 · 갱신 락 미취득",
+      "elseSteps": [
+        {
+          "msg": [
+            "app",
+            "client"
+          ],
+          "label": "현재 값으로 즉시 응답",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

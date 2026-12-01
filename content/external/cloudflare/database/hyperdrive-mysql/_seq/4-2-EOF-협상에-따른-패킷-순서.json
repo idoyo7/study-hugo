@@ -1,0 +1,104 @@
+{
+  "caption": "CLIENT_DEPRECATE_EOF를 협상하면 컬럼 정의 뒤의 EOF가 생략되고 결과 집합 끝의 EOF가 OK로 바뀝니다.",
+  "participants": [
+    {
+      "id": "server",
+      "label": "MySQL 서버"
+    },
+    {
+      "id": "client",
+      "label": "MySQL 클라이언트"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "CLIENT_DEPRECATE_EOF = 0 · 미협상",
+      "steps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "1. 컬럼 수",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "2. 컬럼 정의",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "3. EOF · 메타데이터 끝",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. 행 데이터",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "5. EOF · 결과 집합 끝",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "CLIENT_DEPRECATE_EOF = 1 · 협상",
+      "elseSteps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "1. 컬럼 수",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "2. 컬럼 정의",
+          "dashed": true
+        },
+        {
+          "note": [
+            "server",
+            "client"
+          ],
+          "lines": [
+            "메타데이터 종료 패킷 생략"
+          ]
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "3. 행 데이터",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "4. OK · 결과 집합 끝",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

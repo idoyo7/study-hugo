@@ -1,0 +1,54 @@
+{
+  "caption": "긴 작업의 컨텍스트 부패는 과거 오류에 의한 오염, 무관한 유사 코드에 의한 산만, 상충 지시에 의한 충돌로 나타납니다.",
+  "nodes": [
+    {
+      "id": "context",
+      "col": 0,
+      "row": 1,
+      "label": "누적 컨텍스트",
+      "sub": "긴 작업의 실행 상태",
+      "kind": "store"
+    },
+    {
+      "id": "poisoning",
+      "col": 1,
+      "row": 0,
+      "label": "컨텍스트 오염",
+      "sub": "과거 로그·터미널 오류",
+      "kind": "sink"
+    },
+    {
+      "id": "distraction",
+      "col": 1,
+      "row": 1,
+      "label": "컨텍스트 산만",
+      "sub": "유사하지만 무관한 코드",
+      "kind": "sink"
+    },
+    {
+      "id": "clash",
+      "col": 1,
+      "row": 2,
+      "label": "컨텍스트 충돌",
+      "sub": "이전·현재 지시의 모순",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "context",
+      "to": "poisoning",
+      "label": "과거 이력"
+    },
+    {
+      "from": "context",
+      "to": "distraction",
+      "label": "무관 코드"
+    },
+    {
+      "from": "context",
+      "to": "clash",
+      "label": "상충 지시"
+    }
+  ]
+}

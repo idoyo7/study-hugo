@@ -1,0 +1,73 @@
+{
+  "caption": "Client가 저장한 Worker용 R_worker를 Endpoint가 다른 Client로 전달하면, 이미 변환된 응답을 다시 변환하면서 이른 EOF나 처리 멈춤이 발생합니다.",
+  "participants": [
+    {
+      "id": "writer",
+      "label": "저장한 Client"
+    },
+    {
+      "id": "reader",
+      "label": "다른 Client"
+    },
+    {
+      "id": "cache",
+      "label": "공유 캐시"
+    },
+    {
+      "id": "endpoint",
+      "label": "Hyperdrive Endpoint"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "writer",
+        "cache"
+      ],
+      "lines": [
+        "요청 1 종료",
+        "응답을 Worker용 R_worker로 변환"
+      ]
+    },
+    {
+      "msg": [
+        "writer",
+        "cache"
+      ],
+      "label": "1. R_worker 저장"
+    },
+    {
+      "msg": [
+        "endpoint",
+        "cache"
+      ],
+      "label": "2. 요청 2 · Q 조회"
+    },
+    {
+      "msg": [
+        "cache",
+        "endpoint"
+      ],
+      "label": "3. R_worker 적중",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "endpoint",
+        "reader"
+      ],
+      "label": "4. R_worker 전달",
+      "dashed": true
+    },
+    {
+      "note": [
+        "reader",
+        "cache"
+      ],
+      "lines": [
+        "이미 Worker용인 R_worker 재변환",
+        "이른 EOF 또는 처리 멈춤"
+      ]
+    }
+  ]
+}

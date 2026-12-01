@@ -1,0 +1,66 @@
+{
+  "caption": "기존 서명 실험에서 landmark MTC의 QUIC/TLS 핸드셰이크는 대조군보다 P50에서 약 9%, P90에서 약 8% 빨랐습니다.",
+  "note": "기존 서명으로 측정한 결과이며, PQ 서명에서의 더 큰 개선은 기대치입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 400,
+    "unit": "ms",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "lanes": [
+    {
+      "label": "P50 · 대조군",
+      "sub": "n=44,396",
+      "segments": [
+        {
+          "start": 0,
+          "end": 116,
+          "label": "116ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "P50 · MTC",
+      "sub": "n=40,601",
+      "segments": [
+        {
+          "start": 0,
+          "end": 105,
+          "label": "105ms",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "P90 · 대조군",
+      "sub": "n=44,396",
+      "segments": [
+        {
+          "start": 0,
+          "end": 380,
+          "label": "380ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "P90 · MTC",
+      "sub": "n=40,601",
+      "segments": [
+        {
+          "start": 0,
+          "end": 348,
+          "label": "348ms",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

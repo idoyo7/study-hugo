@@ -1,0 +1,118 @@
+{
+  "caption": "Catchpoint의 TTFB는 DNS·Connect·TLS·Wait의 합으로, 클라이언트가 CDN 응답의 첫 바이트를 받을 때 끝납니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "dns",
+      "label": "DNS 서버"
+    },
+    {
+      "id": "cdn",
+      "label": "CDN"
+    },
+    {
+      "id": "origin",
+      "label": "원본 서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client",
+        "cdn"
+      ],
+      "lines": [
+        "Catchpoint TTFB = DNS + Connect + TLS + Wait",
+        "응답 첫 바이트에서 종료 · 이후 구간은 Load"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "dns"
+      ],
+      "label": "DNS 조회"
+    },
+    {
+      "msg": [
+        "dns",
+        "client"
+      ],
+      "label": "DNS 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "cdn"
+      ],
+      "label": "연결 요청"
+    },
+    {
+      "msg": [
+        "cdn",
+        "client"
+      ],
+      "label": "연결 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "cdn"
+      ],
+      "label": "TLS 요청"
+    },
+    {
+      "msg": [
+        "cdn",
+        "client"
+      ],
+      "label": "TLS 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "cdn"
+      ],
+      "label": "요청 첫~마지막 바이트"
+    },
+    {
+      "note": [
+        "cdn",
+        "origin"
+      ],
+      "lines": [
+        "요청 처리 후 미리 맺은 원본 연결 사용",
+        "원본 응답 뒤 로드·응답 처리"
+      ]
+    },
+    {
+      "msg": [
+        "cdn",
+        "origin"
+      ],
+      "label": "원본 요청"
+    },
+    {
+      "msg": [
+        "origin",
+        "cdn"
+      ],
+      "label": "응답 첫~마지막 바이트",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "cdn",
+        "client"
+      ],
+      "label": "응답 첫~마지막 바이트",
+      "dashed": true
+    }
+  ]
+}

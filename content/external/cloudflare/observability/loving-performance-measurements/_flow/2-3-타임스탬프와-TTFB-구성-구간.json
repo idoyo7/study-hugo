@@ -1,0 +1,71 @@
+{
+  "caption": "브라우저의 타임스탬프를 Catchpoint의 DNS·Connect·TLS·Wait 구간에 대응시켜야 TTFB를 같은 기준으로 비교할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "dns",
+      "col": 0,
+      "row": 0,
+      "label": "DNS 조회",
+      "sub": "domainLookupStart\n domainLookupEnd",
+      "kind": "proc"
+    },
+    {
+      "id": "connect",
+      "col": 0,
+      "row": 1,
+      "label": "Connect",
+      "sub": "connectStart\n secureConnectionStart",
+      "kind": "proc"
+    },
+    {
+      "id": "tls",
+      "col": 0,
+      "row": 2,
+      "label": "TLS",
+      "sub": "secureConnectionStart\n connectEnd",
+      "kind": "proc"
+    },
+    {
+      "id": "wait",
+      "col": 0,
+      "row": 3,
+      "label": "Wait",
+      "sub": "requestStart\n responseStart",
+      "kind": "proc"
+    },
+    {
+      "id": "ttfb",
+      "col": 1,
+      "row": 1,
+      "label": "Catchpoint TTFB",
+      "sub": "네 구간의 소요 시간 합",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dns",
+      "to": "ttfb",
+      "label": "합산",
+      "dashed": true
+    },
+    {
+      "from": "connect",
+      "to": "ttfb",
+      "label": "합산",
+      "dashed": true
+    },
+    {
+      "from": "tls",
+      "to": "ttfb",
+      "label": "합산",
+      "dashed": true
+    },
+    {
+      "from": "wait",
+      "to": "ttfb",
+      "label": "합산",
+      "dashed": true
+    }
+  ]
+}

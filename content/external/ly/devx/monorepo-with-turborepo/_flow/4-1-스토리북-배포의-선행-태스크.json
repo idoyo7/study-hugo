@@ -1,0 +1,111 @@
+{
+  "caption": "스토리북 배포는 빌드·Cypress·스냅샷·린트의 완료를 기다리며, 빌드와 두 테스트의 공통 선행 작업은 uvp 빌드입니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "core-build",
+      "col": 0,
+      "row": 1,
+      "label": "uvp-core",
+      "sub": "빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "uvp-build",
+      "col": 1,
+      "row": 1,
+      "label": "uvp",
+      "sub": "빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "storybook-build",
+      "col": 2,
+      "row": 0,
+      "label": "스토리북",
+      "sub": "빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "cypress",
+      "col": 2,
+      "row": 1,
+      "label": "Cypress",
+      "sub": "cypress:ci",
+      "kind": "proc"
+    },
+    {
+      "id": "snapshots",
+      "col": 2,
+      "row": 2,
+      "label": "스냅샷",
+      "sub": "snapshots",
+      "kind": "proc"
+    },
+    {
+      "id": "lint",
+      "col": 2,
+      "row": 3,
+      "label": "린트",
+      "sub": "선행 의존성 없음",
+      "kind": "proc"
+    },
+    {
+      "id": "deploy",
+      "col": 3,
+      "row": 1,
+      "label": "스토리북 배포",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "core-build",
+      "to": "uvp-build",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "uvp-build",
+      "to": "storybook-build",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "uvp-build",
+      "to": "cypress",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "uvp-build",
+      "to": "snapshots",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "storybook-build",
+      "to": "deploy",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "cypress",
+      "to": "deploy",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "snapshots",
+      "to": "deploy",
+      "label": "선행",
+      "dashed": true
+    },
+    {
+      "from": "lint",
+      "to": "deploy",
+      "label": "선행",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "caption": "controlled-delay 서비스가 실패 항목을 별도로 보관하고 지정한 시간 뒤 재실행을 요청하므로, 스트림은 재시도를 기다리지 않고 진행합니다.",
+  "nodes": [
+    {
+      "id": "stream",
+      "col": 0,
+      "row": 0,
+      "label": "스트림",
+      "kind": "store"
+    },
+    {
+      "id": "tailer",
+      "col": 1,
+      "row": 0,
+      "label": "스트림 tailer",
+      "kind": "proc"
+    },
+    {
+      "id": "compute",
+      "col": 2,
+      "row": 0,
+      "label": "실행 계층",
+      "kind": "sink"
+    },
+    {
+      "id": "delay",
+      "col": 1,
+      "row": 1,
+      "label": "controlled-delay",
+      "sub": "지정 시간까지 보관",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "stream",
+      "to": "tailer",
+      "label": "배치 읽기"
+    },
+    {
+      "from": "tailer",
+      "to": "compute",
+      "label": "배치"
+    },
+    {
+      "from": "tailer",
+      "to": "delay",
+      "label": "실패 항목·지연 구간",
+      "dashed": true
+    },
+    {
+      "from": "delay",
+      "to": "compute",
+      "label": "재실행",
+      "dashed": true
+    }
+  ]
+}

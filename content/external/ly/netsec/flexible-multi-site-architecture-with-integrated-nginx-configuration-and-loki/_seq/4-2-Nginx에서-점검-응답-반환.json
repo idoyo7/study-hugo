@@ -1,0 +1,67 @@
+{
+  "caption": "Jenkins와 Ansible이 점검 정책을 적용하면 Nginx가 403과 점검 JSON을 직접 반환하고 프런트엔드는 점검 화면을 표시합니다.",
+  "participants": [
+    {
+      "id": "deploy",
+      "label": "Jenkins·Ansible"
+    },
+    {
+      "id": "nginx",
+      "label": "Nginx"
+    },
+    {
+      "id": "frontend",
+      "label": "프런트엔드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "deploy",
+        "nginx"
+      ],
+      "label": "1. 점검 정책 배포"
+    },
+    {
+      "note": [
+        "nginx"
+      ],
+      "lines": [
+        "include 파일의 deny all;",
+        "403을 @maintenance로 전달"
+      ]
+    },
+    {
+      "msg": [
+        "frontend",
+        "nginx"
+      ],
+      "label": "2. 서비스 요청"
+    },
+    {
+      "msg": [
+        "nginx",
+        "frontend"
+      ],
+      "label": "3. 403·점검 JSON",
+      "dashed": true
+    },
+    {
+      "note": [
+        "nginx",
+        "frontend"
+      ],
+      "lines": [
+        "JSON code: 5030 · CORS 헤더 포함",
+        "프런트엔드에서 점검 화면 표시"
+      ]
+    },
+    {
+      "msg": [
+        "deploy",
+        "nginx"
+      ],
+      "label": "4. 점검 해제 정책 배포"
+    }
+  ]
+}

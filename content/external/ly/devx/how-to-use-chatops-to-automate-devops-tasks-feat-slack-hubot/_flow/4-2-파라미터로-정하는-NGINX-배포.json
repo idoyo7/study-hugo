@@ -1,0 +1,67 @@
+{
+  "caption": "Jenkins가 환경과 서비스 파라미터로 Ansible을 실행하면 Git의 NGINX 설정이 선택한 서버 그룹에 배포됩니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "hubot",
+      "col": 0,
+      "row": 1,
+      "label": "Hubot",
+      "kind": "src"
+    },
+    {
+      "id": "jenkins",
+      "col": 1,
+      "row": 1,
+      "label": "Jenkins",
+      "sub": "환경·서비스 파라미터",
+      "kind": "proc"
+    },
+    {
+      "id": "git",
+      "col": 2,
+      "row": 0,
+      "label": "Git",
+      "sub": "NGINX 설정",
+      "kind": "store"
+    },
+    {
+      "id": "ansible",
+      "col": 2,
+      "row": 1,
+      "label": "Ansible",
+      "sub": "복사·검증·재시작·점검",
+      "kind": "proc"
+    },
+    {
+      "id": "nginx",
+      "col": 3,
+      "row": 1,
+      "label": "NGINX",
+      "sub": "선택한 서버 그룹",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hubot",
+      "to": "jenkins",
+      "label": "잡 실행"
+    },
+    {
+      "from": "jenkins",
+      "to": "ansible",
+      "label": "호출"
+    },
+    {
+      "from": "git",
+      "to": "ansible",
+      "label": "설정 복제"
+    },
+    {
+      "from": "ansible",
+      "to": "nginx",
+      "label": "설정배포"
+    }
+  ]
+}

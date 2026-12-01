@@ -1,0 +1,65 @@
+{
+  "caption": "DeltaFIFO에서 꺼낸 오브젝트는 먼저 Indexer의 캐시에 반영되고, 그다음 Processor의 리스너를 통해 이벤트 핸들러로 전달됩니다.",
+  "participants": [
+    {
+      "id": "delta",
+      "label": "DeltaFIFO 처리"
+    },
+    {
+      "id": "indexer",
+      "label": "Indexer"
+    },
+    {
+      "id": "processor",
+      "label": "Processor"
+    },
+    {
+      "id": "handler",
+      "label": "이벤트 핸들러"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "delta",
+        "indexer"
+      ],
+      "label": "1. 오브젝트 전달"
+    },
+    {
+      "note": [
+        "indexer"
+      ],
+      "lines": [
+        "캐시 갱신",
+        "키: namespacedName"
+      ]
+    },
+    {
+      "msg": [
+        "delta",
+        "processor"
+      ],
+      "label": "2. 변경 오브젝트 전달"
+    },
+    {
+      "msg": [
+        "processor",
+        "handler"
+      ],
+      "label": "3. 리스너의 핸들러 호출"
+    },
+    {
+      "note": [
+        "delta",
+        "indexer",
+        "processor",
+        "handler"
+      ],
+      "lines": [
+        "알림 타입에 따라 OnAdd · OnUpdate · OnDelete 호출",
+        "같은 ID에 쌓인 Delta를 모두 처리할 때까지 반복"
+      ]
+    }
+  ]
+}

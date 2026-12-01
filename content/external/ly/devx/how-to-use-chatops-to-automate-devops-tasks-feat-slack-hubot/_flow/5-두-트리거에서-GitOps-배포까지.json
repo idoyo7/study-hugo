@@ -1,0 +1,94 @@
+{
+  "caption": "develop 푸시와 master 태그 생성은 같은 Jenkins 빌드로 모이며, 자동 또는 수동으로 갱신한 Helm 차트를 ArgoCD가 배포에 반영합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "develop",
+      "col": 0,
+      "row": 0,
+      "label": "develop",
+      "sub": "커밋 해시 기반 이미지",
+      "kind": "src"
+    },
+    {
+      "id": "master",
+      "col": 0,
+      "row": 2,
+      "label": "master",
+      "sub": "태그 기반 이미지",
+      "kind": "src"
+    },
+    {
+      "id": "jenkins",
+      "col": 1,
+      "row": 1,
+      "label": "Jenkins",
+      "sub": "병렬 이미지 빌드",
+      "kind": "proc"
+    },
+    {
+      "id": "harbor",
+      "col": 2,
+      "row": 0,
+      "label": "Harbor",
+      "sub": "빌드 이미지",
+      "kind": "store"
+    },
+    {
+      "id": "manual",
+      "col": 1,
+      "row": 3,
+      "label": "수동 차트 갱신",
+      "sub": "개발자 선택",
+      "kind": "src"
+    },
+    {
+      "id": "helm",
+      "col": 2,
+      "row": 2,
+      "label": "Helm 차트",
+      "sub": "이미지 버전",
+      "kind": "store"
+    },
+    {
+      "id": "argo",
+      "col": 3,
+      "row": 2,
+      "label": "ArgoCD",
+      "sub": "GitOps 배포",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "develop",
+      "to": "jenkins",
+      "label": "푸시"
+    },
+    {
+      "from": "master",
+      "to": "jenkins",
+      "label": "태그생성"
+    },
+    {
+      "from": "jenkins",
+      "to": "harbor",
+      "label": "push"
+    },
+    {
+      "from": "jenkins",
+      "to": "helm",
+      "label": "자동갱신"
+    },
+    {
+      "from": "manual",
+      "to": "helm",
+      "label": "수동갱신"
+    },
+    {
+      "from": "helm",
+      "to": "argo",
+      "label": "동기화"
+    }
+  ]
+}

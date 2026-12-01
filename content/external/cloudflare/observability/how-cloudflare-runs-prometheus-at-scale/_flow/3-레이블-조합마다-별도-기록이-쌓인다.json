@@ -1,0 +1,93 @@
+{
+  "caption": "2023-02-13의 음료 예시에서는 content·temperature 조합마다 별도 시계열이 생기고, 각 시계열에 시각별 샘플이 쌓입니다.",
+  "nodes": [
+    {
+      "id": "metric",
+      "col": 0,
+      "row": 1,
+      "label": "마신 머그컵 수",
+      "sub": "mugs_of_beverage_total",
+      "kind": "src"
+    },
+    {
+      "id": "hot-coffee",
+      "col": 1,
+      "row": 0,
+      "label": "뜨거운 커피",
+      "sub": "coffee · hot\n11:28:50 값 2",
+      "kind": "proc"
+    },
+    {
+      "id": "cold-coffee",
+      "col": 1,
+      "row": 1,
+      "label": "차가운 커피",
+      "sub": "coffee · cold\n11:28:50 값 1",
+      "kind": "proc"
+    },
+    {
+      "id": "hot-tea",
+      "col": 1,
+      "row": 2,
+      "label": "뜨거운 차",
+      "sub": "tea · hot\n11:28:50 값 1",
+      "kind": "proc"
+    },
+    {
+      "id": "hot-coffee-series",
+      "col": 2,
+      "row": 0,
+      "label": "뜨거운 커피 기록",
+      "sub": "11:29:50 값 2\n11:30:50 값 3",
+      "kind": "store"
+    },
+    {
+      "id": "cold-coffee-series",
+      "col": 2,
+      "row": 1,
+      "label": "차가운 커피 기록",
+      "sub": "11:29:50 값 5\n11:30:50 값 7",
+      "kind": "store"
+    },
+    {
+      "id": "hot-tea-series",
+      "col": 2,
+      "row": 2,
+      "label": "뜨거운 차 기록",
+      "sub": "11:29:50 값 1\n11:30:50 값 1",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "metric",
+      "to": "hot-coffee",
+      "label": "관측"
+    },
+    {
+      "from": "metric",
+      "to": "cold-coffee",
+      "label": "관측"
+    },
+    {
+      "from": "metric",
+      "to": "hot-tea",
+      "label": "관측"
+    },
+    {
+      "from": "hot-coffee",
+      "to": "hot-coffee-series",
+      "label": "누적"
+    },
+    {
+      "from": "cold-coffee",
+      "to": "cold-coffee-series",
+      "label": "누적"
+    },
+    {
+      "from": "hot-tea",
+      "to": "hot-tea-series",
+      "label": "누적"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "caption": "네이티브 구성에서는 여러 도메인이 로드 밸런서와 Nginx 서버군을 공유하고 Kubernetes의 서비스별로 요청이 갈라집니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "members": [
+        "app-a",
+        "app-b",
+        "app-c"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dns",
+      "col": 0,
+      "row": 1,
+      "label": "서비스별 DNS",
+      "kind": "src"
+    },
+    {
+      "id": "lb",
+      "col": 1,
+      "row": 1,
+      "label": "로드 밸런서",
+      "kind": "proc"
+    },
+    {
+      "id": "ansible",
+      "col": 1,
+      "row": 3,
+      "label": "Ansible",
+      "sub": "설정 배포 서버",
+      "kind": "src"
+    },
+    {
+      "id": "nginx",
+      "col": 2,
+      "row": 1,
+      "label": "공유 Nginx",
+      "sub": "서버 6대",
+      "kind": "proc"
+    },
+    {
+      "id": "app-a",
+      "col": 3,
+      "row": 0,
+      "label": "DApp Portal",
+      "kind": "sink"
+    },
+    {
+      "id": "app-b",
+      "col": 3,
+      "row": 1,
+      "label": "Molts",
+      "kind": "sink"
+    },
+    {
+      "id": "app-c",
+      "col": 3,
+      "row": 2,
+      "label": "Next Market",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dns",
+      "to": "lb",
+      "label": "연결"
+    },
+    {
+      "from": "lb",
+      "to": "nginx",
+      "label": "분산"
+    },
+    {
+      "from": "ansible",
+      "to": "nginx",
+      "label": "배포",
+      "dashed": true
+    },
+    {
+      "from": "nginx",
+      "to": "app-a",
+      "label": "전달"
+    },
+    {
+      "from": "nginx",
+      "to": "app-b",
+      "label": "전달"
+    },
+    {
+      "from": "nginx",
+      "to": "app-c",
+      "label": "전달"
+    }
+  ]
+}

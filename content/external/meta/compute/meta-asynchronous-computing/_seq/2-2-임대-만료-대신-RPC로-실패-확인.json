@@ -1,0 +1,71 @@
+{
+  "caption": "전송 계층 장애 시 기존 큐 방식은 임대 만료로 항목을 되돌리지만, push 방식의 tailer는 RPC 실패를 즉시 확인합니다.",
+  "participants": [
+    {
+      "id": "foqs",
+      "label": "FOQS"
+    },
+    {
+      "id": "dispatcher",
+      "label": "Dispatcher"
+    },
+    {
+      "id": "tailer",
+      "label": "tailer"
+    },
+    {
+      "id": "scheduler",
+      "label": "scheduler"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "기존 · Dispatcher 장애",
+      "steps": [
+        {
+          "msg": [
+            "dispatcher",
+            "foqs"
+          ],
+          "label": "1. 작업 요청"
+        },
+        {
+          "msg": [
+            "foqs",
+            "dispatcher"
+          ],
+          "label": "2. 작업·임대",
+          "dashed": true
+        },
+        {
+          "note": [
+            "foqs",
+            "dispatcher"
+          ],
+          "lines": [
+            "Dispatcher 장애로 ACK/NACK 중단",
+            "임대 만료 후 자동 NACK"
+          ]
+        }
+      ],
+      "elseLabel": "변경 · scheduler 장애",
+      "elseSteps": [
+        {
+          "msg": [
+            "tailer",
+            "scheduler"
+          ],
+          "label": "1. 작업 RPC"
+        },
+        {
+          "msg": [
+            "scheduler",
+            "tailer"
+          ],
+          "label": "2. 즉시 실패 응답",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "caption": "기존 CT 체계에서는 CA가 인증서를 공개 로그 두 곳 이상에 제출하고, 모니터가 모든 로그를 수집해 예상한 발급 내역과 비교합니다.",
+  "nodes": [
+    {
+      "id": "ca",
+      "col": 0,
+      "row": 0,
+      "label": "CA",
+      "kind": "proc"
+    },
+    {
+      "id": "logs",
+      "col": 1,
+      "row": 0,
+      "label": "CT 로그",
+      "sub": "두 곳 이상",
+      "kind": "store"
+    },
+    {
+      "id": "monitor",
+      "col": 2,
+      "row": 0,
+      "label": "모니터",
+      "sub": "예상 발급 내역과 비교",
+      "kind": "query"
+    },
+    {
+      "id": "server",
+      "col": 0,
+      "row": 2,
+      "label": "TLS 서버",
+      "sub": "공개 키·CA 서명·SCT",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 2,
+      "label": "TLS 클라이언트",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ca",
+      "to": "logs",
+      "label": "제출"
+    },
+    {
+      "from": "logs",
+      "to": "monitor",
+      "label": "수집"
+    },
+    {
+      "from": "ca",
+      "to": "server",
+      "label": "인증서 발급"
+    },
+    {
+      "from": "server",
+      "to": "client",
+      "label": "TLS"
+    }
+  ]
+}

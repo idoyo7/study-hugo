@@ -1,0 +1,112 @@
+{
+  "caption": "Go와 Informer 적용 후 응답 측정 화면의 상세 Total은 255.65ms이며, 전송 시작 항목은 62.18ms입니다.",
+  "note": "상단 응답 표시는 248ms, 상세 Total은 255.65ms입니다. 앞선 Python 도식과 축 범위가 다릅니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "ms",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "준비",
+      "sub": "Prepare",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.49,
+          "label": "7.49ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "소켓 초기화",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.46,
+          "label": "0.46ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "DNS 조회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25.59,
+          "label": "25.59ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TCP 연결",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40.59,
+          "label": "40.59ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전송 시작",
+      "sub": "Transfer Start",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62.18,
+          "label": "62.18ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "다운로드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 111.19,
+          "label": "111.19ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "처리",
+      "sub": "Process",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.17,
+          "label": "0.17ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체",
+      "sub": "Total",
+      "segments": [
+        {
+          "start": 0,
+          "end": 255.65,
+          "label": "255.65ms",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

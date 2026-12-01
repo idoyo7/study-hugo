@@ -1,0 +1,85 @@
+{
+  "caption": "배치에서 한 항목만 실패해도 그 항목의 재시도가 성공할 때까지 다음 배치 읽기와 체크포인트 진행이 멈춥니다.",
+  "participants": [
+    {
+      "id": "stream",
+      "label": "스트림"
+    },
+    {
+      "id": "tailer",
+      "label": "스트림 tailer"
+    },
+    {
+      "id": "compute",
+      "label": "실행 계층"
+    },
+    {
+      "id": "checkpoint",
+      "label": "체크포인트 저장소"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "tailer",
+        "stream"
+      ],
+      "label": "1. 배치 읽기"
+    },
+    {
+      "msg": [
+        "stream",
+        "tailer"
+      ],
+      "label": "2. 배치 반환",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tailer",
+        "compute"
+      ],
+      "label": "3. 배치 실행"
+    },
+    {
+      "msg": [
+        "compute",
+        "tailer"
+      ],
+      "label": "4. 나머지 성공·1개 실패",
+      "dashed": true
+    },
+    {
+      "note": [
+        "tailer",
+        "checkpoint"
+      ],
+      "lines": [
+        "실패 항목이 성공할 때까지 재시도",
+        "다음 배치·체크포인트 진행 중단"
+      ]
+    },
+    {
+      "msg": [
+        "tailer",
+        "compute"
+      ],
+      "label": "5. 실패 항목 재시도"
+    },
+    {
+      "msg": [
+        "compute",
+        "tailer"
+      ],
+      "label": "6. 처리 성공",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tailer",
+        "checkpoint"
+      ],
+      "label": "7. 체크포인트 진행"
+    }
+  ]
+}

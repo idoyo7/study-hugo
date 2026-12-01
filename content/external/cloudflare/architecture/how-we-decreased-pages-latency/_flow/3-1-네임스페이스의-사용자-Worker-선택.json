@@ -1,0 +1,57 @@
+{
+  "caption": "Workers for Platforms의 Dynamic Dispatch Worker는 이름으로 Dispatch Namespace 안의 사용자 Worker를 선택하며, 예시 요청은 사용자 A의 Worker로 전달됩니다.",
+  "groups": [
+    {
+      "id": "namespace",
+      "label": "Dispatch Namespace",
+      "members": [
+        "worker-a",
+        "worker-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 0,
+      "label": "사용자 A 요청",
+      "sub": "경로 /api",
+      "kind": "src"
+    },
+    {
+      "id": "dispatcher",
+      "col": 1,
+      "row": 0,
+      "label": "Dynamic Dispatch Worker",
+      "sub": "사용자 이름으로 조회",
+      "kind": "query"
+    },
+    {
+      "id": "worker-a",
+      "col": 2,
+      "row": 0,
+      "label": "사용자 A Worker",
+      "kind": "sink"
+    },
+    {
+      "id": "worker-b",
+      "col": 2,
+      "row": 1,
+      "label": "사용자 B Worker",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "dispatcher",
+      "label": "요청"
+    },
+    {
+      "from": "dispatcher",
+      "to": "worker-a",
+      "label": "전달"
+    }
+  ]
+}

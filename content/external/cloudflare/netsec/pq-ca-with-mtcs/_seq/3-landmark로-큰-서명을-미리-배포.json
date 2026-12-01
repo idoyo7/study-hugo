@@ -1,0 +1,78 @@
+{
+  "caption": "landmark를 미리 받은 클라이언트에는 큰 PQ 서명 없이 포함 증명을 전달하고, 필요한 landmark가 없는 클라이언트에는 독립형 MTC로 폴백합니다.",
+  "participants": [
+    {
+      "id": "server",
+      "label": "TLS 서버"
+    },
+    {
+      "id": "client",
+      "label": "TLS 클라이언트"
+    },
+    {
+      "id": "updates",
+      "label": "업데이트 채널"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "updates",
+        "client"
+      ],
+      "label": "1. landmark 배포",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "updates"
+      ],
+      "lines": [
+        "대역 외 경로로 주기적 배포",
+        "서명·트리 메타데이터"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "2. 보유 landmark 통지"
+    },
+    {
+      "alt": "필요한 landmark 보유",
+      "steps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "3. landmark 상대형 MTC",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "필요한 landmark 없음",
+      "elseSteps": [
+        {
+          "msg": [
+            "server",
+            "client"
+          ],
+          "label": "3. 독립형 MTC",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "server",
+        "client"
+      ],
+      "lines": [
+        "상대형 서명 값: 가벼운 포함 증명",
+        "독립형 서명 값: 공동 서명된 트리 헤드·포함 증명"
+      ]
+    }
+  ]
+}

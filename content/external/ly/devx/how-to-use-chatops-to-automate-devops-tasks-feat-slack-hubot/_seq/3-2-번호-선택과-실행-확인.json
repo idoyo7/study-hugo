@@ -1,0 +1,112 @@
+{
+  "caption": "배포와 버전 확인은 번호로 작업 대상을 고른 뒤 마지막 확인에서 실행하거나 취소합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "hubot",
+      "label": "Hubot"
+    },
+    {
+      "id": "argo",
+      "label": "ArgoCD"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "hubot"
+      ],
+      "label": "help"
+    },
+    {
+      "msg": [
+        "hubot",
+        "user"
+      ],
+      "label": "기능·리포지터리 선택지",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "hubot"
+      ],
+      "label": "번호로 선택"
+    },
+    {
+      "note": [
+        "user",
+        "hubot"
+      ],
+      "lines": [
+        "선택 단계마다 문답을 반복하며",
+        "배포는 애플리케이션도 선택"
+      ]
+    },
+    {
+      "msg": [
+        "hubot",
+        "user"
+      ],
+      "label": "선택 내용·실행 여부 확인",
+      "dashed": true
+    },
+    {
+      "alt": "진행 선택",
+      "steps": [
+        {
+          "msg": [
+            "user",
+            "hubot"
+          ],
+          "label": "진행"
+        },
+        {
+          "msg": [
+            "hubot",
+            "argo"
+          ],
+          "label": "배포 또는 버전 조회"
+        },
+        {
+          "msg": [
+            "argo",
+            "hubot"
+          ],
+          "label": "작업 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "hubot",
+            "user"
+          ],
+          "label": "결과 안내",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "취소 선택",
+      "elseSteps": [
+        {
+          "msg": [
+            "user",
+            "hubot"
+          ],
+          "label": "취소"
+        },
+        {
+          "msg": [
+            "hubot",
+            "user"
+          ],
+          "label": "취소 안내",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

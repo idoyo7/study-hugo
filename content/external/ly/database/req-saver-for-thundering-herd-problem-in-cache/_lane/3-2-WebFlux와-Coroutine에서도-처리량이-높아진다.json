@@ -1,0 +1,122 @@
+{
+  "caption": "req-shield 적용 후 평균 TPS는 WebFlux에서 약 51.34%, WebFlux와 Kotlin Coroutine을 함께 쓴 환경에서 약 35.45% 높아졌습니다.",
+  "note": "원문 화면의 실측 요약값입니다. 기본 조회는 ReactiveRedisOperator이며, 모든 경우 vUser 100, 오류 0건이고 실행·성공 건수는 서로 같습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 20000,
+    "unit": " TPS",
+    "ticks": [
+      0,
+      5000,
+      10000,
+      15000,
+      20000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "WebFlux",
+      "sub": "기본 조회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11404.8,
+          "label": "평균 11,404.8 TPS",
+          "sub": "평균 테스트 시간 7.08ms · 실행·성공 3,359,152건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WebFlux",
+      "sub": "기본 조회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15766.5,
+          "label": "최대 15,766.5 TPS",
+          "sub": "실행 시간 5분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WebFlux",
+      "sub": "req-shield",
+      "segments": [
+        {
+          "start": 0,
+          "end": 17257.3,
+          "label": "평균 17,257.3 TPS",
+          "sub": "평균 테스트 시간 4.72ms · 실행·성공 5,080,675건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WebFlux",
+      "sub": "req-shield",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19255,
+          "label": "최대 19,255.0 TPS",
+          "sub": "실행 시간 5분 1초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WebFlux·Coroutine",
+      "sub": "기본 조회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12059.3,
+          "label": "평균 12,059.3 TPS",
+          "sub": "평균 테스트 시간 7.22ms · 실행·성공 3,527,488건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WebFlux·Coroutine",
+      "sub": "기본 조회",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18543,
+          "label": "최대 18,543.0 TPS",
+          "sub": "실행 시간 5분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WebFlux·Coroutine",
+      "sub": "req-shield",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16335.5,
+          "label": "평균 16,335.5 TPS",
+          "sub": "평균 테스트 시간 5.05ms · 실행·성공 4,810,408건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WebFlux·Coroutine",
+      "sub": "req-shield",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19126.5,
+          "label": "최대 19,126.5 TPS",
+          "sub": "실행 시간 5분 1초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}
