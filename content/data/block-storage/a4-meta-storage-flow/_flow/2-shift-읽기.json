@@ -1,0 +1,21 @@
+{
+  "caption": "Tectonic-Shift의 읽기 경로입니다. Client Library가 블록 읽기마다 캐시 적격 여부를 따져, 적격이면 hash(blockId)로 고른 Shift 노드에 요청합니다. Shift 노드에 없으면 admission 정책이 승인할 때만 Tectonic에서 읽어 채우고, 거부되거나 부적격이면 Client Library가 HDD에서 직접 읽습니다. Shift에는 쓰기 API가 없습니다. 경로는 ATC '23 논문 Figure 6 설명 기준입니다 ✓.",
+  "font": 1.1,
+  "nodes": [
+    { "id": "RD", "col": 0, "row": 1, "label": "DPP Reader", "sub": "학습용 CPU 노드 · O(1MB) 읽기", "kind": "src" },
+    { "id": "CL", "col": 1, "row": 1, "label": "Client Library", "sub": "블록 분해 · 캐시 적격성 판정", "kind": "proc" },
+    { "id": "MD", "col": 1, "row": 0, "label": "Tectonic 메타데이터", "sub": "pread → 블록 읽기", "kind": "query" },
+    { "id": "SN", "col": 2, "row": 0, "label": "Shift 노드", "sub": "CacheLib DRAM+flash · 256KB 세그먼트", "kind": "proc" },
+    { "id": "HDD", "col": 3, "row": 1, "label": "Tectonic Chunk Store", "sub": "HDD · 원본", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "RD", "to": "CL", "label": "pread", "rate": 450 },
+    { "from": "CL", "to": "MD", "rate": 900, "kind": "query" },
+    { "from": "CL", "to": "SN", "label": "적격 블록 get", "rate": 450 },
+    { "from": "SN", "to": "HDD", "label": "miss·승인 시 채움", "rate": 1100, "kind": "query" },
+    { "from": "CL", "to": "HDD", "label": "부적격·거부 시 직접", "rate": 900 }
+  ],
+  "groups": [
+    { "id": "shift", "label": "Tectonic-Shift · 2022년 초부터 운영", "members": ["CL", "MD", "SN", "HDD"] }
+  ]
+}

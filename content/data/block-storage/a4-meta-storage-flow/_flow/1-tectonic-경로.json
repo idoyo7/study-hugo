@@ -1,0 +1,21 @@
+{
+  "caption": "Tectonic 클러스터 하나가 blob 스토리지와 데이터 웨어하우스를 함께 받는 경로입니다. 클라이언트 라이브러리가 메타데이터 저장소에서 블록 위치를 받은 뒤 스토리지 노드에 직접 쓰고 읽습니다. blob은 복제로 쓰다가 블록이 봉인되면 RS(10,4)로 다시 인코딩하고, 웨어하우스는 처음부터 RS(9,6)으로 씁니다. 구성은 FAST '21 논문 본문 기준이고 ✓, 단계 순서는 여러 절을 이은 정리입니다 Σ.",
+  "font": 1.1,
+  "nodes": [
+    { "id": "BLOB", "col": 0, "row": 0, "label": "Blob 테넌트", "sub": "Haystack·f4 대체 · 부분 블록 append", "kind": "src" },
+    { "id": "DW", "col": 0, "row": 2, "label": "데이터 웨어하우스", "sub": "HDFS 대체 · 전체 블록 쓰기", "kind": "src" },
+    { "id": "CL", "col": 1, "row": 1, "label": "Client Library", "sub": "인코딩·복제를 클라이언트가 수행", "kind": "proc" },
+    { "id": "META", "col": 2, "row": 0, "label": "Metadata Store", "sub": "Name·File·Block 계층 · ZippyDB", "kind": "query" },
+    { "id": "CHUNK", "col": 2, "row": 2, "label": "Chunk Store", "sub": "노드당 HDD 36개 + SSD 1TB(XFS 메타·hot 캐시)", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "BLOB", "to": "CL", "label": "append", "rate": 500 },
+    { "from": "DW", "to": "CL", "label": "full block", "rate": 700 },
+    { "from": "CL", "to": "META", "label": "블록 위치·토큰", "rate": 900, "kind": "query" },
+    { "from": "CL", "to": "CHUNK", "label": "복제→RS(10,4) / RS(9,6)", "rate": 450 }
+  ],
+  "groups": [
+    { "id": "tenants", "label": "테넌트 (클러스터당 약 10개)", "members": ["BLOB", "DW"] },
+    { "id": "tectonic", "label": "Tectonic 클러스터 · 데이터센터 단위", "members": ["CL", "META", "CHUNK"] }
+  ]
+}
