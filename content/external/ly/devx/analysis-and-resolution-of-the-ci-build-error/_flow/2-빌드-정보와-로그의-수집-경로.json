@@ -1,0 +1,86 @@
+{
+  "caption": "Gradle 빌드 정보는 Develocity에 수집되고, Jenkins 빌드 로그는 Logstash와 Elasticsearch를 거쳐 Grafana와 Kibana에서 시각화됩니다.",
+  "nodes": [
+    {
+      "id": "gradle",
+      "col": 0,
+      "row": 0,
+      "label": "Gradle",
+      "kind": "src"
+    },
+    {
+      "id": "develocity",
+      "col": 1,
+      "row": 0,
+      "label": "Develocity",
+      "kind": "store"
+    },
+    {
+      "id": "jenkins",
+      "col": 0,
+      "row": 1,
+      "label": "Jenkins",
+      "kind": "proc"
+    },
+    {
+      "id": "logstash",
+      "col": 1,
+      "row": 1,
+      "label": "Logstash",
+      "kind": "proc"
+    },
+    {
+      "id": "elasticsearch",
+      "col": 1,
+      "row": 2,
+      "label": "Elasticsearch",
+      "kind": "store"
+    },
+    {
+      "id": "grafana",
+      "col": 2,
+      "row": 1,
+      "label": "Grafana",
+      "kind": "sink"
+    },
+    {
+      "id": "kibana",
+      "col": 2,
+      "row": 2,
+      "label": "Kibana",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gradle",
+      "to": "develocity",
+      "label": "빌드 정보"
+    },
+    {
+      "from": "gradle",
+      "to": "jenkins",
+      "label": "빌드 로그"
+    },
+    {
+      "from": "jenkins",
+      "to": "logstash",
+      "label": "로그 전송"
+    },
+    {
+      "from": "logstash",
+      "to": "elasticsearch",
+      "label": "변환·필터링"
+    },
+    {
+      "from": "elasticsearch",
+      "to": "grafana",
+      "label": "시각화"
+    },
+    {
+      "from": "elasticsearch",
+      "to": "kibana",
+      "label": "시각화"
+    }
+  ]
+}

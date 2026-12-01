@@ -1,0 +1,60 @@
+{
+  "caption": "Playwright의 장애 탐지는 Slack 알림으로 전달되고, 봇은 장애 정보와 Slack 리액션을 받아 Jira API로 티켓을 제어합니다.",
+  "nodes": [
+    {
+      "id": "pw",
+      "col": 0,
+      "row": 0,
+      "label": "Playwright",
+      "kind": "src"
+    },
+    {
+      "id": "bot",
+      "col": 1,
+      "row": 0,
+      "label": "봇",
+      "kind": "proc"
+    },
+    {
+      "id": "jira",
+      "col": 2,
+      "row": 0,
+      "label": "Jira",
+      "sub": "장애 티켓",
+      "kind": "store"
+    },
+    {
+      "id": "slack",
+      "col": 1,
+      "row": 1,
+      "label": "Slack",
+      "sub": "알림 스레드",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pw",
+      "to": "bot",
+      "label": "장애 정보",
+      "dashed": true
+    },
+    {
+      "from": "bot",
+      "to": "jira",
+      "label": "Jira API"
+    },
+    {
+      "from": "pw",
+      "to": "slack",
+      "label": "Webhook",
+      "dashed": true
+    },
+    {
+      "from": "slack",
+      "to": "bot",
+      "label": "리액션",
+      "dashed": true
+    }
+  ]
+}

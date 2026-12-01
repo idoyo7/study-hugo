@@ -1,0 +1,63 @@
+{
+  "caption": "서로 다른 도메인인 세 노드의 파드 수가 2·2·2개, 1·2·2개, 1·2·0개인 예시에서 skew는 각각 0, 1, 2이며 마지막 예시만 팀의 maxSkew 1을 초과합니다.",
+  "font": 1.1,
+  "note": "각 레인의 수치는 노드별 파드 수이며, maxSkew 1은 팀의 설정값입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 2,
+    "unit": "개",
+    "ticks": [
+      0,
+      1,
+      2
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2·2·2개",
+      "sub": "노드별 파드 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "skew 0",
+          "sub": "최대 2 − 최소 2",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "1·2·2개",
+      "sub": "노드별 파드 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "skew 1",
+          "sub": "최대 2 − 최소 1",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "1·2·0개",
+      "sub": "노드별 파드 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "skew 2",
+          "sub": "최대 2 − 최소 0",
+          "kind": "query"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "at": 1,
+      "label": "maxSkew 1",
+      "kind": "query"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "caption": "초기 PoC에서 스레드를 200개까지 늘려도 Vitess의 CPU 사용률은 약 55%에 머물러 다른 두 솔루션보다 낮았습니다.",
+  "note": "GC 조정 전 초기 비교값 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Nbase-T",
+      "sub": "스레드 200개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "약 80%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Vitess",
+      "sub": "스레드 200개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "약 55%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TiDB",
+      "sub": "스레드 200개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "약 95%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

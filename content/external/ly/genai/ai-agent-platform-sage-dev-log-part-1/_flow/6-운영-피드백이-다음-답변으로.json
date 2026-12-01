@@ -1,0 +1,73 @@
+{
+  "caption": "자동 적재된 답변과 사용자 반응을 운영 팀이 주간 리포트로 검토하면, 개발 팀이 개선 의견을 규칙으로 옮겨 다음 주 답변에 반영합니다.",
+  "nodes": [
+    {
+      "id": "orchestration",
+      "col": 0,
+      "row": 1,
+      "label": "공통 AI 오케스트레이션",
+      "sub": "답변 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "traces",
+      "col": 1,
+      "row": 0,
+      "label": "답변·실행 트레이스",
+      "sub": "사용자 반응 포함",
+      "kind": "store"
+    },
+    {
+      "id": "report",
+      "col": 2,
+      "row": 0,
+      "label": "주간 자동 리포트",
+      "sub": "분포·부정 피드백",
+      "kind": "proc"
+    },
+    {
+      "id": "review",
+      "col": 2,
+      "row": 2,
+      "label": "운영 팀 검토",
+      "sub": "문제점·이상 답변",
+      "kind": "query"
+    },
+    {
+      "id": "policy",
+      "col": 1,
+      "row": 2,
+      "label": "피드백 규칙",
+      "sub": "개발 팀 갱신",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "orchestration",
+      "to": "traces",
+      "label": "자동 적재"
+    },
+    {
+      "from": "traces",
+      "to": "report",
+      "label": "집계"
+    },
+    {
+      "from": "report",
+      "to": "review",
+      "label": "사례 검토"
+    },
+    {
+      "from": "review",
+      "to": "policy",
+      "label": "개선 전달"
+    },
+    {
+      "from": "policy",
+      "to": "orchestration",
+      "label": "주간 반영",
+      "dashed": true
+    }
+  ]
+}

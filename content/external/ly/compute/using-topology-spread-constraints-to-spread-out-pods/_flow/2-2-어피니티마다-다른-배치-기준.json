@@ -1,0 +1,68 @@
+{
+  "caption": "노드 어피니티는 노드의 레이블을 참조하고, 파드 어피니티는 기존 파드와의 관계를 참조해 새 파드의 배치 위치를 정합니다.",
+  "nodes": [
+    {
+      "id": "new-pod",
+      "col": 0,
+      "row": 1,
+      "label": "신규 파드",
+      "kind": "src"
+    },
+    {
+      "id": "node-affinity",
+      "col": 1,
+      "row": 0,
+      "label": "노드 어피니티",
+      "kind": "query"
+    },
+    {
+      "id": "pod-affinity",
+      "col": 1,
+      "row": 2,
+      "label": "파드 어피니티",
+      "kind": "query"
+    },
+    {
+      "id": "node-label",
+      "col": 2,
+      "row": 0,
+      "label": "노드 레이블",
+      "sub": "key1=value1",
+      "kind": "store"
+    },
+    {
+      "id": "existing-pod",
+      "col": 2,
+      "row": 2,
+      "label": "기존 파드",
+      "sub": "같은 노드 배치 기준",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "new-pod",
+      "to": "node-affinity",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "new-pod",
+      "to": "pod-affinity",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "node-affinity",
+      "to": "node-label",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "pod-affinity",
+      "to": "existing-pod",
+      "label": "참조",
+      "dashed": true
+    }
+  ]
+}

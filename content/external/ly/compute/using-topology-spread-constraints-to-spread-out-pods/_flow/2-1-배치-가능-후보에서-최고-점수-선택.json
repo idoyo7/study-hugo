@@ -1,0 +1,88 @@
+{
+  "caption": "스케줄러는 여러 노드 중 파드를 배치할 수 있는 후보를 걸러낸 뒤 점수를 매겨 가장 높은 노드를 배치 대상으로 선택합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "scheduler",
+      "label": "스케줄러",
+      "members": [
+        "filter",
+        "score"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "candidate-1",
+      "col": 0,
+      "row": 0,
+      "label": "후보 노드",
+      "kind": "src"
+    },
+    {
+      "id": "candidate-2",
+      "col": 0,
+      "row": 1,
+      "label": "후보 노드",
+      "kind": "src"
+    },
+    {
+      "id": "candidate-3",
+      "col": 0,
+      "row": 2,
+      "label": "후보 노드",
+      "kind": "src"
+    },
+    {
+      "id": "filter",
+      "col": 1,
+      "row": 1,
+      "label": "필터링",
+      "sub": "배치 가능 여부",
+      "kind": "query"
+    },
+    {
+      "id": "score",
+      "col": 2,
+      "row": 1,
+      "label": "스코어링",
+      "sub": "내부 기준 점수",
+      "kind": "query"
+    },
+    {
+      "id": "selected",
+      "col": 3,
+      "row": 1,
+      "label": "배치 대상 노드",
+      "sub": "최고 점수",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "candidate-1",
+      "to": "filter",
+      "label": "평가"
+    },
+    {
+      "from": "candidate-2",
+      "to": "filter",
+      "label": "평가"
+    },
+    {
+      "from": "candidate-3",
+      "to": "filter",
+      "label": "평가"
+    },
+    {
+      "from": "filter",
+      "to": "score",
+      "label": "후보"
+    },
+    {
+      "from": "score",
+      "to": "selected",
+      "label": "선택"
+    }
+  ]
+}

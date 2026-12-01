@@ -1,0 +1,87 @@
+{
+  "caption": "원문의 균등 배분 예시에서는 각 노드가 지표의 25%를 맡아, 가장 작은 10 GiB 노드가 다른 노드의 활용량까지 제한합니다.",
+  "note": "원문의 알고리즘 비교용 노드 용량·배분 예시",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": " GiB",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "20 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "사용 10 GiB",
+          "sub": "배분 25%",
+          "kind": "store"
+        },
+        {
+          "start": 10,
+          "end": 20,
+          "label": "미사용",
+          "empty": true,
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "10 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "사용 10 GiB",
+          "sub": "배분 25%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "30 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "사용 10 GiB",
+          "sub": "배분 25%",
+          "kind": "store"
+        },
+        {
+          "start": 10,
+          "end": 30,
+          "label": "미사용",
+          "empty": true,
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "40 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "사용 10 GiB",
+          "sub": "배분 25%",
+          "kind": "store"
+        },
+        {
+          "start": 10,
+          "end": 40,
+          "label": "미사용",
+          "empty": true,
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

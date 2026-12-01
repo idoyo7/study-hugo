@@ -1,0 +1,59 @@
+{
+  "caption": "AI 스크리닝 리뷰, PR 작성 자동화, 리뷰 알림과 효율 가시화가 서로 보완하며 리뷰 정체를 줄이는 개선 사이클을 이룹니다.",
+  "nodes": [
+    {
+      "id": "screening",
+      "col": 0,
+      "row": 0,
+      "label": "① AI 스크리닝 리뷰",
+      "sub": "리뷰 부담 절감",
+      "kind": "proc"
+    },
+    {
+      "id": "creation",
+      "col": 1,
+      "row": 0,
+      "label": "② PR 자동 생성",
+      "sub": "리뷰 정확도 향상",
+      "kind": "proc"
+    },
+    {
+      "id": "reminder",
+      "col": 1,
+      "row": 1,
+      "label": "③ 리뷰 알림 봇",
+      "sub": "누락 방지·AI 활용 촉진",
+      "kind": "proc"
+    },
+    {
+      "id": "visibility",
+      "col": 0,
+      "row": 1,
+      "label": "④ 리뷰 효율 가시화",
+      "sub": "동기 유지·팀 평가",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "screening",
+      "to": "creation",
+      "label": "연계"
+    },
+    {
+      "from": "creation",
+      "to": "reminder",
+      "label": "연계"
+    },
+    {
+      "from": "reminder",
+      "to": "visibility",
+      "label": "연계"
+    },
+    {
+      "from": "visibility",
+      "to": "screening",
+      "label": "지속 개선"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "caption": "기존 디스크 캐시는 대량 I/O 과정에서 페이지 캐시 사용량이 급증해 로컬 호스트의 메모리를 고갈시켰습니다.",
+  "groups": [
+    {
+      "id": "local-host",
+      "label": "로컬 호스트",
+      "members": [
+        "vfs",
+        "page-cache",
+        "block-layer"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cache-io",
+      "col": 0,
+      "row": 0,
+      "label": "디스크 캐시 I/O",
+      "kind": "src"
+    },
+    {
+      "id": "vfs",
+      "col": 1,
+      "row": 1,
+      "label": "가상 파일 시스템",
+      "kind": "proc"
+    },
+    {
+      "id": "page-cache",
+      "col": 2,
+      "row": 1,
+      "label": "페이지 캐시",
+      "sub": "메모리 고갈",
+      "kind": "store"
+    },
+    {
+      "id": "block-layer",
+      "col": 1,
+      "row": 2,
+      "label": "일반 블록 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "cloud-block",
+      "col": 1,
+      "row": 3,
+      "label": "클라우드 블록 저장소",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cache-io",
+      "to": "vfs",
+      "label": "I/O"
+    },
+    {
+      "from": "vfs",
+      "to": "page-cache",
+      "label": "캐시 I/O"
+    },
+    {
+      "from": "vfs",
+      "to": "block-layer",
+      "label": "블록 I/O"
+    },
+    {
+      "from": "page-cache",
+      "to": "block-layer",
+      "label": "블록 I/O"
+    },
+    {
+      "from": "block-layer",
+      "to": "cloud-block",
+      "label": "디스크 I/O"
+    }
+  ]
+}

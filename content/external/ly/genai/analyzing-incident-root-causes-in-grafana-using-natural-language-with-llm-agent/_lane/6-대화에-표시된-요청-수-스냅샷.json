@@ -1,0 +1,74 @@
+{
+  "caption": "대화에 표시된 요청 수 패널은 여러 시점의 0건 구간과 두 차례의 상승을 거쳐 마지막 시점에 최댓값 8건을 보여 줍니다.",
+  "note": "연속된 0 구간은 한 행으로 묶음 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 8,
+    "unit": "건",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "lanes": [
+    {
+      "label": "06:05 이전~06:09",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "각 시점 약 0건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "06:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "06:11~06:12",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "각 시점 약 0건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "06:13",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "06:14",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "8건",
+          "sub": "표시된 최댓값·마지막 값",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

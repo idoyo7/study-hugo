@@ -1,0 +1,109 @@
+{
+  "caption": "프로젝트 추적기는 네 에이전트를 순차 실행하며, 앞의 두 에이전트가 MCP로 조회한 Jira 작업 분석을 종합해 번역 리포트로 만듭니다.",
+  "groups": [
+    {
+      "id": "tracker",
+      "label": "SequentialAgent",
+      "members": [
+        "in-progress",
+        "todo",
+        "report",
+        "translate"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 0,
+      "label": "프로젝트 URL",
+      "sub": "사용자 입력",
+      "kind": "src"
+    },
+    {
+      "id": "jira",
+      "col": 0,
+      "row": 1,
+      "label": "Jira API",
+      "kind": "query"
+    },
+    {
+      "id": "in-progress",
+      "col": 1,
+      "row": 0,
+      "label": "① 진행 중 분석",
+      "sub": "in_progress_analyzer",
+      "kind": "proc"
+    },
+    {
+      "id": "todo",
+      "col": 1,
+      "row": 1,
+      "label": "② 미착수 분석",
+      "sub": "todo_analyzer",
+      "kind": "proc"
+    },
+    {
+      "id": "report",
+      "col": 1,
+      "row": 2,
+      "label": "③ 리포트 생성",
+      "sub": "report_generator",
+      "kind": "proc"
+    },
+    {
+      "id": "translate",
+      "col": 1,
+      "row": 3,
+      "label": "④ 리포트 번역",
+      "sub": "translate_agent",
+      "kind": "proc"
+    },
+    {
+      "id": "output",
+      "col": 2,
+      "row": 3,
+      "label": "번역 리포트",
+      "sub": "서식 · 구조 유지",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "in-progress",
+      "label": "입력"
+    },
+    {
+      "from": "jira",
+      "to": "in-progress",
+      "label": "MCP 조회"
+    },
+    {
+      "from": "in-progress",
+      "to": "todo",
+      "label": "진행 중 분석"
+    },
+    {
+      "from": "jira",
+      "to": "todo",
+      "label": "MCP 조회"
+    },
+    {
+      "from": "todo",
+      "to": "report",
+      "label": "분석 전달"
+    },
+    {
+      "from": "report",
+      "to": "translate",
+      "label": "영문 리포트"
+    },
+    {
+      "from": "translate",
+      "to": "output",
+      "label": "번역 결과"
+    }
+  ]
+}

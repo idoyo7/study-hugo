@@ -1,0 +1,109 @@
+{
+  "caption": "Vector는 로그를 메트릭으로 바꾸는 트랜잭션 클러스터와 메트릭 볼륨을 줄여 내보내는 애그리게이트 클러스터로 나뉩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "transaction",
+      "label": "트랜잭션 클러스터",
+      "members": [
+        "conversion",
+        "vector-sink"
+      ]
+    },
+    {
+      "id": "aggregate-cluster",
+      "label": "애그리게이트 클러스터",
+      "members": [
+        "vector-source",
+        "aggregate",
+        "exporter"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kafka",
+      "col": 0,
+      "row": 0,
+      "label": "Kafka",
+      "sub": "Topic 1~4",
+      "kind": "store"
+    },
+    {
+      "id": "conversion",
+      "col": 1,
+      "row": 0,
+      "label": "메트릭 변환",
+      "sub": "가용성·처리량·대기 시간",
+      "kind": "proc"
+    },
+    {
+      "id": "vector-sink",
+      "col": 1,
+      "row": 1,
+      "label": "Vector sink",
+      "kind": "proc"
+    },
+    {
+      "id": "vector-source",
+      "col": 2,
+      "row": 1,
+      "label": "Vector source",
+      "kind": "proc"
+    },
+    {
+      "id": "aggregate",
+      "col": 2,
+      "row": 2,
+      "label": "Aggregate",
+      "sub": "메트릭 볼륨 감소",
+      "kind": "proc"
+    },
+    {
+      "id": "exporter",
+      "col": 2,
+      "row": 3,
+      "label": "prometheus_exporter",
+      "kind": "proc"
+    },
+    {
+      "id": "prometheus",
+      "col": 3,
+      "row": 3,
+      "label": "Prometheus",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kafka",
+      "to": "conversion",
+      "label": "로그 소비"
+    },
+    {
+      "from": "conversion",
+      "to": "vector-sink",
+      "label": "메트릭 전달"
+    },
+    {
+      "from": "vector-sink",
+      "to": "vector-source",
+      "label": "전송"
+    },
+    {
+      "from": "vector-source",
+      "to": "aggregate",
+      "label": "집계"
+    },
+    {
+      "from": "aggregate",
+      "to": "exporter",
+      "label": "내보내기"
+    },
+    {
+      "from": "exporter",
+      "to": "prometheus",
+      "label": "수집"
+    }
+  ]
+}

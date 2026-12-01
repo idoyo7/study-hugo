@@ -1,0 +1,61 @@
+{
+  "caption": "프라이머리는 문서 변경을 고정 크기 컬렉션의 oplog에 기록하고, 두 세컨더리는 이 기록으로 변경을 비동기 반영합니다.",
+  "groups": [
+    {
+      "id": "primary",
+      "label": "프라이머리",
+      "members": [
+        "document",
+        "oplog"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "document",
+      "col": 0,
+      "row": 0,
+      "label": "알림 문서",
+      "kind": "store"
+    },
+    {
+      "id": "oplog",
+      "col": 0,
+      "row": 1,
+      "label": "oplog",
+      "sub": "고정 크기 컬렉션",
+      "kind": "store"
+    },
+    {
+      "id": "secondary1",
+      "col": 1,
+      "row": 0,
+      "label": "세컨더리 1",
+      "kind": "store"
+    },
+    {
+      "id": "secondary2",
+      "col": 1,
+      "row": 2,
+      "label": "세컨더리 2",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "document",
+      "to": "oplog",
+      "label": "변경 기록"
+    },
+    {
+      "from": "oplog",
+      "to": "secondary1",
+      "label": "복제"
+    },
+    {
+      "from": "oplog",
+      "to": "secondary2",
+      "label": "복제"
+    }
+  ]
+}

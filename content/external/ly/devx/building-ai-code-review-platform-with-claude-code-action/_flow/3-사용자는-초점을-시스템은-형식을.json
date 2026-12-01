@@ -1,0 +1,66 @@
+{
+  "caption": "최종 프롬프트는 기본 분석 대상과 사용자 요청을 결합하되, custom_instructions의 필수 응답 형식을 사용자 요청보다 우선 적용합니다.",
+  "nodes": [
+    {
+      "id": "default",
+      "col": 0,
+      "row": 0,
+      "label": "defaultPrompt",
+      "sub": "PR diff·변경 파일",
+      "kind": "src"
+    },
+    {
+      "id": "comment",
+      "col": 0,
+      "row": 1,
+      "label": "trigger_comment",
+      "sub": "사용자가 정하는 초점",
+      "kind": "src"
+    },
+    {
+      "id": "instructions",
+      "col": 0,
+      "row": 2,
+      "label": "custom_instructions",
+      "sub": "필수 형식·분석 기준",
+      "kind": "src"
+    },
+    {
+      "id": "prompt",
+      "col": 1,
+      "row": 1,
+      "label": "최종 프롬프트",
+      "kind": "proc"
+    },
+    {
+      "id": "review",
+      "col": 2,
+      "row": 1,
+      "label": "고정 형식 리뷰",
+      "sub": "정해진 섹션 전체 포함",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "default",
+      "to": "prompt",
+      "label": "대상 제공"
+    },
+    {
+      "from": "comment",
+      "to": "prompt",
+      "label": "초점 지정"
+    },
+    {
+      "from": "instructions",
+      "to": "prompt",
+      "label": "형식 강제"
+    },
+    {
+      "from": "prompt",
+      "to": "review",
+      "label": "분석"
+    }
+  ]
+}

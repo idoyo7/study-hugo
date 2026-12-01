@@ -1,0 +1,66 @@
+{
+  "caption": "Flava AI 어시스턴트는 문서 검색 결과와 API로 확인한 현재 리소스 상태를 함께 활용해 사용자 상황에 맞는 진단을 제공합니다.",
+  "nodes": [
+    {
+      "id": "products",
+      "col": 0,
+      "row": 0,
+      "label": "Flava 제품",
+      "sub": "현재 리소스 상태",
+      "kind": "src"
+    },
+    {
+      "id": "question",
+      "col": 0,
+      "row": 1,
+      "label": "사용자 질문",
+      "sub": "서버 접속 불가",
+      "kind": "src"
+    },
+    {
+      "id": "documents",
+      "col": 0,
+      "row": 2,
+      "label": "문서",
+      "sub": "공식 가이드·과거 Q&A",
+      "kind": "store"
+    },
+    {
+      "id": "assistant",
+      "col": 1,
+      "row": 1,
+      "label": "Flava AI 어시스턴트",
+      "kind": "proc"
+    },
+    {
+      "id": "answer",
+      "col": 2,
+      "row": 1,
+      "label": "상태 기반 진단",
+      "sub": "VPC ACL 미개방",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "products",
+      "to": "assistant",
+      "label": "API 응답"
+    },
+    {
+      "from": "question",
+      "to": "assistant",
+      "label": "질문"
+    },
+    {
+      "from": "documents",
+      "to": "assistant",
+      "label": "검색 결과"
+    },
+    {
+      "from": "assistant",
+      "to": "answer",
+      "label": "답변"
+    }
+  ]
+}

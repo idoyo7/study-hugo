@@ -1,0 +1,85 @@
+{
+  "caption": "이벤트 효과 질문은 메타데이터에서 기간과 대상을 채워 KPI를 조회하고, 별도로 검색한 배경 근거를 결합해 답합니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "ChatGamesight"
+    },
+    {
+      "id": "event",
+      "label": "이벤트 메타데이터"
+    },
+    {
+      "id": "kpi",
+      "label": "KPI Table"
+    },
+    {
+      "id": "knowledge",
+      "label": "지식 소스"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "사용자 질문",
+        "A 이벤트 효과 어땠어?"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "event"
+      ],
+      "label": "이벤트 기간·대상 조회"
+    },
+    {
+      "msg": [
+        "event",
+        "app"
+      ],
+      "label": "시작일·종료일·대상",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "kpi"
+      ],
+      "label": "기간·대상별 KPI 조회"
+    },
+    {
+      "msg": [
+        "kpi",
+        "app"
+      ],
+      "label": "KPI 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "knowledge"
+      ],
+      "label": "정의·배경·시장 맥락 검색"
+    },
+    {
+      "msg": [
+        "knowledge",
+        "app"
+      ],
+      "label": "맥락 근거",
+      "dashed": true
+    },
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "KPI와 맥락 근거를 결합한 답변"
+      ]
+    }
+  ]
+}

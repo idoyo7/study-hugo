@@ -1,0 +1,81 @@
+{
+  "caption": "선택한 프롬프트와 데이터 세트의 질문을 결합해 모델 응답을 생성하고, 같은 데이터 세트의 기대값과 비교해 지표를 계산합니다.",
+  "nodes": [
+    {
+      "id": "prompts",
+      "col": 0,
+      "row": 0,
+      "label": "프롬프트 후보",
+      "kind": "store"
+    },
+    {
+      "id": "datasets",
+      "col": 0,
+      "row": 2,
+      "label": "데이터 세트 A·B",
+      "sub": "입력 질문·기대 답변",
+      "kind": "store"
+    },
+    {
+      "id": "input",
+      "col": 1,
+      "row": 1,
+      "label": "평가 입력",
+      "sub": "프롬프트·질문 결합",
+      "kind": "proc"
+    },
+    {
+      "id": "model",
+      "col": 2,
+      "row": 1,
+      "label": "LLM",
+      "kind": "proc"
+    },
+    {
+      "id": "answer",
+      "col": 2,
+      "row": 3,
+      "label": "모델 응답",
+      "kind": "proc"
+    },
+    {
+      "id": "metrics",
+      "col": 1,
+      "row": 3,
+      "label": "비교 지표",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prompts",
+      "to": "input",
+      "label": "선택"
+    },
+    {
+      "from": "datasets",
+      "to": "input",
+      "label": "질문"
+    },
+    {
+      "from": "input",
+      "to": "model",
+      "label": "질의"
+    },
+    {
+      "from": "model",
+      "to": "answer",
+      "label": "답변 생성"
+    },
+    {
+      "from": "answer",
+      "to": "metrics",
+      "label": "생성값"
+    },
+    {
+      "from": "datasets",
+      "to": "metrics",
+      "label": "기대값"
+    }
+  ]
+}

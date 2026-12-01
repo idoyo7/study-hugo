@@ -1,0 +1,71 @@
+{
+  "caption": "MySQL은 지표 증가에 따라 비용·용량·조회 지연의 한계를 드러냈고, 경직된 태그 스키마와 고해상도 수집 제약도 남았습니다.",
+  "nodes": [
+    {
+      "id": "mysql",
+      "col": 0,
+      "row": 1,
+      "label": "MySQL",
+      "sub": "~2020년",
+      "kind": "store"
+    },
+    {
+      "id": "cost-capacity",
+      "col": 1,
+      "row": 0,
+      "label": "비용·용량 한계",
+      "sub": "운영비 증가·용량 부족",
+      "kind": "sink"
+    },
+    {
+      "id": "latency",
+      "col": 1,
+      "row": 1,
+      "label": "쿼리 지연",
+      "sub": "쓰기·읽기 부하",
+      "kind": "sink"
+    },
+    {
+      "id": "schema",
+      "col": 1,
+      "row": 2,
+      "label": "태그 스키마",
+      "sub": "경직된 구조",
+      "kind": "sink"
+    },
+    {
+      "id": "resolution",
+      "col": 1,
+      "row": 3,
+      "label": "고해상도 제약",
+      "sub": "1분 미만 수집",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mysql",
+      "to": "cost-capacity",
+      "label": "제약",
+      "dashed": true
+    },
+    {
+      "from": "mysql",
+      "to": "latency",
+      "label": "제약",
+      "dashed": true
+    },
+    {
+      "from": "mysql",
+      "to": "schema",
+      "label": "제약",
+      "dashed": true
+    },
+    {
+      "from": "mysql",
+      "to": "resolution",
+      "label": "제약",
+      "dashed": true
+    }
+  ]
+}

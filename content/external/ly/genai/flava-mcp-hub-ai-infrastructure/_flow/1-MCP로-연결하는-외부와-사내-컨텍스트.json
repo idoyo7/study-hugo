@@ -1,0 +1,52 @@
+{
+  "caption": "MCP는 AI 에이전트가 외부 서비스와 사내 데이터·플랫폼에서 필요한 컨텍스트를 가져오도록 연결합니다.",
+  "nodes": [
+    {
+      "id": "agent",
+      "col": 0,
+      "row": 1,
+      "label": "AI 에이전트",
+      "kind": "src"
+    },
+    {
+      "id": "mcp",
+      "col": 1,
+      "row": 1,
+      "label": "MCP",
+      "kind": "proc"
+    },
+    {
+      "id": "external",
+      "col": 2,
+      "row": 0,
+      "label": "외부 서비스",
+      "sub": "Jira·Confluence·Slack",
+      "kind": "sink"
+    },
+    {
+      "id": "internal",
+      "col": 2,
+      "row": 2,
+      "label": "사내 데이터",
+      "sub": "내부 플랫폼",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agent",
+      "to": "mcp",
+      "label": "요청"
+    },
+    {
+      "from": "mcp",
+      "to": "external",
+      "label": "접근"
+    },
+    {
+      "from": "mcp",
+      "to": "internal",
+      "label": "접근"
+    }
+  ]
+}

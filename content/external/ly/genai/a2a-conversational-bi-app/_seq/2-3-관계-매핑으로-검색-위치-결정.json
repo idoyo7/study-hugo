@@ -1,0 +1,86 @@
+{
+  "caption": "ChatGamesight는 개체·관계 매핑으로 검색 도메인과 인덱스를 정하고, Retriever가 OpenSearch에서 찾은 근거를 답변 구성에 전달합니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "ChatGamesight"
+    },
+    {
+      "id": "metadata",
+      "label": "Ontology Metadata"
+    },
+    {
+      "id": "retriever",
+      "label": "Retriever Agent"
+    },
+    {
+      "id": "search",
+      "label": "OpenSearch"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "Intent Parser의 의도·용어 추출",
+        "Ontology Router의 검색 계획 수립"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "metadata"
+      ],
+      "label": "개체·관계 매핑 참조"
+    },
+    {
+      "msg": [
+        "metadata",
+        "app"
+      ],
+      "label": "도메인·인덱스 정보",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "retriever"
+      ],
+      "label": "검색 계획 전달"
+    },
+    {
+      "msg": [
+        "retriever",
+        "search"
+      ],
+      "label": "키워드·의미 검색"
+    },
+    {
+      "msg": [
+        "search",
+        "retriever"
+      ],
+      "label": "관련 문서",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "retriever",
+        "app"
+      ],
+      "label": "검색 맥락 전달",
+      "dashed": true
+    },
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "Answer Composer의 답변 구성",
+        "검색 맥락·집계 결과·출처 결합"
+      ]
+    }
+  ]
+}

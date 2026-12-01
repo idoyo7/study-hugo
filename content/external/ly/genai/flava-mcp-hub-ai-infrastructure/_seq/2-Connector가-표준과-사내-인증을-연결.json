@@ -1,0 +1,71 @@
+{
+  "caption": "Connector는 클라이언트의 표준 stdio 연결을 받아 사내 인증을 대신 처리하고, 인증 정보를 갖춘 요청을 MCP 서버로 전달합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "connector",
+      "label": "Connector"
+    },
+    {
+      "id": "iam",
+      "label": "사내 IAM"
+    },
+    {
+      "id": "server",
+      "label": "MCP 서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client",
+        "iam"
+      ],
+      "lines": [
+        "MCP 표준의 DCR·CIMD를 사내 IAM은 미지원",
+        "사내 IAM은 클라이언트 사전 등록과 사내 토큰 요구"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "connector"
+      ],
+      "label": "1. stdio 연결"
+    },
+    {
+      "msg": [
+        "connector",
+        "iam"
+      ],
+      "label": "2. OIDC 인증"
+    },
+    {
+      "msg": [
+        "iam",
+        "connector"
+      ],
+      "label": "3. 토큰 발급",
+      "dashed": true
+    },
+    {
+      "note": [
+        "connector"
+      ],
+      "lines": [
+        "브라우저 콜백 처리",
+        "토큰 캐시·자동 갱신"
+      ]
+    },
+    {
+      "msg": [
+        "connector",
+        "server"
+      ],
+      "label": "4. Bearer 인증 요청"
+    }
+  ]
+}

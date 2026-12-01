@@ -1,0 +1,89 @@
+{
+  "caption": "개발자의 Slack 배포 요청서는 봇을 통해 Jira 변경 티켓이 되고, 작업자의 확인과 완료 리액션이 티켓 상태에 반영됩니다.",
+  "participants": [
+    {
+      "id": "people",
+      "label": "개발자·작업자"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    },
+    {
+      "id": "bot",
+      "label": "봇"
+    },
+    {
+      "id": "jira",
+      "label": "Jira 변경 관리"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "people",
+        "slack"
+      ],
+      "label": "1. 배포 요청서 작성"
+    },
+    {
+      "msg": [
+        "slack",
+        "bot"
+      ],
+      "label": "2. 요청 정보 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "bot",
+        "jira"
+      ],
+      "label": "3. To Do 티켓 생성"
+    },
+    {
+      "msg": [
+        "people",
+        "slack"
+      ],
+      "label": "4. 확인 리액션"
+    },
+    {
+      "msg": [
+        "slack",
+        "bot"
+      ],
+      "label": "5. 리액션 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "bot",
+        "jira"
+      ],
+      "label": "6. In Progress 처리"
+    },
+    {
+      "msg": [
+        "people",
+        "slack"
+      ],
+      "label": "7. 완료 리액션"
+    },
+    {
+      "msg": [
+        "slack",
+        "bot"
+      ],
+      "label": "8. 리액션 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "bot",
+        "jira"
+      ],
+      "label": "9. Done 처리"
+    }
+  ]
+}

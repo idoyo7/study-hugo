@@ -1,0 +1,47 @@
+{
+  "caption": "Spring의 싱글 테넌시 구성에서는 CPU 4코어·메모리 8GB인 각 노드에 애플리케이션 파드 하나씩을 배치합니다.",
+  "groups": [
+    {
+      "id": "cluster",
+      "label": "클러스터",
+      "members": [
+        "left-pod",
+        "right-pod"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "left-node",
+      "label": "노드 · 4코어 · 8GB",
+      "members": [
+        "left-pod"
+      ],
+      "pad": 8
+    },
+    {
+      "id": "right-node",
+      "label": "노드 · 4코어 · 8GB",
+      "members": [
+        "right-pod"
+      ],
+      "pad": 8
+    }
+  ],
+  "nodes": [
+    {
+      "id": "left-pod",
+      "col": 0,
+      "row": 0,
+      "label": "애플리케이션 파드",
+      "kind": "proc"
+    },
+    {
+      "id": "right-pod",
+      "col": 1,
+      "row": 0,
+      "label": "애플리케이션 파드",
+      "kind": "proc"
+    }
+  ],
+  "edges": []
+}

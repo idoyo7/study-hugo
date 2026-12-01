@@ -1,0 +1,86 @@
+{
+  "caption": "Harness에서 모델 초기화·예측은 LM 구현을 참조하고, 데이터 다운로드·지표 계산·집계는 YAML 작업 정의를 참조합니다.",
+  "nodes": [
+    {
+      "id": "lm",
+      "col": 0,
+      "row": 1,
+      "label": "LM 클래스 구현",
+      "kind": "proc"
+    },
+    {
+      "id": "init",
+      "col": 1,
+      "row": 0,
+      "label": "모델 초기화",
+      "kind": "proc"
+    },
+    {
+      "id": "predict",
+      "col": 1,
+      "row": 1,
+      "label": "모델 예측",
+      "kind": "proc"
+    },
+    {
+      "id": "download",
+      "col": 2,
+      "row": 0,
+      "label": "데이터 다운로드",
+      "kind": "proc"
+    },
+    {
+      "id": "task",
+      "col": 2,
+      "row": 1,
+      "label": "YAML 작업 정의",
+      "kind": "store"
+    },
+    {
+      "id": "calculate",
+      "col": 2,
+      "row": 2,
+      "label": "지표 계산",
+      "kind": "proc"
+    },
+    {
+      "id": "aggregate",
+      "col": 1,
+      "row": 2,
+      "label": "지표 집계",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "init",
+      "to": "lm",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "predict",
+      "to": "lm",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "download",
+      "to": "task",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "calculate",
+      "to": "task",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "aggregate",
+      "to": "task",
+      "label": "참조",
+      "dashed": true
+    }
+  ]
+}

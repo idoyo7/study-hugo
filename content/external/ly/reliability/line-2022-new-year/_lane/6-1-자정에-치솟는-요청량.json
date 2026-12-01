@@ -1,0 +1,74 @@
+{
+  "caption": "메시징 프런트엔드의 요청량 그래프는 자정을 포함한 구간에서 약 41만까지 치솟은 뒤 감소합니다.",
+  "note": "requestCount · GMT+9 · 각 구간에서 보이는 전체 선의 최댓값으로 요약 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "만",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "23:50~23:54",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "약 12만",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23:54~23:58",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "약 24만",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23:58~00:02",
+      "segments": [
+        {
+          "start": 0,
+          "end": 41,
+          "label": "약 41만",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:02~00:06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "label": "약 37만",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:06~00:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "약 29만",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

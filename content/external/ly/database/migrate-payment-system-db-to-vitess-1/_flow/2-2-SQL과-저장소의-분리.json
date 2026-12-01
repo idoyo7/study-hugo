@@ -1,0 +1,92 @@
+{
+  "caption": "TiDB는 SQL 처리와 데이터 저장을 서로 다른 클러스터에 두며, PD가 스토리지의 데이터 분할과 배치를 관리합니다.",
+  "groups": [
+    {
+      "id": "sql-cluster",
+      "label": "TiDB 클러스터",
+      "members": [
+        "tidb"
+      ]
+    },
+    {
+      "id": "pd-cluster",
+      "label": "PD 클러스터",
+      "members": [
+        "pd"
+      ]
+    },
+    {
+      "id": "storage-cluster",
+      "label": "스토리지 클러스터",
+      "members": [
+        "tikv",
+        "tiflash"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "application",
+      "col": 0,
+      "row": 0,
+      "label": "애플리케이션",
+      "sub": "MySQL 프로토콜",
+      "kind": "src"
+    },
+    {
+      "id": "tidb",
+      "col": 1,
+      "row": 0,
+      "label": "TiDB",
+      "sub": "SQL 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "pd",
+      "col": 1,
+      "row": 2,
+      "label": "PD",
+      "sub": "데이터 분할·배치",
+      "kind": "proc"
+    },
+    {
+      "id": "tikv",
+      "col": 2,
+      "row": 0,
+      "label": "TiKV",
+      "sub": "행 기반 · OLTP",
+      "kind": "store"
+    },
+    {
+      "id": "tiflash",
+      "col": 2,
+      "row": 1,
+      "label": "TiFlash",
+      "sub": "열 기반 · OLAP",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "application",
+      "to": "tidb",
+      "label": "SQL"
+    },
+    {
+      "from": "tidb",
+      "to": "tikv",
+      "label": "읽기·쓰기"
+    },
+    {
+      "from": "tidb",
+      "to": "pd",
+      "label": "TSO·위치 조회"
+    },
+    {
+      "from": "pd",
+      "to": "storage-cluster",
+      "label": "배치 관리",
+      "dashed": true
+    }
+  ]
+}

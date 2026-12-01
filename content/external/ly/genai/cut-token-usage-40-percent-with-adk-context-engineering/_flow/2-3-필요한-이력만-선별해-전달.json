@@ -1,0 +1,45 @@
+{
+  "caption": "컨텍스트 엔지니어링은 대화 이력 가운데 현재 작업에 필요한 정보만 선별해 LLM에 전달합니다.",
+  "groups": [
+    {
+      "id": "history",
+      "label": "대화 이력",
+      "members": [
+        "relevant",
+        "irrelevant"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "relevant",
+      "col": 0,
+      "row": 0,
+      "label": "필요한 정보",
+      "kind": "src"
+    },
+    {
+      "id": "irrelevant",
+      "col": 0,
+      "row": 1,
+      "label": "무관한 이전 정보",
+      "sub": "전달 대상에서 제외",
+      "kind": "src"
+    },
+    {
+      "id": "model",
+      "col": 1,
+      "row": 0,
+      "label": "LLM",
+      "sub": "필요한 정보만 수신",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "relevant",
+      "to": "model",
+      "label": "선별 전달"
+    }
+  ]
+}

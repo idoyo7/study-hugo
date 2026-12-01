@@ -1,0 +1,70 @@
+{
+  "caption": "제품별 Serial TEST 뒤에는 공통 After EACH가 실행되며, 재시도 소진 후에도 실패하면 Slack 알림과 Jira 티켓 생성을 연결합니다.",
+  "participants": [
+    {
+      "id": "pw",
+      "label": "Playwright"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    },
+    {
+      "id": "bot",
+      "label": "봇"
+    },
+    {
+      "id": "jira",
+      "label": "Jira"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "pw"
+      ],
+      "lines": [
+        "Before ALL",
+        "로그인 캡차 리셋 1회"
+      ]
+    },
+    {
+      "note": [
+        "pw",
+        "slack"
+      ],
+      "lines": [
+        "Serial TEST: 제품별 시나리오·등급",
+        "각 테스트 뒤 공통 After EACH 반복"
+      ]
+    },
+    {
+      "alt": "재시도 소진 후에도 연속 실패",
+      "steps": [
+        {
+          "msg": [
+            "pw",
+            "slack"
+          ],
+          "label": "1. 장애 알림",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "slack",
+            "bot"
+          ],
+          "label": "2. 장애 정보 전달",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "bot",
+            "jira"
+          ],
+          "label": "3. 장애 티켓 생성"
+        }
+      ]
+    }
+  ]
+}

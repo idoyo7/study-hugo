@@ -1,0 +1,84 @@
+{
+  "caption": "장애 알림에 확인 리액션이 없으면 10분마다 재알림을 보내고, 누군가 확인하면 재발송을 멈춥니다.",
+  "participants": [
+    {
+      "id": "bot",
+      "label": "봇"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    },
+    {
+      "id": "person",
+      "label": "담당자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "bot",
+        "slack"
+      ],
+      "label": "1. 장애 알림",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "slack",
+        "person"
+      ],
+      "label": "2. 그룹 멘션",
+      "dashed": true
+    },
+    {
+      "alt": "확인 리액션 없음",
+      "steps": [
+        {
+          "note": [
+            "bot",
+            "slack"
+          ],
+          "lines": [
+            "10분마다 재발송 반복"
+          ]
+        },
+        {
+          "msg": [
+            "bot",
+            "slack"
+          ],
+          "label": "3. 재알림",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "누군가 확인",
+      "elseSteps": [
+        {
+          "msg": [
+            "person",
+            "slack"
+          ],
+          "label": "3. 확인 리액션"
+        },
+        {
+          "msg": [
+            "slack",
+            "bot"
+          ],
+          "label": "4. 리액션 전달",
+          "dashed": true
+        },
+        {
+          "note": [
+            "bot",
+            "slack"
+          ],
+          "lines": [
+            "장애 알림 재발송 중단"
+          ]
+        }
+      ]
+    }
+  ]
+}

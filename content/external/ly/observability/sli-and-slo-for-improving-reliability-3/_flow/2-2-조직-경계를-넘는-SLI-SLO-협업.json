@@ -1,0 +1,94 @@
+{
+  "caption": "서비스 조직과 SRE는 CUJ·SLI 검증과 목표 제안을 함께 맡고, SRE와 인프라 조직은 대규모 지표 처리와 장기 조회·저장을 함께 담당합니다.",
+  "groups": [
+    {
+      "id": "service",
+      "label": "서비스 조직",
+      "members": [
+        "service-work"
+      ]
+    },
+    {
+      "id": "sre",
+      "label": "SRE",
+      "members": [
+        "sre-work"
+      ]
+    },
+    {
+      "id": "infra",
+      "label": "인프라 조직",
+      "members": [
+        "infra-work"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "service-work",
+      "col": 0,
+      "row": 0,
+      "label": "CUJ·SLI 정의",
+      "sub": "SLI 구현·개선",
+      "kind": "proc"
+    },
+    {
+      "id": "sre-work",
+      "col": 1,
+      "row": 0,
+      "label": "측정·대시보드",
+      "sub": "검토·SLI/SLO 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "infra-work",
+      "col": 2,
+      "row": 0,
+      "label": "지표 집계·저장",
+      "sub": "조회·처리 최적화",
+      "kind": "proc"
+    },
+    {
+      "id": "criteria",
+      "col": 0,
+      "row": 2,
+      "label": "CUJ·SLI 검증",
+      "sub": "SLI 기준·SLO 목표 제안",
+      "kind": "sink"
+    },
+    {
+      "id": "processing",
+      "col": 2,
+      "row": 2,
+      "label": "대규모 지표 처리",
+      "sub": "장기 조회·저장",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service-work",
+      "to": "criteria",
+      "label": "공동 수행",
+      "dashed": true
+    },
+    {
+      "from": "sre-work",
+      "to": "criteria",
+      "label": "공동 수행",
+      "dashed": true
+    },
+    {
+      "from": "sre-work",
+      "to": "processing",
+      "label": "공동 수행",
+      "dashed": true
+    },
+    {
+      "from": "infra-work",
+      "to": "processing",
+      "label": "공동 수행",
+      "dashed": true
+    }
+  ]
+}

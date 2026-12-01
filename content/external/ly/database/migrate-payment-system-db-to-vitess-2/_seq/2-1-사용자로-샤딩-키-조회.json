@@ -1,0 +1,49 @@
+{
+  "caption": "코인 충전 요청을 받은 애플리케이션은 VTGate를 통해 글로벌 샤드에서 사용자 ID에 해당하는 샤딩 키를 조회합니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "애플리케이션"
+    },
+    {
+      "id": "gate",
+      "label": "VTGate"
+    },
+    {
+      "id": "global",
+      "label": "글로벌 샤드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "app",
+        "gate"
+      ],
+      "label": "1. 사용자 ID로 키 요청"
+    },
+    {
+      "msg": [
+        "gate",
+        "global"
+      ],
+      "label": "2. 사용자 ID로 키 조회"
+    },
+    {
+      "msg": [
+        "global",
+        "gate"
+      ],
+      "label": "3. 샤딩 키 반환",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "gate",
+        "app"
+      ],
+      "label": "4. 샤딩 키 반환",
+      "dashed": true
+    }
+  ]
+}

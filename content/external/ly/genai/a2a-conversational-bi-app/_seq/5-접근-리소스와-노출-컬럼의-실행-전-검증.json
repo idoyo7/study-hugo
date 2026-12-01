@@ -1,0 +1,117 @@
+{
+  "caption": "Query Guardrail은 재작성한 쿼리로 접근 리소스를 확인하고 노출 컬럼을 계산해, 원본 SQL 실행 전에 통과 여부와 위반 시 수정 힌트를 반환합니다.",
+  "participants": [
+    {
+      "id": "api",
+      "label": "chat-api"
+    },
+    {
+      "id": "guardrail",
+      "label": "Query Guardrail API"
+    },
+    {
+      "id": "permissions",
+      "label": "Permissions DB"
+    },
+    {
+      "id": "engine",
+      "label": "Query Engine"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "api",
+        "guardrail"
+      ],
+      "label": "SQL·사용자 검증 요청"
+    },
+    {
+      "msg": [
+        "guardrail",
+        "permissions"
+      ],
+      "label": "허용 리소스 조회"
+    },
+    {
+      "msg": [
+        "permissions",
+        "guardrail"
+      ],
+      "label": "허용 리소스 목록",
+      "dashed": true
+    },
+    {
+      "note": [
+        "guardrail"
+      ],
+      "lines": [
+        "SQL 파싱·검증용 쿼리 재작성",
+        "최종 노출 컬럼 집합 계산"
+      ]
+    },
+    {
+      "msg": [
+        "guardrail",
+        "engine"
+      ],
+      "label": "검증용 쿼리 실행"
+    },
+    {
+      "msg": [
+        "engine",
+        "guardrail"
+      ],
+      "label": "접근 리소스 목록",
+      "dashed": true
+    },
+    {
+      "note": [
+        "guardrail"
+      ],
+      "lines": [
+        "접근 리소스와 권한 대조",
+        "민감 컬럼 포함 여부 판단"
+      ]
+    },
+    {
+      "alt": "검증 통과",
+      "steps": [
+        {
+          "msg": [
+            "guardrail",
+            "api"
+          ],
+          "label": "통과 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "api",
+            "engine"
+          ],
+          "label": "원본 SQL 실행"
+        },
+        {
+          "msg": [
+            "engine",
+            "api"
+          ],
+          "label": "조회 결과",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "정책 위반",
+      "elseSteps": [
+        {
+          "msg": [
+            "guardrail",
+            "api"
+          ],
+          "label": "위반 사유·수정 힌트",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "Akamai 로그는 정규화 후 두 경로로 나뉘어, 로그는 Kafka로 전달되고 log_to_metric으로 변환한 메트릭은 Prometheus로 전송됩니다.",
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 0,
+      "label": "Akamai 로그",
+      "sub": "http_server · 10010",
+      "kind": "src"
+    },
+    {
+      "id": "remap",
+      "col": 1,
+      "row": 0,
+      "label": "로그 정규화",
+      "sub": "remap",
+      "kind": "proc"
+    },
+    {
+      "id": "metrics",
+      "col": 1,
+      "row": 1,
+      "label": "메트릭 변환",
+      "sub": "log_to_metric",
+      "kind": "proc"
+    },
+    {
+      "id": "kafka",
+      "col": 2,
+      "row": 0,
+      "label": "Kafka",
+      "sub": "cdn.access_log",
+      "kind": "sink"
+    },
+    {
+      "id": "prometheus",
+      "col": 2,
+      "row": 1,
+      "label": "Prometheus",
+      "sub": "원격 쓰기",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "remap",
+      "label": "text"
+    },
+    {
+      "from": "remap",
+      "to": "kafka",
+      "label": "JSON"
+    },
+    {
+      "from": "remap",
+      "to": "metrics",
+      "label": "정규화 로그"
+    },
+    {
+      "from": "metrics",
+      "to": "prometheus",
+      "label": "메트릭"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "caption": "CPU 지표 하나를 15초마다 1년간 보관하는 가상 계산에서도 서버 1,000대는 548 GiB의 저장 공간을 차지합니다.",
+  "note": "CPU 지표 1개·15초 주기·1년 보관의 가상 계산이며, 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 600,
+    "unit": " GiB",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ]
+  },
+  "lanes": [
+    {
+      "label": "서버 1대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.55,
+          "label": "약 0.55 GiB",
+          "sub": "본문: 약 562 MiB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "서버 10대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.5,
+          "label": "약 5.5 GiB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "서버 100대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "약 55 GiB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "서버 1,000대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 548,
+          "label": "548 GiB",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

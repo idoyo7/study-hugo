@@ -1,0 +1,41 @@
+{
+  "caption": "미답변 167건 가운데 문서 부재가 87건(52%)을 차지합니다.",
+  "note": "기타 항목: AI 한계·범위 밖 질문·API 도구 실패·불확실(개별 수치·눈금 없음).",
+  "axis": {
+    "kind": "linear",
+    "max": 200,
+    "unit": "건",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ]
+  },
+  "lanes": [
+    {
+      "label": "전체 미답변",
+      "segments": [
+        {
+          "start": 0,
+          "end": 167,
+          "label": "167건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "문서 부재",
+      "sub": "Doc Gap",
+      "segments": [
+        {
+          "start": 0,
+          "end": 87,
+          "label": "87건 · 52%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

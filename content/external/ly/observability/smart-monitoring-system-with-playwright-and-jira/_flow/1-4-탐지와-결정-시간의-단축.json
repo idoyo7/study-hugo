@@ -1,0 +1,55 @@
+{
+  "caption": "신속한 알림 전파로 이상 징후 탐지와 의사 결정 시간을 줄여 전체 장애 지속 시간을 단축하는 것이 목표입니다.",
+  "nodes": [
+    {
+      "id": "alert",
+      "col": 0,
+      "row": 0,
+      "label": "신속한 알림 전파",
+      "kind": "src"
+    },
+    {
+      "id": "detect",
+      "col": 1,
+      "row": 0,
+      "label": "이상 징후 탐지",
+      "kind": "query"
+    },
+    {
+      "id": "decision",
+      "col": 1,
+      "row": 1,
+      "label": "의사 결정",
+      "kind": "proc"
+    },
+    {
+      "id": "recovery",
+      "col": 1,
+      "row": 2,
+      "label": "시스템 복구",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "alert",
+      "to": "detect",
+      "label": "시간 단축"
+    },
+    {
+      "from": "alert",
+      "to": "decision",
+      "label": "시간 단축"
+    },
+    {
+      "from": "detect",
+      "to": "decision",
+      "label": "대응 판단"
+    },
+    {
+      "from": "decision",
+      "to": "recovery",
+      "label": "복구 진행"
+    }
+  ]
+}

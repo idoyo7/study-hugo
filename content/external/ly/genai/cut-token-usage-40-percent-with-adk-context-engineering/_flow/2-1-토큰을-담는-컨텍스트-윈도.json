@@ -1,0 +1,67 @@
+{
+  "caption": "LLM에 전달하는 컨텍스트는 토큰으로 구성되며, 컨텍스트 윈도는 한 번에 처리할 수 있는 토큰의 한도를 정합니다.",
+  "groups": [
+    {
+      "id": "window",
+      "label": "컨텍스트 윈도",
+      "members": [
+        "token1",
+        "token2",
+        "token3",
+        "token4",
+        "token5"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "context",
+      "label": "컨텍스트",
+      "members": [
+        "token1",
+        "token2",
+        "token3",
+        "token4",
+        "token5"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "token1",
+      "col": 0,
+      "row": 0,
+      "label": "토큰",
+      "kind": "src"
+    },
+    {
+      "id": "token2",
+      "col": 1,
+      "row": 0,
+      "label": "토큰",
+      "kind": "src"
+    },
+    {
+      "id": "token3",
+      "col": 2,
+      "row": 0,
+      "label": "토큰",
+      "kind": "src"
+    },
+    {
+      "id": "token4",
+      "col": 0,
+      "row": 1,
+      "label": "토큰",
+      "kind": "src"
+    },
+    {
+      "id": "token5",
+      "col": 1,
+      "row": 1,
+      "label": "토큰",
+      "kind": "src"
+    }
+  ],
+  "edges": []
+}

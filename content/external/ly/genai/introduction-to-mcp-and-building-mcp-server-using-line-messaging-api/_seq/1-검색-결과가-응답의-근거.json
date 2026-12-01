@@ -1,0 +1,65 @@
+{
+  "caption": "LLM 단독 사용은 학습한 내용으로 답하지만, GitHub MCP를 사용하면 실제 저장소의 코드 검색 결과를 바탕으로 답합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "app",
+      "label": "LLM 애플리케이션"
+    },
+    {
+      "id": "github",
+      "label": "GitHub MCP 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "app"
+      ],
+      "label": "코드 검색 요청"
+    },
+    {
+      "alt": "LLM 단독 사용",
+      "steps": [
+        {
+          "msg": [
+            "app",
+            "user"
+          ],
+          "label": "학습 기반 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "GitHub MCP 사용",
+      "elseSteps": [
+        {
+          "msg": [
+            "app",
+            "github"
+          ],
+          "label": "소스 코드 검색"
+        },
+        {
+          "msg": [
+            "github",
+            "app"
+          ],
+          "label": "검색 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "app",
+            "user"
+          ],
+          "label": "검색 결과 기반 응답",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

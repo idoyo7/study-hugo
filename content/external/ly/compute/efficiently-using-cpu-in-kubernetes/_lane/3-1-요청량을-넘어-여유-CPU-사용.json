@@ -1,0 +1,90 @@
+{
+  "caption": "2코어 노드의 예시에서 B가 0.1코어만 쓰면 A는 요청량 1코어를 넘어 상한 1.5코어까지 사용하고, 여유 CPU는 1.8코어에서 0.4코어로 줄어듭니다.",
+  "note": "예시 설정: 노드 2코어, A·B 각각 요청량 1코어와 상한 1.5코어.",
+  "axis": {
+    "kind": "linear",
+    "max": 2,
+    "unit": "코어",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+    ]
+  },
+  "lanes": [
+    {
+      "label": "평소",
+      "sub": "파드 A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "사용 0.1코어",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "평소",
+      "sub": "파드 B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "사용 0.1코어",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "평소",
+      "sub": "노드 여유",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.8,
+          "label": "여유 1.8코어",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "A 부하 증가",
+      "sub": "파드 A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "label": "사용 1.5코어",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "A 부하 증가",
+      "sub": "파드 B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "사용 0.1코어",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "A 부하 증가",
+      "sub": "노드 여유",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.4,
+          "label": "여유 0.4코어",
+          "empty": true
+        }
+      ]
+    }
+  ]
+}

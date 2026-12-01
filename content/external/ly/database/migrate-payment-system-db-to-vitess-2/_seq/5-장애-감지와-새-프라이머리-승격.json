@@ -1,0 +1,79 @@
+{
+  "caption": "프라이머리 MySQL 종료 테스트에서 VTOrc가 장애를 감지해 레플리카를 새 프라이머리로 승격하자 애플리케이션 장애가 10초 내외에 해소됐습니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "애플리케이션"
+    },
+    {
+      "id": "primary",
+      "label": "기존 프라이머리"
+    },
+    {
+      "id": "orc",
+      "label": "VTOrc"
+    },
+    {
+      "id": "replica",
+      "label": "레플리카"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "primary"
+      ],
+      "lines": [
+        "MySQL 프로세스 종료"
+      ]
+    },
+    {
+      "msg": [
+        "primary",
+        "app"
+      ],
+      "label": "1. 요청 실패",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "orc",
+        "primary"
+      ],
+      "label": "2. 헬스 체크"
+    },
+    {
+      "note": [
+        "primary",
+        "orc"
+      ],
+      "lines": [
+        "VTTablet 경유 헬스 체크",
+        "VTOrc의 DeadPrimary 감지"
+      ]
+    },
+    {
+      "msg": [
+        "orc",
+        "replica"
+      ],
+      "label": "3. EmergencyReparentShard"
+    },
+    {
+      "note": [
+        "replica"
+      ],
+      "lines": [
+        "새 프라이머리 승격"
+      ]
+    },
+    {
+      "msg": [
+        "replica",
+        "app"
+      ],
+      "label": "4. 요청 성공",
+      "dashed": true
+    }
+  ]
+}

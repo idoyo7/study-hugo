@@ -1,0 +1,56 @@
+{
+  "caption": "추가 getMore 호출의 평균 지연 그래프는 주로 약 5~10ms 구간에 있으며, 최고점은 약 29ms까지 올라갑니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 주요 구간의 양 끝과 최고점을 추린 것이며 전체 최솟값은 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 30,
+    "unit": "ms",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "lanes": [
+    {
+      "label": "주요 구간",
+      "sub": "아래쪽 수준",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "주요 구간",
+      "sub": "위쪽 수준",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10ms",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "최고점",
+      "sub": "11시대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "약 29ms",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "caption": "각 파드의 인증 프록시는 외부 인증 플랫폼에서 받은 정보를 공개키로 복호화·검증하고, 접근·감사 로그를 공통 로깅 플랫폼으로 보냅니다.",
+  "groups": [
+    {
+      "id": "cluster",
+      "label": "쿠버네티스 클러스터",
+      "members": [
+        "proxy-a",
+        "proxy-b",
+        "proxy-c"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "authentication",
+      "col": 0,
+      "row": 0,
+      "label": "외부 인증 플랫폼",
+      "sub": "개인키 암호화",
+      "kind": "src"
+    },
+    {
+      "id": "lb",
+      "col": 0,
+      "row": 1,
+      "label": "LoadBalancer",
+      "sub": "쿠버네티스 제어",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-a",
+      "col": 1,
+      "row": 0,
+      "label": "파드 A 인증 프록시",
+      "sub": "공개키 복호화·검증",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-b",
+      "col": 1,
+      "row": 1,
+      "label": "파드 B 인증 프록시",
+      "sub": "공개키 복호화·검증",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-c",
+      "col": 1,
+      "row": 2,
+      "label": "파드 C 인증 프록시",
+      "sub": "공개키 복호화·검증",
+      "kind": "proc"
+    },
+    {
+      "id": "logging",
+      "col": 2,
+      "row": 1,
+      "label": "로깅 플랫폼",
+      "sub": "접근 로그·감사 로그",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "authentication",
+      "to": "lb",
+      "label": "인증 정보 전달"
+    },
+    {
+      "from": "lb",
+      "to": "proxy-a",
+      "label": "요청"
+    },
+    {
+      "from": "lb",
+      "to": "proxy-b",
+      "label": "요청"
+    },
+    {
+      "from": "lb",
+      "to": "proxy-c",
+      "label": "요청"
+    },
+    {
+      "from": "proxy-a",
+      "to": "logging",
+      "label": "로그"
+    },
+    {
+      "from": "proxy-b",
+      "to": "logging",
+      "label": "로그"
+    },
+    {
+      "from": "proxy-c",
+      "to": "logging",
+      "label": "로그"
+    }
+  ]
+}

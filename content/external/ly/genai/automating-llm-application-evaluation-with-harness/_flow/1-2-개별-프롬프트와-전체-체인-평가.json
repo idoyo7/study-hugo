@@ -1,0 +1,101 @@
+{
+  "caption": "체인의 각 프롬프트에는 별도 테스트 데이터 세트를 마련하고, 애플리케이션 전체도 독립된 데이터 세트로 평가합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "chain",
+      "label": "프롬프트 체이닝 애플리케이션",
+      "members": [
+        "prompt1",
+        "prompt2",
+        "prompt3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "whole",
+      "col": 0,
+      "row": 0,
+      "label": "전체 데이터 세트",
+      "kind": "store"
+    },
+    {
+      "id": "prompt1",
+      "col": 1,
+      "row": 0,
+      "label": "프롬프트 1",
+      "sub": "LLM 추론",
+      "kind": "proc"
+    },
+    {
+      "id": "prompt2",
+      "col": 2,
+      "row": 0,
+      "label": "프롬프트 2",
+      "sub": "LLM 추론",
+      "kind": "proc"
+    },
+    {
+      "id": "prompt3",
+      "col": 3,
+      "row": 0,
+      "label": "프롬프트 3",
+      "sub": "LLM 추론",
+      "kind": "proc"
+    },
+    {
+      "id": "data1",
+      "col": 1,
+      "row": 2,
+      "label": "개별 데이터 1",
+      "kind": "store"
+    },
+    {
+      "id": "data2",
+      "col": 2,
+      "row": 2,
+      "label": "개별 데이터 2",
+      "kind": "store"
+    },
+    {
+      "id": "data3",
+      "col": 3,
+      "row": 2,
+      "label": "개별 데이터 3",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "whole",
+      "to": "chain",
+      "label": "전체 평가"
+    },
+    {
+      "from": "prompt1",
+      "to": "prompt2",
+      "label": "출력 전달"
+    },
+    {
+      "from": "prompt2",
+      "to": "prompt3",
+      "label": "출력 전달"
+    },
+    {
+      "from": "data1",
+      "to": "prompt1",
+      "label": "개별 평가"
+    },
+    {
+      "from": "data2",
+      "to": "prompt2",
+      "label": "개별 평가"
+    },
+    {
+      "from": "data3",
+      "to": "prompt3",
+      "label": "개별 평가"
+    }
+  ]
+}

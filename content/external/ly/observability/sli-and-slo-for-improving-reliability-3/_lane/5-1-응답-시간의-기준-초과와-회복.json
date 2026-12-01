@@ -1,0 +1,103 @@
+{
+  "caption": "응답 시간 p99 예시에서는 약 50ms였던 값이 400ms 기준 부근까지 상승하고 최대 487ms에 도달한 뒤 약 65ms로 낮아집니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 550,
+    "unit": "ms",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ]
+  },
+  "markers": [
+    {
+      "at": 400,
+      "label": "SLI 기준 400ms",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "09:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 400,
+          "label": "약 400ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "13:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 410,
+          "label": "약 410ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "13:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "label": "약 65ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62.4,
+          "label": "62.4ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 219,
+          "label": "219ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 487,
+          "label": "487ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

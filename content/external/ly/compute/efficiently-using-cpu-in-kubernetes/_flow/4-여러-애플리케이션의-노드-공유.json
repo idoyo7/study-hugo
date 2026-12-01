@@ -1,0 +1,83 @@
+{
+  "caption": "Node.js의 멀티 테넌시 구성 예시에서는 CPU 4코어·메모리 8GB인 각 노드에 여러 애플리케이션 파드가 함께 배치됩니다.",
+  "groups": [
+    {
+      "id": "cluster",
+      "label": "클러스터",
+      "members": [
+        "left-a",
+        "left-b",
+        "left-c",
+        "right-d",
+        "right-a",
+        "right-b"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "left-node",
+      "label": "노드 · 4코어 · 8GB",
+      "members": [
+        "left-a",
+        "left-b",
+        "left-c"
+      ],
+      "pad": 8
+    },
+    {
+      "id": "right-node",
+      "label": "노드 · 4코어 · 8GB",
+      "members": [
+        "right-d",
+        "right-a",
+        "right-b"
+      ],
+      "pad": 8
+    }
+  ],
+  "nodes": [
+    {
+      "id": "left-a",
+      "col": 0,
+      "row": 0,
+      "label": "파드 A",
+      "kind": "proc"
+    },
+    {
+      "id": "left-b",
+      "col": 0,
+      "row": 1,
+      "label": "파드 B",
+      "kind": "proc"
+    },
+    {
+      "id": "left-c",
+      "col": 0,
+      "row": 2,
+      "label": "파드 C",
+      "kind": "proc"
+    },
+    {
+      "id": "right-d",
+      "col": 1,
+      "row": 0,
+      "label": "파드 D",
+      "kind": "proc"
+    },
+    {
+      "id": "right-a",
+      "col": 1,
+      "row": 1,
+      "label": "파드 A",
+      "kind": "proc"
+    },
+    {
+      "id": "right-b",
+      "col": 1,
+      "row": 2,
+      "label": "파드 B",
+      "kind": "proc"
+    }
+  ],
+  "edges": []
+}

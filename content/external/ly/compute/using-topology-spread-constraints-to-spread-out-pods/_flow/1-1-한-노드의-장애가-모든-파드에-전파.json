@@ -1,0 +1,65 @@
+{
+  "caption": "노드가 두 개여도 파드 네 개가 노드 1에 몰려 있으면 노드 1의 장애가 모든 파드에 영향을 줍니다.",
+  "groups": [
+    {
+      "id": "node-1",
+      "label": "노드 1 · 장애",
+      "members": [
+        "pod-1",
+        "pod-2",
+        "pod-3",
+        "pod-4"
+      ]
+    },
+    {
+      "id": "node-2",
+      "label": "노드 2",
+      "members": [
+        "empty"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pod-1",
+      "col": 0,
+      "row": 0,
+      "label": "파드",
+      "sub": "장애 영향",
+      "kind": "sink"
+    },
+    {
+      "id": "pod-2",
+      "col": 1,
+      "row": 0,
+      "label": "파드",
+      "sub": "장애 영향",
+      "kind": "sink"
+    },
+    {
+      "id": "pod-3",
+      "col": 0,
+      "row": 1,
+      "label": "파드",
+      "sub": "장애 영향",
+      "kind": "sink"
+    },
+    {
+      "id": "pod-4",
+      "col": 1,
+      "row": 1,
+      "label": "파드",
+      "sub": "장애 영향",
+      "kind": "sink"
+    },
+    {
+      "id": "empty",
+      "col": 2,
+      "row": 0,
+      "label": "파드 없음",
+      "kind": "sink",
+      "ghost": true
+    }
+  ],
+  "edges": []
+}

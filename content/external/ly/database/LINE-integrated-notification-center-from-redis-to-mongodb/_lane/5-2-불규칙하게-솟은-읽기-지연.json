@@ -1,0 +1,62 @@
+{
+  "caption": "엔드포인트별 99백분위 지연 그래프에는 여러 시점에서 약 2~3초로 솟는 불규칙한 지연이 나타납니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 각 시점에서 보이는 엔드포인트 계열 중 가장 높은 값",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "초",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "14:04 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "14:09 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.4,
+          "label": "약 2.4초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "14:42 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "14:51 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3초",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

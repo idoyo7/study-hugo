@@ -1,0 +1,80 @@
+{
+  "caption": "가설에 맞춰 조회한 관측성·클러스터·코드·공지·지식 자료의 근거는 Evidence Ledger에 누적되어 최종 결론을 검증하는 데 쓰입니다.",
+  "nodes": [
+    {
+      "id": "grafana",
+      "col": 0,
+      "row": 0,
+      "label": "Grafana MCP",
+      "sub": "메트릭·로그\n트레이스·프로파일",
+      "kind": "src"
+    },
+    {
+      "id": "kubernetes",
+      "col": 0,
+      "row": 1,
+      "label": "K8s MCP",
+      "sub": "Pod·Event·리소스·로그",
+      "kind": "src"
+    },
+    {
+      "id": "github",
+      "col": 0,
+      "row": 2,
+      "label": "GitHub",
+      "sub": "Commit·PR·변경 이력",
+      "kind": "src"
+    },
+    {
+      "id": "ledger",
+      "col": 1,
+      "row": 1,
+      "label": "Evidence Ledger",
+      "sub": "호출마다 근거 누적",
+      "kind": "store"
+    },
+    {
+      "id": "slack",
+      "col": 2,
+      "row": 0,
+      "label": "Slack",
+      "sub": "점검·장애·배포 공지",
+      "kind": "src"
+    },
+    {
+      "id": "confluence",
+      "col": 2,
+      "row": 2,
+      "label": "Confluence",
+      "sub": "과거 장애·대응 문서",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "grafana",
+      "to": "ledger",
+      "label": "근거"
+    },
+    {
+      "from": "kubernetes",
+      "to": "ledger",
+      "label": "근거"
+    },
+    {
+      "from": "github",
+      "to": "ledger",
+      "label": "근거"
+    },
+    {
+      "from": "slack",
+      "to": "ledger",
+      "label": "근거"
+    },
+    {
+      "from": "confluence",
+      "to": "ledger",
+      "label": "근거"
+    }
+  ]
+}

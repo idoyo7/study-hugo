@@ -1,0 +1,55 @@
+{
+  "caption": "사용자 트래픽 일부를 추가 경로로 우회시키면 기존 회선에 몰리는 부하를 분산할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "original",
+      "col": 1,
+      "row": 0,
+      "label": "기존 경로",
+      "kind": "proc"
+    },
+    {
+      "id": "additional",
+      "col": 1,
+      "row": 2,
+      "label": "추가 경로",
+      "kind": "proc"
+    },
+    {
+      "id": "line",
+      "col": 2,
+      "row": 1,
+      "label": "LINE",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "original",
+      "label": "전송"
+    },
+    {
+      "from": "user",
+      "to": "additional",
+      "label": "우회"
+    },
+    {
+      "from": "original",
+      "to": "line",
+      "label": "전달"
+    },
+    {
+      "from": "additional",
+      "to": "line",
+      "label": "전달"
+    }
+  ]
+}

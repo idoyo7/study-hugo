@@ -1,0 +1,116 @@
+{
+  "caption": "SLI/SLO 프레임워크는 CUJ·SLI 정의에서 계측·관측·대응·개선으로 이어지며, 정기 리뷰를 거쳐 정의 단계로 돌아갑니다.",
+  "nodes": [
+    {
+      "id": "cuj",
+      "col": 0,
+      "row": 0,
+      "label": "CUJ 정의",
+      "sub": "Define",
+      "kind": "proc"
+    },
+    {
+      "id": "sli",
+      "col": 1,
+      "row": 0,
+      "label": "SLI 선정",
+      "sub": "Define",
+      "kind": "proc"
+    },
+    {
+      "id": "metrics",
+      "col": 2,
+      "row": 0,
+      "label": "메트릭 설계",
+      "sub": "Instrument",
+      "kind": "proc"
+    },
+    {
+      "id": "dashboard",
+      "col": 2,
+      "row": 1,
+      "label": "대시보드 구성",
+      "sub": "Observe",
+      "kind": "proc"
+    },
+    {
+      "id": "rules",
+      "col": 2,
+      "row": 2,
+      "label": "기록 규칙 적용",
+      "sub": "Observe",
+      "kind": "proc"
+    },
+    {
+      "id": "alerting",
+      "col": 1,
+      "row": 2,
+      "label": "SLO·알림 설정",
+      "sub": "React",
+      "kind": "proc"
+    },
+    {
+      "id": "operation",
+      "col": 0,
+      "row": 2,
+      "label": "오류 예산 기반 운영",
+      "sub": "Improve · SLO/SLI",
+      "kind": "proc"
+    },
+    {
+      "id": "review",
+      "col": 0,
+      "row": 1,
+      "label": "거버넌스·정기 리뷰",
+      "sub": "Improve",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cuj",
+      "to": "sli",
+      "label": "선정"
+    },
+    {
+      "from": "sli",
+      "to": "metrics",
+      "label": "설계"
+    },
+    {
+      "from": "metrics",
+      "to": "dashboard",
+      "label": "구성"
+    },
+    {
+      "from": "dashboard",
+      "to": "rules",
+      "label": "적용"
+    },
+    {
+      "from": "rules",
+      "to": "alerting",
+      "label": "설정"
+    },
+    {
+      "from": "alerting",
+      "to": "operation",
+      "label": "운영"
+    },
+    {
+      "from": "operation",
+      "to": "review",
+      "label": "검토"
+    },
+    {
+      "from": "review",
+      "to": "cuj",
+      "label": "재정의"
+    },
+    {
+      "from": "sli",
+      "to": "review",
+      "label": "개선"
+    }
+  ]
+}

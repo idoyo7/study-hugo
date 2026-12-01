@@ -1,0 +1,90 @@
+{
+  "caption": "처리 중인 스레드 수는 자정 직후 약 210까지 증가했지만 원문이 제시한 정상 범위인 600 이하를 유지했습니다.",
+  "note": "currentThreadsBusy · GMT+9 · 구간별 전체 선의 최댓값 · 600은 원문 설명의 정상 범위 상한 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 650,
+    "unit": "개",
+    "ticks": [
+      0,
+      200,
+      400,
+      600
+    ]
+  },
+  "markers": [
+    {
+      "at": 600,
+      "label": "정상 범위 상한",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "23:50~00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "label": "약 70개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:00~00:02",
+      "segments": [
+        {
+          "start": 0,
+          "end": 210,
+          "label": "약 210개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:02~00:04",
+      "segments": [
+        {
+          "start": 0,
+          "end": 185,
+          "label": "약 185개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:04~00:06",
+      "segments": [
+        {
+          "start": 0,
+          "end": 140,
+          "label": "약 140개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:06~00:08",
+      "segments": [
+        {
+          "start": 0,
+          "end": 110,
+          "label": "약 110개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:08~00:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 120,
+          "label": "약 120개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

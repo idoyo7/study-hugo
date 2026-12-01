@@ -1,0 +1,87 @@
+{
+  "caption": "애플리케이션이 조회한 샤딩 키를 보내면 VTGate는 해당 서비스 샤드에 충전 내역을 저장하고 잔액을 갱신합니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "애플리케이션"
+    },
+    {
+      "id": "gate",
+      "label": "VTGate"
+    },
+    {
+      "id": "service",
+      "label": "해당 서비스 샤드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "app",
+        "gate"
+      ],
+      "label": "5. 충전 저장·샤딩 키"
+    },
+    {
+      "msg": [
+        "gate",
+        "service"
+      ],
+      "label": "6. 키에 따른 내역 삽입"
+    },
+    {
+      "msg": [
+        "service",
+        "gate"
+      ],
+      "label": "7. 삽입 성공",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "gate",
+        "app"
+      ],
+      "label": "8. 삽입 성공",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "gate"
+      ],
+      "label": "9. 잔액 갱신·샤딩 키"
+    },
+    {
+      "msg": [
+        "gate",
+        "service"
+      ],
+      "label": "10. 키에 따른 잔액 갱신"
+    },
+    {
+      "msg": [
+        "service",
+        "gate"
+      ],
+      "label": "11. 갱신 성공",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "gate",
+        "app"
+      ],
+      "label": "12. 갱신 성공",
+      "dashed": true
+    },
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "코인 충전 완료"
+      ]
+    }
+  ]
+}

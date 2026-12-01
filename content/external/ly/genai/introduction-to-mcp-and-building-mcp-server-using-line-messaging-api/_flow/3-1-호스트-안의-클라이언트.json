@@ -1,0 +1,48 @@
+{
+  "caption": "사용자의 요청을 받는 Claude 데스크톱은 MCP 호스트이며, 내부 클라이언트가 호스트 밖의 line-mcp 서버를 호출합니다.",
+  "groups": [
+    {
+      "id": "host",
+      "label": "Claude 데스크톱",
+      "members": [
+        "client"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 0,
+      "label": "MCP 클라이언트",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 0,
+      "label": "line-mcp",
+      "sub": "MCP 서버",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "host",
+      "label": "요청"
+    },
+    {
+      "from": "client",
+      "to": "server",
+      "label": "호출"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "caption": "팀원들이 같은 문제를 각자의 로컬 AI 도구로 해결하면서 프롬프트 작성과 최적화 작업을 반복합니다.",
+  "nodes": [
+    {
+      "id": "problem",
+      "col": 0,
+      "row": 1,
+      "label": "팀 공통 문제",
+      "kind": "src"
+    },
+    {
+      "id": "person-a",
+      "col": 1,
+      "row": 0,
+      "label": "팀원 A",
+      "sub": "Cline · Claude Code",
+      "kind": "proc"
+    },
+    {
+      "id": "person-b",
+      "col": 1,
+      "row": 1,
+      "label": "팀원 B",
+      "sub": "Cline · Claude Code",
+      "kind": "proc"
+    },
+    {
+      "id": "person-c",
+      "col": 1,
+      "row": 2,
+      "label": "팀원 C",
+      "sub": "Cline · Claude Code",
+      "kind": "proc"
+    },
+    {
+      "id": "prompt-a",
+      "col": 2,
+      "row": 0,
+      "label": "개별 프롬프트",
+      "sub": "작성 · 최적화",
+      "kind": "sink"
+    },
+    {
+      "id": "prompt-b",
+      "col": 2,
+      "row": 1,
+      "label": "개별 프롬프트",
+      "sub": "작성 · 최적화",
+      "kind": "sink"
+    },
+    {
+      "id": "prompt-c",
+      "col": 2,
+      "row": 2,
+      "label": "개별 프롬프트",
+      "sub": "작성 · 최적화",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "problem",
+      "to": "person-a",
+      "label": "과제 전달"
+    },
+    {
+      "from": "problem",
+      "to": "person-b",
+      "label": "과제 전달"
+    },
+    {
+      "from": "problem",
+      "to": "person-c",
+      "label": "과제 전달"
+    },
+    {
+      "from": "person-a",
+      "to": "prompt-a",
+      "label": "개별 작성"
+    },
+    {
+      "from": "person-b",
+      "to": "prompt-b",
+      "label": "개별 작성"
+    },
+    {
+      "from": "person-c",
+      "to": "prompt-c",
+      "label": "개별 작성"
+    }
+  ]
+}

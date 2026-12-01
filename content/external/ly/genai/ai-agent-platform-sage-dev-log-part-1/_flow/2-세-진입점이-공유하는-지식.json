@@ -1,0 +1,113 @@
+{
+  "caption": "Jira·Slack·웹의 세 진입점은 공통 AI 오케스트레이션 레이어를 통해 같은 보안 지식 자산을 조회합니다.",
+  "groups": [
+    {
+      "id": "entrypoints",
+      "label": "사용자 접점",
+      "members": [
+        "jira",
+        "slack",
+        "web"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "label": "보안 지식 자산",
+      "members": [
+        "rules",
+        "cases",
+        "metadata"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "jira",
+      "col": 0,
+      "row": 0,
+      "label": "보안 상담 어시스턴트",
+      "sub": "Jira 어댑터",
+      "kind": "src"
+    },
+    {
+      "id": "slack",
+      "col": 0,
+      "row": 1,
+      "label": "보안 운영 안내 어시스턴트",
+      "sub": "Slack 어댑터",
+      "kind": "src"
+    },
+    {
+      "id": "web",
+      "col": 0,
+      "row": 2,
+      "label": "보안 분석 워크벤치",
+      "sub": "웹 UI",
+      "kind": "src"
+    },
+    {
+      "id": "orchestration",
+      "col": 1,
+      "row": 1,
+      "label": "공통 AI 오케스트레이션",
+      "sub": "라우팅·실행·검증",
+      "kind": "proc"
+    },
+    {
+      "id": "rules",
+      "col": 2,
+      "row": 0,
+      "label": "사내 규정·가이드",
+      "sub": "위키 문서",
+      "kind": "store"
+    },
+    {
+      "id": "cases",
+      "col": 2,
+      "row": 1,
+      "label": "과거 상담 임베딩",
+      "sub": "벡터 DB",
+      "kind": "store"
+    },
+    {
+      "id": "metadata",
+      "col": 2,
+      "row": 2,
+      "label": "메타데이터",
+      "sub": "티켓·운영 시스템",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "jira",
+      "to": "orchestration",
+      "label": "요청"
+    },
+    {
+      "from": "slack",
+      "to": "orchestration",
+      "label": "요청"
+    },
+    {
+      "from": "web",
+      "to": "orchestration",
+      "label": "요청"
+    },
+    {
+      "from": "orchestration",
+      "to": "rules",
+      "label": "조회"
+    },
+    {
+      "from": "orchestration",
+      "to": "cases",
+      "label": "조회"
+    },
+    {
+      "from": "orchestration",
+      "to": "metadata",
+      "label": "조회"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "caption": "원문 그래프의 현재 표시는 다섯 복제 세트에서 모두 22.4시간이며, 오른쪽 보조축의 config 복제 세트는 약 625시간입니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 현재 표시와 우측 끝을 비교하며, config 값은 원문의 오른쪽 축에서 읽었습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 650,
+    "unit": "시간",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      650
+    ]
+  },
+  "lanes": [
+    {
+      "label": "복제 세트 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22.4,
+          "label": "현재 22.4시간",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "복제 세트 10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22.4,
+          "label": "현재 22.4시간",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "복제 세트 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22.4,
+          "label": "현재 22.4시간",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "복제 세트 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22.4,
+          "label": "현재 22.4시간",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "복제 세트 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22.4,
+          "label": "현재 22.4시간",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "config 복제 세트",
+      "segments": [
+        {
+          "start": 0,
+          "end": 625,
+          "label": "우측 끝 약 625시간",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

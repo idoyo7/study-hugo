@@ -1,0 +1,132 @@
+{
+  "caption": "쿠버네티스가 제어하는 LoadBalancer는 각 파드의 인증 프록시로 요청을 분산하고, 프록시는 같은 파드의 애플리케이션으로 요청을 전달합니다.",
+  "groups": [
+    {
+      "id": "cluster",
+      "label": "쿠버네티스 클러스터",
+      "members": [
+        "proxy-a",
+        "app-a",
+        "proxy-b",
+        "app-b",
+        "proxy-c",
+        "app-c"
+      ],
+      "pad": 30
+    },
+    {
+      "id": "pod-a",
+      "label": "파드 A",
+      "members": [
+        "proxy-a",
+        "app-a"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "pod-b",
+      "label": "파드 B",
+      "members": [
+        "proxy-b",
+        "app-b"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "pod-c",
+      "label": "파드 C",
+      "members": [
+        "proxy-c",
+        "app-c"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lb",
+      "col": 1,
+      "row": 0,
+      "label": "LoadBalancer",
+      "sub": "쿠버네티스 제어",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-a",
+      "col": 0,
+      "row": 2,
+      "label": "인증 프록시",
+      "kind": "proc"
+    },
+    {
+      "id": "app-a",
+      "col": 0,
+      "row": 3,
+      "label": "애플리케이션",
+      "sub": "포트 80",
+      "kind": "sink"
+    },
+    {
+      "id": "proxy-b",
+      "col": 1,
+      "row": 2,
+      "label": "인증 프록시",
+      "kind": "proc"
+    },
+    {
+      "id": "app-b",
+      "col": 1,
+      "row": 3,
+      "label": "애플리케이션",
+      "sub": "포트 80",
+      "kind": "sink"
+    },
+    {
+      "id": "proxy-c",
+      "col": 2,
+      "row": 2,
+      "label": "인증 프록시",
+      "kind": "proc"
+    },
+    {
+      "id": "app-c",
+      "col": 2,
+      "row": 3,
+      "label": "애플리케이션",
+      "sub": "포트 80",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lb",
+      "to": "proxy-a",
+      "label": "NodePort"
+    },
+    {
+      "from": "lb",
+      "to": "proxy-b",
+      "label": "NodePort"
+    },
+    {
+      "from": "lb",
+      "to": "proxy-c",
+      "label": "NodePort"
+    },
+    {
+      "from": "proxy-a",
+      "to": "app-a",
+      "label": "로컬 전달"
+    },
+    {
+      "from": "proxy-b",
+      "to": "app-b",
+      "label": "로컬 전달"
+    },
+    {
+      "from": "proxy-c",
+      "to": "app-c",
+      "label": "로컬 전달"
+    }
+  ]
+}

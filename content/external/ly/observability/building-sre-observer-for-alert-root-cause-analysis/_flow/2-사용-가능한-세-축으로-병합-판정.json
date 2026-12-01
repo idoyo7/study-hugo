@@ -1,0 +1,104 @@
+{
+  "caption": "새 Alert 그룹은 Semantic·Topology·Temporal 순으로 가중 합산해 기준선 이상이면 병합하며, 신뢰도가 낮은 Semantic과 그래프가 없는 Topology는 0점으로 제외합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "incoming",
+      "col": 0,
+      "row": 1,
+      "label": "새 Alert 그룹",
+      "sub": "열린 Incident와 비교",
+      "kind": "src"
+    },
+    {
+      "id": "semantic",
+      "col": 1,
+      "row": 0,
+      "label": "Semantic",
+      "sub": "증상 유사성\n신뢰도 미달 시 0점",
+      "kind": "query"
+    },
+    {
+      "id": "topology",
+      "col": 1,
+      "row": 1,
+      "label": "Topology",
+      "sub": "Tempo 의존 관계\n그래프 없으면 0점",
+      "kind": "query"
+    },
+    {
+      "id": "temporal",
+      "col": 1,
+      "row": 2,
+      "label": "Temporal",
+      "sub": "발생 시각 근접도",
+      "kind": "query"
+    },
+    {
+      "id": "score",
+      "col": 2,
+      "row": 1,
+      "label": "가중 점수 판정",
+      "sub": "합산 점수·기준선 비교",
+      "kind": "query"
+    },
+    {
+      "id": "joined",
+      "col": 3,
+      "row": 0,
+      "label": "기존 Incident",
+      "sub": "Alert 그룹 병합",
+      "kind": "sink"
+    },
+    {
+      "id": "created",
+      "col": 3,
+      "row": 2,
+      "label": "신규 Incident",
+      "sub": "별개 장애로 분리",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "incoming",
+      "to": "semantic",
+      "label": "비교"
+    },
+    {
+      "from": "incoming",
+      "to": "topology",
+      "label": "비교"
+    },
+    {
+      "from": "incoming",
+      "to": "temporal",
+      "label": "비교"
+    },
+    {
+      "from": "semantic",
+      "to": "score",
+      "label": "점수"
+    },
+    {
+      "from": "topology",
+      "to": "score",
+      "label": "점수"
+    },
+    {
+      "from": "temporal",
+      "to": "score",
+      "label": "점수"
+    },
+    {
+      "from": "score",
+      "to": "joined",
+      "label": "이상"
+    },
+    {
+      "from": "score",
+      "to": "created",
+      "label": "미만"
+    }
+  ]
+}

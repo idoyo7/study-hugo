@@ -1,0 +1,83 @@
+{
+  "caption": "에이전트는 ID-JAG로 발급받은 액세스 토큰으로 MCP 서버를 호출하고, MCP 서버는 그 토큰을 다시 교환해 문서 API에 접근합니다.",
+  "participants": [
+    {
+      "id": "agent",
+      "label": "요청 에이전트"
+    },
+    {
+      "id": "auth",
+      "label": "Athenz 인가 서버"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP 서버"
+    },
+    {
+      "id": "resource",
+      "label": "샘플 문서 API"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "agent",
+        "auth"
+      ],
+      "label": "5. ID-JAG로 토큰 요청"
+    },
+    {
+      "msg": [
+        "auth",
+        "agent"
+      ],
+      "label": "5.1 액세스 토큰",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "agent",
+        "mcp"
+      ],
+      "label": "6. 토큰을 담은 요청"
+    },
+    {
+      "note": [
+        "mcp"
+      ],
+      "lines": [
+        "Athenz 발급 JWT 검증"
+      ]
+    },
+    {
+      "msg": [
+        "mcp",
+        "auth"
+      ],
+      "label": "7. 액세스 토큰 교환"
+    },
+    {
+      "msg": [
+        "auth",
+        "mcp"
+      ],
+      "label": "7.1 교환된 액세스 토큰",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "mcp",
+        "resource"
+      ],
+      "label": "8. 교환 토큰으로 요청"
+    },
+    {
+      "note": [
+        "resource"
+      ],
+      "lines": [
+        "Athenz 발급 JWT 검증"
+      ]
+    }
+  ]
+}

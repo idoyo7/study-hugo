@@ -1,0 +1,79 @@
+{
+  "caption": "VTOrc는 각 헬스 체크 주기로 수집한 토폴로지 레코드와 MySQL 정보를 분석하고, 문제가 발견되면 VTTablet에 RPC로 복구를 요청합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "vtorc",
+      "label": "VTOrc",
+      "members": [
+        "received",
+        "problem"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "topology",
+      "col": 0,
+      "row": 0,
+      "label": "토폴로지 서버",
+      "sub": "topo-information-refresh-duration",
+      "kind": "store"
+    },
+    {
+      "id": "tablets",
+      "col": 0,
+      "row": 2,
+      "label": "VTTablet",
+      "sub": "instance-poll-time",
+      "kind": "src"
+    },
+    {
+      "id": "received",
+      "col": 1,
+      "row": 1,
+      "label": "수집 정보",
+      "sub": "키스페이스·태블릿 레코드와 MySQL 정보",
+      "kind": "proc"
+    },
+    {
+      "id": "problem",
+      "col": 2,
+      "row": 1,
+      "label": "문제 판정",
+      "sub": "문제 발견 시 복구 요청",
+      "kind": "query"
+    },
+    {
+      "id": "fix",
+      "col": 3,
+      "row": 1,
+      "label": "VTTablet",
+      "sub": "문제 복구",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "topology",
+      "to": "received",
+      "label": "레코드"
+    },
+    {
+      "from": "tablets",
+      "to": "received",
+      "label": "MySQL"
+    },
+    {
+      "from": "received",
+      "to": "problem",
+      "label": "분석"
+    },
+    {
+      "from": "problem",
+      "to": "fix",
+      "label": "RPC",
+      "dashed": true
+    }
+  ]
+}

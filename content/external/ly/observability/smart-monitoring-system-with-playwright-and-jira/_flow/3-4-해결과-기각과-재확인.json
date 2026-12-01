@@ -1,0 +1,73 @@
+{
+  "caption": "Slack 리액션은 장애 티켓을 진행 중에서 해결 또는 종료로 바꾸며, 해결 후 재확인 요청은 다시 진행 중으로 이어지고 같은 리액션의 중복 처리는 생략됩니다.",
+  "nodes": [
+    {
+      "id": "todo",
+      "col": 0,
+      "row": 0,
+      "label": "To Do",
+      "sub": "장애 티켓",
+      "kind": "store"
+    },
+    {
+      "id": "progress",
+      "col": 1,
+      "row": 0,
+      "label": "In Progress",
+      "sub": "진행 중",
+      "kind": "store"
+    },
+    {
+      "id": "done",
+      "col": 2,
+      "row": 0,
+      "label": "Done",
+      "sub": "해결",
+      "kind": "store"
+    },
+    {
+      "id": "recheck",
+      "col": 2,
+      "row": 1,
+      "label": "재확인 요청",
+      "kind": "src"
+    },
+    {
+      "id": "closed",
+      "col": 1,
+      "row": 2,
+      "label": "Closed",
+      "sub": "장애 기각",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "todo",
+      "to": "progress",
+      "label": "확인"
+    },
+    {
+      "from": "progress",
+      "to": "done",
+      "label": "해결"
+    },
+    {
+      "from": "progress",
+      "to": "closed",
+      "label": "기각"
+    },
+    {
+      "from": "done",
+      "to": "recheck",
+      "label": "재확인",
+      "dashed": true
+    },
+    {
+      "from": "recheck",
+      "to": "progress",
+      "label": "재개",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "caption": "80개 Jenkins 슬레이브의 로그가 마스터 한 대와 Logstash를 거치는 경로는 부하 발생 후보이며, 실제 병목 지점으로 확정되지는 않았습니다.",
+  "groups": [
+    {
+      "id": "slaves",
+      "label": "Jenkins 슬레이브 · 80개",
+      "members": [
+        "gradle",
+        "agent"
+      ]
+    },
+    {
+      "id": "master",
+      "label": "Jenkins 마스터 · 1대",
+      "members": [
+        "console",
+        "logstash"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gradle",
+      "col": 0,
+      "row": 0,
+      "label": "Gradle",
+      "sub": "빌드 시스템",
+      "kind": "src"
+    },
+    {
+      "id": "agent",
+      "col": 0,
+      "row": 1,
+      "label": "Jenkins Agent",
+      "kind": "proc"
+    },
+    {
+      "id": "console",
+      "col": 1,
+      "row": 1,
+      "label": "빌드 콘솔",
+      "kind": "proc"
+    },
+    {
+      "id": "logstash",
+      "col": 1,
+      "row": 2,
+      "label": "Logstash",
+      "sub": "로그 변환·필터링",
+      "kind": "proc"
+    },
+    {
+      "id": "elasticsearch",
+      "col": 2,
+      "row": 2,
+      "label": "Elasticsearch",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gradle",
+      "to": "agent",
+      "label": "로그 출력"
+    },
+    {
+      "from": "agent",
+      "to": "console",
+      "label": "로그 전송"
+    },
+    {
+      "from": "console",
+      "to": "logstash",
+      "label": "로그 전달"
+    },
+    {
+      "from": "logstash",
+      "to": "elasticsearch",
+      "label": "로그 전송"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "caption": "세 노드의 domain 값이 ① A·B·C이면 세 도메인이지만, ② A·B·B이면 B 노드 둘이 묶여 두 도메인이 됩니다.",
+  "groups": [
+    {
+      "id": "distinct-a",
+      "label": "① 도메인 A",
+      "members": [
+        "distinct-node-a"
+      ]
+    },
+    {
+      "id": "distinct-b",
+      "label": "① 도메인 B",
+      "members": [
+        "distinct-node-b"
+      ]
+    },
+    {
+      "id": "distinct-c",
+      "label": "① 도메인 C",
+      "members": [
+        "distinct-node-c"
+      ]
+    },
+    {
+      "id": "shared-a",
+      "label": "② 도메인 A",
+      "members": [
+        "shared-node-a"
+      ]
+    },
+    {
+      "id": "shared-b",
+      "label": "② 도메인 B",
+      "members": [
+        "shared-node-b1",
+        "shared-node-b2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "distinct-node-a",
+      "col": 0,
+      "row": 0,
+      "label": "노드",
+      "sub": "domain=A",
+      "kind": "proc"
+    },
+    {
+      "id": "distinct-node-b",
+      "col": 1,
+      "row": 0,
+      "label": "노드",
+      "sub": "domain=B",
+      "kind": "proc"
+    },
+    {
+      "id": "distinct-node-c",
+      "col": 2,
+      "row": 0,
+      "label": "노드",
+      "sub": "domain=C",
+      "kind": "proc"
+    },
+    {
+      "id": "shared-node-a",
+      "col": 0,
+      "row": 2,
+      "label": "노드",
+      "sub": "domain=A",
+      "kind": "proc"
+    },
+    {
+      "id": "shared-node-b1",
+      "col": 1,
+      "row": 2,
+      "label": "노드",
+      "sub": "domain=B",
+      "kind": "proc"
+    },
+    {
+      "id": "shared-node-b2",
+      "col": 2,
+      "row": 2,
+      "label": "노드",
+      "sub": "domain=B",
+      "kind": "proc"
+    }
+  ],
+  "edges": []
+}

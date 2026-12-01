@@ -1,0 +1,54 @@
+{
+  "caption": "B의 자원이 부족할 때 DoNotSchedule은 조건에 맞는 자리를 기다리고, ScheduleAnyway는 분산 조건을 넘더라도 배치 가능한 A에서 신규 파드를 실행합니다.",
+  "participants": [
+    {
+      "id": "pod",
+      "label": "신규 파드"
+    },
+    {
+      "id": "node-a",
+      "label": "노드 A"
+    },
+    {
+      "id": "node-b",
+      "label": "노드 B"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "pod",
+        "node-a",
+        "node-b"
+      ],
+      "lines": [
+        "대상 파드 A 2개 · B 1개 · maxSkew 1",
+        "A는 배치 가능 · B는 다른 파드로 자원 부족"
+      ]
+    },
+    {
+      "alt": "DoNotSchedule",
+      "steps": [
+        {
+          "note": [
+            "pod"
+          ],
+          "lines": [
+            "조건에 맞는 자리 대기",
+            "자리가 없으면 무한정 대기"
+          ]
+        }
+      ],
+      "elseLabel": "ScheduleAnyway",
+      "elseSteps": [
+        {
+          "msg": [
+            "pod",
+            "node-a"
+          ],
+          "label": "신규 파드 배치"
+        }
+      ]
+    }
+  ]
+}

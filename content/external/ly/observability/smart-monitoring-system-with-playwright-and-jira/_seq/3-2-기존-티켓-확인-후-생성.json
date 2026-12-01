@@ -1,0 +1,88 @@
+{
+  "caption": "Playwright는 같은 서비스 코드의 장애 티켓을 먼저 확인하고, 티켓이 없을 때 장애 정보를 전달해 봇이 Jira 티켓을 생성하도록 합니다.",
+  "participants": [
+    {
+      "id": "pw",
+      "label": "Playwright"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    },
+    {
+      "id": "bot",
+      "label": "봇"
+    },
+    {
+      "id": "jira",
+      "label": "Jira"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "pw",
+        "jira"
+      ],
+      "label": "1. 장애 티켓 조회"
+    },
+    {
+      "msg": [
+        "jira",
+        "pw"
+      ],
+      "label": "2. 조회 결과",
+      "dashed": true
+    },
+    {
+      "alt": "같은 서비스 코드의 장애 티켓 없음",
+      "steps": [
+        {
+          "note": [
+            "pw",
+            "slack"
+          ],
+          "lines": [
+            "서비스 코드 · 장애 등급",
+            "시나리오 이름 · 그룹 멘션"
+          ]
+        },
+        {
+          "msg": [
+            "pw",
+            "slack"
+          ],
+          "label": "3. 장애 알림",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "slack",
+            "bot"
+          ],
+          "label": "4. 웹훅 정보 전달",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "bot",
+            "jira"
+          ],
+          "label": "5. 장애 티켓 생성"
+        }
+      ],
+      "elseLabel": "기존 장애 티켓 있음",
+      "elseSteps": [
+        {
+          "note": [
+            "pw",
+            "jira"
+          ],
+          "lines": [
+            "새 장애 티켓 생성 생략"
+          ]
+        }
+      ]
+    }
+  ]
+}

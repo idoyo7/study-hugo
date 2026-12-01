@@ -1,0 +1,62 @@
+{
+  "caption": "Direct I/O는 페이지 캐시를 우회했지만 클라우드 블록 저장소의 대역폭을 과도하게 점유했습니다.",
+  "groups": [
+    {
+      "id": "local-host",
+      "label": "로컬 호스트",
+      "members": [
+        "vfs",
+        "block-layer"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cache-io",
+      "col": 0,
+      "row": 0,
+      "label": "디스크 캐시 I/O",
+      "sub": "Direct I/O",
+      "kind": "src"
+    },
+    {
+      "id": "vfs",
+      "col": 1,
+      "row": 1,
+      "label": "가상 파일 시스템",
+      "kind": "proc"
+    },
+    {
+      "id": "block-layer",
+      "col": 1,
+      "row": 2,
+      "label": "일반 블록 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "cloud-block",
+      "col": 1,
+      "row": 3,
+      "label": "클라우드 블록 저장소",
+      "sub": "대역폭 과점유",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cache-io",
+      "to": "vfs",
+      "label": "I/O"
+    },
+    {
+      "from": "vfs",
+      "to": "block-layer",
+      "label": "페이지 캐시 우회"
+    },
+    {
+      "from": "block-layer",
+      "to": "cloud-block",
+      "label": "디스크 I/O"
+    }
+  ]
+}

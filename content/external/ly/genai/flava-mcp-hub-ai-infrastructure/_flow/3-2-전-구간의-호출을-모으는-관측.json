@@ -1,0 +1,79 @@
+{
+  "caption": "4층 Monitoring은 클라이언트부터 MCP 서버까지 이어지는 요청 경로 전 구간에서 도구 호출, 인증 결과, 지연 시간을 수집합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "connector",
+      "col": 1,
+      "row": 0,
+      "label": "Connector",
+      "kind": "proc"
+    },
+    {
+      "id": "gateway",
+      "col": 2,
+      "row": 0,
+      "label": "Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 3,
+      "row": 0,
+      "label": "MCP 서버",
+      "kind": "sink"
+    },
+    {
+      "id": "monitor",
+      "col": 1,
+      "row": 2,
+      "label": "Monitoring",
+      "sub": "호출·인증 결과·지연",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "connector",
+      "label": "요청"
+    },
+    {
+      "from": "connector",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "server",
+      "label": "전달"
+    },
+    {
+      "from": "client",
+      "to": "monitor",
+      "label": "관측값"
+    },
+    {
+      "from": "connector",
+      "to": "monitor",
+      "label": "관측값"
+    },
+    {
+      "from": "gateway",
+      "to": "monitor",
+      "label": "관측값"
+    },
+    {
+      "from": "server",
+      "to": "monitor",
+      "label": "관측값"
+    }
+  ]
+}

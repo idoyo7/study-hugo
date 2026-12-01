@@ -1,0 +1,114 @@
+{
+  "caption": "100ms 주기를 가정한 예시에서 1코어 사용은 총 CPU 시간 100ms, 2코어 사용은 총 CPU 시간 200ms에 해당합니다.",
+  "note": "4코어 노드의 예시이며, 각 경우의 총 CPU 시간은 코어별 사용 시간의 합입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "ms",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1코어 사용",
+      "sub": "코어 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 100ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "1코어 사용",
+      "sub": "코어 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 없음",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "1코어 사용",
+      "sub": "코어 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 없음",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "1코어 사용",
+      "sub": "코어 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 없음",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "2코어 사용",
+      "sub": "코어 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 100ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2코어 사용",
+      "sub": "코어 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 100ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2코어 사용",
+      "sub": "코어 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 없음",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "2코어 사용",
+      "sub": "코어 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "사용 없음",
+          "empty": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "caption": "A2A 역할 분리 개념도에서 ChatGamesight의 Orchestrator는 사용자 질문을 받아 정의·검색·SQL·정책·보고를 맡은 다섯 에이전트를 호출합니다.",
+  "groups": [
+    {
+      "id": "app",
+      "label": "ChatGamesight",
+      "members": [
+        "orchestrator",
+        "domain",
+        "retrieval",
+        "sql",
+        "guardrail",
+        "report"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "orchestrator",
+      "col": 1,
+      "row": 1,
+      "label": "Orchestrator",
+      "sub": "대화 흐름 조정",
+      "kind": "proc"
+    },
+    {
+      "id": "domain",
+      "col": 1,
+      "row": 0,
+      "label": "Domain Agent",
+      "sub": "정의·해석",
+      "kind": "proc"
+    },
+    {
+      "id": "retrieval",
+      "col": 2,
+      "row": 0,
+      "label": "Retrieval Agent",
+      "sub": "근거 검색",
+      "kind": "proc"
+    },
+    {
+      "id": "sql",
+      "col": 2,
+      "row": 1,
+      "label": "SQL Agent",
+      "sub": "쿼리 작성",
+      "kind": "proc"
+    },
+    {
+      "id": "guardrail",
+      "col": 2,
+      "row": 2,
+      "label": "Guardrail/Policy Agent",
+      "sub": "검증·수정",
+      "kind": "query"
+    },
+    {
+      "id": "report",
+      "col": 1,
+      "row": 2,
+      "label": "Report Agent",
+      "sub": "요약·공유",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "orchestrator",
+      "label": "질문"
+    },
+    {
+      "from": "orchestrator",
+      "to": "domain",
+      "label": "A2A"
+    },
+    {
+      "from": "orchestrator",
+      "to": "retrieval",
+      "label": "A2A"
+    },
+    {
+      "from": "orchestrator",
+      "to": "sql",
+      "label": "A2A"
+    },
+    {
+      "from": "orchestrator",
+      "to": "guardrail",
+      "label": "A2A"
+    },
+    {
+      "from": "orchestrator",
+      "to": "report",
+      "label": "A2A"
+    }
+  ]
+}

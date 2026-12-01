@@ -1,0 +1,96 @@
+{
+  "caption": "원문 그래프 예시의 뒤 7주에서는 48시간 내 PR 리뷰 완료율이 67%, 50%를 기록한 뒤 마지막 5주 동안 90~100%를 유지합니다.",
+  "note": "원문 그래프 예시 · 주차 번호는 전체 15개 항목의 왼쪽부터 순서",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "9번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 67,
+          "label": "67%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "10번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "50%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "13번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "90%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "14번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

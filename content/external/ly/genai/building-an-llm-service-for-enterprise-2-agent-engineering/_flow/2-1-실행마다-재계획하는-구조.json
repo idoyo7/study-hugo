@@ -1,0 +1,81 @@
+{
+  "caption": "초기에 구현한 계획 후 실행 구조는 먼저 계획을 세우고, 완료될 때까지 실행과 재계획을 반복합니다.",
+  "nodes": [
+    {
+      "id": "question",
+      "col": 0,
+      "row": 0,
+      "label": "사용자 질문",
+      "kind": "src"
+    },
+    {
+      "id": "planner",
+      "col": 1,
+      "row": 0,
+      "label": "계획 수립",
+      "sub": "하위 태스크 분해",
+      "kind": "proc"
+    },
+    {
+      "id": "executor",
+      "col": 2,
+      "row": 0,
+      "label": "단계별 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "replanner",
+      "col": 2,
+      "row": 1,
+      "label": "재계획",
+      "sub": "추가 LLM 호출",
+      "kind": "proc"
+    },
+    {
+      "id": "done",
+      "col": 1,
+      "row": 1,
+      "label": "완료 판정",
+      "kind": "query"
+    },
+    {
+      "id": "answer",
+      "col": 1,
+      "row": 2,
+      "label": "최종 답변",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "question",
+      "to": "planner",
+      "label": "입력"
+    },
+    {
+      "from": "planner",
+      "to": "executor",
+      "label": "계획"
+    },
+    {
+      "from": "executor",
+      "to": "replanner",
+      "label": "실행 결과"
+    },
+    {
+      "from": "replanner",
+      "to": "done",
+      "label": "판정"
+    },
+    {
+      "from": "done",
+      "to": "executor",
+      "label": "미완료"
+    },
+    {
+      "from": "done",
+      "to": "answer",
+      "label": "완료"
+    }
+  ]
+}

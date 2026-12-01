@@ -1,0 +1,89 @@
+{
+  "caption": "초기 PoC의 스레드 50개와 100개 조건 모두에서 Nbase-T의 TPS가 가장 높고, Vitess와 TiDB가 뒤를 따릅니다.",
+  "note": "초기 PoC · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1800,
+    "unit": " TPS",
+    "ticks": [
+      0,
+      600,
+      1200,
+      1800
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Nbase-T",
+      "sub": "스레드 50개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 900,
+          "label": "약 900 TPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Vitess",
+      "sub": "스레드 50개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 600,
+          "label": "약 600 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TiDB",
+      "sub": "스레드 50개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 400,
+          "label": "약 400 TPS",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Nbase-T",
+      "sub": "스레드 100개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1300,
+          "label": "약 1,300 TPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Vitess",
+      "sub": "스레드 100개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1000,
+          "label": "약 1,000 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TiDB",
+      "sub": "스레드 100개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 530,
+          "label": "약 530 TPS",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

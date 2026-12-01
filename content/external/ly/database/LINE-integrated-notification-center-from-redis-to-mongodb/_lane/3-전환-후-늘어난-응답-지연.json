@@ -1,0 +1,68 @@
+{
+  "caption": "MongoDB 전환 후 그래프에서는 98백분위 지연의 주요 구간과 최대 지연의 최고점이 모두 Redis 때보다 높아졌습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 98백분위는 주요 구간, 최대 지연은 표시 구간의 최고점",
+  "axis": {
+    "kind": "linear",
+    "max": 1800,
+    "unit": "ms",
+    "ticks": [
+      0,
+      300,
+      600,
+      900,
+      1200,
+      1500,
+      1800
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Redis",
+      "sub": "98백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "주요 구간 약 35ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "MongoDB",
+      "sub": "98백분위",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "주요 구간 약 90ms",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Redis",
+      "sub": "최대 지연",
+      "segments": [
+        {
+          "start": 0,
+          "end": 600,
+          "label": "최고점 약 600ms",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "MongoDB",
+      "sub": "최대 지연",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1600,
+          "label": "최고점 약 1,600ms",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

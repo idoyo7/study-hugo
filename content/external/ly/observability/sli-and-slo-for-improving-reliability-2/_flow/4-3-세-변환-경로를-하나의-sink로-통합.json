@@ -1,0 +1,125 @@
+{
+  "caption": "트랜잭션 클러스터는 Filter·Remap을 거친 로그를 세 필터 경로에서 메트릭으로 변환한 뒤 하나의 Vector sink로 모읍니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "transaction",
+      "label": "트랜잭션 클러스터",
+      "members": [
+        "prepare",
+        "filter-1",
+        "filter-2",
+        "filter-3",
+        "metric-1",
+        "metric-2",
+        "metric-3",
+        "sink"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prepare",
+      "col": 0,
+      "row": 1,
+      "label": "Filter · Remap",
+      "kind": "proc"
+    },
+    {
+      "id": "filter-1",
+      "col": 1,
+      "row": 0,
+      "label": "filter_1",
+      "kind": "proc"
+    },
+    {
+      "id": "filter-2",
+      "col": 1,
+      "row": 1,
+      "label": "filter_2",
+      "kind": "proc"
+    },
+    {
+      "id": "filter-3",
+      "col": 1,
+      "row": 2,
+      "label": "filter_3",
+      "kind": "proc"
+    },
+    {
+      "id": "metric-1",
+      "col": 2,
+      "row": 0,
+      "label": "log_to_metric",
+      "kind": "proc"
+    },
+    {
+      "id": "metric-2",
+      "col": 2,
+      "row": 1,
+      "label": "log_to_metric",
+      "kind": "proc"
+    },
+    {
+      "id": "metric-3",
+      "col": 2,
+      "row": 2,
+      "label": "log_to_metric",
+      "kind": "proc"
+    },
+    {
+      "id": "sink",
+      "col": 3,
+      "row": 1,
+      "label": "Vector sink",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prepare",
+      "to": "filter-1",
+      "label": "로그"
+    },
+    {
+      "from": "prepare",
+      "to": "filter-2",
+      "label": "로그"
+    },
+    {
+      "from": "prepare",
+      "to": "filter-3",
+      "label": "로그"
+    },
+    {
+      "from": "filter-1",
+      "to": "metric-1",
+      "label": "변환"
+    },
+    {
+      "from": "filter-2",
+      "to": "metric-2",
+      "label": "변환"
+    },
+    {
+      "from": "filter-3",
+      "to": "metric-3",
+      "label": "변환"
+    },
+    {
+      "from": "metric-1",
+      "to": "sink",
+      "label": "메트릭"
+    },
+    {
+      "from": "metric-2",
+      "to": "sink",
+      "label": "메트릭"
+    },
+    {
+      "from": "metric-3",
+      "to": "sink",
+      "label": "메트릭"
+    }
+  ]
+}

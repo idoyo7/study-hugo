@@ -1,0 +1,91 @@
+{
+  "caption": "덤퍼와 블록 덤퍼가 S3 저장을 맡고, 디스크 캐시를 갖춘 Storage Gateway가 사용자 조회를 맡습니다.",
+  "nodes": [
+    {
+      "id": "imdb",
+      "col": 0,
+      "row": 0,
+      "label": "IMDB",
+      "sub": "슬롯 단위 지표",
+      "kind": "store"
+    },
+    {
+      "id": "dumpers",
+      "col": 1,
+      "row": 0,
+      "label": "Dumper",
+      "sub": "슬롯별 배치 작업",
+      "kind": "proc"
+    },
+    {
+      "id": "block-dumper",
+      "col": 2,
+      "row": 0,
+      "label": "Block Dumper",
+      "sub": "서브 블록 취합",
+      "kind": "proc"
+    },
+    {
+      "id": "s3",
+      "col": 2,
+      "row": 1,
+      "label": "S3 호환 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "Storage Gateway",
+      "sub": "디스크 캐시",
+      "kind": "proc"
+    },
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "sink"
+    },
+    {
+      "id": "cloud-block",
+      "col": 1,
+      "row": 2,
+      "label": "클라우드 블록 저장소",
+      "sub": "디스크 캐시 기반",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "imdb",
+      "to": "dumpers",
+      "label": "순환분배"
+    },
+    {
+      "from": "dumpers",
+      "to": "block-dumper",
+      "label": "서브블록"
+    },
+    {
+      "from": "block-dumper",
+      "to": "s3",
+      "label": "블록 적재"
+    },
+    {
+      "from": "s3",
+      "to": "gateway",
+      "label": "블록읽기"
+    },
+    {
+      "from": "cloud-block",
+      "to": "gateway",
+      "label": "캐시 읽기"
+    },
+    {
+      "from": "gateway",
+      "to": "user",
+      "label": "지표"
+    }
+  ]
+}

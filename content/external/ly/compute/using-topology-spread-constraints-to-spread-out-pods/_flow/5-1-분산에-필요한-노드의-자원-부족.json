@@ -1,0 +1,70 @@
+{
+  "caption": "A에 대상 파드가 두 개이고 B에 한 개이면 maxSkew 1을 지키려는 신규 파드는 B에 필요하지만, 다른 파드가 자원을 점유하면 배치할 수 없습니다.",
+  "groups": [
+    {
+      "id": "domain-a",
+      "label": "노드 · 도메인 A",
+      "members": [
+        "pods-a"
+      ]
+    },
+    {
+      "id": "domain-b",
+      "label": "노드 · 도메인 B",
+      "members": [
+        "pods-b",
+        "other-pod",
+        "missing-space"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pods-a",
+      "col": 0,
+      "row": 0,
+      "label": "대상 파드 2개",
+      "kind": "proc"
+    },
+    {
+      "id": "pods-b",
+      "col": 1,
+      "row": 0,
+      "label": "대상 파드 1개",
+      "kind": "proc"
+    },
+    {
+      "id": "other-pod",
+      "col": 1,
+      "row": 1,
+      "label": "다른 파드",
+      "sub": "자원 점유",
+      "kind": "proc"
+    },
+    {
+      "id": "new-pod",
+      "col": 0,
+      "row": 2,
+      "label": "신규 파드",
+      "sub": "maxSkew 1",
+      "kind": "src"
+    },
+    {
+      "id": "missing-space",
+      "col": 1,
+      "row": 2,
+      "label": "신규 파드 자리",
+      "sub": "자원 부족",
+      "kind": "sink",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "new-pod",
+      "to": "missing-space",
+      "label": "필요 위치",
+      "dashed": true
+    }
+  ]
+}

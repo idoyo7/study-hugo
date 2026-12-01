@@ -1,0 +1,108 @@
+{
+  "caption": "SRE Observer는 Alert 수신부터 장애 지식 축적까지 연결하며, 상관분석·원인 분석·위험도 판단은 Incident Context Store의 맥락을 공유합니다.",
+  "nodes": [
+    {
+      "id": "ingestion",
+      "col": 0,
+      "row": 0,
+      "label": "Alert 수신",
+      "sub": "Alertmanager 웹훅",
+      "kind": "src"
+    },
+    {
+      "id": "correlation",
+      "col": 1,
+      "row": 0,
+      "label": "상관분석",
+      "sub": "3축 기반 Incident 병합",
+      "kind": "proc"
+    },
+    {
+      "id": "analysis",
+      "col": 2,
+      "row": 0,
+      "label": "AI 원인 분석",
+      "sub": "가설 주도 RCA",
+      "kind": "proc"
+    },
+    {
+      "id": "context",
+      "col": 1,
+      "row": 1,
+      "label": "Incident Context Store",
+      "sub": "Alert·분석 결과·증거",
+      "kind": "store"
+    },
+    {
+      "id": "severity",
+      "col": 2,
+      "row": 1,
+      "label": "위험도 판단",
+      "sub": "P1~P4 확정·미확정",
+      "kind": "query"
+    },
+    {
+      "id": "response",
+      "col": 2,
+      "row": 2,
+      "label": "1·2차 대응",
+      "sub": "자동 보고·승인 후 조치",
+      "kind": "proc"
+    },
+    {
+      "id": "knowledge",
+      "col": 2,
+      "row": 3,
+      "label": "장애 지식",
+      "sub": "확정 P1 리포트",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ingestion",
+      "to": "correlation",
+      "label": "Alert"
+    },
+    {
+      "from": "correlation",
+      "to": "analysis",
+      "label": "Incident"
+    },
+    {
+      "from": "analysis",
+      "to": "severity",
+      "label": "분석 결과"
+    },
+    {
+      "from": "severity",
+      "to": "response",
+      "label": "심각도"
+    },
+    {
+      "from": "response",
+      "to": "knowledge",
+      "label": "결과 축적"
+    },
+    {
+      "from": "ingestion",
+      "to": "context",
+      "label": "저장"
+    },
+    {
+      "from": "context",
+      "to": "correlation",
+      "label": "맥락"
+    },
+    {
+      "from": "context",
+      "to": "analysis",
+      "label": "맥락"
+    },
+    {
+      "from": "context",
+      "to": "severity",
+      "label": "맥락"
+    }
+  ]
+}

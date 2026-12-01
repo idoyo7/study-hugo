@@ -1,0 +1,43 @@
+{
+  "caption": "원문의 설명용 예시에서는 같은 용량의 컬렉션에 저장하는 oplog가 두 배로 커지면 보관 가능한 로그 수가 10개에서 5개로 줄어듭니다.",
+  "note": "실제 LIN 측정값이 아닌 원문의 설명용 예시이며, 두 경우의 컬렉션 용량은 같습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "unit": "개",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "기존 크기",
+      "sub": "oplog 1배",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "최대 10개 보관",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "커진 로그",
+      "sub": "oplog 2배",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "최대 5개 보관",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

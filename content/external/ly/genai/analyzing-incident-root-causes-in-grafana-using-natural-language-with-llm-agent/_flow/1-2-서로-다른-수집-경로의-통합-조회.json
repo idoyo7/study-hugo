@@ -1,0 +1,85 @@
+{
+  "caption": "메트릭·로그·트레이스는 OTel Collector를 거치고 프로파일은 Pyroscope Agent가 직접 전송하지만, 네 신호는 Grafana에서 함께 조회됩니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "app",
+      "col": 0,
+      "row": 1,
+      "label": "Java 애플리케이션",
+      "sub": "Pod",
+      "kind": "src"
+    },
+    {
+      "id": "collector",
+      "col": 1,
+      "row": 0,
+      "label": "OTel Collector",
+      "sub": "Agent · Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "profile-agent",
+      "col": 1,
+      "row": 2,
+      "label": "Pyroscope Agent",
+      "kind": "proc"
+    },
+    {
+      "id": "telemetry",
+      "col": 2,
+      "row": 0,
+      "label": "Mimir · Loki · Tempo",
+      "sub": "메트릭·로그·트레이스",
+      "kind": "store"
+    },
+    {
+      "id": "pyroscope",
+      "col": 2,
+      "row": 2,
+      "label": "Pyroscope",
+      "sub": "프로파일",
+      "kind": "store"
+    },
+    {
+      "id": "grafana",
+      "col": 3,
+      "row": 1,
+      "label": "Grafana",
+      "sub": "통합 조회",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "collector",
+      "label": "수집"
+    },
+    {
+      "from": "collector",
+      "to": "telemetry",
+      "label": "전달"
+    },
+    {
+      "from": "app",
+      "to": "profile-agent",
+      "label": "프로파일"
+    },
+    {
+      "from": "profile-agent",
+      "to": "pyroscope",
+      "label": "직접전송"
+    },
+    {
+      "from": "telemetry",
+      "to": "grafana",
+      "label": "조회"
+    },
+    {
+      "from": "pyroscope",
+      "to": "grafana",
+      "label": "조회"
+    }
+  ]
+}

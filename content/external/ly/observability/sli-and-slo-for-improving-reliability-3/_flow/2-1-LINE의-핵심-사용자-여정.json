@@ -1,0 +1,71 @@
+{
+  "caption": "LINE의 CUJ 예시는 메시지 전송, 수신 알림, 친구 관계 조회, 가입을 각각 사용자가 경험하는 기능으로 정의합니다.",
+  "nodes": [
+    {
+      "id": "cuj",
+      "col": 0,
+      "row": 1,
+      "label": "핵심 사용자 여정",
+      "sub": "사용자 경험·비즈니스 목표",
+      "kind": "query"
+    },
+    {
+      "id": "message",
+      "col": 1,
+      "row": 0,
+      "label": "메시지 전송",
+      "sub": "채팅에서 메시지 전송",
+      "kind": "proc"
+    },
+    {
+      "id": "notification",
+      "col": 1,
+      "row": 1,
+      "label": "수신 알림",
+      "sub": "OS 푸시로 수신 안내",
+      "kind": "proc"
+    },
+    {
+      "id": "social",
+      "col": 1,
+      "row": 2,
+      "label": "친구 관계 조회",
+      "sub": "친구 그래프 정보 목록",
+      "kind": "proc"
+    },
+    {
+      "id": "signup",
+      "col": 1,
+      "row": 3,
+      "label": "가입",
+      "sub": "전화번호 인증·비밀번호 설정",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cuj",
+      "to": "message",
+      "label": "선별",
+      "dashed": true
+    },
+    {
+      "from": "cuj",
+      "to": "notification",
+      "label": "선별",
+      "dashed": true
+    },
+    {
+      "from": "cuj",
+      "to": "social",
+      "label": "선별",
+      "dashed": true
+    },
+    {
+      "from": "cuj",
+      "to": "signup",
+      "label": "선별",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "caption": "Low Usage Project의 초기 구상에서는 미사용 Redis 삭제, 클러스터 축소, 서버 스펙 축소, 미사용 키 삭제를 리소스 절감 방안으로 검토했습니다.",
+  "nodes": [
+    {
+      "id": "plan",
+      "col": 0,
+      "row": 1,
+      "label": "리소스 절감 구상",
+      "kind": "query"
+    },
+    {
+      "id": "unused-redis",
+      "col": 1,
+      "row": 0,
+      "label": "미사용 Redis 삭제",
+      "sub": "사용 여부 판별·반납",
+      "kind": "proc"
+    },
+    {
+      "id": "scale-in",
+      "col": 1,
+      "row": 1,
+      "label": "클러스터 축소",
+      "sub": "스케일 인",
+      "kind": "proc"
+    },
+    {
+      "id": "scale-down",
+      "col": 1,
+      "row": 2,
+      "label": "서버 스펙 축소",
+      "sub": "스케일 다운",
+      "kind": "proc"
+    },
+    {
+      "id": "unused-keys",
+      "col": 1,
+      "row": 3,
+      "label": "미사용 키 삭제",
+      "sub": "키 분석·삭제 대상 집계",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "unused-redis",
+      "label": "검토",
+      "dashed": true
+    },
+    {
+      "from": "plan",
+      "to": "scale-in",
+      "label": "검토",
+      "dashed": true
+    },
+    {
+      "from": "plan",
+      "to": "scale-down",
+      "label": "검토",
+      "dashed": true
+    },
+    {
+      "from": "plan",
+      "to": "unused-keys",
+      "label": "검토",
+      "dashed": true
+    }
+  ]
+}

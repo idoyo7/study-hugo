@@ -1,0 +1,85 @@
+{
+  "caption": "PoC 결과 리포트의 여섯 시나리오는 모두 통과했으며, 실행 시간은 멤버십의 3.6초부터 네이버 로그인의 10.0초까지였습니다.",
+  "note": "원문에 첨부된 PoC 결과 리포트의 실행 시간",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "unit": "초",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "네이버 로그인",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10.0초 · 통과",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "시티즌 홈",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.5,
+          "label": "5.5초 · 통과",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "시티즌 어드벤처",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.2,
+          "label": "4.2초 · 통과",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "시티즌 노티스",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4.0초 · 통과",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "시티즌 멤버십",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.6,
+          "label": "3.6초 · 통과",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "시티즌 도움말",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.2,
+          "label": "7.2초 · 통과",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

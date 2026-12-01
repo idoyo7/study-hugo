@@ -1,0 +1,90 @@
+{
+  "caption": "MongoDB 쿼리의 필터링·페이징으로 조회 범위를 좁히고 삭제를 새벽 배치로 옮겨, 읽기와 쓰기가 겹치는 기회를 줄였습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "mongo",
+      "label": "MongoDB",
+      "members": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "write",
+      "col": 0,
+      "row": 1,
+      "label": "알림 변경",
+      "sub": "삭제는 새벽 배치",
+      "kind": "src"
+    },
+    {
+      "id": "a",
+      "col": 1,
+      "row": 0,
+      "label": "알림 문서",
+      "sub": "쿼리 조회 대상",
+      "kind": "store"
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 1,
+      "label": "알림 문서",
+      "sub": "쿼리 조회 대상",
+      "kind": "store"
+    },
+    {
+      "id": "c",
+      "col": 1,
+      "row": 2,
+      "label": "알림 문서",
+      "sub": "조회 범위 밖",
+      "kind": "store"
+    },
+    {
+      "id": "was",
+      "col": 2,
+      "row": 1,
+      "label": "WAS",
+      "kind": "proc"
+    },
+    {
+      "id": "user",
+      "col": 3,
+      "row": 1,
+      "label": "사용자",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "write",
+      "to": "b",
+      "label": "쓰기"
+    },
+    {
+      "from": "write",
+      "to": "c",
+      "label": "쓰기"
+    },
+    {
+      "from": "a",
+      "to": "was",
+      "label": "읽기"
+    },
+    {
+      "from": "b",
+      "to": "was",
+      "label": "읽기"
+    },
+    {
+      "from": "was",
+      "to": "user",
+      "label": "목록"
+    }
+  ]
+}

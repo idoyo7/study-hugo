@@ -1,0 +1,92 @@
+{
+  "caption": "심각도는 강등 사유 없음·Incident 확정·보정 신뢰도 기준 충족을 모두 만족해야 확정되며, 추정 상태는 재분석으로 보강할 수 있지만 확정된 등급은 고정됩니다.",
+  "participants": [
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "app",
+      "label": "앱"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "llm",
+        "app"
+      ],
+      "label": "심각도·신뢰도 제안"
+    },
+    {
+      "note": [
+        "llm",
+        "app"
+      ],
+      "lines": [
+        "근거 기반 가드레일 적용",
+        "근거 부족 시 other·신뢰도 제한",
+        "chosen_confidence 산출"
+      ]
+    },
+    {
+      "note": [
+        "app",
+        "slack"
+      ],
+      "lines": [
+        "확정 조건: 강등 사유 없음",
+        "Incident 확정 상태",
+        "보정 신뢰도 ≥ 확정 기준선"
+      ]
+    },
+    {
+      "alt": "세 조건 모두 충족",
+      "steps": [
+        {
+          "msg": [
+            "app",
+            "slack"
+          ],
+          "label": "확정 보고·등급 고정"
+        }
+      ],
+      "elseLabel": "하나라도 미충족",
+      "elseSteps": [
+        {
+          "msg": [
+            "app",
+            "slack"
+          ],
+          "label": "추정 보고"
+        },
+        {
+          "msg": [
+            "slack",
+            "app"
+          ],
+          "label": "Re-analyze 요청"
+        },
+        {
+          "msg": [
+            "app",
+            "llm"
+          ],
+          "label": "보강 근거로 재분석"
+        },
+        {
+          "msg": [
+            "llm",
+            "app"
+          ],
+          "label": "재제안·동일 조건 재판정",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

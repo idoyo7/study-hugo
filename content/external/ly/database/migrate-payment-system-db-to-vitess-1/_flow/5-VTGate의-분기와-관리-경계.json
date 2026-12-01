@@ -1,0 +1,133 @@
+{
+  "caption": "Vitess의 요청은 VTGate에서 각 프라이머리의 VTTablet으로 분기하며, 별도 관리 영역이 VTGate와 샤드 영역을 제어합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "shards",
+      "label": "샤드 영역",
+      "members": [
+        "tablet-left",
+        "mysql-left",
+        "tablet-right",
+        "mysql-right"
+      ]
+    },
+    {
+      "id": "primary-left",
+      "label": "프라이머리",
+      "members": [
+        "tablet-left",
+        "mysql-left"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "primary-right",
+      "label": "프라이머리",
+      "members": [
+        "tablet-right",
+        "mysql-right"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "control-panel",
+      "label": "관리 영역",
+      "members": [
+        "control"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "application",
+      "col": 0,
+      "row": 0,
+      "label": "애플리케이션",
+      "kind": "src"
+    },
+    {
+      "id": "gate",
+      "col": 1,
+      "row": 0,
+      "label": "VTGate",
+      "sub": "다중 인스턴스",
+      "kind": "proc"
+    },
+    {
+      "id": "tablet-left",
+      "col": 2,
+      "row": 0,
+      "label": "VTTablet",
+      "kind": "proc"
+    },
+    {
+      "id": "mysql-left",
+      "col": 3,
+      "row": 0,
+      "label": "MySQL",
+      "kind": "store"
+    },
+    {
+      "id": "tablet-right",
+      "col": 2,
+      "row": 2,
+      "label": "VTTablet",
+      "kind": "proc"
+    },
+    {
+      "id": "mysql-right",
+      "col": 3,
+      "row": 2,
+      "label": "MySQL",
+      "kind": "store"
+    },
+    {
+      "id": "control",
+      "col": 0,
+      "row": 2,
+      "label": "VTAdmin",
+      "sub": "VTctld · VTorc",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "application",
+      "to": "gate",
+      "label": "쿼리"
+    },
+    {
+      "from": "gate",
+      "to": "tablet-left",
+      "label": "라우팅"
+    },
+    {
+      "from": "gate",
+      "to": "tablet-right",
+      "label": "라우팅"
+    },
+    {
+      "from": "tablet-left",
+      "to": "mysql-left",
+      "label": "쿼리 실행"
+    },
+    {
+      "from": "tablet-right",
+      "to": "mysql-right",
+      "label": "쿼리 실행"
+    },
+    {
+      "from": "control-panel",
+      "to": "gate",
+      "label": "제어",
+      "dashed": true
+    },
+    {
+      "from": "control-panel",
+      "to": "shards",
+      "label": "제어",
+      "dashed": true
+    }
+  ]
+}

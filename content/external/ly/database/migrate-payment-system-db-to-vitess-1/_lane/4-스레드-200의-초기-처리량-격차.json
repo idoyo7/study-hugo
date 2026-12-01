@@ -1,0 +1,53 @@
+{
+  "caption": "초기 PoC의 스레드 200개 조건에서도 Nbase-T가 약 1,600 TPS로 앞섰으며, 이 비교 이후 대안들의 튜닝과 증설을 진행했습니다.",
+  "note": "튜닝·증설 전 초기 비교값 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1800,
+    "unit": " TPS",
+    "ticks": [
+      0,
+      600,
+      1200,
+      1800
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Nbase-T",
+      "sub": "스레드 200개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1600,
+          "label": "약 1,600 TPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Vitess",
+      "sub": "스레드 200개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1300,
+          "label": "약 1,300 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TiDB",
+      "sub": "스레드 200개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 630,
+          "label": "약 630 TPS",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "caption": "스레드를 50개에서 100개로 늘렸을 때 Vitess의 CPU 사용률은 약 48%에서 53%로 조금만 올랐습니다.",
+  "note": "초기 PoC · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Nbase-T",
+      "sub": "스레드 50개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Vitess",
+      "sub": "스레드 50개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "label": "약 48%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TiDB",
+      "sub": "스레드 50개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "약 60%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Nbase-T",
+      "sub": "스레드 100개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "약 55%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Vitess",
+      "sub": "스레드 100개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "label": "약 53%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "TiDB",
+      "sub": "스레드 100개",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "약 85%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

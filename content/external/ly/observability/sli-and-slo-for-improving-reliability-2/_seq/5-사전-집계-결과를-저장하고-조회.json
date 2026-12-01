@@ -1,0 +1,65 @@
+{
+  "caption": "Recording Rules는 SLI/SLO와 오류 예산 계산 결과를 Prometheus에 별도 메트릭으로 저장해 Grafana가 사전 집계 결과를 조회하도록 합니다.",
+  "participants": [
+    {
+      "id": "rules",
+      "label": "Recording Rules"
+    },
+    {
+      "id": "prometheus",
+      "label": "Prometheus"
+    },
+    {
+      "id": "grafana",
+      "label": "Grafana"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "rules",
+        "prometheus"
+      ],
+      "label": "원본 메트릭 조회"
+    },
+    {
+      "msg": [
+        "prometheus",
+        "rules"
+      ],
+      "label": "원본 메트릭",
+      "dashed": true
+    },
+    {
+      "note": [
+        "rules"
+      ],
+      "lines": [
+        "SLI/SLO·오류 예산",
+        "표현식 사전 집계"
+      ]
+    },
+    {
+      "msg": [
+        "rules",
+        "prometheus"
+      ],
+      "label": "집계 결과 저장"
+    },
+    {
+      "msg": [
+        "grafana",
+        "prometheus"
+      ],
+      "label": "사전 집계 메트릭 조회"
+    },
+    {
+      "msg": [
+        "prometheus",
+        "grafana"
+      ],
+      "label": "조회 결과",
+      "dashed": true
+    }
+  ]
+}

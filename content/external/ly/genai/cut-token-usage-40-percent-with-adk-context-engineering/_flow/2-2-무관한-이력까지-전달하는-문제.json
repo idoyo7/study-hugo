@@ -1,0 +1,49 @@
+{
+  "caption": "대화 이력에서 현재 작업과 무관한 정보까지 LLM에 전달하면 중요한 내용이 잡음에 묻혀 판단 정확도가 떨어집니다.",
+  "groups": [
+    {
+      "id": "history",
+      "label": "대화 이력",
+      "members": [
+        "relevant",
+        "irrelevant"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "relevant",
+      "col": 0,
+      "row": 0,
+      "label": "필요한 정보",
+      "kind": "src"
+    },
+    {
+      "id": "irrelevant",
+      "col": 0,
+      "row": 1,
+      "label": "무관한 이전 정보",
+      "kind": "src"
+    },
+    {
+      "id": "model",
+      "col": 1,
+      "row": 0,
+      "label": "LLM",
+      "sub": "판단 정확도 저하",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "relevant",
+      "to": "model",
+      "label": "전달"
+    },
+    {
+      "from": "irrelevant",
+      "to": "model",
+      "label": "전달"
+    }
+  ]
+}

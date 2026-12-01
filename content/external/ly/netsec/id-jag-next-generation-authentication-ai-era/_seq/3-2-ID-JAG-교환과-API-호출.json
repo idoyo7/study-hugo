@@ -1,0 +1,69 @@
+{
+  "caption": "요청 에이전트는 인가 서버에서 ID-JAG를 액세스 토큰으로 교환한 뒤, 그 토큰으로 리소스 서버의 API를 반복 호출합니다.",
+  "participants": [
+    {
+      "id": "agent",
+      "label": "요청 에이전트"
+    },
+    {
+      "id": "as",
+      "label": "인가 서버(AS)"
+    },
+    {
+      "id": "rs",
+      "label": "리소스 서버(RS)"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "agent",
+        "as"
+      ],
+      "label": "4.1 ID-JAG 교환 요청"
+    },
+    {
+      "note": [
+        "as"
+      ],
+      "lines": [
+        "JWT Bearer Grant",
+        "RFC 7523",
+        "4.2 ID-JAG 검증"
+      ]
+    },
+    {
+      "msg": [
+        "as",
+        "agent"
+      ],
+      "label": "4.3 액세스 토큰",
+      "dashed": true
+    },
+    {
+      "note": [
+        "agent",
+        "rs"
+      ],
+      "lines": [
+        "5. API 호출·응답 반복",
+        "RFC 6749"
+      ]
+    },
+    {
+      "msg": [
+        "agent",
+        "rs"
+      ],
+      "label": "5.1 액세스 토큰으로 호출"
+    },
+    {
+      "msg": [
+        "rs",
+        "agent"
+      ],
+      "label": "5.2 응답 데이터",
+      "dashed": true
+    }
+  ]
+}

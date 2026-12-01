@@ -1,0 +1,65 @@
+{
+  "caption": "Helm Values에서 제품별 실행 주기와 인자를 지정하면 쿠버네티스 크론잡이 매분 Job과 파드를 통해 Playwright 시나리오를 실행합니다.",
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "쿠버네티스",
+      "members": [
+        "cron",
+        "job",
+        "pod"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "values",
+      "col": 0,
+      "row": 0,
+      "label": "Helm Values",
+      "sub": "주기 · 실행 인자",
+      "kind": "src"
+    },
+    {
+      "id": "cron",
+      "col": 1,
+      "row": 0,
+      "label": "제품별 크론잡",
+      "sub": "매분 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "job",
+      "col": 1,
+      "row": 1,
+      "label": "Job",
+      "kind": "proc"
+    },
+    {
+      "id": "pod",
+      "col": 2,
+      "row": 1,
+      "label": "제품별 파드",
+      "sub": "Node.js · Playwright",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "values",
+      "to": "cron",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "cron",
+      "to": "job",
+      "label": "매분 생성"
+    },
+    {
+      "from": "job",
+      "to": "pod",
+      "label": "실행"
+    }
+  ]
+}

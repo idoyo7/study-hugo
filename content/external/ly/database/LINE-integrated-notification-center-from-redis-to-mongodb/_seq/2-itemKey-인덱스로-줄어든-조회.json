@@ -1,0 +1,84 @@
+{
+  "caption": "Redis에서는 두 sorted set을 거쳐 알림을 찾았지만, MongoDB에서는 문서의 itemKey 인덱스로 조회합니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "애플리케이션"
+    },
+    {
+      "id": "redis",
+      "label": "Redis"
+    },
+    {
+      "id": "mongo",
+      "label": "MongoDB"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "Redis의 두 키 조회",
+      "steps": [
+        {
+          "note": [
+            "app",
+            "redis"
+          ],
+          "lines": [
+            "user:[SERVICE_CODE]:[USER_ID]:itemKey",
+            "sorted set · score revision · 값 itemKey",
+            "user:[SERVICE_CODE]:[USER_ID]:items",
+            "sorted set · score revision · 값 NotificationItem"
+          ]
+        },
+        {
+          "msg": [
+            "app",
+            "redis"
+          ],
+          "label": "itemKey로 revision 조회"
+        },
+        {
+          "msg": [
+            "redis",
+            "app"
+          ],
+          "label": "revision",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "app",
+            "redis"
+          ],
+          "label": "revision으로 알림 조회"
+        },
+        {
+          "msg": [
+            "redis",
+            "app"
+          ],
+          "label": "NotificationItem",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "MongoDB의 필드 인덱스 조회",
+      "elseSteps": [
+        {
+          "msg": [
+            "app",
+            "mongo"
+          ],
+          "label": "itemKey 인덱스 조회"
+        },
+        {
+          "msg": [
+            "mongo",
+            "app"
+          ],
+          "label": "NotificationItem",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

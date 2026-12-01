@@ -1,0 +1,86 @@
+{
+  "caption": "RCA는 종료 조건까지 가설별 근거 수집과 판정을 반복하며, 직접 근거로 rule-in된 원인을 확정하고 모든 가설이 rule-out 또는 cannot-verify이면 other로 남깁니다.",
+  "nodes": [
+    {
+      "id": "hypothesis",
+      "col": 0,
+      "row": 0,
+      "label": "가설 선택",
+      "sub": "5개 원인 가설 검토",
+      "kind": "query"
+    },
+    {
+      "id": "evidence",
+      "col": 1,
+      "row": 0,
+      "label": "증거 수집",
+      "sub": "가설에 맞는 도구",
+      "kind": "proc"
+    },
+    {
+      "id": "verdict",
+      "col": 1,
+      "row": 1,
+      "label": "가설 판정",
+      "sub": "rule-in / rule-out\ncannot-verify",
+      "kind": "query"
+    },
+    {
+      "id": "termination",
+      "col": 0,
+      "row": 1,
+      "label": "종료 조건 판정",
+      "sub": "근거·시간·호출 상한",
+      "kind": "query"
+    },
+    {
+      "id": "confirmed",
+      "col": 0,
+      "row": 2,
+      "label": "근본 원인 확정",
+      "sub": "rule-in 가설 존재",
+      "kind": "sink"
+    },
+    {
+      "id": "other",
+      "col": 1,
+      "row": 2,
+      "label": "원인 미특정",
+      "sub": "other",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hypothesis",
+      "to": "evidence",
+      "label": "조사"
+    },
+    {
+      "from": "evidence",
+      "to": "verdict",
+      "label": "근거 검증"
+    },
+    {
+      "from": "verdict",
+      "to": "termination",
+      "label": "판정"
+    },
+    {
+      "from": "termination",
+      "to": "hypothesis",
+      "label": "미충족",
+      "dashed": true
+    },
+    {
+      "from": "termination",
+      "to": "confirmed",
+      "label": "rule-in 있음"
+    },
+    {
+      "from": "termination",
+      "to": "other",
+      "label": "전부 제외"
+    }
+  ]
+}

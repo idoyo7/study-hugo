@@ -1,0 +1,43 @@
+{
+  "caption": "labelSelector가 Key1=value1과 Key2=value2를 조건으로 삼으면 두 레이블을 가진 네 파드만 대상이 되고, Key3=value3인 파드는 제외됩니다.",
+  "nodes": [
+    {
+      "id": "selector",
+      "col": 0,
+      "row": 1,
+      "label": "labelSelector",
+      "sub": "파드 레이블 조건",
+      "kind": "query"
+    },
+    {
+      "id": "matched",
+      "col": 1,
+      "row": 0,
+      "label": "대상 파드 4개",
+      "sub": "Key1=value1\nKey2=value2",
+      "kind": "sink"
+    },
+    {
+      "id": "unmatched",
+      "col": 1,
+      "row": 2,
+      "label": "제외 파드 1개",
+      "sub": "Key3=value3",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "selector",
+      "to": "matched",
+      "label": "일치",
+      "dashed": true
+    },
+    {
+      "from": "selector",
+      "to": "unmatched",
+      "label": "불일치",
+      "dashed": true
+    }
+  ]
+}

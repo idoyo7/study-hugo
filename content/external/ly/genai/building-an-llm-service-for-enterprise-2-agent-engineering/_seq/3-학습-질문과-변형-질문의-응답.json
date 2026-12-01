@@ -1,0 +1,73 @@
+{
+  "caption": "약 40개 데이터로 파인 튜닝한 모델은 학습 질문에는 정확히 답했지만, 변형 질문에는 기존 지식에 기반한 오답을 냈습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "model",
+      "label": "파인 튜닝 모델"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "user",
+        "model"
+      ],
+      "lines": [
+        "기초 개념 학습 데이터 약 40개"
+      ]
+    },
+    {
+      "alt": "학습에 사용한 질문",
+      "steps": [
+        {
+          "msg": [
+            "user",
+            "model"
+          ],
+          "label": "Flava 리전 질문"
+        },
+        {
+          "msg": [
+            "model",
+            "user"
+          ],
+          "label": "정확한 리전 목록",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "학습 질문을 변형한 경우",
+      "elseSteps": [
+        {
+          "msg": [
+            "user",
+            "model"
+          ],
+          "label": "Flava 제품 범주 질문"
+        },
+        {
+          "msg": [
+            "model",
+            "user"
+          ],
+          "label": "기존 지식 기반 오답",
+          "dashed": true
+        },
+        {
+          "note": [
+            "user",
+            "model"
+          ],
+          "lines": [
+            "기대: VM, Kubernetes, Redis,",
+            "Object Storage 등",
+            "실제: 식품·생활용품·건강/미용·유아/완구 등"
+          ]
+        }
+      ]
+    }
+  ]
+}

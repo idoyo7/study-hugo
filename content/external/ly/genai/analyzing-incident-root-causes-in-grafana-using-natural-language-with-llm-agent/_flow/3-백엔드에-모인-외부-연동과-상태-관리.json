@@ -1,0 +1,91 @@
+{
+  "caption": "Grafana 안의 SRELens 백엔드가 채팅 UI와 Redis를 연결하고, 외부 LLM 호출과 FlavaMCP를 통한 관측성 조회를 담당합니다.",
+  "groups": [
+    {
+      "id": "grafana",
+      "label": "Grafana",
+      "members": [
+        "frontend",
+        "backend",
+        "redis"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "sub": "브라우저",
+      "kind": "src"
+    },
+    {
+      "id": "frontend",
+      "col": 1,
+      "row": 0,
+      "label": "채팅 UI",
+      "sub": "React · TypeScript",
+      "kind": "proc"
+    },
+    {
+      "id": "backend",
+      "col": 1,
+      "row": 1,
+      "label": "SRELens 백엔드",
+      "sub": "프롬프트·도구·한도",
+      "kind": "proc"
+    },
+    {
+      "id": "redis",
+      "col": 1,
+      "row": 2,
+      "label": "Redis",
+      "sub": "이력·개인화·카운터",
+      "kind": "store"
+    },
+    {
+      "id": "llm",
+      "col": 2,
+      "row": 0,
+      "label": "OpenAI",
+      "sub": "외부 LLM",
+      "kind": "proc"
+    },
+    {
+      "id": "mcp",
+      "col": 2,
+      "row": 2,
+      "label": "FlavaMCP",
+      "sub": "관측성 MCP 게이트웨이",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "frontend",
+      "label": "질문"
+    },
+    {
+      "from": "frontend",
+      "to": "backend",
+      "label": "CallResource"
+    },
+    {
+      "from": "backend",
+      "to": "redis",
+      "label": "조회·저장"
+    },
+    {
+      "from": "backend",
+      "to": "llm",
+      "label": "호출"
+    },
+    {
+      "from": "backend",
+      "to": "mcp",
+      "label": "조회"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "caption": "팀원들이 호스팅된 AI 에이전트를 함께 이용하도록 하여 지식을 모으고 개별 프롬프트 조정의 중복을 줄이는 방안을 제안했습니다.",
+  "nodes": [
+    {
+      "id": "problem",
+      "col": 0,
+      "row": 1,
+      "label": "팀 공통 문제",
+      "kind": "src"
+    },
+    {
+      "id": "person-a",
+      "col": 1,
+      "row": 0,
+      "label": "팀원 A",
+      "kind": "proc"
+    },
+    {
+      "id": "person-b",
+      "col": 1,
+      "row": 1,
+      "label": "팀원 B",
+      "kind": "proc"
+    },
+    {
+      "id": "person-c",
+      "col": 1,
+      "row": 2,
+      "label": "팀원 C",
+      "kind": "proc"
+    },
+    {
+      "id": "shared-agent",
+      "col": 2,
+      "row": 1,
+      "label": "공유 AI 에이전트",
+      "sub": "호스팅 · 지식 집약",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "problem",
+      "to": "person-a",
+      "label": "과제 전달"
+    },
+    {
+      "from": "problem",
+      "to": "person-b",
+      "label": "과제 전달"
+    },
+    {
+      "from": "problem",
+      "to": "person-c",
+      "label": "과제 전달"
+    },
+    {
+      "from": "person-a",
+      "to": "shared-agent",
+      "label": "요청"
+    },
+    {
+      "from": "person-b",
+      "to": "shared-agent",
+      "label": "요청"
+    },
+    {
+      "from": "person-c",
+      "to": "shared-agent",
+      "label": "요청"
+    }
+  ]
+}

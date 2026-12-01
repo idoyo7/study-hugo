@@ -1,0 +1,51 @@
+{
+  "caption": "외부 HTTP·HTTPS 요청은 인증·인가·로깅을 담당하는 프록시의 8080 포트로 들어오고, 같은 파드의 애플리케이션에는 로컬 네트워크의 80 포트로 전달됩니다.",
+  "groups": [
+    {
+      "id": "pod",
+      "label": "파드 · 가상 네트워크 공유",
+      "members": [
+        "proxy",
+        "application"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 0,
+      "label": "외부 요청",
+      "sub": "HTTP / HTTPS",
+      "kind": "src"
+    },
+    {
+      "id": "proxy",
+      "col": 1,
+      "row": 0,
+      "label": "인증 프록시",
+      "sub": "인증·인가·로깅",
+      "kind": "proc"
+    },
+    {
+      "id": "application",
+      "col": 1,
+      "row": 1,
+      "label": "애플리케이션",
+      "sub": "포트 80",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "proxy",
+      "label": ":8080"
+    },
+    {
+      "from": "proxy",
+      "to": "application",
+      "label": "로컬 전달"
+    }
+  ]
+}

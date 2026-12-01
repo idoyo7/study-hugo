@@ -1,0 +1,112 @@
+{
+  "caption": "2023년 10월 13일부터 2024년 6월까지의 일곱 장애 중 4급 두 건은 복구에 각각 71분과 125분이 걸렸습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 160,
+    "unit": "분",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160
+    ]
+  },
+  "markers": [
+    {
+      "at": 60,
+      "label": "1시간",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "23/10/13",
+      "sub": "5급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 52,
+          "label": "52분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23/12/13",
+      "sub": "1급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "14분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "24/3/6",
+      "sub": "4급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "label": "71분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "24/3/26",
+      "sub": "1급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 47,
+          "label": "47분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "24/4/24",
+      "sub": "5급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "12분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "24/5/30",
+      "sub": "4급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 125,
+          "label": "125분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "24/6/26",
+      "sub": "2급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "30분",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

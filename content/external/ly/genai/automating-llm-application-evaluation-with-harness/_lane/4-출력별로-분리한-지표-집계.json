@@ -1,0 +1,77 @@
+{
+  "caption": "원문의 집계 예시에서는 purpose와 expected_status_code를 분리해 평가하여 출력별·지표별 점수를 확인합니다.",
+  "note": "원문 집계 결과 일부 · 목적: purpose · 예상 상태 코드: expected_status_code",
+  "axis": {
+    "kind": "linear",
+    "max": 1,
+    "ticks": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "lanes": [
+    {
+      "label": "목적",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.6666666666666666,
+          "label": "gpt_correctness",
+          "sub": "0.6666666666666666",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "목적",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8009396358758293,
+          "label": "cosine_similarity",
+          "sub": "0.8009396358758293",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "목적",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.7888888888888889,
+          "label": "gpt_similarity",
+          "sub": "0.7888888888888889",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "예상 상태 코드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8888888888888888,
+          "label": "gpt_correctness",
+          "sub": "0.8888888888888888",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "예상 상태 코드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8888888888888888,
+          "label": "em",
+          "sub": "0.8888888888888888",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "caption": "Slack 문의는 검색한 근거를 규정·가이드로 다시 검증한 뒤 안내하며, 검증하지 못하면 일반 안내와 담당 그룹 멘션으로 전환합니다.",
+  "participants": [
+    {
+      "id": "slack",
+      "label": "Slack 문의 채널"
+    },
+    {
+      "id": "search",
+      "label": "검색 전담 에이전트"
+    },
+    {
+      "id": "writer",
+      "label": "안내 작성 에이전트"
+    },
+    {
+      "id": "team",
+      "label": "담당 그룹"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "slack",
+        "search"
+      ],
+      "label": "사용자 문의 전달"
+    },
+    {
+      "note": [
+        "search"
+      ],
+      "lines": [
+        "과거 상담·운영 노하우 검색",
+        "근거·조치 후보·추정 원인"
+      ]
+    },
+    {
+      "msg": [
+        "search",
+        "writer"
+      ],
+      "label": "근거 패킷 전달"
+    },
+    {
+      "note": [
+        "writer"
+      ],
+      "lines": [
+        "사내 규정·가이드로",
+        "근거 패킷의 2차 검증"
+      ]
+    },
+    {
+      "alt": "검증 완료",
+      "steps": [
+        {
+          "msg": [
+            "writer",
+            "slack"
+          ],
+          "label": "1차 안내 게시",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "검증 불가·근거 부족",
+      "elseSteps": [
+        {
+          "msg": [
+            "writer",
+            "slack"
+          ],
+          "label": "일반 안내 게시",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "writer",
+            "team"
+          ],
+          "label": "담당 그룹 멘션",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

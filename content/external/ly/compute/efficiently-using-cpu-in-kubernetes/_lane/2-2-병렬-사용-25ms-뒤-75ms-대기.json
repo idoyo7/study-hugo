@@ -1,0 +1,86 @@
+{
+  "caption": "상한이 1코어인 파드가 네 코어를 각각 25ms씩 쓰는 예시에서는 CPU 시간 100ms를 소진해 주기의 남은 75ms 동안 대기합니다.",
+  "note": "예시 설정: 4코어 노드, 파드 상한 1코어, 주기 100ms, CPU 시간 한도 100ms.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "ms",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "코어 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "사용 25ms",
+          "kind": "proc"
+        },
+        {
+          "start": 25,
+          "end": 100,
+          "label": "파드 대기 75ms",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "코어 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "사용 25ms",
+          "kind": "proc"
+        },
+        {
+          "start": 25,
+          "end": 100,
+          "label": "파드 대기 75ms",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "코어 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "사용 25ms",
+          "kind": "proc"
+        },
+        {
+          "start": 25,
+          "end": 100,
+          "label": "파드 대기 75ms",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "코어 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "사용 25ms",
+          "kind": "proc"
+        },
+        {
+          "start": 25,
+          "end": 100,
+          "label": "파드 대기 75ms",
+          "empty": true
+        }
+      ]
+    }
+  ]
+}

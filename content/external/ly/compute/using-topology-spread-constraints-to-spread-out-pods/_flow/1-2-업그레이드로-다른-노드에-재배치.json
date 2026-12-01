@@ -1,0 +1,67 @@
+{
+  "caption": "각 노드에 파드가 두 개씩 있던 예시에서 노드 1을 업그레이드하면, 그 파드는 노드 2와 5에 하나씩 재배치되고 업그레이드 직후 노드 1은 비어 있습니다.",
+  "nodes": [
+    {
+      "id": "node-1",
+      "col": 0,
+      "row": 0,
+      "label": "노드 1",
+      "sub": "v1.19 → v1.20\n파드 2 → 0개",
+      "kind": "src"
+    },
+    {
+      "id": "node-2",
+      "col": 1,
+      "row": 0,
+      "label": "노드 2",
+      "sub": "v1.19\n파드 2 → 3개",
+      "kind": "sink"
+    },
+    {
+      "id": "node-3",
+      "col": 2,
+      "row": 0,
+      "label": "노드 3",
+      "sub": "v1.19 · 파드 2개",
+      "kind": "sink"
+    },
+    {
+      "id": "node-4",
+      "col": 0,
+      "row": 2,
+      "label": "노드 4",
+      "sub": "v1.19 · 파드 2개",
+      "kind": "sink"
+    },
+    {
+      "id": "node-5",
+      "col": 1,
+      "row": 2,
+      "label": "노드 5",
+      "sub": "v1.19\n파드 2 → 3개",
+      "kind": "sink"
+    },
+    {
+      "id": "node-6",
+      "col": 2,
+      "row": 2,
+      "label": "노드 6",
+      "sub": "v1.19 · 파드 2개",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "node-1",
+      "to": "node-2",
+      "label": "재배치",
+      "dashed": true
+    },
+    {
+      "from": "node-1",
+      "to": "node-5",
+      "label": "재배치",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "caption": "기초적인 MCP 동작에서는 호스트가 툴 목록을 먼저 확보하고, LLM이 선택한 툴의 실행 결과를 다시 LLM에 전달해 최종 응답을 얻습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "host",
+      "label": "MCP 호스트"
+    },
+    {
+      "id": "model",
+      "label": "LLM 모델"
+    },
+    {
+      "id": "server",
+      "label": "MCP 서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "host",
+        "server"
+      ],
+      "lines": [
+        "서버 호출은 호스트 내부의",
+        "MCP 클라이언트를 경유"
+      ]
+    },
+    {
+      "msg": [
+        "host",
+        "server"
+      ],
+      "label": "1. tools/list"
+    },
+    {
+      "msg": [
+        "server",
+        "host"
+      ],
+      "label": "툴 목록",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "host"
+      ],
+      "label": "2. 프롬프트"
+    },
+    {
+      "msg": [
+        "host",
+        "model"
+      ],
+      "label": "3. 프롬프트·툴 목록"
+    },
+    {
+      "msg": [
+        "model",
+        "host"
+      ],
+      "label": "사용할 툴",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "host",
+        "server"
+      ],
+      "label": "4. tools/call"
+    },
+    {
+      "msg": [
+        "server",
+        "host"
+      ],
+      "label": "툴 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "host",
+        "model"
+      ],
+      "label": "5. 툴 응답·프롬프트"
+    },
+    {
+      "msg": [
+        "model",
+        "host"
+      ],
+      "label": "최종 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "host",
+        "user"
+      ],
+      "label": "6. 가공한 최종 응답",
+      "dashed": true
+    }
+  ]
+}

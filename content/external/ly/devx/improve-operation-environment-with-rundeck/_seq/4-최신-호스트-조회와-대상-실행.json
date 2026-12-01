@@ -1,0 +1,70 @@
+{
+  "caption": "운영자가 서버 정보를 등록하면 Ansible은 동적 인벤토리에서 최신 호스트 정보를 조회해 필터 조건에 맞는 서버에 작업을 실행합니다.",
+  "participants": [
+    {
+      "id": "ops",
+      "label": "운영자"
+    },
+    {
+      "id": "inventory",
+      "label": "동적 인벤토리"
+    },
+    {
+      "id": "ansible",
+      "label": "Ansible"
+    },
+    {
+      "id": "targets",
+      "label": "대상 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "ops",
+        "inventory"
+      ],
+      "label": "1. 서버 정보 등록"
+    },
+    {
+      "note": [
+        "inventory"
+      ],
+      "lines": [
+        "서버 목록·태그",
+        "담당자·팀 정보 보관"
+      ]
+    },
+    {
+      "msg": [
+        "ansible",
+        "inventory"
+      ],
+      "label": "2. 최신 호스트 조회"
+    },
+    {
+      "msg": [
+        "inventory",
+        "ansible"
+      ],
+      "label": "3. 호스트 정보 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "ansible"
+      ],
+      "lines": [
+        "Python 스크립트로",
+        "인벤토리 형식 변환"
+      ]
+    },
+    {
+      "msg": [
+        "ansible",
+        "targets"
+      ],
+      "label": "4. 필터 대상 작업 실행"
+    }
+  ]
+}

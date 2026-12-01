@@ -1,0 +1,85 @@
+{
+  "caption": "에이전트는 Keycloak 로그인으로 얻은 ID 토큰을 제출하고, Athenz의 ID 어서션 검증과 기업 정책 평가를 거쳐 ID-JAG를 받습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "agent",
+      "label": "요청 에이전트"
+    },
+    {
+      "id": "idp",
+      "label": "Keycloak"
+    },
+    {
+      "id": "grant",
+      "label": "Athenz IdP 인가 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "agent"
+      ],
+      "label": "1. 로그인"
+    },
+    {
+      "msg": [
+        "agent",
+        "idp"
+      ],
+      "label": "1.1 로그인 리다이렉트"
+    },
+    {
+      "msg": [
+        "idp",
+        "agent"
+      ],
+      "label": "1.2 ID 토큰",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "agent"
+      ],
+      "label": "2. 문서 요청 프롬프트"
+    },
+    {
+      "msg": [
+        "agent",
+        "grant"
+      ],
+      "label": "3. ID-JAG 요청"
+    },
+    {
+      "note": [
+        "agent",
+        "grant"
+      ],
+      "lines": [
+        "Keycloak ID 토큰 제출"
+      ]
+    },
+    {
+      "note": [
+        "grant"
+      ],
+      "lines": [
+        "4. ID 어서션 검증",
+        "기업 정책·위임 검증"
+      ]
+    },
+    {
+      "msg": [
+        "grant",
+        "agent"
+      ],
+      "label": "4.1 ID-JAG",
+      "dashed": true
+    }
+  ]
+}

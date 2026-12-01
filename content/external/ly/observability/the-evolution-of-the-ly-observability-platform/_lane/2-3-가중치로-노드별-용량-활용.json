@@ -1,0 +1,66 @@
+{
+  "caption": "가중치 배분 예시에서는 20·10·30·40 GiB 노드가 각각 20·10·30·40%를 맡아 서로 다른 용량을 활용합니다.",
+  "note": "원문의 알고리즘 비교용 노드 용량·배분 예시",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": " GiB",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "20 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "사용 20 GiB",
+          "sub": "배분 20%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "10 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "사용 10 GiB",
+          "sub": "배분 10%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "30 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "사용 30 GiB",
+          "sub": "배분 30%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "40 GiB 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "사용 40 GiB",
+          "sub": "배분 40%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

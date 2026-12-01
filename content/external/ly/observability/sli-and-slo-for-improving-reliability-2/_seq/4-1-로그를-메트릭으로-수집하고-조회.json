@@ -1,0 +1,72 @@
+{
+  "caption": "OBS 로그는 Kafka와 Vector를 거쳐 메트릭으로 변환되며, Prometheus가 이를 수집하면 Grafana가 조회해 시각화합니다.",
+  "participants": [
+    {
+      "id": "obs",
+      "label": "OBS 서버"
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka"
+    },
+    {
+      "id": "vector",
+      "label": "Vector"
+    },
+    {
+      "id": "prometheus",
+      "label": "Prometheus"
+    },
+    {
+      "id": "grafana",
+      "label": "Grafana"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "obs",
+        "kafka"
+      ],
+      "label": "실시간 로그 생산"
+    },
+    {
+      "msg": [
+        "kafka",
+        "vector"
+      ],
+      "label": "로그 소비",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "prometheus",
+        "vector"
+      ],
+      "label": "메트릭 수집 요청"
+    },
+    {
+      "msg": [
+        "vector",
+        "prometheus"
+      ],
+      "label": "변환된 메트릭",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "grafana",
+        "prometheus"
+      ],
+      "label": "메트릭 조회"
+    },
+    {
+      "msg": [
+        "prometheus",
+        "grafana"
+      ],
+      "label": "조회 결과",
+      "dashed": true
+    }
+  ]
+}

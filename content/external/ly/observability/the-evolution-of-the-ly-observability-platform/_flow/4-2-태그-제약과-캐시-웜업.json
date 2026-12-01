@@ -1,0 +1,57 @@
+{
+  "caption": "OpenTSDB는 태그 개수와 문자에 제약이 있었고, 대용량 조회 성능을 확보하려면 캐시 웜업이 필요했습니다.",
+  "nodes": [
+    {
+      "id": "opentsdb",
+      "col": 0,
+      "row": 1,
+      "label": "OpenTSDB",
+      "sub": "2016~2021년",
+      "kind": "store"
+    },
+    {
+      "id": "tag-count",
+      "col": 1,
+      "row": 0,
+      "label": "태그 개수 제한",
+      "sub": "UID 조회 성능 영향",
+      "kind": "sink"
+    },
+    {
+      "id": "characters",
+      "col": 1,
+      "row": 1,
+      "label": "허용 문자 제한",
+      "sub": "글로벌 메타데이터 제약",
+      "kind": "sink"
+    },
+    {
+      "id": "warmup",
+      "col": 1,
+      "row": 2,
+      "label": "캐시 웜업",
+      "sub": "대용량 조회 전 필요",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "opentsdb",
+      "to": "tag-count",
+      "label": "제약",
+      "dashed": true
+    },
+    {
+      "from": "opentsdb",
+      "to": "characters",
+      "label": "제약",
+      "dashed": true
+    },
+    {
+      "from": "opentsdb",
+      "to": "warmup",
+      "label": "필요",
+      "dashed": true
+    }
+  ]
+}

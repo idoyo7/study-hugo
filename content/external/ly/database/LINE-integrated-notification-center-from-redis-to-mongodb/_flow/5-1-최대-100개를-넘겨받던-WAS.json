@@ -1,0 +1,49 @@
+{
+  "caption": "기존 fetch API는 MongoDB에서 사용자 알림을 최대 100개까지 받아 WAS에서 필터링과 페이징을 처리했습니다.",
+  "groups": [
+    {
+      "id": "mongo",
+      "label": "MongoDB",
+      "members": [
+        "documents"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "documents",
+      "col": 0,
+      "row": 0,
+      "label": "알림 문서",
+      "sub": "사용자당 최대 100개",
+      "kind": "store"
+    },
+    {
+      "id": "was",
+      "col": 1,
+      "row": 0,
+      "label": "WAS",
+      "sub": "필터링·페이징",
+      "kind": "proc"
+    },
+    {
+      "id": "user",
+      "col": 2,
+      "row": 0,
+      "label": "사용자",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "documents",
+      "to": "was",
+      "label": "조회 결과"
+    },
+    {
+      "from": "was",
+      "to": "user",
+      "label": "알림 목록"
+    }
+  ]
+}

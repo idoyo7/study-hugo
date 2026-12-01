@@ -1,0 +1,79 @@
+{
+  "caption": "기존 환경에서는 메트릭이 Prometheus와 Grafana로, 로그가 LaaS·IU와 별도 조회 화면으로 이어져 분석자가 화면 사이의 맥락을 옮겨야 했습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "app",
+      "col": 0,
+      "row": 1,
+      "label": "Application",
+      "kind": "src"
+    },
+    {
+      "id": "firth",
+      "col": 1,
+      "row": 0,
+      "label": "Firth",
+      "sub": "대상 자동 발견",
+      "kind": "proc"
+    },
+    {
+      "id": "prometheus",
+      "col": 2,
+      "row": 0,
+      "label": "Prometheus",
+      "sub": "메트릭 수집·저장",
+      "kind": "store"
+    },
+    {
+      "id": "grafana",
+      "col": 3,
+      "row": 0,
+      "label": "Grafana",
+      "sub": "메트릭 시각화",
+      "kind": "sink"
+    },
+    {
+      "id": "logs",
+      "col": 1,
+      "row": 2,
+      "label": "LaaS · IU",
+      "sub": "에러·접근 로그",
+      "kind": "store"
+    },
+    {
+      "id": "log-view",
+      "col": 2,
+      "row": 2,
+      "label": "로그 조회 화면",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "firth",
+      "label": "노출"
+    },
+    {
+      "from": "firth",
+      "to": "prometheus",
+      "label": "수집"
+    },
+    {
+      "from": "prometheus",
+      "to": "grafana",
+      "label": "PromQL"
+    },
+    {
+      "from": "app",
+      "to": "logs",
+      "label": "로그"
+    },
+    {
+      "from": "logs",
+      "to": "log-view",
+      "label": "조회"
+    }
+  ]
+}

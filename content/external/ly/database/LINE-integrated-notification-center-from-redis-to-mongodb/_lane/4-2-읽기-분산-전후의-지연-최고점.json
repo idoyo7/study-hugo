@@ -1,0 +1,70 @@
+{
+  "caption": "읽기 분산 전후 모두 API 약 3초와 MongoDB 약 2초의 최고점은 보이지만, 변경 전처럼 높은 지연이 이어지는 집중 구간은 사라졌습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 막대는 각 패널의 최고점이며 지속 시간이나 평균이 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "초",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "변경 전 API",
+      "sub": "10/7 오전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3초",
+          "sub": "높은 지연의 집중 구간",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "변경 후 API",
+      "sub": "14~19시대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "약 3초",
+          "sub": "산발적인 최고점",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "변경 전 DB",
+      "sub": "MongoDB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2초",
+          "sub": "높은 지연의 집중 구간",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "변경 후 DB",
+      "sub": "MongoDB",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2초",
+          "sub": "산발적인 최고점",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

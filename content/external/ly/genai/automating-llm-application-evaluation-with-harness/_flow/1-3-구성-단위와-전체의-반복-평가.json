@@ -1,0 +1,108 @@
+{
+  "caption": "프롬프트와 애플리케이션은 각각 데이터 세트와 지표를 갖춘 테스트를 반복하고, 집계 결과와 인간 평가를 수정에 반영합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "prompt",
+      "col": 0,
+      "row": 0,
+      "label": "프롬프트 작성",
+      "sub": "데이터 세트·지표 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "promptTest",
+      "col": 1,
+      "row": 0,
+      "label": "프롬프트 테스트",
+      "sub": "Harness 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "promptResult",
+      "col": 0,
+      "row": 1,
+      "label": "프롬프트 집계",
+      "kind": "sink"
+    },
+    {
+      "id": "app",
+      "col": 2,
+      "row": 0,
+      "label": "애플리케이션 작성",
+      "sub": "데이터 세트·지표 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "appTest",
+      "col": 3,
+      "row": 0,
+      "label": "애플리케이션 테스트",
+      "sub": "Harness 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "appResult",
+      "col": 3,
+      "row": 1,
+      "label": "애플리케이션 집계",
+      "kind": "sink"
+    },
+    {
+      "id": "human",
+      "col": 1,
+      "row": 3,
+      "label": "인간 평가자",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prompt",
+      "to": "promptTest",
+      "label": "테스트"
+    },
+    {
+      "from": "promptTest",
+      "to": "promptResult",
+      "label": "집계"
+    },
+    {
+      "from": "promptResult",
+      "to": "prompt",
+      "label": "수정",
+      "dashed": true
+    },
+    {
+      "from": "promptTest",
+      "to": "app",
+      "label": "통합"
+    },
+    {
+      "from": "app",
+      "to": "appTest",
+      "label": "테스트"
+    },
+    {
+      "from": "appTest",
+      "to": "appResult",
+      "label": "집계"
+    },
+    {
+      "from": "appResult",
+      "to": "app",
+      "label": "수정",
+      "dashed": true
+    },
+    {
+      "from": "human",
+      "to": "promptResult",
+      "label": "평가"
+    },
+    {
+      "from": "human",
+      "to": "appResult",
+      "label": "평가"
+    }
+  ]
+}

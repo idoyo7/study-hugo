@@ -1,0 +1,82 @@
+{
+  "caption": "VM 생성·삭제 질문 예시에서 FAA는 문서를 통째로 임베딩·검색한 뒤, 질문에 필요한 두 섹션만 메인 LLM에 전달합니다.",
+  "participants": [
+    {
+      "id": "faa",
+      "label": "FAA"
+    },
+    {
+      "id": "search",
+      "label": "문서 검색"
+    },
+    {
+      "id": "filter",
+      "label": "경량 LLM"
+    },
+    {
+      "id": "main",
+      "label": "메인 LLM"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "faa",
+        "search"
+      ],
+      "lines": [
+        "문서 전체 임베딩",
+        "VM 제품 필터·키워드+벡터 검색"
+      ]
+    },
+    {
+      "msg": [
+        "faa",
+        "search"
+      ],
+      "label": "VM 생성·삭제 방법 검색"
+    },
+    {
+      "msg": [
+        "search",
+        "faa"
+      ],
+      "label": "VM 가이드 전체",
+      "dashed": true
+    },
+    {
+      "note": [
+        "faa",
+        "filter"
+      ],
+      "lines": [
+        "검색 후 ## 헤더 기준 분할",
+        "[0] VM 개요 · [1] VM 생성 방법",
+        "[2] VM 사양 변경 · [3] VM 삭제 방법",
+        "[4] 요금 안내"
+      ]
+    },
+    {
+      "msg": [
+        "faa",
+        "filter"
+      ],
+      "label": "질문·헤더 목록"
+    },
+    {
+      "msg": [
+        "filter",
+        "faa"
+      ],
+      "label": "선택 인덱스 [1, 3]",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "faa",
+        "main"
+      ],
+      "label": "생성·삭제 섹션 전달"
+    }
+  ]
+}

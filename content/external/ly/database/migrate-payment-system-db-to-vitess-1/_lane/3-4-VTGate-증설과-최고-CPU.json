@@ -1,0 +1,96 @@
+{
+  "caption": "프라이머리 샤드 3대의 증설 테스트에서 VTGate 대수를 늘리자 TPS는 증가했고, VTGate 상태 그래프의 최고 CPU 사용률은 대체로 낮아졌습니다.",
+  "note": "각 실행의 최고 CPU 사용률 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "VTGate 3대",
+      "sub": "3,835 TPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "label": "최고 약 95%",
+          "sub": "22:28~22:29 무렵",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VTGate 6대",
+      "sub": "6,420 TPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 87,
+          "label": "최고 약 87%",
+          "sub": "22:37 무렵",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VTGate 9대",
+      "sub": "8,637 TPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "최고 약 80%",
+          "sub": "22:48 무렵",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VTGate 12대",
+      "sub": "10,354 TPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 76,
+          "label": "최고 약 76%",
+          "sub": "22:56~22:57 무렵",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VTGate 15대",
+      "sub": "11,671 TPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 63,
+          "label": "최고 약 63%",
+          "sub": "22:14~22:15 무렵",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "VTGate 18대",
+      "sub": "12,295 TPS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 67,
+          "label": "최고 약 67%",
+          "sub": "23:15 무렵",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

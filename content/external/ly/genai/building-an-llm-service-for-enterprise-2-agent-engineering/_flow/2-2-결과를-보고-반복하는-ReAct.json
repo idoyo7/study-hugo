@@ -1,0 +1,82 @@
+{
+  "caption": "FAA의 ReAct는 별도의 사전 계획 단계 없이 추론·도구 호출·결과 관찰을 반복하며 답을 찾습니다.",
+  "nodes": [
+    {
+      "id": "question",
+      "col": 0,
+      "row": 0,
+      "label": "사용자 질문",
+      "kind": "src"
+    },
+    {
+      "id": "thought",
+      "col": 1,
+      "row": 0,
+      "label": "추론",
+      "sub": "Thought",
+      "kind": "proc"
+    },
+    {
+      "id": "action",
+      "col": 2,
+      "row": 0,
+      "label": "도구 호출",
+      "sub": "Action",
+      "kind": "proc"
+    },
+    {
+      "id": "observation",
+      "col": 2,
+      "row": 1,
+      "label": "결과 관찰",
+      "sub": "Observation",
+      "kind": "proc"
+    },
+    {
+      "id": "done",
+      "col": 1,
+      "row": 1,
+      "label": "완료 판정",
+      "kind": "query"
+    },
+    {
+      "id": "answer",
+      "col": 1,
+      "row": 2,
+      "label": "최종 답변",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "question",
+      "to": "thought",
+      "label": "입력"
+    },
+    {
+      "from": "thought",
+      "to": "action",
+      "label": "행동"
+    },
+    {
+      "from": "action",
+      "to": "observation",
+      "label": "도구 결과"
+    },
+    {
+      "from": "observation",
+      "to": "done",
+      "label": "판정"
+    },
+    {
+      "from": "done",
+      "to": "thought",
+      "label": "미완료"
+    },
+    {
+      "from": "done",
+      "to": "answer",
+      "label": "완료"
+    }
+  ]
+}

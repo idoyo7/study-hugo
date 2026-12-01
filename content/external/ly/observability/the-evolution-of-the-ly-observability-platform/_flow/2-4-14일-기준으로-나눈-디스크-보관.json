@@ -1,0 +1,41 @@
+{
+  "caption": "기존에 Cassandra가 맡던 디스크 보관 데이터를 14일 기준으로 나눠, 오래된 데이터는 S3 호환 저장소에 둡니다.",
+  "nodes": [
+    {
+      "id": "disk-metrics",
+      "col": 0,
+      "row": 1,
+      "label": "디스크 보관 지표",
+      "sub": "기존: Cassandra",
+      "kind": "src"
+    },
+    {
+      "id": "cassandra",
+      "col": 1,
+      "row": 0,
+      "label": "Cassandra",
+      "sub": "최근 14일치",
+      "kind": "store"
+    },
+    {
+      "id": "s3",
+      "col": 1,
+      "row": 2,
+      "label": "S3 호환 저장소",
+      "sub": "14일보다 오래된 지표",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disk-metrics",
+      "to": "cassandra",
+      "label": "≤14일"
+    },
+    {
+      "from": "disk-metrics",
+      "to": "s3",
+      "label": ">14일"
+    }
+  ]
+}

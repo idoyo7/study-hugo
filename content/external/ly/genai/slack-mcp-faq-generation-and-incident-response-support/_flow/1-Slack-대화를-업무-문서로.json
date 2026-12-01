@@ -1,0 +1,100 @@
+{
+  "caption": "Slack에 쌓인 문의·사고 대응·프로젝트 논의를 Slack MCP로 구조화해 FAQ·사고 보고·회의록으로 남기는 구상입니다.",
+  "groups": [
+    {
+      "id": "slack",
+      "label": "Slack",
+      "members": [
+        "inquiry",
+        "incident",
+        "discussion"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "inquiry",
+      "col": 0,
+      "row": 0,
+      "label": "문의",
+      "sub": "문제 사항·해결 과정",
+      "kind": "src"
+    },
+    {
+      "id": "incident",
+      "col": 0,
+      "row": 1,
+      "label": "사고 대응",
+      "sub": "사고 감지·조사 과정",
+      "kind": "src"
+    },
+    {
+      "id": "discussion",
+      "col": 0,
+      "row": 2,
+      "label": "기타 논의",
+      "sub": "코드 리뷰·프로젝트 조율",
+      "kind": "src"
+    },
+    {
+      "id": "mcp",
+      "col": 1,
+      "row": 1,
+      "label": "Slack MCP",
+      "kind": "proc"
+    },
+    {
+      "id": "faq",
+      "col": 2,
+      "row": 0,
+      "label": "FAQ",
+      "kind": "sink"
+    },
+    {
+      "id": "report",
+      "col": 2,
+      "row": 1,
+      "label": "사고 보고",
+      "kind": "sink"
+    },
+    {
+      "id": "minutes",
+      "col": 2,
+      "row": 2,
+      "label": "회의록",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "inquiry",
+      "to": "mcp",
+      "label": "수집"
+    },
+    {
+      "from": "incident",
+      "to": "mcp",
+      "label": "수집"
+    },
+    {
+      "from": "discussion",
+      "to": "mcp",
+      "label": "수집"
+    },
+    {
+      "from": "mcp",
+      "to": "faq",
+      "label": "구조화"
+    },
+    {
+      "from": "mcp",
+      "to": "report",
+      "label": "구조화"
+    },
+    {
+      "from": "mcp",
+      "to": "minutes",
+      "label": "구조화"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "caption": "보안 상담 어시스턴트가 근거를 모아 Jira에 참고 제안을 게시하면, 보안 담당자가 검토·수정·승인을 거쳐 공식 답변을 확정합니다.",
+  "participants": [
+    {
+      "id": "requester",
+      "label": "의뢰자"
+    },
+    {
+      "id": "jira",
+      "label": "Jira 티켓"
+    },
+    {
+      "id": "assistant",
+      "label": "보안 상담 어시스턴트"
+    },
+    {
+      "id": "evidence",
+      "label": "규정·과거 상담·문서"
+    },
+    {
+      "id": "reviewer",
+      "label": "보안 담당자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "requester",
+        "jira"
+      ],
+      "label": "상담 등록·추가 질문"
+    },
+    {
+      "msg": [
+        "jira",
+        "assistant"
+      ],
+      "label": "티켓 이벤트 전달",
+      "dashed": true
+    },
+    {
+      "note": [
+        "assistant"
+      ],
+      "lines": [
+        "요청 성격·복잡도 판단"
+      ]
+    },
+    {
+      "msg": [
+        "assistant",
+        "evidence"
+      ],
+      "label": "필요한 근거 조회"
+    },
+    {
+      "msg": [
+        "evidence",
+        "assistant"
+      ],
+      "label": "규정·문서·사례 후보",
+      "dashed": true
+    },
+    {
+      "note": [
+        "assistant"
+      ],
+      "lines": [
+        "구조화된 초안 생성",
+        "출력 형식 검증"
+      ]
+    },
+    {
+      "msg": [
+        "assistant",
+        "jira"
+      ],
+      "label": "참고 제안 댓글 게시"
+    },
+    {
+      "msg": [
+        "reviewer",
+        "jira"
+      ],
+      "label": "검토·수정·승인 후 확정"
+    }
+  ]
+}

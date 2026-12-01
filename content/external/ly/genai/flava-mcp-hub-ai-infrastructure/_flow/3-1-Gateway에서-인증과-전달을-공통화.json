@@ -1,0 +1,76 @@
+{
+  "caption": "Connector가 연결과 사내 인증을 맡고, Gateway 안의 인증 미들웨어와 Proxy가 토큰을 검증한 요청만 MCP 서버로 전달합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "gateway",
+      "label": "Gateway",
+      "members": [
+        "auth",
+        "proxy"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "connector",
+      "col": 1,
+      "row": 0,
+      "label": "Connector",
+      "sub": "1층 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "auth",
+      "col": 2,
+      "row": 0,
+      "label": "OAuth/OIDC",
+      "sub": "3층 인증 미들웨어",
+      "kind": "query"
+    },
+    {
+      "id": "proxy",
+      "col": 2,
+      "row": 1,
+      "label": "Proxy",
+      "sub": "2층 정책별 전달",
+      "kind": "proc"
+    },
+    {
+      "id": "server",
+      "col": 3,
+      "row": 1,
+      "label": "MCP 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "connector",
+      "label": "stdio"
+    },
+    {
+      "from": "connector",
+      "to": "auth",
+      "label": "토큰"
+    },
+    {
+      "from": "auth",
+      "to": "proxy",
+      "label": "검증 통과"
+    },
+    {
+      "from": "proxy",
+      "to": "server",
+      "label": "전달"
+    }
+  ]
+}

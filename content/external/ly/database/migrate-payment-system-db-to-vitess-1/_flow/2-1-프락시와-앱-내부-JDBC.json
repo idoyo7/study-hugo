@@ -1,0 +1,140 @@
+{
+  "caption": "ShardingSphere는 별도 프락시에 쿼리를 모으거나 각 애플리케이션 안에 JDBC를 배치하는 두 가지 구성을 제공합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "application-left",
+      "label": "애플리케이션",
+      "members": [
+        "jdbc-left"
+      ]
+    },
+    {
+      "id": "application-right",
+      "label": "애플리케이션",
+      "members": [
+        "jdbc-right"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "clients",
+      "col": 0,
+      "row": 0,
+      "label": "접속 클라이언트",
+      "sub": "앱 · MySQL CLI·GUI",
+      "kind": "src"
+    },
+    {
+      "id": "proxy",
+      "col": 1,
+      "row": 0,
+      "label": "ShardingSphere Proxy",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy-shard1",
+      "col": 2,
+      "row": 0,
+      "label": "Shard1",
+      "kind": "store"
+    },
+    {
+      "id": "proxy-shard2",
+      "col": 2,
+      "row": 1,
+      "label": "Shard2",
+      "kind": "store"
+    },
+    {
+      "id": "proxy-governance",
+      "col": 1,
+      "row": 2,
+      "label": "Governance Center",
+      "sub": "프락시 구성",
+      "kind": "proc"
+    },
+    {
+      "id": "jdbc-left",
+      "col": 3,
+      "row": 0,
+      "label": "ShardingSphere JDBC",
+      "kind": "proc"
+    },
+    {
+      "id": "jdbc-right",
+      "col": 3,
+      "row": 2,
+      "label": "ShardingSphere JDBC",
+      "kind": "proc"
+    },
+    {
+      "id": "jdbc-shard1",
+      "col": 4,
+      "row": 0,
+      "label": "Shard1",
+      "kind": "store"
+    },
+    {
+      "id": "jdbc-shard2",
+      "col": 4,
+      "row": 2,
+      "label": "Shard2",
+      "kind": "store"
+    },
+    {
+      "id": "jdbc-governance",
+      "col": 4,
+      "row": 3,
+      "label": "Governance Center",
+      "sub": "JDBC 구성",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "clients",
+      "to": "proxy",
+      "label": "쿼리"
+    },
+    {
+      "from": "proxy",
+      "to": "proxy-shard1",
+      "label": "쿼리"
+    },
+    {
+      "from": "proxy",
+      "to": "proxy-shard2",
+      "label": "쿼리"
+    },
+    {
+      "from": "proxy",
+      "to": "proxy-governance",
+      "label": "연계",
+      "dashed": true
+    },
+    {
+      "from": "jdbc-left",
+      "to": "jdbc-shard1",
+      "label": "쿼리"
+    },
+    {
+      "from": "jdbc-right",
+      "to": "jdbc-shard2",
+      "label": "쿼리"
+    },
+    {
+      "from": "jdbc-left",
+      "to": "jdbc-governance",
+      "label": "연계",
+      "dashed": true
+    },
+    {
+      "from": "jdbc-right",
+      "to": "jdbc-governance",
+      "label": "연계",
+      "dashed": true
+    }
+  ]
+}

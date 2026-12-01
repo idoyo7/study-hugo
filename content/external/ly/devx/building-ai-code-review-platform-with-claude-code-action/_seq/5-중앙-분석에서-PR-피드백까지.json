@@ -1,0 +1,100 @@
+{
+  "caption": "서비스 PR에서 시작된 요청은 중앙에서 프롬프트 조합과 GitHub App 인증을 거쳐 Claude 분석으로 이어지고, 리뷰 결과는 같은 PR로 돌아옵니다.",
+  "participants": [
+    {
+      "id": "service",
+      "label": "서비스 리포지터리"
+    },
+    {
+      "id": "central",
+      "label": "중앙 워크플로"
+    },
+    {
+      "id": "app",
+      "label": "GitHub App"
+    },
+    {
+      "id": "claude",
+      "label": "AWS Bedrock\nClaude"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "service",
+        "central"
+      ],
+      "label": "1. PR 이벤트·컨텍스트"
+    },
+    {
+      "note": [
+        "central"
+      ],
+      "lines": [
+        "공통·서비스 프롬프트 병합",
+        "Claude Code Action 실행 준비"
+      ]
+    },
+    {
+      "msg": [
+        "central",
+        "app"
+      ],
+      "label": "2. 단기 토큰 요청"
+    },
+    {
+      "msg": [
+        "app",
+        "central"
+      ],
+      "label": "3. 단기 토큰 발급",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "central",
+        "service"
+      ],
+      "label": "4. PR 컨텍스트 조회"
+    },
+    {
+      "msg": [
+        "service",
+        "central"
+      ],
+      "label": "5. 변경 코드·PR 정보",
+      "dashed": true
+    },
+    {
+      "note": [
+        "central",
+        "claude"
+      ],
+      "lines": [
+        "모델 호출은 사내 프록시 경유"
+      ]
+    },
+    {
+      "msg": [
+        "central",
+        "claude"
+      ],
+      "label": "6. 프롬프트·코드 전달"
+    },
+    {
+      "msg": [
+        "claude",
+        "central"
+      ],
+      "label": "7. 분석 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "central",
+        "service"
+      ],
+      "label": "8. PR 리뷰 등록"
+    }
+  ]
+}

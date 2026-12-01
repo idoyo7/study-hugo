@@ -1,0 +1,64 @@
+{
+  "caption": "After ALL에서 모든 시나리오의 통과가 확인되면 봇이 장애 티켓을 완료 처리하고, 복구 기록을 남기며 장애 알림을 중단합니다.",
+  "participants": [
+    {
+      "id": "pw",
+      "label": "Playwright"
+    },
+    {
+      "id": "bot",
+      "label": "봇"
+    },
+    {
+      "id": "jira",
+      "label": "Jira"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "pw"
+      ],
+      "lines": [
+        "After ALL",
+        "모든 시나리오 통과"
+      ]
+    },
+    {
+      "msg": [
+        "pw",
+        "bot"
+      ],
+      "label": "1. 자동 복구 요청"
+    },
+    {
+      "msg": [
+        "bot",
+        "jira"
+      ],
+      "label": "2. Done 처리"
+    },
+    {
+      "msg": [
+        "bot",
+        "slack"
+      ],
+      "label": "3. 자동 복구 알림",
+      "dashed": true
+    },
+    {
+      "note": [
+        "jira",
+        "slack"
+      ],
+      "lines": [
+        "복구 시각과 관련 내용 기록",
+        "장애 알림 발송 중단"
+      ]
+    }
+  ]
+}

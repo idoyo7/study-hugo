@@ -1,0 +1,107 @@
+{
+  "caption": "원문 그래프 예시의 앞 8주에서는 48시간 내 PR 리뷰 완료율이 0%에서 83% 사이로 변동합니다.",
+  "note": "원문 그래프 예시 · 주차 번호는 전체 15개 항목의 왼쪽부터 순서",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 67,
+          "label": "67%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 56,
+          "label": "56%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "4번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "5번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 83,
+          "label": "83%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "6번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "50%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "25%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "8번째 주",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "40%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

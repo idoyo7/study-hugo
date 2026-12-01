@@ -1,0 +1,63 @@
+{
+  "caption": "컨트롤러는 외부 이벤트를 감시하고 현재 상태와 커스텀 리소스의 사양을 비교하며, 선언한 상태에 도달하도록 지속적으로 조정합니다.",
+  "nodes": [
+    {
+      "id": "events",
+      "col": 0,
+      "row": 0,
+      "label": "외부 이벤트",
+      "kind": "src"
+    },
+    {
+      "id": "current",
+      "col": 0,
+      "row": 1,
+      "label": "현재 상태",
+      "kind": "store"
+    },
+    {
+      "id": "resource",
+      "col": 0,
+      "row": 2,
+      "label": "커스텀 리소스",
+      "sub": "선언된 사양",
+      "kind": "store"
+    },
+    {
+      "id": "controller",
+      "col": 1,
+      "row": 1,
+      "label": "컨트롤러",
+      "kind": "proc"
+    },
+    {
+      "id": "desired",
+      "col": 2,
+      "row": 1,
+      "label": "원하는 상태",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "controller",
+      "to": "events",
+      "label": "감시"
+    },
+    {
+      "from": "controller",
+      "to": "current",
+      "label": "상태 확인"
+    },
+    {
+      "from": "controller",
+      "to": "resource",
+      "label": "사양 비교"
+    },
+    {
+      "from": "controller",
+      "to": "desired",
+      "label": "조정"
+    }
+  ]
+}

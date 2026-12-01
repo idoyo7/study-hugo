@@ -1,0 +1,56 @@
+{
+  "caption": "B 도메인의 파드 세 개가 한 노드에 몰려 있어도, 도메인별 합계는 A가 두 개이고 B가 세 개이므로 skew는 1입니다.",
+  "groups": [
+    {
+      "id": "domain-a",
+      "label": "도메인 A · 총 2개",
+      "members": [
+        "node-a1",
+        "node-a2"
+      ]
+    },
+    {
+      "id": "domain-b",
+      "label": "도메인 B · 총 3개",
+      "members": [
+        "node-b1",
+        "node-b2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node-a1",
+      "col": 0,
+      "row": 0,
+      "label": "노드",
+      "sub": "파드 1개",
+      "kind": "proc"
+    },
+    {
+      "id": "node-a2",
+      "col": 0,
+      "row": 1,
+      "label": "노드",
+      "sub": "파드 1개",
+      "kind": "proc"
+    },
+    {
+      "id": "node-b1",
+      "col": 1,
+      "row": 0,
+      "label": "노드",
+      "sub": "파드 0개",
+      "kind": "proc"
+    },
+    {
+      "id": "node-b2",
+      "col": 1,
+      "row": 1,
+      "label": "노드",
+      "sub": "파드 3개",
+      "kind": "proc"
+    }
+  ],
+  "edges": []
+}

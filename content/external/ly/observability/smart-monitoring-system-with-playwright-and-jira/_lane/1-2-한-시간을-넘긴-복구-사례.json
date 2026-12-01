@@ -1,0 +1,112 @@
+{
+  "caption": "2023년 5월 29일부터 10월 1일까지의 일곱 장애 중 5급 두 건과 4급 한 건은 복구에 1시간을 넘겼습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 160,
+    "unit": "분",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160
+    ]
+  },
+  "markers": [
+    {
+      "at": 60,
+      "label": "1시간",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "23/5/29",
+      "sub": "5급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 143,
+          "label": "143분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23/6/9",
+      "sub": "3급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "44분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23/7/2",
+      "sub": "4급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "92분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23/7/30",
+      "sub": "2급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "45분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23/9/6",
+      "sub": "4급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "32분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23/9/18",
+      "sub": "5급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "19분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23/10/1",
+      "sub": "5급",
+      "segments": [
+        {
+          "start": 0,
+          "end": 123,
+          "label": "123분",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

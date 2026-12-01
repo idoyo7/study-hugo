@@ -1,0 +1,44 @@
+{
+  "caption": "Gorilla 논문의 최근 26시간 조회 비중 85%를 참고해, 자주 읽는 데이터는 IMDB가 맡고 나머지는 Cassandra가 맡도록 설계했습니다.",
+  "note": "Gorilla 논문의 조회 비율을 적용한 설계 설명이며 LY Corporation 내부 실측값이 아님",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "IMDB",
+      "sub": "26시간 이내",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "label": "조회 비중 85%",
+          "sub": "인메모리 처리",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Cassandra",
+      "sub": "26시간 초과",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "조회 비중 15%",
+          "sub": "디스크 기반 처리",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

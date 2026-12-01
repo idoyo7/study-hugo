@@ -1,0 +1,97 @@
+{
+  "caption": "서비스 리포지터리는 공통 워크플로를 호출하고, DevOps 팀의 중앙 리포지터리가 프롬프트와 리뷰 정책·권한·실행을 관리합니다.",
+  "groups": [
+    {
+      "id": "caller",
+      "label": "서비스 팀 · caller",
+      "members": [
+        "service-a",
+        "service-b",
+        "service-c"
+      ]
+    },
+    {
+      "id": "executor",
+      "label": "중앙 플랫폼 · executor",
+      "members": [
+        "prompts",
+        "central",
+        "claude"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "service-a",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 A",
+      "kind": "src"
+    },
+    {
+      "id": "service-b",
+      "col": 0,
+      "row": 1,
+      "label": "서비스 B",
+      "kind": "src"
+    },
+    {
+      "id": "service-c",
+      "col": 0,
+      "row": 2,
+      "label": "서비스 C",
+      "kind": "src"
+    },
+    {
+      "id": "prompts",
+      "col": 1,
+      "row": 0,
+      "label": "중앙 프롬프트",
+      "sub": "코드·보안·개발 공통",
+      "kind": "store"
+    },
+    {
+      "id": "central",
+      "col": 1,
+      "row": 1,
+      "label": "중앙 리포지터리",
+      "sub": "정책·권한·실행",
+      "kind": "proc"
+    },
+    {
+      "id": "claude",
+      "col": 2,
+      "row": 1,
+      "label": "Claude AI",
+      "sub": "코드 분석·리뷰 생성",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service-a",
+      "to": "central",
+      "label": "호출"
+    },
+    {
+      "from": "service-b",
+      "to": "central",
+      "label": "호출"
+    },
+    {
+      "from": "service-c",
+      "to": "central",
+      "label": "호출"
+    },
+    {
+      "from": "prompts",
+      "to": "central",
+      "label": "기준 제공"
+    },
+    {
+      "from": "central",
+      "to": "claude",
+      "label": "지침 전달"
+    }
+  ]
+}

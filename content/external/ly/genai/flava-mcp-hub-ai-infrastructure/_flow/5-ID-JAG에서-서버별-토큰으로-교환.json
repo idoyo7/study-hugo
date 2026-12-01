@@ -1,0 +1,82 @@
+{
+  "caption": "준비 중인 ID-JAG는 클라이언트가 한 번 발급받은 토큰을 각 MCP 서버에 필요한 토큰으로 교환해 접근하도록 하는 계획입니다.",
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "MCP 클라이언트",
+      "kind": "src"
+    },
+    {
+      "id": "idjag",
+      "col": 0,
+      "row": 1,
+      "label": "ID-JAG 토큰",
+      "kind": "store",
+      "ghost": true
+    },
+    {
+      "id": "token-a",
+      "col": 1,
+      "row": 0,
+      "label": "서버 A용 토큰",
+      "kind": "store",
+      "ghost": true
+    },
+    {
+      "id": "token-b",
+      "col": 1,
+      "row": 2,
+      "label": "서버 B용 토큰",
+      "kind": "store",
+      "ghost": true
+    },
+    {
+      "id": "server-a",
+      "col": 2,
+      "row": 0,
+      "label": "MCP 서버 A",
+      "kind": "sink"
+    },
+    {
+      "id": "server-b",
+      "col": 2,
+      "row": 2,
+      "label": "MCP 서버 B",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "idjag",
+      "label": "한 번 발급",
+      "dashed": true
+    },
+    {
+      "from": "idjag",
+      "to": "token-a",
+      "label": "교환",
+      "dashed": true
+    },
+    {
+      "from": "idjag",
+      "to": "token-b",
+      "label": "교환",
+      "dashed": true
+    },
+    {
+      "from": "token-a",
+      "to": "server-a",
+      "label": "접근",
+      "dashed": true
+    },
+    {
+      "from": "token-b",
+      "to": "server-b",
+      "label": "접근",
+      "dashed": true
+    }
+  ]
+}

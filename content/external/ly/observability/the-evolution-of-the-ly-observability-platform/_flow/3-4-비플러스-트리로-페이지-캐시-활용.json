@@ -1,0 +1,92 @@
+{
+  "caption": "B+ 트리 기반 캐시는 커널 페이지 캐시를 효율적으로 활용해 인프라에 무리를 주지 않으면서 조회 성능을 확보했습니다.",
+  "groups": [
+    {
+      "id": "local-host",
+      "label": "로컬 호스트",
+      "members": [
+        "btree",
+        "vfs",
+        "page-cache",
+        "block-layer"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cache-io",
+      "col": 0,
+      "row": 0,
+      "label": "디스크 캐시 I/O",
+      "kind": "src"
+    },
+    {
+      "id": "btree",
+      "col": 1,
+      "row": 0,
+      "label": "B+ 트리 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "vfs",
+      "col": 1,
+      "row": 1,
+      "label": "가상 파일 시스템",
+      "kind": "proc"
+    },
+    {
+      "id": "page-cache",
+      "col": 2,
+      "row": 1,
+      "label": "페이지 캐시",
+      "sub": "효율적 활용",
+      "kind": "store"
+    },
+    {
+      "id": "block-layer",
+      "col": 1,
+      "row": 2,
+      "label": "일반 블록 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "cloud-block",
+      "col": 1,
+      "row": 3,
+      "label": "클라우드 블록 저장소",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cache-io",
+      "to": "btree",
+      "label": "I/O"
+    },
+    {
+      "from": "btree",
+      "to": "vfs",
+      "label": "캐시 I/O"
+    },
+    {
+      "from": "vfs",
+      "to": "page-cache",
+      "label": "캐시 I/O"
+    },
+    {
+      "from": "vfs",
+      "to": "block-layer",
+      "label": "블록 I/O"
+    },
+    {
+      "from": "page-cache",
+      "to": "block-layer",
+      "label": "블록 I/O"
+    },
+    {
+      "from": "block-layer",
+      "to": "cloud-block",
+      "label": "디스크 I/O"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "caption": "Loki 화면의 오류 로그 8건은 16:51:03부터 16:51:33까지 약 30초 구간에 집중돼 있습니다.",
+  "note": "2026-06-30 KST · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 2,
+    "unit": "건",
+    "ticks": [
+      0,
+      1,
+      2
+    ]
+  },
+  "lanes": [
+    {
+      "label": "16:51:03",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:51:08",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:51:13",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:51:18",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:51:23",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:51:28",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:51:33",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2건",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

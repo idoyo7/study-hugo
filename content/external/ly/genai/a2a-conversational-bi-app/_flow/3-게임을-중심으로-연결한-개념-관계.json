@@ -1,0 +1,154 @@
+{
+  "caption": "온톨로지의 개념 관계는 Game을 중심으로 이벤트·GameSight·지표·목표 매출을 연결하고, 각 개념을 뒷받침하는 자료를 대응시킵니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "ontology",
+      "label": "Ontology",
+      "members": [
+        "game",
+        "event",
+        "gamesight",
+        "metric",
+        "sales",
+        "event-doc",
+        "gamesight-doc",
+        "metric-doc",
+        "sales-doc"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "external",
+      "col": 0,
+      "row": 1,
+      "label": "LiveOpsis",
+      "sub": "외부 데이터",
+      "kind": "src"
+    },
+    {
+      "id": "game",
+      "col": 1,
+      "row": 1,
+      "label": "Game",
+      "kind": "proc"
+    },
+    {
+      "id": "event",
+      "col": 2,
+      "row": 0,
+      "label": "Event",
+      "kind": "proc"
+    },
+    {
+      "id": "gamesight",
+      "col": 2,
+      "row": 1,
+      "label": "GameSight",
+      "kind": "proc"
+    },
+    {
+      "id": "metric",
+      "col": 2,
+      "row": 2,
+      "label": "Metric",
+      "kind": "proc"
+    },
+    {
+      "id": "sales",
+      "col": 2,
+      "row": 3,
+      "label": "Target Sales",
+      "kind": "proc"
+    },
+    {
+      "id": "event-doc",
+      "col": 3,
+      "row": 0,
+      "label": "이벤트 내용·일정",
+      "sub": "이벤트 Excel",
+      "kind": "store"
+    },
+    {
+      "id": "gamesight-doc",
+      "col": 3,
+      "row": 1,
+      "label": "대시보드·가이드",
+      "sub": "대시보드·개발 문서",
+      "kind": "store"
+    },
+    {
+      "id": "metric-doc",
+      "col": 3,
+      "row": 2,
+      "label": "지표 정의",
+      "sub": "용어집",
+      "kind": "store"
+    },
+    {
+      "id": "sales-doc",
+      "col": 3,
+      "row": 3,
+      "label": "월 목표 매출",
+      "sub": "월 매출 Excel",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "external",
+      "to": "game",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "game",
+      "to": "event",
+      "label": "관계",
+      "dashed": true
+    },
+    {
+      "from": "game",
+      "to": "gamesight",
+      "label": "관계",
+      "dashed": true
+    },
+    {
+      "from": "game",
+      "to": "metric",
+      "label": "관계",
+      "dashed": true
+    },
+    {
+      "from": "game",
+      "to": "sales",
+      "label": "관계",
+      "dashed": true
+    },
+    {
+      "from": "event",
+      "to": "event-doc",
+      "label": "근거",
+      "dashed": true
+    },
+    {
+      "from": "gamesight",
+      "to": "gamesight-doc",
+      "label": "근거",
+      "dashed": true
+    },
+    {
+      "from": "metric",
+      "to": "metric-doc",
+      "label": "근거",
+      "dashed": true
+    },
+    {
+      "from": "sales",
+      "to": "sales-doc",
+      "label": "근거",
+      "dashed": true
+    }
+  ]
+}
