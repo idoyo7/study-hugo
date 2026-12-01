@@ -1,0 +1,41 @@
+{
+  "caption": "원문의 예시에서 Vacuum은 Dead Tuple 자리를 재사용 공간으로 남기고, vacuum full은 live Tuple만 모아 OS에 공간을 반환합니다.",
+  "nodes": [
+    {
+      "id": "before",
+      "col": 0,
+      "row": 1,
+      "label": "정리 전 테이블",
+      "sub": "live 3개 · dead 2개",
+      "kind": "store"
+    },
+    {
+      "id": "vacuum",
+      "col": 1,
+      "row": 0,
+      "label": "Vacuum 후",
+      "sub": "live 3개 · 빈자리 2개",
+      "kind": "sink"
+    },
+    {
+      "id": "full",
+      "col": 1,
+      "row": 2,
+      "label": "vacuum full 후",
+      "sub": "live 3개 · 공간 반환",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before",
+      "to": "vacuum",
+      "label": "일반 정리"
+    },
+    {
+      "from": "before",
+      "to": "full",
+      "label": "전체 정리"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "caption": "Prometheus가 Amazon EKS에서 수집한 메트릭은 Grafana의 데이터가 되고, 조건에 해당하는 경보는 Alertmanager를 거쳐 Slack으로 전달됩니다.",
+  "nodes": [
+    {
+      "id": "eks",
+      "col": 0,
+      "row": 1,
+      "label": "Amazon EKS",
+      "kind": "src"
+    },
+    {
+      "id": "prometheus",
+      "col": 1,
+      "row": 1,
+      "label": "Prometheus",
+      "kind": "proc"
+    },
+    {
+      "id": "grafana",
+      "col": 2,
+      "row": 1,
+      "label": "Grafana",
+      "kind": "sink"
+    },
+    {
+      "id": "alertmanager",
+      "col": 1,
+      "row": 2,
+      "label": "Alertmanager",
+      "kind": "proc"
+    },
+    {
+      "id": "slack",
+      "col": 2,
+      "row": 2,
+      "label": "Slack",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "eks",
+      "to": "prometheus",
+      "label": "pull"
+    },
+    {
+      "from": "prometheus",
+      "to": "grafana",
+      "label": "메트릭"
+    },
+    {
+      "from": "prometheus",
+      "to": "alertmanager",
+      "label": "조건 충족 경보",
+      "dashed": true
+    },
+    {
+      "from": "alertmanager",
+      "to": "slack",
+      "label": "알림",
+      "dashed": true
+    }
+  ]
+}

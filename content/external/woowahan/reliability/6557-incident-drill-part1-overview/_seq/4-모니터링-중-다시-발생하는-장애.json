@@ -1,0 +1,79 @@
+{
+  "caption": "연쇄 장애 시나리오는 1차 장애를 복구한 뒤 모니터링 중에 2차 장애를 발생시켜, 참가자가 다시 대응하도록 설계합니다.",
+  "participants": [
+    {
+      "id": "designer",
+      "label": "설계자"
+    },
+    {
+      "id": "beta",
+      "label": "베타 환경"
+    },
+    {
+      "id": "participants",
+      "label": "참가자"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "designer",
+        "beta",
+        "participants"
+      ],
+      "lines": [
+        "1차 운영 이슈의 난이도는 상·중·하로 준비",
+        "참가자와 당일 상황에 맞춰 선택"
+      ]
+    },
+    {
+      "msg": [
+        "designer",
+        "beta"
+      ],
+      "label": "1. 1차 장애 유발"
+    },
+    {
+      "msg": [
+        "participants",
+        "beta"
+      ],
+      "label": "2. 장애 현상 확인"
+    },
+    {
+      "msg": [
+        "participants",
+        "beta"
+      ],
+      "label": "3. 1차 장애 복구"
+    },
+    {
+      "msg": [
+        "participants",
+        "beta"
+      ],
+      "label": "4. 안정화 모니터링"
+    },
+    {
+      "msg": [
+        "designer",
+        "beta"
+      ],
+      "label": "5. 2차 장애 유발"
+    },
+    {
+      "msg": [
+        "participants",
+        "beta"
+      ],
+      "label": "6. 장애 현상 확인"
+    },
+    {
+      "msg": [
+        "participants",
+        "beta"
+      ],
+      "label": "7. 2차 장애 복구"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "caption": "AI Studio의 신청·검토 결과는 AI Gateway의 호출 설정으로 이어지고, LLM과 도구 호출은 프로젝트별 관측 기록을 남깁니다.",
+  "groups": [
+    {
+      "id": "control",
+      "label": "Control Plane",
+      "members": [
+        "studio",
+        "review"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data Plane",
+      "members": [
+        "gateway"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "studio",
+      "col": 0,
+      "row": 0,
+      "label": "AI Studio",
+      "sub": "신청·설정",
+      "kind": "proc"
+    },
+    {
+      "id": "review",
+      "col": 0,
+      "row": 1,
+      "label": "필요 항목 검토",
+      "sub": "비용·보안",
+      "kind": "query"
+    },
+    {
+      "id": "service",
+      "col": 1,
+      "row": 0,
+      "label": "AI 서비스",
+      "sub": "Agent 포함",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 2,
+      "label": "AI Gateway",
+      "sub": "모델·예산·호출 한도",
+      "kind": "proc"
+    },
+    {
+      "id": "provider",
+      "col": 2,
+      "row": 1,
+      "label": "LLM Provider",
+      "sub": "외부·사내 자체 서빙",
+      "kind": "sink"
+    },
+    {
+      "id": "mcp",
+      "col": 2,
+      "row": 2,
+      "label": "MCP 서버",
+      "sub": "Agent 도구",
+      "kind": "sink"
+    },
+    {
+      "id": "observe",
+      "col": 1,
+      "row": 3,
+      "label": "Observability",
+      "sub": "Langfuse·Grafana·Slack",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "studio",
+      "to": "review",
+      "label": "검토 요청"
+    },
+    {
+      "from": "studio",
+      "to": "gateway",
+      "label": "설정 반영",
+      "dashed": true
+    },
+    {
+      "from": "service",
+      "to": "gateway",
+      "label": "Virtual Key"
+    },
+    {
+      "from": "gateway",
+      "to": "provider",
+      "label": "모델 호출"
+    },
+    {
+      "from": "gateway",
+      "to": "mcp",
+      "label": "도구 호출"
+    },
+    {
+      "from": "gateway",
+      "to": "observe",
+      "label": "호출 기록"
+    }
+  ]
+}

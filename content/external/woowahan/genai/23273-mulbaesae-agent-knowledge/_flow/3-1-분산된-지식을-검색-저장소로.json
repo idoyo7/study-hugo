@@ -1,0 +1,100 @@
+{
+  "caption": "여러 사내 소스의 데이터는 Airflow 파이프라인에서 전처리와 임베딩을 거쳐 PGVector에 모이고 Retriever의 검색에 활용됩니다.",
+  "groups": [
+    {
+      "id": "pipeline",
+      "label": "Airflow 파이프라인",
+      "members": [
+        "preprocessing",
+        "embedding",
+        "vector"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "office",
+      "col": 0,
+      "row": 0,
+      "label": "사내 지식",
+      "sub": "사내 포털·Wiki·Slack",
+      "kind": "src"
+    },
+    {
+      "id": "catalog",
+      "col": 0,
+      "row": 1,
+      "label": "데이터 카탈로그",
+      "kind": "src"
+    },
+    {
+      "id": "work",
+      "col": 0,
+      "row": 2,
+      "label": "업무 자료",
+      "sub": "Jira·Google Drive",
+      "kind": "src"
+    },
+    {
+      "id": "preprocessing",
+      "col": 1,
+      "row": 0,
+      "label": "전처리",
+      "kind": "proc"
+    },
+    {
+      "id": "embedding",
+      "col": 1,
+      "row": 1,
+      "label": "임베딩",
+      "sub": "embedding-3-small",
+      "kind": "proc"
+    },
+    {
+      "id": "vector",
+      "col": 1,
+      "row": 2,
+      "label": "PGVector",
+      "kind": "store"
+    },
+    {
+      "id": "retriever",
+      "col": 2,
+      "row": 2,
+      "label": "Retriever",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "office",
+      "to": "preprocessing",
+      "label": "수집"
+    },
+    {
+      "from": "catalog",
+      "to": "preprocessing",
+      "label": "수집"
+    },
+    {
+      "from": "work",
+      "to": "preprocessing",
+      "label": "수집"
+    },
+    {
+      "from": "preprocessing",
+      "to": "embedding",
+      "label": "전처리 결과"
+    },
+    {
+      "from": "embedding",
+      "to": "vector",
+      "label": "벡터 저장"
+    },
+    {
+      "from": "vector",
+      "to": "retriever",
+      "label": "검색 자료"
+    }
+  ]
+}

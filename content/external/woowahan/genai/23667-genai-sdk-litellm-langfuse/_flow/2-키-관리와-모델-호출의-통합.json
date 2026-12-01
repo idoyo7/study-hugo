@@ -1,0 +1,96 @@
+{
+  "caption": "GenAI SDK는 Langfuse와 데이터베이스를 통한 키 관리, LiteLLM을 통한 외부 LLM 호출을 GenAIClient로 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "sdk",
+      "label": "GenAI SDK",
+      "members": [
+        "client",
+        "litellm",
+        "langfuse",
+        "db"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "sub": "프로젝트 키",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 0,
+      "label": "GenAIClient",
+      "kind": "proc"
+    },
+    {
+      "id": "litellm",
+      "col": 2,
+      "row": 0,
+      "label": "LiteLLM",
+      "sub": "Router",
+      "kind": "proc"
+    },
+    {
+      "id": "provider",
+      "col": 3,
+      "row": 0,
+      "label": "LLM 제공사",
+      "kind": "sink"
+    },
+    {
+      "id": "langfuse",
+      "col": 1,
+      "row": 1,
+      "label": "Langfuse",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 2,
+      "row": 1,
+      "label": "Langfuse DB",
+      "sub": "암호화된 자격 증명",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "client",
+      "label": "초기화"
+    },
+    {
+      "from": "client",
+      "to": "litellm",
+      "label": "호출"
+    },
+    {
+      "from": "litellm",
+      "to": "provider",
+      "label": "호출"
+    },
+    {
+      "from": "client",
+      "to": "langfuse",
+      "label": "연동",
+      "dashed": true
+    },
+    {
+      "from": "client",
+      "to": "db",
+      "label": "키 조회"
+    },
+    {
+      "from": "langfuse",
+      "to": "db",
+      "label": "키 저장"
+    }
+  ]
+}

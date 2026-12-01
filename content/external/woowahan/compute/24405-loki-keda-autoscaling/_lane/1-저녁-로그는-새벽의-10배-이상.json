@@ -1,0 +1,96 @@
+{
+  "caption": "로그 유입량은 새벽 최저점에서 초당 약 20만 건까지 줄었다가 저녁 최대 286만 건으로 늘어나 10배 이상 차이가 납니다.",
+  "note": "now 계열의 주요 시점과 요약값이며, 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "만 건/초",
+    "ticks": [
+      0,
+      100,
+      200,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "00:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100만 건/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "새벽 최저점",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20만 건/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "06:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "약 30만 건/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 210,
+          "label": "약 210만 건/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "18:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 280,
+          "label": "약 280만 건/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "최댓값",
+      "sub": "Max",
+      "segments": [
+        {
+          "start": 0,
+          "end": 286,
+          "label": "286만 건/초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 값",
+      "sub": "Last",
+      "segments": [
+        {
+          "start": 0,
+          "end": 271,
+          "label": "271만 건/초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

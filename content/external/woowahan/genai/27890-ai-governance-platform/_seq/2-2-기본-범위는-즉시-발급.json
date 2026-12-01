@@ -1,0 +1,83 @@
+{
+  "caption": "정책을 플랫폼에 담아 기본 허용 범위는 즉시 발급하고, 범위 밖 항목에만 필요한 사람의 검토를 붙입니다.",
+  "participants": [
+    {
+      "id": "applicant",
+      "label": "신청자"
+    },
+    {
+      "id": "studio",
+      "label": "AI Studio"
+    },
+    {
+      "id": "approval",
+      "label": "사내 승인 시스템"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "applicant",
+        "studio"
+      ],
+      "label": "과제 등록과 신청"
+    },
+    {
+      "note": [
+        "studio"
+      ],
+      "lines": [
+        "정책 파일로 신청값 평가",
+        "금지 정보·모델은 발급 전 차단"
+      ]
+    },
+    {
+      "alt": "기본 허용 범위",
+      "steps": [
+        {
+          "msg": [
+            "studio",
+            "applicant"
+          ],
+          "label": "승인 대기 없이 키 발급",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "범위 밖의 검토 대상",
+      "elseSteps": [
+        {
+          "msg": [
+            "studio",
+            "approval"
+          ],
+          "label": "필요 항목 검토 요청"
+        },
+        {
+          "note": [
+            "approval"
+          ],
+          "lines": [
+            "비용·보안의 독립 검토는 병렬",
+            "이미 허용된 모델은 먼저 사용"
+          ]
+        },
+        {
+          "msg": [
+            "approval",
+            "studio"
+          ],
+          "label": "승인 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "studio",
+            "applicant"
+          ],
+          "label": "승인된 설정으로 키 발급",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

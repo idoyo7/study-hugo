@@ -1,0 +1,66 @@
+{
+  "caption": "전처리 스크립트가 API 구현과 쿼리 키 설정에서 필요한 메타데이터만 JSON으로 추려 AI에 전달합니다.",
+  "nodes": [
+    {
+      "id": "api",
+      "col": 0,
+      "row": 0,
+      "label": "userApi.ts",
+      "sub": "API 내부 구현",
+      "kind": "src"
+    },
+    {
+      "id": "keys",
+      "col": 0,
+      "row": 2,
+      "label": "queryKeys.ts",
+      "sub": "도메인별 키 설정",
+      "kind": "src"
+    },
+    {
+      "id": "script",
+      "col": 1,
+      "row": 0,
+      "label": "전처리 스크립트",
+      "kind": "proc"
+    },
+    {
+      "id": "json",
+      "col": 2,
+      "row": 0,
+      "label": "요약 JSON",
+      "sub": "필수 메타데이터",
+      "kind": "proc"
+    },
+    {
+      "id": "ai",
+      "col": 2,
+      "row": 2,
+      "label": "AI",
+      "sub": "API 훅 생성",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "script",
+      "label": "추출"
+    },
+    {
+      "from": "keys",
+      "to": "script",
+      "label": "추출"
+    },
+    {
+      "from": "script",
+      "to": "json",
+      "label": "요약"
+    },
+    {
+      "from": "json",
+      "to": "ai",
+      "label": "전달"
+    }
+  ]
+}

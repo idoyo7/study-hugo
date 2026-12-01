@@ -1,0 +1,105 @@
+{
+  "caption": "1차 차단에서 누락된 계정만 5초 뒤 한 번 재시도하며, 복구되지 않은 계정은 Slack에 보고해 운영자가 확인합니다.",
+  "nodes": [
+    {
+      "id": "fanout",
+      "col": 0,
+      "row": 0,
+      "label": "1차 fan-out",
+      "sub": "전 계정 차단 시도",
+      "kind": "proc"
+    },
+    {
+      "id": "check",
+      "col": 1,
+      "row": 0,
+      "label": "누락 계정 확인",
+      "sub": "failed_accounts",
+      "kind": "query"
+    },
+    {
+      "id": "complete",
+      "col": 2,
+      "row": 0,
+      "label": "모두 보호 완료",
+      "kind": "sink"
+    },
+    {
+      "id": "wait",
+      "col": 1,
+      "row": 1,
+      "label": "재시도 대기",
+      "sub": "5초",
+      "kind": "proc"
+    },
+    {
+      "id": "retry",
+      "col": 1,
+      "row": 2,
+      "label": "누락 계정 재시도",
+      "sub": "등록된 IP는 중복 생략",
+      "kind": "proc"
+    },
+    {
+      "id": "remaining",
+      "col": 1,
+      "row": 3,
+      "label": "잔여 누락 확인",
+      "kind": "query"
+    },
+    {
+      "id": "recovered",
+      "col": 2,
+      "row": 3,
+      "label": "균등 보호 회복",
+      "kind": "sink"
+    },
+    {
+      "id": "slack",
+      "col": 0,
+      "row": 3,
+      "label": "Slack 보고",
+      "sub": "운영자 확인",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fanout",
+      "to": "check",
+      "label": "결과"
+    },
+    {
+      "from": "check",
+      "to": "complete",
+      "label": "없음"
+    },
+    {
+      "from": "check",
+      "to": "wait",
+      "label": "누락 있음",
+      "dashed": true
+    },
+    {
+      "from": "wait",
+      "to": "retry",
+      "label": "1회"
+    },
+    {
+      "from": "retry",
+      "to": "remaining",
+      "label": "재확인"
+    },
+    {
+      "from": "remaining",
+      "to": "recovered",
+      "label": "없음"
+    },
+    {
+      "from": "remaining",
+      "to": "slack",
+      "label": "잔여",
+      "dashed": true
+    }
+  ]
+}

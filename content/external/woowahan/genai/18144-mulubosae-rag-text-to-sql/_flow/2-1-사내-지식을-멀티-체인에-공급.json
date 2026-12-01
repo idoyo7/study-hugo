@@ -1,0 +1,107 @@
+{
+  "caption": "DataCatalog·DataGov·Wiki의 사내 지식은 전처리와 임베딩을 거쳐 VectorDB에 저장되고, Langserve의 RAG 멀티 체인에 공급됩니다.",
+  "groups": [
+    {
+      "id": "pipeline",
+      "label": "Airflow 데이터 파이프라인",
+      "members": [
+        "preprocess",
+        "embedding",
+        "vectors"
+      ]
+    },
+    {
+      "id": "serving",
+      "label": "Langserve",
+      "members": [
+        "chains"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "catalog",
+      "col": 0,
+      "row": 0,
+      "label": "DataCatalog",
+      "kind": "src"
+    },
+    {
+      "id": "governance",
+      "col": 0,
+      "row": 1,
+      "label": "DataGov",
+      "kind": "src"
+    },
+    {
+      "id": "wiki",
+      "col": 0,
+      "row": 2,
+      "label": "Wiki",
+      "kind": "src"
+    },
+    {
+      "id": "preprocess",
+      "col": 1,
+      "row": 0,
+      "label": "전처리",
+      "sub": "LangChain",
+      "kind": "proc"
+    },
+    {
+      "id": "embedding",
+      "col": 1,
+      "row": 1,
+      "label": "OpenAI 임베딩",
+      "kind": "proc"
+    },
+    {
+      "id": "vectors",
+      "col": 1,
+      "row": 2,
+      "label": "VectorDB",
+      "sub": "영역별 임베딩 인덱스",
+      "kind": "store"
+    },
+    {
+      "id": "chains",
+      "col": 2,
+      "row": 2,
+      "label": "RAG 멀티 체인",
+      "sub": "retriever",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "catalog",
+      "to": "preprocess",
+      "label": "수집"
+    },
+    {
+      "from": "governance",
+      "to": "preprocess",
+      "label": "수집"
+    },
+    {
+      "from": "wiki",
+      "to": "preprocess",
+      "label": "수집"
+    },
+    {
+      "from": "preprocess",
+      "to": "embedding",
+      "label": "문서 전달"
+    },
+    {
+      "from": "embedding",
+      "to": "vectors",
+      "label": "벡터 저장"
+    },
+    {
+      "from": "vectors",
+      "to": "chains",
+      "label": "검색 결과"
+    }
+  ]
+}

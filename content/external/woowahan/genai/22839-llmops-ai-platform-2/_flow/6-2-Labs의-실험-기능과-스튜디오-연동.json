@@ -1,0 +1,82 @@
+{
+  "caption": "GenAI Labs는 Gradio 화면에 SDK·커스텀 평가·멀티모달 입력을 결합하고 Langfuse API/SDK로 Studio와 연결합니다.",
+  "groups": [
+    {
+      "id": "labs",
+      "label": "GenAI Labs",
+      "members": [
+        "web",
+        "sdk",
+        "evaluation",
+        "api"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "col": 0,
+      "row": 1,
+      "label": "Gradio 웹 앱",
+      "sub": "멀티모달 입력",
+      "kind": "src"
+    },
+    {
+      "id": "sdk",
+      "col": 1,
+      "row": 0,
+      "label": "GenAI SDK",
+      "kind": "proc"
+    },
+    {
+      "id": "evaluation",
+      "col": 1,
+      "row": 1,
+      "label": "커스텀 평가",
+      "sub": "코드로 정의한 함수",
+      "kind": "query"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 2,
+      "label": "Langfuse API/SDK",
+      "kind": "proc"
+    },
+    {
+      "id": "studio",
+      "col": 2,
+      "row": 1,
+      "label": "GenAI Studio",
+      "sub": "프롬프트·데이터셋·결과",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "web",
+      "to": "sdk",
+      "label": "호출"
+    },
+    {
+      "from": "web",
+      "to": "evaluation",
+      "label": "평가"
+    },
+    {
+      "from": "web",
+      "to": "api",
+      "label": "연동"
+    },
+    {
+      "from": "sdk",
+      "to": "studio",
+      "label": "연동"
+    },
+    {
+      "from": "api",
+      "to": "studio",
+      "label": "연동"
+    }
+  ]
+}

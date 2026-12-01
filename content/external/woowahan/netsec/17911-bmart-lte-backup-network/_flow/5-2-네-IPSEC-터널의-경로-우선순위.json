@@ -1,0 +1,60 @@
+{
+  "caption": "네 IPSEC 터널의 AD 설계값은 WAN1·MAIN 10, WAN2·MAIN 20, WAN1·DR 30, WAN2·DR 40이며, WAN1 장애 시 두 번째 경로를 활성화합니다.",
+  "nodes": [
+    {
+      "id": "wan1",
+      "col": 0,
+      "row": 1,
+      "label": "메인 회선",
+      "sub": "WAN1 · 유선 모뎀",
+      "kind": "proc"
+    },
+    {
+      "id": "main-idc",
+      "col": 1,
+      "row": 0,
+      "label": "MAIN IDC",
+      "kind": "sink"
+    },
+    {
+      "id": "wan2",
+      "col": 2,
+      "row": 1,
+      "label": "백업 회선",
+      "sub": "WAN2 · LTE 모뎀",
+      "kind": "proc"
+    },
+    {
+      "id": "dr-idc",
+      "col": 1,
+      "row": 2,
+      "label": "DR IDC",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "wan1",
+      "to": "main-idc",
+      "label": "① AD 10"
+    },
+    {
+      "from": "wan2",
+      "to": "main-idc",
+      "label": "② AD 20",
+      "dashed": true
+    },
+    {
+      "from": "wan1",
+      "to": "dr-idc",
+      "label": "③ AD 30",
+      "dashed": true
+    },
+    {
+      "from": "wan2",
+      "to": "dr-idc",
+      "label": "④ AD 40",
+      "dashed": true
+    }
+  ]
+}

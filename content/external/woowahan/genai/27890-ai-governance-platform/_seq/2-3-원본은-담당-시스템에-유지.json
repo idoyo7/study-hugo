@@ -1,0 +1,93 @@
+{
+  "caption": "AI Studio는 각 시스템의 원본을 연결하고, 승인과 필수 설정을 확인한 뒤 Gateway의 프로젝트 설정으로 키를 발급합니다.",
+  "participants": [
+    {
+      "id": "catalog",
+      "label": "서비스 카탈로그"
+    },
+    {
+      "id": "studio",
+      "label": "AI Studio"
+    },
+    {
+      "id": "approval",
+      "label": "사내 승인 시스템"
+    },
+    {
+      "id": "gateway",
+      "label": "AI Gateway"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "studio",
+        "catalog"
+      ],
+      "label": "서비스 정보 조회"
+    },
+    {
+      "msg": [
+        "catalog",
+        "studio"
+      ],
+      "label": "담당자·용도·문서",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "studio",
+        "approval"
+      ],
+      "label": "비용·보안 검토 요청"
+    },
+    {
+      "msg": [
+        "approval",
+        "studio"
+      ],
+      "label": "검토 상태와 승인 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "studio",
+        "gateway"
+      ],
+      "label": "승인된 설정 등록"
+    },
+    {
+      "note": [
+        "gateway"
+      ],
+      "lines": [
+        "예산·허용 모델·RPM·TPM의 원본"
+      ]
+    },
+    {
+      "note": [
+        "studio",
+        "gateway"
+      ],
+      "lines": [
+        "필요한 승인과 필수 설정 확인",
+        "키는 소속 프로젝트 설정 상속"
+      ]
+    },
+    {
+      "msg": [
+        "studio",
+        "gateway"
+      ],
+      "label": "프로젝트 키 발급 요청"
+    },
+    {
+      "msg": [
+        "gateway",
+        "studio"
+      ],
+      "label": "Virtual Key",
+      "dashed": true
+    }
+  ]
+}

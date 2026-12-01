@@ -1,0 +1,41 @@
+{
+  "caption": "DB가 두 개인 모듈러 샤딩 예시에서는 PK를 2로 나눈 나머지에 따라 1·3·5·7은 DB 1에, 2·4·6·8은 DB 2에 저장됩니다.",
+  "nodes": [
+    {
+      "id": "router",
+      "col": 0,
+      "row": 1,
+      "label": "라우터",
+      "sub": "PK % DB 수",
+      "kind": "query"
+    },
+    {
+      "id": "db1",
+      "col": 1,
+      "row": 0,
+      "label": "DB 1",
+      "sub": "PK 1 · 3 · 5 · 7",
+      "kind": "store"
+    },
+    {
+      "id": "db2",
+      "col": 1,
+      "row": 2,
+      "label": "DB 2",
+      "sub": "PK 2 · 4 · 6 · 8",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "router",
+      "to": "db1",
+      "label": "나머지 1"
+    },
+    {
+      "from": "router",
+      "to": "db2",
+      "label": "나머지 0"
+    }
+  ]
+}

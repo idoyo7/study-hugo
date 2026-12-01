@@ -1,0 +1,78 @@
+{
+  "caption": "이 환경에서는 기존 Pod의 종료를 30초 지연해 Target Group 갱신 시간을 확보하자 새 Pod 생성과 기존 Pod 삭제 시점의 응답 에러를 해결할 수 있었습니다.",
+  "participants": [
+    {
+      "id": "deployment",
+      "label": "Deployment"
+    },
+    {
+      "id": "old",
+      "label": "기존 Pod"
+    },
+    {
+      "id": "target",
+      "label": "Target Group"
+    },
+    {
+      "id": "new",
+      "label": "새 Pod"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "deployment",
+        "new"
+      ],
+      "label": "1. 새 Pod 생성"
+    },
+    {
+      "msg": [
+        "new",
+        "deployment"
+      ],
+      "label": "2. ready",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "deployment",
+        "old"
+      ],
+      "label": "3. 종료 절차"
+    },
+    {
+      "note": [
+        "old"
+      ],
+      "lines": [
+        "preStop hook",
+        "이 환경의 설정값: 30초 지연"
+      ]
+    },
+    {
+      "note": [
+        "target",
+        "new"
+      ],
+      "lines": [
+        "지연 중 Target Group 갱신",
+        "새 Pod로 요청할 준비 완료"
+      ]
+    },
+    {
+      "msg": [
+        "deployment",
+        "old"
+      ],
+      "label": "4. 지연 후 삭제"
+    },
+    {
+      "msg": [
+        "target",
+        "new"
+      ],
+      "label": "5. 요청 전달"
+    }
+  ]
+}

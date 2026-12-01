@@ -1,0 +1,58 @@
+{
+  "caption": "검토한 배포 잡 방식은 Job2와 Job4 사이에 Config Check Job을 추가해 Config Checker와 API 요청·응답을 주고받습니다.",
+  "participants": [
+    {
+      "id": "pipeline",
+      "label": "배포 파이프라인"
+    },
+    {
+      "id": "check-job",
+      "label": "Config Check Job"
+    },
+    {
+      "id": "checker",
+      "label": "Config Checker"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "pipeline"
+      ],
+      "lines": [
+        "Job1 · Job2 실행"
+      ]
+    },
+    {
+      "msg": [
+        "pipeline",
+        "check-job"
+      ],
+      "label": "1. 점검 잡 실행"
+    },
+    {
+      "msg": [
+        "check-job",
+        "checker"
+      ],
+      "label": "2. API 요청"
+    },
+    {
+      "msg": [
+        "checker",
+        "check-job"
+      ],
+      "label": "3. API 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "pipeline",
+        "check-job"
+      ],
+      "lines": [
+        "점검 잡 이후 Job4와 후속 잡 진행"
+      ]
+    }
+  ]
+}

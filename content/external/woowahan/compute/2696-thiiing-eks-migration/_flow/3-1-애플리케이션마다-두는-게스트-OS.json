@@ -1,0 +1,105 @@
+{
+  "caption": "VM 구조에서는 애플리케이션마다 라이브러리와 Guest OS를 갖추고, 공통 Hypervisor 아래에 호스트 OS와 인프라를 둡니다.",
+  "groups": [
+    {
+      "id": "vm1",
+      "label": "VM 1",
+      "members": [
+        "app1"
+      ]
+    },
+    {
+      "id": "vm2",
+      "label": "VM 2",
+      "members": [
+        "app2"
+      ]
+    },
+    {
+      "id": "vm3",
+      "label": "VM 3",
+      "members": [
+        "app3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app1",
+      "col": 0,
+      "row": 0,
+      "label": "App 1",
+      "sub": "Bins/Libs · Guest OS",
+      "kind": "proc"
+    },
+    {
+      "id": "app2",
+      "col": 1,
+      "row": 0,
+      "label": "App 2",
+      "sub": "Bins/Libs · Guest OS",
+      "kind": "proc"
+    },
+    {
+      "id": "app3",
+      "col": 2,
+      "row": 0,
+      "label": "App 3",
+      "sub": "Bins/Libs · Guest OS",
+      "kind": "proc"
+    },
+    {
+      "id": "hypervisor",
+      "col": 1,
+      "row": 1,
+      "label": "Hypervisor",
+      "kind": "proc"
+    },
+    {
+      "id": "host",
+      "col": 1,
+      "row": 2,
+      "label": "호스트 OS",
+      "kind": "proc"
+    },
+    {
+      "id": "infra",
+      "col": 1,
+      "row": 3,
+      "label": "인프라",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app1",
+      "to": "hypervisor",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "app2",
+      "to": "hypervisor",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "app3",
+      "to": "hypervisor",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "hypervisor",
+      "to": "host",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "host",
+      "to": "infra",
+      "label": "기반",
+      "dashed": true
+    }
+  ]
+}

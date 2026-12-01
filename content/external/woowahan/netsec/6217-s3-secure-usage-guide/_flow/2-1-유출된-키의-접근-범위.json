@@ -1,0 +1,72 @@
+{
+  "caption": "원문의 키 유출 시나리오에서는 서비스 계정의 일반 데이터만 노출되며, 보안 계정 접근 권한이 없는 키로는 분리된 민감 버킷에 접근할 수 없습니다.",
+  "groups": [
+    {
+      "id": "service",
+      "label": "서비스 계정",
+      "members": [
+        "normal"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "보안 계정",
+      "members": [
+        "sensitive"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "attacker",
+      "col": 0,
+      "row": 1,
+      "label": "공격자",
+      "kind": "src"
+    },
+    {
+      "id": "key",
+      "col": 1,
+      "row": 1,
+      "label": "유출된 Accesskey",
+      "sub": "서비스 계정 S3:*",
+      "kind": "store"
+    },
+    {
+      "id": "normal",
+      "col": 2,
+      "row": 0,
+      "label": "일반 버킷",
+      "sub": "Garbage data · Test data",
+      "kind": "store"
+    },
+    {
+      "id": "sensitive",
+      "col": 2,
+      "row": 2,
+      "label": "민감 버킷",
+      "sub": "개인정보·중요 정보",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "attacker",
+      "to": "key",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "key",
+      "to": "normal",
+      "label": "조회",
+      "dashed": true
+    },
+    {
+      "from": "key",
+      "to": "sensitive",
+      "label": "권한 없음",
+      "dashed": true
+    }
+  ]
+}

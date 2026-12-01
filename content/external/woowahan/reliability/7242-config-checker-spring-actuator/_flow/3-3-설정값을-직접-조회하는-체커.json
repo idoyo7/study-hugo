@@ -1,0 +1,53 @@
+{
+  "caption": "채택한 pull 방식에서는 Config Checker가 각 서비스 웹서버의 Actuator에 API 요청을 보내 적용된 설정값을 가져옵니다.",
+  "nodes": [
+    {
+      "id": "checker",
+      "col": 0,
+      "row": 1,
+      "label": "Config Checker",
+      "kind": "query"
+    },
+    {
+      "id": "server-a",
+      "col": 1,
+      "row": 0,
+      "label": "서비스 웹서버",
+      "sub": "Actuator",
+      "kind": "proc"
+    },
+    {
+      "id": "server-b",
+      "col": 1,
+      "row": 1,
+      "label": "서비스 웹서버",
+      "sub": "Actuator",
+      "kind": "proc"
+    },
+    {
+      "id": "server-c",
+      "col": 1,
+      "row": 2,
+      "label": "서비스 웹서버",
+      "sub": "Actuator",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "checker",
+      "to": "server-a",
+      "label": "조회"
+    },
+    {
+      "from": "checker",
+      "to": "server-b",
+      "label": "조회"
+    },
+    {
+      "from": "checker",
+      "to": "server-c",
+      "label": "조회"
+    }
+  ]
+}

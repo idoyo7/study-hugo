@@ -1,0 +1,69 @@
+{
+  "caption": "서비스 계정에 혼재한 민감 정보를 보안 계정으로 분리하면, Security Role을 가진 보안팀 담당자가 민감 버킷의 이름과 태그를 일관되게 관리할 수 있습니다.",
+  "groups": [
+    {
+      "id": "service",
+      "label": "서비스 계정들",
+      "members": [
+        "normal",
+        "mixed"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "보안 계정",
+      "members": [
+        "admin",
+        "sensitive"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "normal",
+      "col": 0,
+      "row": 0,
+      "label": "일반 버킷",
+      "sub": "비민감 정보",
+      "kind": "store"
+    },
+    {
+      "id": "mixed",
+      "col": 0,
+      "row": 1,
+      "label": "분리 대상 버킷",
+      "sub": "민감 정보 단독·혼재",
+      "kind": "store"
+    },
+    {
+      "id": "admin",
+      "col": 1,
+      "row": 0,
+      "label": "보안팀 담당자",
+      "sub": "Security Role",
+      "kind": "src"
+    },
+    {
+      "id": "sensitive",
+      "col": 1,
+      "row": 1,
+      "label": "민감 버킷",
+      "sub": "이름·태그 규칙",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mixed",
+      "to": "sensitive",
+      "label": "분리",
+      "dashed": true
+    },
+    {
+      "from": "admin",
+      "to": "sensitive",
+      "label": "생성·관리",
+      "dashed": true
+    }
+  ]
+}

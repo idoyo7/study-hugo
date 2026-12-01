@@ -1,0 +1,114 @@
+{
+  "caption": "8·16개 스레드에서 두 DB 모두 r5.2xlarge의 지연 값이 r5.xlarge보다 낮으며, 같은 크기에서는 Aurora MySQL의 지연 값이 더 낮습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 원문 LATENCY 축에 단위 미표기",
+  "axis": {
+    "kind": "linear",
+    "max": 250,
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ]
+  },
+  "lanes": [
+    {
+      "label": "MySQL · 8개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42,
+          "label": "지연 약 42",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 8개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 73,
+          "label": "지연 약 73",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 8개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "지연 약 29",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 8개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 67,
+          "label": "지연 약 67",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 16개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 63,
+          "label": "지연 약 63",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 16개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 82,
+          "label": "지연 약 82",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 16개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "label": "지연 약 29",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 16개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "지연 약 55",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

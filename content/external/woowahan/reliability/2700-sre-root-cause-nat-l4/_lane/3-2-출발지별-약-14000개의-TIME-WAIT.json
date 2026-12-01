@@ -1,0 +1,89 @@
+{
+  "caption": "세 출발지의 TIME_WAIT가 각각 약 14000개에 이른 부하 테스트에서 A 서비스의 5xx가 재현됐습니다.",
+  "note": "상단·중단·하단은 원문 캡처 위치이며, 막대 값은 각 캡처에 표시된 소켓 수입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 15000,
+    "unit": "개",
+    "ticks": [
+      0,
+      5000,
+      10000,
+      15000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "상단 캡처",
+      "sub": "ESTABLISHED",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "상단 캡처",
+      "sub": "TIME_WAIT",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14189,
+          "label": "14,189개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "중단 캡처",
+      "sub": "TIME_WAIT",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14138,
+          "label": "14,138개",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "하단 캡처",
+      "sub": "ESTABLISHED",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "하단 캡처",
+      "sub": "SYN_RECV",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "하단 캡처",
+      "sub": "TIME_WAIT",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14222,
+          "label": "14,222개",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

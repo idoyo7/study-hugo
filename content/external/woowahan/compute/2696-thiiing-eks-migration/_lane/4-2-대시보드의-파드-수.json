@@ -1,0 +1,99 @@
+{
+  "caption": "Grafana 화면은 전체 Pod 수 82개와 서비스 Pod 수 6개를 표시하며, 개별 Pod Count 범례에도 항목별 평균값을 제공합니다.",
+  "note": "원문 화면의 표시값이며, 잘린 범례 항목은 판독 가능한 수치만 옮겼습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 90,
+    "unit": "개",
+    "ticks": [
+      0,
+      30,
+      60,
+      90
+    ]
+  },
+  "lanes": [
+    {
+      "label": "전체 Pod",
+      "segments": [
+        {
+          "start": 0,
+          "end": 82,
+          "label": "82개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서비스 Pod",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "6개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "ALB Ingress 1",
+      "sub": "Pod Count 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3.000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "ALB Ingress 2",
+      "sub": "Pod Count 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3.000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Alertmanager",
+      "sub": "Pod Count 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4.000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "aws-node 1",
+      "sub": "Pod Count 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3.000개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "aws-node 2",
+      "sub": "Pod Count 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2.000개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "caption": "AI플랫폼은 API 입출력이 바뀌는 Major 변경을 Blue Green으로 수동 배포하고, 로직·모델만 바뀌는 Minor·Patch 변경은 Rolling Update로 자동 배포합니다.",
+  "nodes": [
+    {
+      "id": "major",
+      "col": 0,
+      "row": 0,
+      "label": "API 입출력 변경",
+      "sub": "Major · 2.5.3 → 3.0.0",
+      "kind": "src"
+    },
+    {
+      "id": "minor",
+      "col": 0,
+      "row": 1,
+      "label": "로직 변경",
+      "sub": "Minor · 2.5.3 → 2.6.0",
+      "kind": "src"
+    },
+    {
+      "id": "patch",
+      "col": 0,
+      "row": 2,
+      "label": "모델 재학습",
+      "sub": "Patch · 2.5.3 → 2.5.4",
+      "kind": "src"
+    },
+    {
+      "id": "bluegreen",
+      "col": 1,
+      "row": 0,
+      "label": "Blue Green",
+      "sub": "수동 배포",
+      "kind": "sink"
+    },
+    {
+      "id": "rolling",
+      "col": 1,
+      "row": 2,
+      "label": "Rolling Update",
+      "sub": "무중단 자동 배포",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "major",
+      "to": "bluegreen",
+      "label": "배포"
+    },
+    {
+      "from": "minor",
+      "to": "rolling",
+      "label": "배포"
+    },
+    {
+      "from": "patch",
+      "to": "rolling",
+      "label": "배포"
+    }
+  ]
+}

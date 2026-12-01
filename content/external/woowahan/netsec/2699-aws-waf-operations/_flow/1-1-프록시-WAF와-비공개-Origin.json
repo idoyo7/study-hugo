@@ -1,0 +1,119 @@
+{
+  "caption": "VPC 프록시 구성은 Public WAF ELB 뒤의 WAF가 L7 요청을 검사하고, Private Origin ELB를 통해 WEB/WAS로 전달합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "members": [
+        "waf-elb",
+        "waf-a",
+        "waf-c",
+        "origin",
+        "web-a",
+        "web-c"
+      ],
+      "pad": 36
+    },
+    {
+      "id": "public",
+      "label": "Public Subnet",
+      "members": [
+        "waf-elb"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "private",
+      "label": "Private Subnet",
+      "members": [
+        "waf-a",
+        "waf-c",
+        "origin",
+        "web-a",
+        "web-c"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "waf-elb",
+      "col": 0,
+      "row": 1,
+      "label": "WAF ELB",
+      "kind": "src"
+    },
+    {
+      "id": "waf-a",
+      "col": 1,
+      "row": 0,
+      "label": "WAF",
+      "sub": "AZ A · 자동 확장",
+      "kind": "proc"
+    },
+    {
+      "id": "waf-c",
+      "col": 1,
+      "row": 2,
+      "label": "WAF",
+      "sub": "AZ C · 자동 확장",
+      "kind": "proc"
+    },
+    {
+      "id": "origin",
+      "col": 2,
+      "row": 1,
+      "label": "Origin ELB",
+      "kind": "proc"
+    },
+    {
+      "id": "web-a",
+      "col": 3,
+      "row": 0,
+      "label": "WEB/WAS",
+      "sub": "AZ A · 자동 확장",
+      "kind": "sink"
+    },
+    {
+      "id": "web-c",
+      "col": 3,
+      "row": 2,
+      "label": "WEB/WAS",
+      "sub": "AZ C · 자동 확장",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "waf-elb",
+      "to": "waf-a",
+      "label": "분산"
+    },
+    {
+      "from": "waf-elb",
+      "to": "waf-c",
+      "label": "분산"
+    },
+    {
+      "from": "waf-a",
+      "to": "origin",
+      "label": "검사 후"
+    },
+    {
+      "from": "waf-c",
+      "to": "origin",
+      "label": "검사 후"
+    },
+    {
+      "from": "origin",
+      "to": "web-a",
+      "label": "분산"
+    },
+    {
+      "from": "origin",
+      "to": "web-c",
+      "label": "분산"
+    }
+  ]
+}

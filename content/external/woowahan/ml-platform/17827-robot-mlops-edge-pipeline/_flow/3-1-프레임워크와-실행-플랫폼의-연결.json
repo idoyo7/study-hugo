@@ -1,0 +1,112 @@
+{
+  "caption": "원문에 제시된 TensorRT는 여러 딥러닝 프레임워크의 모델을 최적화하여 NVIDIA의 다양한 실행 플랫폼으로 연결합니다.",
+  "nodes": [
+    {
+      "id": "frameworks0",
+      "col": 0,
+      "row": 0,
+      "label": "Caffe2 · Chainer",
+      "kind": "src"
+    },
+    {
+      "id": "frameworks1",
+      "col": 0,
+      "row": 1,
+      "label": "PaddlePaddle\nPyTorch",
+      "kind": "src"
+    },
+    {
+      "id": "frameworks2",
+      "col": 0,
+      "row": 2,
+      "label": "TensorFlow · MXNet",
+      "kind": "src"
+    },
+    {
+      "id": "frameworks3",
+      "col": 0,
+      "row": 3,
+      "label": "Microsoft Cognitive Toolkit",
+      "sub": "theano",
+      "kind": "src"
+    },
+    {
+      "id": "tensorrt",
+      "col": 1,
+      "row": 1,
+      "label": "TensorRT",
+      "sub": "Optimizer · Runtime",
+      "kind": "proc"
+    },
+    {
+      "id": "tesla",
+      "col": 2,
+      "row": 0,
+      "label": "TESLA T4\nTESLA V100",
+      "kind": "sink"
+    },
+    {
+      "id": "jetson",
+      "col": 2,
+      "row": 1,
+      "label": "JETSON TX2",
+      "kind": "sink"
+    },
+    {
+      "id": "drive",
+      "col": 2,
+      "row": 2,
+      "label": "DRIVE PX 2",
+      "kind": "sink"
+    },
+    {
+      "id": "dla",
+      "col": 2,
+      "row": 3,
+      "label": "NVIDIA DLA",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "frameworks0",
+      "to": "tensorrt",
+      "label": "모델"
+    },
+    {
+      "from": "frameworks1",
+      "to": "tensorrt",
+      "label": "모델"
+    },
+    {
+      "from": "frameworks2",
+      "to": "tensorrt",
+      "label": "모델"
+    },
+    {
+      "from": "frameworks3",
+      "to": "tensorrt",
+      "label": "모델"
+    },
+    {
+      "from": "tensorrt",
+      "to": "tesla",
+      "label": "실행"
+    },
+    {
+      "from": "tensorrt",
+      "to": "jetson",
+      "label": "실행"
+    },
+    {
+      "from": "tensorrt",
+      "to": "drive",
+      "label": "실행"
+    },
+    {
+      "from": "tensorrt",
+      "to": "dla",
+      "label": "실행"
+    }
+  ]
+}

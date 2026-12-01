@@ -1,0 +1,57 @@
+{
+  "caption": "감염 서버는 C&C 서버에서 악성코드를 내려받거나 공격자 서버에 역방향 연결을 맺어 추가 명령을 받습니다.",
+  "participants": [
+    {
+      "id": "incident",
+      "label": "VPC 내 감염 서버"
+    },
+    {
+      "id": "cc",
+      "label": "C&C 서버"
+    },
+    {
+      "id": "attacker",
+      "label": "공격자 서버"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "악성코드 다운로드",
+      "steps": [
+        {
+          "msg": [
+            "incident",
+            "cc"
+          ],
+          "label": "악성코드 요청"
+        },
+        {
+          "msg": [
+            "cc",
+            "incident"
+          ],
+          "label": "악성코드 다운로드",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "역방향 연결",
+      "elseSteps": [
+        {
+          "msg": [
+            "incident",
+            "attacker"
+          ],
+          "label": "역방향 연결 수립"
+        },
+        {
+          "msg": [
+            "attacker",
+            "incident"
+          ],
+          "label": "명령제어",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "caption": "프로젝트 예산은 신청과 승인으로 정하고, 사용 중에는 경보와 호출 제한을 적용하며 승인된 변경을 다시 Gateway에 반영합니다.",
+  "participants": [
+    {
+      "id": "owner",
+      "label": "프로젝트 담당자"
+    },
+    {
+      "id": "studio",
+      "label": "AI Studio"
+    },
+    {
+      "id": "gateway",
+      "label": "AI Gateway"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "owner",
+        "studio"
+      ],
+      "label": "예산·한도 신청"
+    },
+    {
+      "msg": [
+        "studio",
+        "gateway"
+      ],
+      "label": "승인된 예산 반영"
+    },
+    {
+      "msg": [
+        "gateway",
+        "slack"
+      ],
+      "label": "사용률 상승 경보"
+    },
+    {
+      "msg": [
+        "slack",
+        "owner"
+      ],
+      "label": "담당자 알림",
+      "dashed": true
+    },
+    {
+      "note": [
+        "gateway"
+      ],
+      "lines": [
+        "예산 소진 시 호출 제한"
+      ]
+    },
+    {
+      "msg": [
+        "owner",
+        "studio"
+      ],
+      "label": "필요한 예산 변경 신청"
+    },
+    {
+      "msg": [
+        "studio",
+        "gateway"
+      ],
+      "label": "승인된 변경 재반영"
+    }
+  ]
+}

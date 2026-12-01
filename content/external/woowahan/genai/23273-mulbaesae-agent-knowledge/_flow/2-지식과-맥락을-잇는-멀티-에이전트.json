@@ -1,0 +1,92 @@
+{
+  "caption": "FastAPI의 멀티 에이전트는 Slack 질문에 대화 맥락과 저장된 지식, MCP 조회 결과를 활용하며 실행 기록을 관측 도구에 남깁니다.",
+  "groups": [
+    {
+      "id": "app",
+      "label": "FastAPI",
+      "members": [
+        "agents"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "slack",
+      "col": 0,
+      "row": 0,
+      "label": "Slack",
+      "sub": "DM·채널",
+      "kind": "src"
+    },
+    {
+      "id": "memory",
+      "col": 0,
+      "row": 1,
+      "label": "대화 저장소",
+      "sub": "RDB/IMDB",
+      "kind": "store"
+    },
+    {
+      "id": "agents",
+      "col": 1,
+      "row": 0,
+      "label": "멀티 에이전트",
+      "kind": "proc"
+    },
+    {
+      "id": "mcp",
+      "col": 2,
+      "row": 0,
+      "label": "MCP 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "knowledge",
+      "col": 2,
+      "row": 1,
+      "label": "PGVector",
+      "sub": "사내 지식",
+      "kind": "store"
+    },
+    {
+      "id": "observability",
+      "col": 1,
+      "row": 2,
+      "label": "관측 도구",
+      "sub": "Langfuse·Grafana",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "slack",
+      "to": "agents",
+      "label": "질문"
+    },
+    {
+      "from": "slack",
+      "to": "memory",
+      "label": "대화 저장"
+    },
+    {
+      "from": "memory",
+      "to": "agents",
+      "label": "맥락"
+    },
+    {
+      "from": "knowledge",
+      "to": "agents",
+      "label": "검색 결과"
+    },
+    {
+      "from": "mcp",
+      "to": "agents",
+      "label": "조회 결과"
+    },
+    {
+      "from": "agents",
+      "to": "observability",
+      "label": "실행 기록"
+    }
+  ]
+}

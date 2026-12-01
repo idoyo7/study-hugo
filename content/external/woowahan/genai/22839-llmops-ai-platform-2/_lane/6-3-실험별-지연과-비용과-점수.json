@@ -1,0 +1,83 @@
+{
+  "caption": "실험 비교 화면에서 v20 Gemini 실행은 평균 지연 2.34초와 exact_match 0.9202를 기록해 v19 Gemini 실행보다 지연이 짧고 점수가 높았습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 앞의 두 실행은 그래프 왼쪽 순서로 식별했으며, 표에 보이는 마지막 세 실행은 각각 614개 항목입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 20,
+    "unit": "초",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "lanes": [
+    {
+      "label": "왼쪽 1번째",
+      "sub": "실행명 미표시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.2,
+          "label": "평균 지연 약 1.2초",
+          "sub": "평균 비용 약 $0.0045 · exact_match 약 0.86",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "왼쪽 2번째",
+      "sub": "실행명 미표시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15.5,
+          "label": "평균 지연 약 15.5초",
+          "sub": "평균 비용 약 $0.0021 · exact_match 약 0.85",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "v19 · GPT",
+      "sub": "gpt-4.1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.19,
+          "label": "평균 지연 1.19초",
+          "sub": "평균 비용 $0.004589 · exact_match 0.8599",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "v19 · Gemini",
+      "sub": "gemini-2.5-flash",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16.84,
+          "label": "평균 지연 16.84초",
+          "sub": "평균 비용 $0.002134 · exact_match 0.8485",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "v20 · Gemini",
+      "sub": "gemini-2.5-flash",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.34,
+          "label": "평균 지연 2.34초",
+          "sub": "평균 비용 $0.002117 · exact_match 0.9202",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "caption": "별도 AWS 계정과 VPC의 Gateway로 호출을 모으고, Bedrock은 IRSA로 인증하며 GCP는 고정 IP만 허용해 서비스의 직접 호출을 막습니다.",
+  "groups": [
+    {
+      "id": "service-account",
+      "label": "서비스 계정",
+      "members": [
+        "service",
+        "blocked"
+      ]
+    },
+    {
+      "id": "platform-account",
+      "label": "별도 계정·VPC",
+      "members": [
+        "studio",
+        "gateway",
+        "agent"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "service",
+      "col": 0,
+      "row": 1,
+      "label": "AI 호출 서비스",
+      "kind": "src"
+    },
+    {
+      "id": "blocked",
+      "col": 0,
+      "row": 3,
+      "label": "직접 호출 차단",
+      "sub": "Provider 직접 접근",
+      "kind": "sink"
+    },
+    {
+      "id": "studio",
+      "col": 1,
+      "row": 0,
+      "label": "AI Studio",
+      "sub": "정책·승인",
+      "kind": "proc"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "AI Gateway",
+      "sub": "원본 크레덴셜 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "agent",
+      "col": 1,
+      "row": 2,
+      "label": "Agent",
+      "sub": "공용 차트 배포",
+      "kind": "src"
+    },
+    {
+      "id": "bedrock",
+      "col": 2,
+      "row": 0,
+      "label": "Bedrock",
+      "sub": "IRSA 인증",
+      "kind": "sink"
+    },
+    {
+      "id": "gcp",
+      "col": 2,
+      "row": 2,
+      "label": "GCP",
+      "sub": "고정 IP만 허용",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service",
+      "to": "gateway",
+      "label": "호출"
+    },
+    {
+      "from": "service",
+      "to": "blocked",
+      "label": "직접 호출",
+      "dashed": true
+    },
+    {
+      "from": "studio",
+      "to": "gateway",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "agent",
+      "to": "gateway",
+      "label": "호출"
+    },
+    {
+      "from": "gateway",
+      "to": "bedrock",
+      "label": "IRSA"
+    },
+    {
+      "from": "gateway",
+      "to": "gcp",
+      "label": "고정 IP"
+    }
+  ]
+}

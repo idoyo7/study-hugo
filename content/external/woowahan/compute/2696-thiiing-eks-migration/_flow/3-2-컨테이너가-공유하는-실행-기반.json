@@ -1,0 +1,105 @@
+{
+  "caption": "컨테이너 구조에서는 애플리케이션과 라이브러리를 각각 묶고, 개별 Guest OS 없이 Container Runtime과 호스트 OS를 공유합니다.",
+  "groups": [
+    {
+      "id": "container1",
+      "label": "컨테이너 1",
+      "members": [
+        "app1"
+      ]
+    },
+    {
+      "id": "container2",
+      "label": "컨테이너 2",
+      "members": [
+        "app2"
+      ]
+    },
+    {
+      "id": "container3",
+      "label": "컨테이너 3",
+      "members": [
+        "app3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app1",
+      "col": 0,
+      "row": 0,
+      "label": "App 1",
+      "sub": "Bins/Libs",
+      "kind": "proc"
+    },
+    {
+      "id": "app2",
+      "col": 1,
+      "row": 0,
+      "label": "App 2",
+      "sub": "Bins/Libs",
+      "kind": "proc"
+    },
+    {
+      "id": "app3",
+      "col": 2,
+      "row": 0,
+      "label": "App 3",
+      "sub": "Bins/Libs",
+      "kind": "proc"
+    },
+    {
+      "id": "runtime",
+      "col": 1,
+      "row": 1,
+      "label": "Container Runtime",
+      "kind": "proc"
+    },
+    {
+      "id": "host",
+      "col": 1,
+      "row": 2,
+      "label": "호스트 OS",
+      "kind": "proc"
+    },
+    {
+      "id": "infra",
+      "col": 1,
+      "row": 3,
+      "label": "인프라",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app1",
+      "to": "runtime",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "app2",
+      "to": "runtime",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "app3",
+      "to": "runtime",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "runtime",
+      "to": "host",
+      "label": "기반",
+      "dashed": true
+    },
+    {
+      "from": "host",
+      "to": "infra",
+      "label": "기반",
+      "dashed": true
+    }
+  ]
+}

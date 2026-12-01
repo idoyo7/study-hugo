@@ -1,0 +1,53 @@
+{
+  "caption": "검토한 에이전트 방식에서는 각 프로젝트의 배포 스크립트가 Config Checker API를 호출하므로 프로젝트마다 스크립트 수정이 필요합니다.",
+  "nodes": [
+    {
+      "id": "checker",
+      "col": 0,
+      "row": 1,
+      "label": "Config Checker",
+      "kind": "query"
+    },
+    {
+      "id": "agent-a",
+      "col": 1,
+      "row": 0,
+      "label": "에이전트",
+      "sub": "배포 스크립트",
+      "kind": "src"
+    },
+    {
+      "id": "agent-b",
+      "col": 1,
+      "row": 1,
+      "label": "에이전트",
+      "sub": "배포 스크립트",
+      "kind": "src"
+    },
+    {
+      "id": "agent-c",
+      "col": 1,
+      "row": 2,
+      "label": "에이전트",
+      "sub": "배포 스크립트",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agent-a",
+      "to": "checker",
+      "label": "API 요청"
+    },
+    {
+      "from": "agent-b",
+      "to": "checker",
+      "label": "API 요청"
+    },
+    {
+      "from": "agent-c",
+      "to": "checker",
+      "label": "API 요청"
+    }
+  ]
+}

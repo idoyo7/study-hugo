@@ -1,0 +1,84 @@
+{
+  "caption": "람다 A가 NACL을 갱신하고 DynamoDB에 기록하기 전 람다 B가 점검하면, 중간 상태를 불일치로 판단해 update를 중단합니다.",
+  "participants": [
+    {
+      "id": "a",
+      "label": "차단 람다 A"
+    },
+    {
+      "id": "nacl",
+      "label": "계정별 NACL"
+    },
+    {
+      "id": "ddb",
+      "label": "DynamoDB"
+    },
+    {
+      "id": "b",
+      "label": "차단 람다 B"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "a"
+      ],
+      "lines": [
+        "sync_check 정상"
+      ]
+    },
+    {
+      "msg": [
+        "a",
+        "nacl"
+      ],
+      "label": "차단 룰 추가"
+    },
+    {
+      "msg": [
+        "b",
+        "nacl"
+      ],
+      "label": "룰 번호 목록 조회"
+    },
+    {
+      "msg": [
+        "nacl",
+        "b"
+      ],
+      "label": "새 룰 포함 목록",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "b",
+        "ddb"
+      ],
+      "label": "룰 번호 목록 조회"
+    },
+    {
+      "msg": [
+        "ddb",
+        "b"
+      ],
+      "label": "새 기록 없는 목록",
+      "dashed": true
+    },
+    {
+      "note": [
+        "b"
+      ],
+      "lines": [
+        "중간 상태를 불일치로 판단",
+        "update 중단"
+      ]
+    },
+    {
+      "msg": [
+        "a",
+        "ddb"
+      ],
+      "label": "새 차단 이력 기록"
+    }
+  ]
+}

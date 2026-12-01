@@ -1,0 +1,122 @@
+{
+  "caption": "클라이언트는 연결할 때 도구 목록을 파악하고, LLM이 상품 조회 도구를 선택하면 MCP 서버를 통해 장보기쇼핑 API의 결과를 받아 사용자에게 응답합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "client",
+      "label": "Cursor\nMCP Client"
+    },
+    {
+      "id": "server",
+      "label": "MCP Server"
+    },
+    {
+      "id": "api",
+      "label": "장보기쇼핑 API"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client",
+        "server"
+      ],
+      "lines": [
+        "서버 부팅: @mcp.tool 함수 등록",
+        "클라이언트 연결 시 도구 목록 조회"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "list_tools 호출"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "도구 목록",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "user",
+        "llm"
+      ],
+      "label": "B마트 상품 조회 요청"
+    },
+    {
+      "note": [
+        "llm",
+        "client"
+      ],
+      "lines": [
+        "도구 설명·파라미터 분석",
+        "부족한 입력은 사용자에게 안내"
+      ]
+    },
+    {
+      "msg": [
+        "llm",
+        "client"
+      ],
+      "label": "get_products 선택"
+    },
+    {
+      "msg": [
+        "client",
+        "server"
+      ],
+      "label": "call_tool 호출"
+    },
+    {
+      "msg": [
+        "server",
+        "api"
+      ],
+      "label": "상품 조회 요청"
+    },
+    {
+      "msg": [
+        "api",
+        "server"
+      ],
+      "label": "상품 데이터",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "포맷팅한 결과 문자열",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "llm"
+      ],
+      "label": "처리 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "llm",
+        "user"
+      ],
+      "label": "상품 정보 응답",
+      "dashed": true
+    }
+  ]
+}

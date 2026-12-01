@@ -1,0 +1,114 @@
+{
+  "caption": "대시보드 예시에서 claude-3-5-sonnet-20240620의 최대 입력 토큰은 3,043,668개, 최대 출력 토큰은 104,759개로 다른 표시 모델보다 많습니다.",
+  "note": "막대는 최댓값이며 평균을 함께 표기합니다. 입력은 10분 단위이며, 가려진 프로젝트명은 제외했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 3200000,
+    "unit": " 토큰",
+    "ticks": [
+      0,
+      800000,
+      1600000,
+      2400000,
+      3200000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "입력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3043668,
+          "label": "claude-3-5-sonnet-20240620",
+          "sub": "최대 3,043,668 · 평균 40,361",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "입력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "claude-3-sonnet-20240229",
+          "sub": "최대 60 · 평균 0.297",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "입력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 144,
+          "label": "gpt-4o-2024-08-06",
+          "sub": "최대 144 · 평균 0.337",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "입력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "label": "gpt-4o-mini",
+          "sub": "최대 48 · 평균 0.145",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "출력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 104759,
+          "label": "claude-3-5-sonnet-20240620",
+          "sub": "최대 104,759 · 평균 2,119",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "출력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "claude-3-sonnet-20240229",
+          "sub": "최대 100 · 평균 0.495",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "출력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "gpt-4o-2024-08-06",
+          "sub": "최대 60 · 평균 0.141",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "출력 토큰",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "gpt-4o-mini",
+          "sub": "최대 18 · 평균 0.0542",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

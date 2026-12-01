@@ -1,0 +1,79 @@
+{
+  "caption": "Gateway와 Langfuse의 프로젝트 기록을 역할별 대시보드와 Slack 경보로 제공해 담당자가 필요한 운영 정보를 확인하게 합니다.",
+  "nodes": [
+    {
+      "id": "gateway",
+      "col": 0,
+      "row": 0,
+      "label": "AI Gateway",
+      "sub": "비용·토큰·예산 사용량",
+      "kind": "src"
+    },
+    {
+      "id": "langfuse",
+      "col": 0,
+      "row": 2,
+      "label": "Langfuse",
+      "sub": "트레이스·프롬프트·응답",
+      "kind": "src"
+    },
+    {
+      "id": "records",
+      "col": 1,
+      "row": 1,
+      "label": "프로젝트 기록",
+      "kind": "store"
+    },
+    {
+      "id": "slack",
+      "col": 2,
+      "row": 0,
+      "label": "Slack 경보",
+      "sub": "비용·운영·과제 담당",
+      "kind": "sink"
+    },
+    {
+      "id": "user",
+      "col": 2,
+      "row": 1,
+      "label": "사용자 대시보드",
+      "sub": "프로젝트 담당자",
+      "kind": "sink"
+    },
+    {
+      "id": "platform",
+      "col": 2,
+      "row": 2,
+      "label": "플랫폼 대시보드",
+      "sub": "AI플랫폼",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gateway",
+      "to": "records",
+      "label": "비용·토큰"
+    },
+    {
+      "from": "langfuse",
+      "to": "records",
+      "label": "트레이스"
+    },
+    {
+      "from": "records",
+      "to": "slack",
+      "label": "경보"
+    },
+    {
+      "from": "records",
+      "to": "user",
+      "label": "비용·캐시"
+    },
+    {
+      "from": "records",
+      "to": "platform",
+      "label": "지연·오류"
+    }
+  ]
+}

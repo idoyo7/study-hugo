@@ -1,0 +1,80 @@
+{
+  "caption": "Slack 답변에는 생성 쿼리의 검증 결과가 부가 설명으로 제공되며, 사용자의 긍정·부정 평가는 GPT 캐시에 반영됩니다.",
+  "participants": [
+    {
+      "id": "slack",
+      "label": "SlackBot"
+    },
+    {
+      "id": "langserve",
+      "label": "Langserve"
+    },
+    {
+      "id": "validation",
+      "label": "쿼리 검증"
+    },
+    {
+      "id": "cache",
+      "label": "GPT 캐시"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "slack",
+        "langserve"
+      ],
+      "label": "1. 사용자 질문"
+    },
+    {
+      "msg": [
+        "langserve",
+        "slack"
+      ],
+      "label": "2. 모델 출력",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "slack",
+        "validation"
+      ],
+      "label": "3. 생성 쿼리 검증"
+    },
+    {
+      "msg": [
+        "validation",
+        "slack"
+      ],
+      "label": "4. 실행 가능 여부·오류",
+      "dashed": true
+    },
+    {
+      "note": [
+        "slack"
+      ],
+      "lines": [
+        "검증 결과를",
+        "답변의 부가 설명으로 제공"
+      ]
+    },
+    {
+      "note": [
+        "slack",
+        "cache"
+      ],
+      "lines": [
+        "사용자가 답변에 긍정·부정 평가",
+        "피드백은 Feedback RDB에 저장"
+      ]
+    },
+    {
+      "msg": [
+        "slack",
+        "cache"
+      ],
+      "label": "5. 저장한 평가 반영",
+      "dashed": true
+    }
+  ]
+}

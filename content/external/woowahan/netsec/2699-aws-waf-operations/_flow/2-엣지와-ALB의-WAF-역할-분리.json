@@ -1,0 +1,105 @@
+{
+  "caption": "CloudFront WAF에는 L7 DoS·임계치·IP 차단을 맡기고, VPC의 ALB WAF에는 웹 취약점 공격 차단을 맡기는 구성입니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "edge",
+      "label": "Global edge",
+      "members": [
+        "cloudfront"
+      ],
+      "pad": 16
+    },
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "members": [
+        "igw",
+        "alb",
+        "ec2-a",
+        "ec2-c"
+      ],
+      "pad": 36
+    },
+    {
+      "id": "public",
+      "label": "Public Subnet",
+      "members": [
+        "alb"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "private",
+      "label": "Private Subnet",
+      "members": [
+        "ec2-a",
+        "ec2-c"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cloudfront",
+      "col": 0,
+      "row": 1,
+      "label": "CloudFront WAF",
+      "sub": "L7 DoS · IP 차단\n임계치 조절",
+      "kind": "proc"
+    },
+    {
+      "id": "igw",
+      "col": 1,
+      "row": 1,
+      "label": "IGW",
+      "kind": "proc"
+    },
+    {
+      "id": "alb",
+      "col": 2,
+      "row": 1,
+      "label": "ALB WAF",
+      "sub": "웹 취약점 공격 차단",
+      "kind": "proc"
+    },
+    {
+      "id": "ec2-a",
+      "col": 3,
+      "row": 0,
+      "label": "EC2",
+      "sub": "AZ A · 자동 확장",
+      "kind": "sink"
+    },
+    {
+      "id": "ec2-c",
+      "col": 3,
+      "row": 2,
+      "label": "EC2",
+      "sub": "AZ C · 자동 확장",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cloudfront",
+      "to": "igw",
+      "label": "검사 후"
+    },
+    {
+      "from": "igw",
+      "to": "alb",
+      "label": "전달"
+    },
+    {
+      "from": "alb",
+      "to": "ec2-a",
+      "label": "허용"
+    },
+    {
+      "from": "alb",
+      "to": "ec2-c",
+      "label": "허용"
+    }
+  ]
+}

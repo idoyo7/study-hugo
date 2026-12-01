@@ -1,0 +1,98 @@
+{
+  "caption": "DevOps 도식은 계획부터 개발·검증·배포·운영을 거쳐 모니터링 결과가 다음 계획으로 돌아오는 지속적인 피드백 순환을 보여 줍니다.",
+  "nodes": [
+    {
+      "id": "plan",
+      "col": 0,
+      "row": 0,
+      "label": "계획",
+      "sub": "애자일 계획·관리",
+      "kind": "proc"
+    },
+    {
+      "id": "create",
+      "col": 1,
+      "row": 0,
+      "label": "개발",
+      "sub": "앱 개발·빌드 자동화",
+      "kind": "proc"
+    },
+    {
+      "id": "verify",
+      "col": 2,
+      "row": 0,
+      "label": "검증",
+      "sub": "기능·통합 테스트",
+      "kind": "proc"
+    },
+    {
+      "id": "package",
+      "col": 2,
+      "row": 1,
+      "label": "패키징",
+      "sub": "프로비저닝·패키징",
+      "kind": "proc"
+    },
+    {
+      "id": "release",
+      "col": 2,
+      "row": 2,
+      "label": "릴리스",
+      "sub": "배포 자동화·릴리스 조율",
+      "kind": "proc"
+    },
+    {
+      "id": "configure",
+      "col": 1,
+      "row": 2,
+      "label": "구성",
+      "sub": "구성 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "monitor",
+      "col": 0,
+      "row": 2,
+      "label": "모니터링",
+      "sub": "인프라·APM·로그 관리",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "create",
+      "label": "개발"
+    },
+    {
+      "from": "create",
+      "to": "verify",
+      "label": "검증"
+    },
+    {
+      "from": "verify",
+      "to": "package",
+      "label": "패키징"
+    },
+    {
+      "from": "package",
+      "to": "release",
+      "label": "릴리스"
+    },
+    {
+      "from": "release",
+      "to": "configure",
+      "label": "구성"
+    },
+    {
+      "from": "configure",
+      "to": "monitor",
+      "label": "관측"
+    },
+    {
+      "from": "monitor",
+      "to": "plan",
+      "label": "피드백"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "caption": "AI플랫폼은 클러스터 밖의 코드·이미지·Helm 저장소를 연결하고 ArgoCD로 EKS·EKS-A 안의 서빙과 데모를 배포합니다.",
+  "groups": [
+    {
+      "id": "cluster",
+      "label": "EKS · EKS-A",
+      "members": [
+        "serving",
+        "demo"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "projects",
+      "col": 0,
+      "row": 0,
+      "label": "ML Projects",
+      "sub": "Git 저장소",
+      "kind": "src"
+    },
+    {
+      "id": "ci",
+      "col": 1,
+      "row": 0,
+      "label": "CI",
+      "kind": "proc"
+    },
+    {
+      "id": "registry",
+      "col": 2,
+      "row": 0,
+      "label": "Docker Registry",
+      "kind": "store"
+    },
+    {
+      "id": "helm",
+      "col": 0,
+      "row": 2,
+      "label": "Helm Charts",
+      "sub": "Git 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "argo",
+      "col": 1,
+      "row": 2,
+      "label": "ArgoCD",
+      "kind": "proc"
+    },
+    {
+      "id": "serving",
+      "col": 2,
+      "row": 2,
+      "label": "Serving",
+      "kind": "sink"
+    },
+    {
+      "id": "demo",
+      "col": 2,
+      "row": 3,
+      "label": "Demo",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "projects",
+      "to": "ci",
+      "label": "push"
+    },
+    {
+      "from": "ci",
+      "to": "registry",
+      "label": "저장"
+    },
+    {
+      "from": "registry",
+      "to": "argo",
+      "label": "태그"
+    },
+    {
+      "from": "helm",
+      "to": "argo",
+      "label": "명세"
+    },
+    {
+      "from": "argo",
+      "to": "serving",
+      "label": "배포"
+    },
+    {
+      "from": "argo",
+      "to": "demo",
+      "label": "배포"
+    }
+  ]
+}

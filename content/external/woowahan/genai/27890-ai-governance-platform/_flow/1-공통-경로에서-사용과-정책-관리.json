@@ -1,0 +1,70 @@
+{
+  "caption": "서비스와 Agent의 호출을 AI Gateway로 모아 사용 현황과 공통 정책을 한곳에서 관리합니다.",
+  "nodes": [
+    {
+      "id": "services",
+      "col": 0,
+      "row": 0,
+      "label": "AI 서비스",
+      "sub": "현재의 LLM·Agent 호출",
+      "kind": "src"
+    },
+    {
+      "id": "agents",
+      "col": 0,
+      "row": 2,
+      "label": "추가 Agent",
+      "sub": "앞으로 늘어날 호출",
+      "kind": "src",
+      "ghost": true
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "AI Gateway",
+      "sub": "공통 호출 경로",
+      "kind": "proc"
+    },
+    {
+      "id": "usage",
+      "col": 2,
+      "row": 0,
+      "label": "사용 현황",
+      "sub": "사용자·모델·사용량",
+      "kind": "store"
+    },
+    {
+      "id": "policy",
+      "col": 2,
+      "row": 2,
+      "label": "공통 정책",
+      "sub": "허용 모델·예산·한도",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "services",
+      "to": "gateway",
+      "label": "호출"
+    },
+    {
+      "from": "agents",
+      "to": "gateway",
+      "label": "호출",
+      "dashed": true
+    },
+    {
+      "from": "gateway",
+      "to": "usage",
+      "label": "기록"
+    },
+    {
+      "from": "policy",
+      "to": "gateway",
+      "label": "적용",
+      "dashed": true
+    }
+  ]
+}

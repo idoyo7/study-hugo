@@ -1,0 +1,80 @@
+{
+  "caption": "서로 다른 과제 목록을 만들던 세 신청 창구를 AI Studio로 통합해 등록부터 검토와 키 발급까지 연결했습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "bedrock",
+      "col": 0,
+      "row": 0,
+      "label": "Bedrock 신청",
+      "sub": "별도 과제 목록",
+      "kind": "src"
+    },
+    {
+      "id": "provider",
+      "col": 0,
+      "row": 1,
+      "label": "외부 Provider",
+      "sub": "별도 검토·키 발급",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 0,
+      "row": 2,
+      "label": "AI Gateway",
+      "sub": "필요 과제만 연동",
+      "kind": "src"
+    },
+    {
+      "id": "studio",
+      "col": 1,
+      "row": 1,
+      "label": "AI Studio",
+      "sub": "과제 등록",
+      "kind": "proc"
+    },
+    {
+      "id": "review",
+      "col": 2,
+      "row": 1,
+      "label": "검토와 승인",
+      "kind": "query"
+    },
+    {
+      "id": "issue",
+      "col": 3,
+      "row": 1,
+      "label": "프로젝트 발급",
+      "sub": "설정과 키",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bedrock",
+      "to": "studio",
+      "label": "통합"
+    },
+    {
+      "from": "provider",
+      "to": "studio",
+      "label": "통합"
+    },
+    {
+      "from": "gateway",
+      "to": "studio",
+      "label": "통합"
+    },
+    {
+      "from": "studio",
+      "to": "review",
+      "label": "신청"
+    },
+    {
+      "from": "review",
+      "to": "issue",
+      "label": "승인"
+    }
+  ]
+}

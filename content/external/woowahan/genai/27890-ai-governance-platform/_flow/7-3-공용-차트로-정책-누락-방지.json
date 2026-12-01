@@ -1,0 +1,100 @@
+{
+  "caption": "AI Studio와 공용 Helm 차트가 Agent의 공통 정책과 호출 경로를 고정하고, 필수 설정이나 복호화가 실패하면 실행을 막습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "studio",
+      "col": 0,
+      "row": 0,
+      "label": "AI Studio",
+      "sub": "채널·사용자·도구 선택",
+      "kind": "src"
+    },
+    {
+      "id": "chart",
+      "col": 1,
+      "row": 0,
+      "label": "공용 Helm 차트",
+      "sub": "공통 설정 변경 불가",
+      "kind": "proc"
+    },
+    {
+      "id": "agent",
+      "col": 2,
+      "row": 0,
+      "label": "Agent",
+      "sub": "취약점 검토된 차트",
+      "kind": "proc"
+    },
+    {
+      "id": "gateway",
+      "col": 3,
+      "row": 0,
+      "label": "AI Gateway",
+      "sub": "모델·MCP 호출",
+      "kind": "proc"
+    },
+    {
+      "id": "langfuse",
+      "col": 3,
+      "row": 1,
+      "label": "Langfuse",
+      "sub": "트레이스·피드백 점수",
+      "kind": "store"
+    },
+    {
+      "id": "slack",
+      "col": 2,
+      "row": 2,
+      "label": "Slack",
+      "sub": "사용자 대화",
+      "kind": "sink"
+    },
+    {
+      "id": "stop",
+      "col": 1,
+      "row": 2,
+      "label": "실행 중단",
+      "sub": "설정 누락·복호화 실패",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "studio",
+      "to": "chart",
+      "label": "설정"
+    },
+    {
+      "from": "chart",
+      "to": "agent",
+      "label": "배포"
+    },
+    {
+      "from": "chart",
+      "to": "stop",
+      "label": "검증 실패",
+      "dashed": true
+    },
+    {
+      "from": "agent",
+      "to": "gateway",
+      "label": "호출"
+    },
+    {
+      "from": "agent",
+      "to": "langfuse",
+      "label": "기록"
+    },
+    {
+      "from": "agent",
+      "to": "slack",
+      "label": "대화"
+    },
+    {
+      "from": "slack",
+      "to": "langfuse",
+      "label": "피드백"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "caption": "FMS는 AWS Config와 연계해 누락된 Public ELB를 보호 대상에 포함하고, Organization의 여러 계정에 중앙 관리 룰을 적용합니다.",
+  "groups": [
+    {
+      "id": "organization",
+      "label": "Organization",
+      "members": [
+        "alb-a",
+        "alb-b",
+        "alb-c"
+      ],
+      "pad": 36
+    },
+    {
+      "id": "account-a",
+      "label": "A 계정",
+      "members": [
+        "alb-a"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "account-b",
+      "label": "B 계정",
+      "members": [
+        "alb-b"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "account-c",
+      "label": "C 계정",
+      "members": [
+        "alb-c"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "rules",
+      "col": 0,
+      "row": 0,
+      "label": "룰 그룹",
+      "sub": "XSS·SQLi·임계치\n관리자·IP·CGI·CVE",
+      "kind": "store"
+    },
+    {
+      "id": "fms",
+      "col": 1,
+      "row": 0,
+      "label": "Firewall Manager",
+      "sub": "중앙 룰 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "config",
+      "col": 2,
+      "row": 0,
+      "label": "AWS Config",
+      "sub": "누락 Public ELB",
+      "kind": "src"
+    },
+    {
+      "id": "alb-a",
+      "col": 0,
+      "row": 2,
+      "label": "ALB + WAF",
+      "sub": "App1",
+      "kind": "sink"
+    },
+    {
+      "id": "alb-b",
+      "col": 1,
+      "row": 2,
+      "label": "ALB + WAF",
+      "sub": "App2",
+      "kind": "sink"
+    },
+    {
+      "id": "alb-c",
+      "col": 2,
+      "row": 2,
+      "label": "ALB + WAF",
+      "sub": "App3",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rules",
+      "to": "fms",
+      "label": "룰 제공",
+      "dashed": true
+    },
+    {
+      "from": "config",
+      "to": "fms",
+      "label": "대상 발견",
+      "dashed": true
+    },
+    {
+      "from": "fms",
+      "to": "alb-a",
+      "label": "룰 적용",
+      "dashed": true
+    },
+    {
+      "from": "fms",
+      "to": "alb-b",
+      "label": "룰 적용",
+      "dashed": true
+    },
+    {
+      "from": "fms",
+      "to": "alb-c",
+      "label": "룰 적용",
+      "dashed": true
+    }
+  ]
+}

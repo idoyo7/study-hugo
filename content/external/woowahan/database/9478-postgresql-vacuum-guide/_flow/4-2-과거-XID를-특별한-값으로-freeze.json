@@ -1,0 +1,47 @@
+{
+  "caption": "원문의 단순화 예시에서 XID 1은 유지되고, 나머지 과거 데이터의 XID는 freeze를 통해 특별한 값인 frozen XID 2로 바뀝니다.",
+  "nodes": [
+    {
+      "id": "oneBefore",
+      "col": 0,
+      "row": 0,
+      "label": "XID 1",
+      "kind": "store"
+    },
+    {
+      "id": "oneAfter",
+      "col": 1,
+      "row": 0,
+      "label": "XID 1",
+      "kind": "sink"
+    },
+    {
+      "id": "past",
+      "col": 0,
+      "row": 1,
+      "label": "과거 XID",
+      "sub": "2 · 3 · … · 98 · 99 · 100",
+      "kind": "store"
+    },
+    {
+      "id": "frozen",
+      "col": 1,
+      "row": 1,
+      "label": "Frozen XID",
+      "sub": "특별한 값 2",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "oneBefore",
+      "to": "oneAfter",
+      "label": "유지"
+    },
+    {
+      "from": "past",
+      "to": "frozen",
+      "label": "freeze"
+    }
+  ]
+}

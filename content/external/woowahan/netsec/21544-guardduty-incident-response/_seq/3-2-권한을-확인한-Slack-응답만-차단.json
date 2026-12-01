@@ -1,0 +1,82 @@
+{
+  "caption": "SOAR는 Slack 버튼 응답의 사용자 권한을 확인한 뒤 권한 있는 담당자의 요청만 NACL-IR로 전달합니다.",
+  "participants": [
+    {
+      "id": "analyst",
+      "label": "분석 담당자"
+    },
+    {
+      "id": "slack",
+      "label": "Slack"
+    },
+    {
+      "id": "soar",
+      "label": "SOAR"
+    },
+    {
+      "id": "ir",
+      "label": "NACL-IR"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "soar",
+        "slack"
+      ],
+      "label": "1. 차단 요청 알림"
+    },
+    {
+      "msg": [
+        "slack",
+        "analyst"
+      ],
+      "label": "2. 판단 요청"
+    },
+    {
+      "msg": [
+        "analyst",
+        "slack"
+      ],
+      "label": "3. 차단 버튼 클릭"
+    },
+    {
+      "msg": [
+        "slack",
+        "soar"
+      ],
+      "label": "4. 사용자 정보 전달"
+    },
+    {
+      "note": [
+        "soar"
+      ],
+      "lines": [
+        "응답 사용자 권한 검증"
+      ]
+    },
+    {
+      "alt": "차단 권한 있음",
+      "steps": [
+        {
+          "msg": [
+            "soar",
+            "ir"
+          ],
+          "label": "5. 차단 요청"
+        }
+      ],
+      "elseLabel": "차단 권한 없음",
+      "elseSteps": [
+        {
+          "note": [
+            "soar"
+          ],
+          "lines": [
+            "차단 요청 실행 없음"
+          ]
+        }
+      ]
+    }
+  ]
+}

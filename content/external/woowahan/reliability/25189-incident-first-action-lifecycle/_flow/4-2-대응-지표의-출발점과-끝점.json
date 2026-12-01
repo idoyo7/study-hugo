@@ -1,0 +1,96 @@
+{
+  "caption": "대응·보고·후속 조치 지표는 장애 발생·인지·회고를 출발점으로 삼아 조치 실행, 지표 개선, 복구와 이행 완료까지의 시간을 구분해 측정합니다.",
+  "nodes": [
+    {
+      "id": "failure",
+      "col": 0,
+      "row": 0,
+      "label": "장애 발생",
+      "kind": "src"
+    },
+    {
+      "id": "acknowledged",
+      "col": 1,
+      "row": 0,
+      "label": "장애 인지",
+      "sub": "담당자·시스템",
+      "kind": "proc"
+    },
+    {
+      "id": "recovered",
+      "col": 2,
+      "row": 0,
+      "label": "정상 복구",
+      "kind": "sink"
+    },
+    {
+      "id": "first-action",
+      "col": 1,
+      "row": 1,
+      "label": "최초 기계적 조치",
+      "sub": "롤백·스케일 조정",
+      "kind": "sink"
+    },
+    {
+      "id": "effective-action",
+      "col": 1,
+      "row": 2,
+      "label": "지표 개선 시작",
+      "sub": "유효 조치 실행 이후",
+      "kind": "sink"
+    },
+    {
+      "id": "report-complete",
+      "col": 1,
+      "row": 3,
+      "label": "보고서 작성 완료",
+      "kind": "sink"
+    },
+    {
+      "id": "postmortem",
+      "col": 2,
+      "row": 2,
+      "label": "장애 회고",
+      "kind": "src"
+    },
+    {
+      "id": "actions-complete",
+      "col": 2,
+      "row": 3,
+      "label": "모든 후속 조치 완료",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "failure",
+      "to": "acknowledged",
+      "label": "MTTD"
+    },
+    {
+      "from": "acknowledged",
+      "to": "recovered",
+      "label": "MTTR"
+    },
+    {
+      "from": "failure",
+      "to": "first-action",
+      "label": "MTTFA"
+    },
+    {
+      "from": "failure",
+      "to": "effective-action",
+      "label": "MTTEA"
+    },
+    {
+      "from": "failure",
+      "to": "report-complete",
+      "label": "MTTIR"
+    },
+    {
+      "from": "postmortem",
+      "to": "actions-complete",
+      "label": "MTTPM"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "caption": "메모리 사용률 그래프의 증가 계열은 약 35%에서 약 100%까지 올랐으며, 함께 제시된 CPU 화면의 현재 사용률은 68.57%입니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 메모리 두 계열과 CPU는 원문에서 서로 다른 패널·시간축에 표시됩니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "메모리 증가 계열",
+      "sub": "02:00 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "label": "약 35%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "메모리 증가 계열",
+      "sub": "08:00 직전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "약 90%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "메모리 증가 계열",
+      "sub": "12:00 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "메모리 증가 계열",
+      "sub": "16:00 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "약 100%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "메모리 다른 계열",
+      "sub": "20:00 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88,
+          "label": "약 88%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "CPU",
+      "sub": "00:10 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "약 40%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "CPU",
+      "sub": "화면 표시값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68.57,
+          "label": "68.57%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

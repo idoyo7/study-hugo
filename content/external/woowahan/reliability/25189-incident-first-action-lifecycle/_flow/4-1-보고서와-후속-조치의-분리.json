@@ -1,0 +1,120 @@
+{
+  "caption": "Closure Time에서는 장애 보고서의 작성·리뷰·SRE 확인과 후속 조치 실행을 별도 프로세스로 관리합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "closure",
+      "col": 0,
+      "row": 1,
+      "label": "Closure Time",
+      "sub": "이행 추적",
+      "kind": "proc"
+    },
+    {
+      "id": "report-open",
+      "col": 1,
+      "row": 0,
+      "label": "보고서 대기",
+      "sub": "Open",
+      "kind": "proc"
+    },
+    {
+      "id": "report-progress",
+      "col": 2,
+      "row": 0,
+      "label": "보고서 작성",
+      "sub": "In Progress",
+      "kind": "proc"
+    },
+    {
+      "id": "report-review",
+      "col": 3,
+      "row": 0,
+      "label": "보고서 리뷰",
+      "sub": "In Review",
+      "kind": "proc"
+    },
+    {
+      "id": "report-reviewed",
+      "col": 3,
+      "row": 1,
+      "label": "리뷰 완료",
+      "sub": "Reviewed Completed",
+      "kind": "proc"
+    },
+    {
+      "id": "report-done",
+      "col": 3,
+      "row": 2,
+      "label": "보고 완료",
+      "sub": "Done",
+      "kind": "sink"
+    },
+    {
+      "id": "action-open",
+      "col": 1,
+      "row": 1,
+      "label": "후속 조치 대기",
+      "sub": "Open",
+      "kind": "proc"
+    },
+    {
+      "id": "action-progress",
+      "col": 1,
+      "row": 2,
+      "label": "후속 조치 실행",
+      "sub": "In Progress",
+      "kind": "proc"
+    },
+    {
+      "id": "action-done",
+      "col": 2,
+      "row": 2,
+      "label": "후속 조치 완료",
+      "sub": "Done",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "closure",
+      "to": "report-open",
+      "label": "보고서"
+    },
+    {
+      "from": "report-open",
+      "to": "report-progress",
+      "label": "작성 시작"
+    },
+    {
+      "from": "report-progress",
+      "to": "report-review",
+      "label": "리뷰 시작"
+    },
+    {
+      "from": "report-review",
+      "to": "report-reviewed",
+      "label": "리뷰 완료"
+    },
+    {
+      "from": "report-reviewed",
+      "to": "report-done",
+      "label": "SRE 확인"
+    },
+    {
+      "from": "closure",
+      "to": "action-open",
+      "label": "후속 조치"
+    },
+    {
+      "from": "action-open",
+      "to": "action-progress",
+      "label": "실행"
+    },
+    {
+      "from": "action-progress",
+      "to": "action-done",
+      "label": "완료"
+    }
+  ]
+}

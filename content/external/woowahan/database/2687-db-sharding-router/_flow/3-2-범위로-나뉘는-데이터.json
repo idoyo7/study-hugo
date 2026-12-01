@@ -1,0 +1,41 @@
+{
+  "caption": "레인지 샤딩 예시에서는 PK 범위에 따라 1·2·3·4는 DB 1에, 5·6·7·8은 DB 2에 저장됩니다.",
+  "nodes": [
+    {
+      "id": "router",
+      "col": 0,
+      "row": 1,
+      "label": "라우터",
+      "sub": "PK 범위",
+      "kind": "query"
+    },
+    {
+      "id": "db1",
+      "col": 1,
+      "row": 0,
+      "label": "DB 1",
+      "sub": "PK 1 · 2 · 3 · 4",
+      "kind": "store"
+    },
+    {
+      "id": "db2",
+      "col": 1,
+      "row": 2,
+      "label": "DB 2",
+      "sub": "PK 5 · 6 · 7 · 8",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "router",
+      "to": "db1",
+      "label": "1~4"
+    },
+    {
+      "from": "router",
+      "to": "db2",
+      "label": "5~8"
+    }
+  ]
+}

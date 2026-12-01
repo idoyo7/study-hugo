@@ -1,0 +1,63 @@
+{
+  "caption": "Elasticache가 100초 동안 사용하지 않은 연결을 종료하면 Lettuce가 다시 연결하며, 로컬 테스트에서도 약 100초 간격의 재연결이 확인됐습니다.",
+  "participants": [
+    {
+      "id": "lettuce",
+      "label": "Lettuce"
+    },
+    {
+      "id": "elasticache",
+      "label": "Elasticache"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "lettuce",
+        "elasticache"
+      ],
+      "lines": [
+        "timeout 설정값: 100초",
+        "연결을 열어 둔 채 100초 동안 미사용"
+      ]
+    },
+    {
+      "msg": [
+        "elasticache",
+        "lettuce"
+      ],
+      "label": "1. 유휴 연결 종료"
+    },
+    {
+      "msg": [
+        "lettuce",
+        "elasticache"
+      ],
+      "label": "2. 재연결"
+    },
+    {
+      "note": [
+        "lettuce",
+        "elasticache"
+      ],
+      "lines": [
+        "채널 inactive 시 ConnectionWatchdog가 재연결 예약",
+        "미사용 상태에서 약 100초 간격으로 반복"
+      ]
+    },
+    {
+      "msg": [
+        "elasticache",
+        "lettuce"
+      ],
+      "label": "3. 유휴 연결 종료"
+    },
+    {
+      "msg": [
+        "lettuce",
+        "elasticache"
+      ],
+      "label": "4. 재연결"
+    }
+  ]
+}

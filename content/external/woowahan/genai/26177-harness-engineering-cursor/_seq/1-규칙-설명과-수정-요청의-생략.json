@@ -1,0 +1,88 @@
+{
+  "caption": "Rules 적용 전에는 규칙 설명 뒤에도 코드 수정이 필요했지만, 적용 후에는 한 줄 요청으로 팀 규칙에 맞는 훅을 생성했습니다.",
+  "participants": [
+    {
+      "id": "developer",
+      "label": "개발자"
+    },
+    {
+      "id": "ai",
+      "label": "AI"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "Rules 적용 전",
+      "steps": [
+        {
+          "note": [
+            "developer",
+            "ai"
+          ],
+          "lines": [
+            "React Query 사용",
+            "queryKeys.ts에서 캐시 키 관리",
+            "API Class 사용"
+          ]
+        },
+        {
+          "msg": [
+            "developer",
+            "ai"
+          ],
+          "label": "1. 규칙 설명과 훅 요청"
+        },
+        {
+          "msg": [
+            "ai",
+            "developer"
+          ],
+          "label": "2. 키 불일치·직접 fetch",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "developer",
+            "ai"
+          ],
+          "label": "3. API·키 수정 요청"
+        },
+        {
+          "msg": [
+            "ai",
+            "developer"
+          ],
+          "label": "4. 수정된 코드",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "Rules 적용 후",
+      "elseSteps": [
+        {
+          "msg": [
+            "developer",
+            "ai"
+          ],
+          "label": "1. user 조회 훅 요청"
+        },
+        {
+          "note": [
+            "ai"
+          ],
+          "lines": [
+            "queryKeys.user(id)",
+            "UserAPI.getUser(id)"
+          ]
+        },
+        {
+          "msg": [
+            "ai",
+            "developer"
+          ],
+          "label": "2. 팀 규칙을 따른 훅",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

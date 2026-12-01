@@ -1,0 +1,162 @@
+{
+  "caption": "보안 계정의 Lambda는 평판 도구로 과거 악성 도메인을 분석하고 Critical 도메인을 TIP에 등록해 전체 계정의 DNS Firewall 차단으로 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "saas-input",
+      "label": "SaaS",
+      "members": [
+        "soar"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "보안 계정",
+      "members": [
+        "broker",
+        "gateway",
+        "sqs",
+        "consumer",
+        "extract",
+        "to-tip"
+      ]
+    },
+    {
+      "id": "saas-ti",
+      "label": "SaaS",
+      "members": [
+        "reputation",
+        "tip"
+      ]
+    },
+    {
+      "id": "accounts",
+      "label": "전체 계정 · VPC",
+      "members": [
+        "dnsfw"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "soar",
+      "col": 0,
+      "row": 0,
+      "label": "SOAR",
+      "sub": "탐지된 아웃바운드 IP",
+      "kind": "src"
+    },
+    {
+      "id": "broker",
+      "col": 1,
+      "row": 0,
+      "label": "soar-broker",
+      "kind": "proc"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "API Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "sqs",
+      "col": 1,
+      "row": 2,
+      "label": "SQS",
+      "kind": "store"
+    },
+    {
+      "id": "consumer",
+      "col": 2,
+      "row": 2,
+      "label": "sqs-consumer",
+      "kind": "proc"
+    },
+    {
+      "id": "extract",
+      "col": 2,
+      "row": 1,
+      "label": "extract-rdns-ir",
+      "sub": "Critical 선별",
+      "kind": "proc"
+    },
+    {
+      "id": "to-tip",
+      "col": 2,
+      "row": 0,
+      "label": "to-tip",
+      "kind": "proc"
+    },
+    {
+      "id": "reputation",
+      "col": 3,
+      "row": 1,
+      "label": "평판 도구",
+      "sub": "Passive DNS · Score",
+      "kind": "query"
+    },
+    {
+      "id": "tip",
+      "col": 3,
+      "row": 0,
+      "label": "TIP",
+      "kind": "store"
+    },
+    {
+      "id": "dnsfw",
+      "col": 4,
+      "row": 0,
+      "label": "DNS Firewall",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "soar",
+      "to": "broker",
+      "label": "전달"
+    },
+    {
+      "from": "broker",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "sqs",
+      "label": "적재"
+    },
+    {
+      "from": "sqs",
+      "to": "consumer",
+      "label": "소비"
+    },
+    {
+      "from": "consumer",
+      "to": "extract",
+      "label": "전달"
+    },
+    {
+      "from": "extract",
+      "to": "reputation",
+      "label": "조회"
+    },
+    {
+      "from": "extract",
+      "to": "to-tip",
+      "label": "분석 결과"
+    },
+    {
+      "from": "to-tip",
+      "to": "tip",
+      "label": "등록"
+    },
+    {
+      "from": "tip",
+      "to": "dnsfw",
+      "label": "차단 등록"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "caption": "병렬 추론에 iteration 대기를 설정하면 모든 모델의 완료를 기다리며, 센서 입력 주기도 설정하면 모든 입력 주기가 끝나야 다음 iteration을 시작합니다.",
+  "participants": [
+    {
+      "id": "executor",
+      "label": "Executor"
+    },
+    {
+      "id": "m0",
+      "label": "model_0"
+    },
+    {
+      "id": "m1",
+      "label": "model_1"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "병렬 추론 · iteration 대기",
+      "steps": [
+        {
+          "msg": [
+            "executor",
+            "m0"
+          ],
+          "label": "병렬 추론 시작",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "executor",
+            "m1"
+          ],
+          "label": "병렬 추론 시작",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "m0",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "m1",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "note": [
+            "executor",
+            "m0",
+            "m1"
+          ],
+          "lines": [
+            "모든 모델의 추론 완료",
+            "다음 iteration 시작"
+          ]
+        }
+      ],
+      "elseLabel": "병렬 추론 · 입력 주기와 iteration 대기",
+      "elseSteps": [
+        {
+          "msg": [
+            "executor",
+            "m0"
+          ],
+          "label": "병렬 추론 시작",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "executor",
+            "m1"
+          ],
+          "label": "병렬 추론 시작",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "m0",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "m1",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "note": [
+            "executor",
+            "m0",
+            "m1"
+          ],
+          "lines": [
+            "모든 모델의 센서 입력 주기 종료까지 대기",
+            "다음 iteration 시작"
+          ]
+        }
+      ]
+    }
+  ]
+}

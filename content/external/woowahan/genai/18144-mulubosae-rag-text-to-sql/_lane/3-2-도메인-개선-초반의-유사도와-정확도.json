@@ -1,0 +1,113 @@
+{
+  "caption": "문법 개선 말기에서 비즈니스 도메인 개선 초반으로 넘어가는 구간에도 쿼리 정확도는 코사인 유사도보다 낮게 나타납니다.",
+  "note": "시점 번호는 원문 그래프의 왼쪽부터 센 순서이며 명시된 수치를 우선합니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 1,
+    "ticks": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "lanes": [
+    {
+      "label": "문법 시점 5",
+      "sub": "코사인 유사도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.78,
+          "label": "0.78",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "문법 시점 5",
+      "sub": "쿼리 정확도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.48,
+          "label": "0.48",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "도메인 시점 6",
+      "sub": "코사인 유사도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.84,
+          "label": "0.84",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "도메인 시점 6",
+      "sub": "쿼리 정확도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.47,
+          "label": "0.47",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "도메인 시점 7",
+      "sub": "코사인 유사도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8,
+          "label": "약 0.80",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "도메인 시점 7",
+      "sub": "쿼리 정확도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.58,
+          "label": "약 0.58",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "도메인 시점 8",
+      "sub": "코사인 유사도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.8,
+          "label": "약 0.80",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "도메인 시점 8",
+      "sub": "쿼리 정확도",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.45,
+          "label": "약 0.45",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

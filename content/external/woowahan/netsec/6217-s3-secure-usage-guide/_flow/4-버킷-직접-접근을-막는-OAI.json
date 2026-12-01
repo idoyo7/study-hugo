@@ -1,0 +1,62 @@
+{
+  "caption": "OAI를 설정한 비공개 S3는 CloudFront를 통한 접근을 허용하고 버킷 직접 접근을 차단하며, 원문의 직접 접근 테스트에서는 403 Forbidden을 반환했습니다.",
+  "groups": [
+    {
+      "id": "aws",
+      "label": "AWS",
+      "members": [
+        "cloudfront",
+        "bucket"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "cloudfront",
+      "col": 1,
+      "row": 0,
+      "label": "CloudFront",
+      "kind": "proc"
+    },
+    {
+      "id": "bucket",
+      "col": 2,
+      "row": 0,
+      "label": "S3",
+      "sub": "비공개 버킷",
+      "kind": "store"
+    },
+    {
+      "id": "direct",
+      "col": 1,
+      "row": 2,
+      "label": "직접 접근 사용자",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "cloudfront",
+      "label": "요청"
+    },
+    {
+      "from": "cloudfront",
+      "to": "bucket",
+      "label": "OAI"
+    },
+    {
+      "from": "direct",
+      "to": "bucket",
+      "label": "차단",
+      "dashed": true
+    }
+  ]
+}

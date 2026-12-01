@@ -1,0 +1,116 @@
+{
+  "caption": "A/B의 전체 평균은 9.0%와 8.25%로 가깝지만, 00시 12분의 사용률은 14%와 5%로 벌어집니다.",
+  "note": "시점별 값은 원문 표·배열에서 발췌했습니다. Pearson 상관 0.890801857 · 가설 평균차 0 · 자유도 59.",
+  "axis": {
+    "kind": "linear",
+    "max": 20,
+    "unit": "%",
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "lanes": [
+    {
+      "label": "23:15",
+      "sub": "cpu-A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "18%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "23:15",
+      "sub": "cpu-B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "label": "19%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "23:33",
+      "sub": "cpu-A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "23:33",
+      "sub": "cpu-B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "00:12",
+      "sub": "cpu-A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "14%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "00:12",
+      "sub": "cpu-B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "전체 평균",
+      "sub": "cpu-A",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "9.0%",
+          "sub": "분산 37.89830508 · 관측수 60",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "전체 평균",
+      "sub": "cpu-B",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.25,
+          "label": "8.25%",
+          "sub": "분산 37.0720339 · 관측수 60",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

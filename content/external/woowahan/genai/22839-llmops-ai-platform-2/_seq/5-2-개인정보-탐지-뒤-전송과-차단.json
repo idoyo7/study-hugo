@@ -1,0 +1,85 @@
+{
+  "caption": "SDK는 외부 LLM 호출 전에 개인정보를 검사하고, 탐지된 입력은 전송을 차단한 뒤 Studio에서 확인할 수 있는 기록을 남깁니다.",
+  "participants": [
+    {
+      "id": "sdk",
+      "label": "GenAI SDK"
+    },
+    {
+      "id": "pii",
+      "label": "PII 탐지 모듈"
+    },
+    {
+      "id": "provider",
+      "label": "LLM Provider"
+    },
+    {
+      "id": "studio",
+      "label": "GenAI Studio"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "sdk",
+        "pii"
+      ],
+      "label": "1. 입력 검사"
+    },
+    {
+      "alt": "개인정보 미탐지",
+      "steps": [
+        {
+          "msg": [
+            "pii",
+            "sdk"
+          ],
+          "label": "2. 검사 통과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "sdk",
+            "provider"
+          ],
+          "label": "3. 모델 호출"
+        },
+        {
+          "msg": [
+            "provider",
+            "sdk"
+          ],
+          "label": "4. 모델 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "개인정보 탐지",
+      "elseSteps": [
+        {
+          "msg": [
+            "pii",
+            "sdk"
+          ],
+          "label": "2. 차단 판정",
+          "dashed": true
+        },
+        {
+          "note": [
+            "sdk",
+            "pii"
+          ],
+          "lines": [
+            "외부 API 전송 중단"
+          ]
+        },
+        {
+          "msg": [
+            "sdk",
+            "studio"
+          ],
+          "label": "3. 차단 기록"
+        }
+      ]
+    }
+  ]
+}

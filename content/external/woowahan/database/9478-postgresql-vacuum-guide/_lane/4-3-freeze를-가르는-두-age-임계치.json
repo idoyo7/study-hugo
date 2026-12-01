@@ -1,0 +1,42 @@
+{
+  "caption": "원문 기본값에서 테이블 age가 1억 5천만과 2억 사이면 Vacuum 호출 시 freeze를 수행하고, 2억을 넘으면 강제로 수행합니다.",
+  "note": "테이블 age 기준 · 강제 실행은 AutoVacuum OFF에도 적용",
+  "axis": {
+    "kind": "linear",
+    "max": 200000000,
+    "unit": "",
+    "ticks": [
+      0,
+      50000000,
+      100000000,
+      150000000,
+      200000000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "동반 freeze",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150000000,
+          "label": "1억 5천만 · 호출 시 적용",
+          "sub": "vacuum_freeze_table_age",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "강제 freeze",
+      "segments": [
+        {
+          "start": 0,
+          "end": 200000000,
+          "label": "2억 · 초과 시 강제 실행",
+          "sub": "autovacuum_freeze_max_age",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

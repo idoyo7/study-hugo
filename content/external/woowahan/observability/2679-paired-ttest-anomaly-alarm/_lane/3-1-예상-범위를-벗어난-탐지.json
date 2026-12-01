@@ -1,0 +1,50 @@
+{
+  "caption": "원문이 잘 탐지된 사례로 제시한 10월 31일의 상승 구간에서는 CPU 사용률이 약 44%로 예상 상한 약 24%를 넘습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 10월 31일 빨간 상승 구간의 고점 부근을 발췌했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "CPU 관측값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "약 44%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "예상 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "약 24%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "예상 하한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2%",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

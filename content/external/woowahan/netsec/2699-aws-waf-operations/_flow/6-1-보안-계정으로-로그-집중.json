@@ -1,0 +1,77 @@
+{
+  "caption": "A·B·C 계정의 Firehose가 WAF 로그를 보안 S 계정의 Security-WAF-Bucket으로 모아 SIEM 분석에 제공합니다.",
+  "groups": [
+    {
+      "id": "security",
+      "label": "보안 S 계정",
+      "members": [
+        "bucket",
+        "siem"
+      ],
+      "pad": 16
+    }
+  ],
+  "nodes": [
+    {
+      "id": "firehose-a",
+      "col": 0,
+      "row": 0,
+      "label": "A 계정 Firehose",
+      "sub": "A-WAF 로그",
+      "kind": "proc"
+    },
+    {
+      "id": "firehose-b",
+      "col": 0,
+      "row": 1,
+      "label": "B 계정 Firehose",
+      "sub": "B-WAF 로그",
+      "kind": "proc"
+    },
+    {
+      "id": "firehose-c",
+      "col": 0,
+      "row": 2,
+      "label": "C 계정 Firehose",
+      "sub": "C-WAF 로그",
+      "kind": "proc"
+    },
+    {
+      "id": "bucket",
+      "col": 1,
+      "row": 1,
+      "label": "Security-WAF-Bucket",
+      "sub": "S3 · 전체 로그",
+      "kind": "store"
+    },
+    {
+      "id": "siem",
+      "col": 2,
+      "row": 1,
+      "label": "SIEM",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "firehose-a",
+      "to": "bucket",
+      "label": "로그 적재"
+    },
+    {
+      "from": "firehose-b",
+      "to": "bucket",
+      "label": "로그 적재"
+    },
+    {
+      "from": "firehose-c",
+      "to": "bucket",
+      "label": "로그 적재"
+    },
+    {
+      "from": "bucket",
+      "to": "siem",
+      "label": "분석"
+    }
+  ]
+}

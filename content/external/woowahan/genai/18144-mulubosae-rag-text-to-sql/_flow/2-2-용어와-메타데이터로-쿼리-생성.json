@@ -1,0 +1,127 @@
+{
+  "caption": "GPT-3.5가 비즈니스 용어를 바탕으로 질문을 구체화하면, 테이블 DDL·칼럼·SQL 예제를 차례로 선별해 GPT-4o의 쿼리 생성에 활용합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "terms",
+      "col": 0,
+      "row": 0,
+      "label": "비즈니스 용어집",
+      "kind": "store"
+    },
+    {
+      "id": "clarify",
+      "col": 1,
+      "row": 0,
+      "label": "질문 구체화",
+      "sub": "프롬프트 · GPT-3.5",
+      "kind": "proc"
+    },
+    {
+      "id": "table-data",
+      "col": 1,
+      "row": 1,
+      "label": "테이블 정보",
+      "sub": "메타데이터 · DDL",
+      "kind": "store"
+    },
+    {
+      "id": "column-data",
+      "col": 1,
+      "row": 2,
+      "label": "칼럼 메타데이터",
+      "kind": "store"
+    },
+    {
+      "id": "example-data",
+      "col": 1,
+      "row": 3,
+      "label": "SQL 예제",
+      "sub": "Few-shot",
+      "kind": "store"
+    },
+    {
+      "id": "select-ddl",
+      "col": 2,
+      "row": 0,
+      "label": "테이블 DDL 선별",
+      "kind": "query"
+    },
+    {
+      "id": "select-columns",
+      "col": 2,
+      "row": 1,
+      "label": "테이블 칼럼 선별",
+      "kind": "query"
+    },
+    {
+      "id": "select-examples",
+      "col": 2,
+      "row": 2,
+      "label": "SQL 예제 선별",
+      "kind": "query"
+    },
+    {
+      "id": "generate",
+      "col": 3,
+      "row": 2,
+      "label": "쿼리 생성",
+      "sub": "프롬프트 · GPT-4o",
+      "kind": "proc"
+    },
+    {
+      "id": "correct",
+      "col": 3,
+      "row": 3,
+      "label": "답변 보정 로직",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "terms",
+      "to": "clarify",
+      "label": "용어 제공"
+    },
+    {
+      "from": "clarify",
+      "to": "select-ddl",
+      "label": "질문 전달"
+    },
+    {
+      "from": "table-data",
+      "to": "select-ddl",
+      "label": "정보 제공"
+    },
+    {
+      "from": "select-ddl",
+      "to": "select-columns",
+      "label": "테이블 전달"
+    },
+    {
+      "from": "column-data",
+      "to": "select-columns",
+      "label": "정보 제공"
+    },
+    {
+      "from": "select-columns",
+      "to": "select-examples",
+      "label": "선별 정보 전달"
+    },
+    {
+      "from": "example-data",
+      "to": "select-examples",
+      "label": "예제 제공"
+    },
+    {
+      "from": "select-examples",
+      "to": "generate",
+      "label": "정보 전달"
+    },
+    {
+      "from": "generate",
+      "to": "correct",
+      "label": "답변 전달"
+    }
+  ]
+}

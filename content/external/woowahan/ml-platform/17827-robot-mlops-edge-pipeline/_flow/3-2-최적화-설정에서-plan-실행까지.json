@@ -1,0 +1,90 @@
+{
+  "caption": "TensorRT Optimizer는 배치 크기와 정밀도 설정을 적용해 학습 모델을 plan으로 만들고, Runtime은 이를 역직렬화해 NVIDIA 플랫폼에서 실행합니다.",
+  "nodes": [
+    {
+      "id": "model",
+      "col": 0,
+      "row": 0,
+      "label": "학습 모델",
+      "kind": "src"
+    },
+    {
+      "id": "batch",
+      "col": 0,
+      "row": 1,
+      "label": "배치 크기",
+      "kind": "src"
+    },
+    {
+      "id": "precision",
+      "col": 0,
+      "row": 2,
+      "label": "정밀도",
+      "kind": "src"
+    },
+    {
+      "id": "optimizer",
+      "col": 1,
+      "row": 0,
+      "label": "TensorRT Optimizer",
+      "kind": "proc"
+    },
+    {
+      "id": "plan",
+      "col": 1,
+      "row": 1,
+      "label": "plan",
+      "sub": "직렬화한 엔진",
+      "kind": "store"
+    },
+    {
+      "id": "runtime",
+      "col": 1,
+      "row": 2,
+      "label": "TensorRT Runtime",
+      "kind": "proc"
+    },
+    {
+      "id": "platform",
+      "col": 2,
+      "row": 2,
+      "label": "NVIDIA 플랫폼",
+      "sub": "Jetson · Tesla · Drive PX",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "model",
+      "to": "optimizer",
+      "label": "가져오기"
+    },
+    {
+      "from": "batch",
+      "to": "optimizer",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "precision",
+      "to": "optimizer",
+      "label": "설정",
+      "dashed": true
+    },
+    {
+      "from": "optimizer",
+      "to": "plan",
+      "label": "최적화·직렬화"
+    },
+    {
+      "from": "plan",
+      "to": "runtime",
+      "label": "역직렬화"
+    },
+    {
+      "from": "runtime",
+      "to": "platform",
+      "label": "실행"
+    }
+  ]
+}

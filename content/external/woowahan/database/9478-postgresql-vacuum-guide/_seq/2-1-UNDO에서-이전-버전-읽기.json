@@ -1,0 +1,111 @@
+{
+  "caption": "Oracle과 MySQL은 UNDO로 이전 버전을 읽으며, Oracle은 CR copy를 복원하고 MySQL은 포인터를 따라 변경 내역을 탐색합니다.",
+  "participants": [
+    {
+      "id": "query",
+      "label": "쿼리"
+    },
+    {
+      "id": "current",
+      "label": "현재 데이터"
+    },
+    {
+      "id": "copy",
+      "label": "CR copy"
+    },
+    {
+      "id": "undo",
+      "label": "UNDO"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "Oracle · 쿼리 SCN 90",
+      "steps": [
+        {
+          "msg": [
+            "query",
+            "current"
+          ],
+          "label": "1. 블록 조회"
+        },
+        {
+          "note": [
+            "current",
+            "copy"
+          ],
+          "lines": [
+            "현재 블록 SCN 100",
+            "현재 값 asdf6"
+          ]
+        },
+        {
+          "msg": [
+            "current",
+            "copy"
+          ],
+          "label": "2. 블록 복사"
+        },
+        {
+          "msg": [
+            "undo",
+            "copy"
+          ],
+          "label": "3. SCN 90 복원"
+        },
+        {
+          "msg": [
+            "copy",
+            "query"
+          ],
+          "label": "4. asdf4 반환",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "MySQL · 트랜잭션 99",
+      "elseSteps": [
+        {
+          "msg": [
+            "query",
+            "current"
+          ],
+          "label": "1. SELECT"
+        },
+        {
+          "msg": [
+            "current",
+            "query"
+          ],
+          "label": "2. 버전 포인터",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "query",
+            "undo"
+          ],
+          "label": "3. 이전 버전 탐색"
+        },
+        {
+          "msg": [
+            "undo",
+            "query"
+          ],
+          "label": "4. 변경 내역",
+          "dashed": true
+        },
+        {
+          "note": [
+            "query",
+            "undo"
+          ],
+          "lines": [
+            "현재 id=2: 값 d · trx_id=102",
+            "UNDO: 102(c), 101(b), 100(insert)",
+            "포인터를 따라 trx_id 비교 반복"
+          ]
+        }
+      ]
+    }
+  ]
+}

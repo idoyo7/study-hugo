@@ -1,0 +1,88 @@
+{
+  "caption": "여러 플레이어 계정의 CloudTrail API 호출 이벤트는 CloudWatch를 통해 계정 경계를 넘어 하나의 컨트롤 계정으로 모입니다.",
+  "groups": [
+    {
+      "id": "player-1",
+      "label": "플레이어 1 계정",
+      "members": [
+        "events-1"
+      ],
+      "pad": 0
+    },
+    {
+      "id": "player-2",
+      "label": "플레이어 2 계정",
+      "members": [
+        "events-2"
+      ],
+      "pad": 0
+    },
+    {
+      "id": "player-n",
+      "label": "플레이어 n 계정",
+      "members": [
+        "events-n"
+      ],
+      "pad": 0
+    },
+    {
+      "id": "control",
+      "label": "컨트롤 계정",
+      "members": [
+        "central"
+      ],
+      "pad": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "events-1",
+      "col": 0,
+      "row": 0,
+      "label": "CloudWatch",
+      "sub": "API 호출 이벤트",
+      "kind": "src"
+    },
+    {
+      "id": "events-2",
+      "col": 0,
+      "row": 1,
+      "label": "CloudWatch",
+      "sub": "API 호출 이벤트",
+      "kind": "src"
+    },
+    {
+      "id": "events-n",
+      "col": 0,
+      "row": 2,
+      "label": "CloudWatch",
+      "sub": "API 호출 이벤트",
+      "kind": "src"
+    },
+    {
+      "id": "central",
+      "col": 1,
+      "row": 1,
+      "label": "CloudWatch",
+      "sub": "이벤트 중앙 수집",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "events-1",
+      "to": "central",
+      "label": "전송"
+    },
+    {
+      "from": "events-2",
+      "to": "central",
+      "label": "전송"
+    },
+    {
+      "from": "events-n",
+      "to": "central",
+      "label": "전송"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "caption": "매주 수요일 오전 10시 반에 기한이 지난 이슈별로 담당자의 Slack User ID를 조회하고, 응답을 받은 뒤 그 ID로 DM을 보냅니다.",
+  "participants": [
+    {
+      "id": "scheduler",
+      "label": "스케줄러"
+    },
+    {
+      "id": "jira",
+      "label": "Jira Automation"
+    },
+    {
+      "id": "slack",
+      "label": "Slack App"
+    },
+    {
+      "id": "assignee",
+      "label": "담당자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "scheduler",
+        "jira"
+      ],
+      "label": "1. 수요일 10:30 예약"
+    },
+    {
+      "note": [
+        "jira",
+        "slack"
+      ],
+      "lines": [
+        "JQL로 기한이 지난 이슈 필터링",
+        "이후 조회·응답·전송은 이슈마다 반복"
+      ]
+    },
+    {
+      "msg": [
+        "jira",
+        "slack"
+      ],
+      "label": "2. GET users.lookupByEmail"
+    },
+    {
+      "msg": [
+        "slack",
+        "jira"
+      ],
+      "label": "3. User ID 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "jira",
+        "slack"
+      ],
+      "lines": [
+        "응답 수신까지 다음 작업 대기",
+        "channel = {{webResponse.body.user.id}}",
+        "Slack 권한: users:read,",
+        "users:read.email, chat:write"
+      ]
+    },
+    {
+      "msg": [
+        "jira",
+        "slack"
+      ],
+      "label": "4. POST chat.postMessage"
+    },
+    {
+      "msg": [
+        "slack",
+        "assignee"
+      ],
+      "label": "5. DM 알림"
+    }
+  ]
+}

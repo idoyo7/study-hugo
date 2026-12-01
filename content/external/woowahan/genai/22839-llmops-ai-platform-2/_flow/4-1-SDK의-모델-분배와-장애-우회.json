@@ -1,0 +1,86 @@
+{
+  "caption": "GenAI SDK는 Studio의 프롬프트를 활용하고 Router로 벤더·리전 간 요청을 분배하며 장애 시 다른 리전이나 모델로 우회합니다.",
+  "groups": [
+    {
+      "id": "sdk",
+      "label": "GenAI SDK · LiteLLM",
+      "members": [
+        "client",
+        "router"
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "LLM Provider",
+      "members": [
+        "models",
+        "fallback"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "studio",
+      "col": 0,
+      "row": 0,
+      "label": "GenAI Studio",
+      "sub": "저장된 프롬프트",
+      "kind": "store"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 0,
+      "label": "GenAI Client",
+      "sub": "컨텍스트 주입",
+      "kind": "proc"
+    },
+    {
+      "id": "router",
+      "col": 1,
+      "row": 1,
+      "label": "Router",
+      "sub": "로드밸런싱",
+      "kind": "proc"
+    },
+    {
+      "id": "models",
+      "col": 2,
+      "row": 1,
+      "label": "LLM 모델",
+      "sub": "여러 벤더·리전",
+      "kind": "sink"
+    },
+    {
+      "id": "fallback",
+      "col": 2,
+      "row": 2,
+      "label": "다른 리전·모델",
+      "sub": "Fallback 대상",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "studio",
+      "to": "client",
+      "label": "프롬프트"
+    },
+    {
+      "from": "client",
+      "to": "router",
+      "label": "요청"
+    },
+    {
+      "from": "router",
+      "to": "models",
+      "label": "분배"
+    },
+    {
+      "from": "router",
+      "to": "fallback",
+      "label": "장애 시",
+      "dashed": true
+    }
+  ]
+}

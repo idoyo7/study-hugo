@@ -1,0 +1,66 @@
+{
+  "caption": "셀프 서비스로 연결한 Slack 서포트 채널에서 물어보새는 저장된 대화 이력과 FAQ를 검색해 출처를 포함한 답변을 돌려줍니다.",
+  "participants": [
+    {
+      "id": "slack",
+      "label": "Slack 서포트 채널"
+    },
+    {
+      "id": "agent",
+      "label": "물어보새"
+    },
+    {
+      "id": "knowledge",
+      "label": "대화 이력·FAQ"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "slack",
+        "knowledge"
+      ],
+      "lines": [
+        "셀프 서비스 신청으로 채널 연결",
+        "FAQ가 없어도 기존 대화 활용"
+      ]
+    },
+    {
+      "msg": [
+        "slack",
+        "knowledge"
+      ],
+      "label": "0. 대화 이력 저장"
+    },
+    {
+      "msg": [
+        "slack",
+        "agent"
+      ],
+      "label": "1. 질문"
+    },
+    {
+      "msg": [
+        "agent",
+        "knowledge"
+      ],
+      "label": "2. 관련 데이터 검색"
+    },
+    {
+      "msg": [
+        "knowledge",
+        "agent"
+      ],
+      "label": "3. 데이터 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "agent",
+        "slack"
+      ],
+      "label": "4. 출처를 포함한 답변",
+      "dashed": true
+    }
+  ]
+}

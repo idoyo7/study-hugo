@@ -1,0 +1,106 @@
+{
+  "caption": "평판조회 플레이북은 DNS 입력을 IP로 해석한 뒤 IP 기본 정보·TIP·평판 도구의 조회 결과를 Slack에 모읍니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 0,
+      "label": "조회 대상",
+      "sub": "DNS 또는 IP",
+      "kind": "src"
+    },
+    {
+      "id": "lookup",
+      "col": 0,
+      "row": 1,
+      "label": "DNS 조회",
+      "kind": "query"
+    },
+    {
+      "id": "ip",
+      "col": 1,
+      "row": 0,
+      "label": "조회 대상 IP",
+      "kind": "proc"
+    },
+    {
+      "id": "info",
+      "col": 2,
+      "row": 0,
+      "label": "IP 기본 정보",
+      "sub": "지역 · ASN · ISP",
+      "kind": "query"
+    },
+    {
+      "id": "tip",
+      "col": 2,
+      "row": 1,
+      "label": "TIP",
+      "sub": "Score · Comment\nCategory",
+      "kind": "query"
+    },
+    {
+      "id": "reputation",
+      "col": 2,
+      "row": 2,
+      "label": "평판 도구",
+      "sub": "악성 여부 · 신뢰도",
+      "kind": "query"
+    },
+    {
+      "id": "slack",
+      "col": 3,
+      "row": 1,
+      "label": "Slack 댓글",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "ip",
+      "label": "IP"
+    },
+    {
+      "from": "input",
+      "to": "lookup",
+      "label": "DNS"
+    },
+    {
+      "from": "lookup",
+      "to": "ip",
+      "label": "해석"
+    },
+    {
+      "from": "ip",
+      "to": "info",
+      "label": "조회"
+    },
+    {
+      "from": "ip",
+      "to": "tip",
+      "label": "조회"
+    },
+    {
+      "from": "ip",
+      "to": "reputation",
+      "label": "조회"
+    },
+    {
+      "from": "info",
+      "to": "slack",
+      "label": "결과"
+    },
+    {
+      "from": "tip",
+      "to": "slack",
+      "label": "결과"
+    },
+    {
+      "from": "reputation",
+      "to": "slack",
+      "label": "결과"
+    }
+  ]
+}

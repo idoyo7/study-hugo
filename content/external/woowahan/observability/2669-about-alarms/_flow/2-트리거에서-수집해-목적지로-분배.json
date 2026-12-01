@@ -1,0 +1,89 @@
+{
+  "caption": "DB 알람 시스템은 Aurora와 ElastiCache에서 발생한 데이터를 CloudWatch Logs·SNS 트리거로 모아 db-monitor를 거쳐 elastic과 Slack으로 전달합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "aurora-a",
+      "col": 0,
+      "row": 0,
+      "label": "Aurora Cluster A",
+      "kind": "src"
+    },
+    {
+      "id": "aurora-b",
+      "col": 0,
+      "row": 1,
+      "label": "Aurora Cluster B",
+      "kind": "src"
+    },
+    {
+      "id": "cache",
+      "col": 0,
+      "row": 2,
+      "label": "ElastiCache",
+      "kind": "src"
+    },
+    {
+      "id": "triggers",
+      "col": 1,
+      "row": 1,
+      "label": "CloudWatch Logs · SNS",
+      "kind": "proc"
+    },
+    {
+      "id": "monitor",
+      "col": 2,
+      "row": 1,
+      "label": "db-monitor",
+      "kind": "proc"
+    },
+    {
+      "id": "elastic",
+      "col": 3,
+      "row": 0,
+      "label": "elastic",
+      "sub": "슬로쿼리",
+      "kind": "sink"
+    },
+    {
+      "id": "slack",
+      "col": 3,
+      "row": 2,
+      "label": "Slack",
+      "sub": "감사·알람·이벤트",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "aurora-a",
+      "to": "triggers",
+      "label": "전달"
+    },
+    {
+      "from": "aurora-b",
+      "to": "triggers",
+      "label": "전달"
+    },
+    {
+      "from": "cache",
+      "to": "triggers",
+      "label": "알람"
+    },
+    {
+      "from": "triggers",
+      "to": "monitor",
+      "label": "트리거"
+    },
+    {
+      "from": "monitor",
+      "to": "elastic",
+      "label": "로그"
+    },
+    {
+      "from": "monitor",
+      "to": "slack",
+      "label": "알림"
+    }
+  ]
+}

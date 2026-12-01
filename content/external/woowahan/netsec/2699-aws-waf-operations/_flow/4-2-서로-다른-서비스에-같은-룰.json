@@ -1,0 +1,71 @@
+{
+  "caption": "가정한 구성에서 FMS는 쇼핑몰·웹툰·택시·영상 서비스의 12개 도메인에 같은 룰을 적용하므로, 서비스별 요구를 구분하기 어렵습니다.",
+  "nodes": [
+    {
+      "id": "fms",
+      "col": 0,
+      "row": 1,
+      "label": "FMS WAF",
+      "sub": "동일 보안 룰",
+      "kind": "proc"
+    },
+    {
+      "id": "shopping",
+      "col": 1,
+      "row": 0,
+      "label": "S 계정 · 쇼핑몰",
+      "sub": "S1~S4-ALB\n상품·리뷰·인증·결제",
+      "kind": "sink"
+    },
+    {
+      "id": "webtoon",
+      "col": 1,
+      "row": 1,
+      "label": "W 계정 · 웹툰",
+      "sub": "W1~W2-ALB\n인증·페이지",
+      "kind": "sink"
+    },
+    {
+      "id": "taxi",
+      "col": 1,
+      "row": 2,
+      "label": "T 계정 · 택시",
+      "sub": "T1~T3-ALB\n배차·인증·결제",
+      "kind": "sink"
+    },
+    {
+      "id": "video",
+      "col": 1,
+      "row": 3,
+      "label": "M 계정 · 영상",
+      "sub": "M1~M3-ALB\n리스트·결제·인증",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fms",
+      "to": "shopping",
+      "label": "룰 적용",
+      "dashed": true
+    },
+    {
+      "from": "fms",
+      "to": "webtoon",
+      "label": "룰 적용",
+      "dashed": true
+    },
+    {
+      "from": "fms",
+      "to": "taxi",
+      "label": "룰 적용",
+      "dashed": true
+    },
+    {
+      "from": "fms",
+      "to": "video",
+      "label": "룰 적용",
+      "dashed": true
+    }
+  ]
+}

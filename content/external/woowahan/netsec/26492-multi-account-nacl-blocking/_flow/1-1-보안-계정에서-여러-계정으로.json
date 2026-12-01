@@ -1,0 +1,111 @@
+{
+  "caption": "보안 계정의 차단 람다는 STS AssumeRole로 수십 개 계정의 NACL을 갱신하고 차단 이력을 DynamoDB에 기록합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "security",
+      "label": "보안 계정",
+      "members": [
+        "api",
+        "queue",
+        "consumer",
+        "block",
+        "ddb"
+      ]
+    },
+    {
+      "id": "accounts",
+      "label": "수십 개 계정",
+      "members": [
+        "nacl"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 0,
+      "label": "분석가 · SOAR",
+      "sub": "수동 · 자동 차단",
+      "kind": "src"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 0,
+      "label": "API Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "queue",
+      "col": 1,
+      "row": 1,
+      "label": "SQS FIFO",
+      "kind": "store"
+    },
+    {
+      "id": "consumer",
+      "col": 1,
+      "row": 2,
+      "label": "컨슈머 람다",
+      "kind": "proc"
+    },
+    {
+      "id": "block",
+      "col": 2,
+      "row": 2,
+      "label": "NACL 차단 람다",
+      "sub": "운영 · 베타",
+      "kind": "proc"
+    },
+    {
+      "id": "ddb",
+      "col": 2,
+      "row": 3,
+      "label": "DynamoDB",
+      "sub": "차단 이력",
+      "kind": "store"
+    },
+    {
+      "id": "nacl",
+      "col": 3,
+      "row": 2,
+      "label": "계정별 NACL",
+      "sub": "STS AssumeRole",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "api",
+      "label": "요청"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "큐 등록"
+    },
+    {
+      "from": "queue",
+      "to": "consumer",
+      "label": "메시지 인출"
+    },
+    {
+      "from": "consumer",
+      "to": "block",
+      "label": "비동기"
+    },
+    {
+      "from": "block",
+      "to": "nacl",
+      "label": "룰 추가"
+    },
+    {
+      "from": "block",
+      "to": "ddb",
+      "label": "기록"
+    }
+  ]
+}

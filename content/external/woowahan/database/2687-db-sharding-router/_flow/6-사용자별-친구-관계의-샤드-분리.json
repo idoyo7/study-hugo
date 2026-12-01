@@ -1,0 +1,91 @@
+{
+  "caption": "friend DB 테스트에서 userId 1·2의 친구 관계는 1000 이하인 샤드 0에, userId 1001·11657의 친구 관계는 1000을 넘는 샤드 1에 저장됩니다.",
+  "nodes": [
+    {
+      "id": "router",
+      "col": 0,
+      "row": 1,
+      "label": "라우터",
+      "sub": "샤딩키 userId",
+      "kind": "query"
+    },
+    {
+      "id": "shard0",
+      "col": 1,
+      "row": 0,
+      "label": "샤드 0",
+      "kind": "store"
+    },
+    {
+      "id": "shard1",
+      "col": 1,
+      "row": 2,
+      "label": "샤드 1",
+      "kind": "store"
+    },
+    {
+      "id": "user1",
+      "col": 2,
+      "row": 0,
+      "label": "userId 1",
+      "sub": "친구 97 · 41 · 14 · 24",
+      "kind": "store"
+    },
+    {
+      "id": "user2",
+      "col": 2,
+      "row": 1,
+      "label": "userId 2",
+      "sub": "친구 100 · 74",
+      "kind": "store"
+    },
+    {
+      "id": "user11657",
+      "col": 2,
+      "row": 2,
+      "label": "userId 11657",
+      "sub": "친구 3 · 30 · 7",
+      "kind": "store"
+    },
+    {
+      "id": "user1001",
+      "col": 2,
+      "row": 3,
+      "label": "userId 1001",
+      "sub": "친구 1 · 1003 · 11657",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "router",
+      "to": "shard0",
+      "label": "≤ 1000"
+    },
+    {
+      "from": "router",
+      "to": "shard1",
+      "label": "> 1000"
+    },
+    {
+      "from": "shard0",
+      "to": "user1",
+      "label": "저장"
+    },
+    {
+      "from": "shard0",
+      "to": "user2",
+      "label": "저장"
+    },
+    {
+      "from": "shard1",
+      "to": "user11657",
+      "label": "저장"
+    },
+    {
+      "from": "shard1",
+      "to": "user1001",
+      "label": "저장"
+    }
+  ]
+}

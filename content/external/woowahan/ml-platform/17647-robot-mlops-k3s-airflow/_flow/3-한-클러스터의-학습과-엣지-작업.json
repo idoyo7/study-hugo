@@ -1,0 +1,97 @@
+{
+  "caption": "Airflow 워크플로는 하나의 K3s 클러스터에 속한 GPU 워크스테이션과 엣지 디바이스에 걸쳐 데이터 준비부터 최종 KPI 추출까지 연결합니다.",
+  "groups": [
+    {
+      "id": "cluster",
+      "label": "K3s 클러스터 · Airflow 워크플로",
+      "members": [
+        "data",
+        "train",
+        "kpi",
+        "convert",
+        "final"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "workstations",
+      "label": "GPU 워크스테이션",
+      "members": [
+        "data",
+        "train",
+        "kpi"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "devices",
+      "label": "엣지 디바이스",
+      "members": [
+        "convert",
+        "final"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "data",
+      "col": 0,
+      "row": 0,
+      "label": "데이터 준비",
+      "kind": "src"
+    },
+    {
+      "id": "train",
+      "col": 0,
+      "row": 1,
+      "label": "모델 학습",
+      "sub": "필요 시 PTQ/QAT",
+      "kind": "proc"
+    },
+    {
+      "id": "kpi",
+      "col": 0,
+      "row": 2,
+      "label": "KPI 추출",
+      "kind": "proc"
+    },
+    {
+      "id": "convert",
+      "col": 1,
+      "row": 0,
+      "label": "모델 변환",
+      "kind": "proc"
+    },
+    {
+      "id": "final",
+      "col": 1,
+      "row": 1,
+      "label": "최종 KPI 추출",
+      "sub": "전처리·후처리 포함",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "data",
+      "to": "train",
+      "label": "학습"
+    },
+    {
+      "from": "train",
+      "to": "kpi",
+      "label": "평가"
+    },
+    {
+      "from": "kpi",
+      "to": "convert",
+      "label": "모델 전달"
+    },
+    {
+      "from": "convert",
+      "to": "final",
+      "label": "최종 평가"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "caption": "MASK는 민감한 값을 가려 LLM에 전달한 뒤 응답에서 복원하고, BLOCK은 LLM을 호출하기 전에 오류로 응답합니다.",
+  "participants": [
+    {
+      "id": "service",
+      "label": "AI 서비스"
+    },
+    {
+      "id": "gateway",
+      "label": "AI Gateway"
+    },
+    {
+      "id": "llm",
+      "label": "LLM"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "MASK · 전화번호",
+      "steps": [
+        {
+          "msg": [
+            "service",
+            "gateway"
+          ],
+          "label": "전화번호 포함 요청"
+        },
+        {
+          "msg": [
+            "gateway",
+            "llm"
+          ],
+          "label": "<PHONE_NUMBER>"
+        },
+        {
+          "msg": [
+            "llm",
+            "gateway"
+          ],
+          "label": "가려진 값으로 응답",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "gateway",
+            "service"
+          ],
+          "label": "원래 값 복원 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "BLOCK · 카드 번호",
+      "elseSteps": [
+        {
+          "msg": [
+            "service",
+            "gateway"
+          ],
+          "label": "카드 번호 포함 요청"
+        },
+        {
+          "note": [
+            "gateway"
+          ],
+          "lines": [
+            "pre_call에서 차단",
+            "LLM 호출 없음"
+          ]
+        },
+        {
+          "msg": [
+            "gateway",
+            "service"
+          ],
+          "label": "CREDIT_CARD 오류",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

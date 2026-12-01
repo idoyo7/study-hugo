@@ -1,0 +1,99 @@
+{
+  "caption": "Studio와 Gateway, Langfuse에서 같은 프로젝트 이름을 사용해 신청 근거부터 발급 이후의 사용 기록까지 연결합니다.",
+  "nodes": [
+    {
+      "id": "catalog",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 카탈로그",
+      "sub": "담당자·서비스·문서",
+      "kind": "store"
+    },
+    {
+      "id": "review",
+      "col": 0,
+      "row": 1,
+      "label": "검토 결과",
+      "sub": "비용·예산·보안",
+      "kind": "store"
+    },
+    {
+      "id": "settings",
+      "col": 0,
+      "row": 2,
+      "label": "승인된 설정",
+      "sub": "Gateway 모델·예산",
+      "kind": "store"
+    },
+    {
+      "id": "project",
+      "col": 1,
+      "row": 1,
+      "label": "프로젝트",
+      "sub": "시스템마다 같은 이름",
+      "kind": "store"
+    },
+    {
+      "id": "key",
+      "col": 2,
+      "row": 0,
+      "label": "Virtual Key",
+      "sub": "키 사용 현황",
+      "kind": "store"
+    },
+    {
+      "id": "trace",
+      "col": 2,
+      "row": 1,
+      "label": "Langfuse",
+      "sub": "호출 로그·트레이스",
+      "kind": "store"
+    },
+    {
+      "id": "alerts",
+      "col": 2,
+      "row": 2,
+      "label": "비용·운영 경보",
+      "sub": "Grafana·Slack",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "project",
+      "to": "catalog",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "project",
+      "to": "review",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "project",
+      "to": "settings",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "project",
+      "to": "key",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "project",
+      "to": "trace",
+      "label": "연결",
+      "dashed": true
+    },
+    {
+      "from": "project",
+      "to": "alerts",
+      "label": "연결",
+      "dashed": true
+    }
+  ]
+}

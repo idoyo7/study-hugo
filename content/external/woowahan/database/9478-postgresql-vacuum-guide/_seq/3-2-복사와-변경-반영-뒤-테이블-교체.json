@@ -1,0 +1,49 @@
+{
+  "caption": "pg_repack은 새 테이블에 데이터를 복사하고 DML 변경을 Log Table을 통해 반영한 뒤 기존 테이블과 새 테이블을 교체합니다.",
+  "participants": [
+    {
+      "id": "old",
+      "label": "기존 테이블"
+    },
+    {
+      "id": "log",
+      "label": "Log Table"
+    },
+    {
+      "id": "new",
+      "label": "새 테이블"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "old",
+        "new"
+      ],
+      "label": "1. 데이터 복사"
+    },
+    {
+      "msg": [
+        "old",
+        "log"
+      ],
+      "label": "DML 트리거 기록"
+    },
+    {
+      "msg": [
+        "log",
+        "new"
+      ],
+      "label": "DML 트리거 반영"
+    },
+    {
+      "note": [
+        "old",
+        "new"
+      ],
+      "lines": [
+        "2. 기존 테이블과 새 테이블 교체"
+      ]
+    }
+  ]
+}

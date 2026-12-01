@@ -1,0 +1,46 @@
+{
+  "caption": "원문의 ID 1~100 단순화 예시에서는 101번째 트랜잭션이 ID 1을 재사용하면서 기존 데이터가 미래 데이터처럼 보입니다.",
+  "nodes": [
+    {
+      "id": "first",
+      "col": 0,
+      "row": 0,
+      "label": "XID 1",
+      "sub": "101번째에 재사용",
+      "kind": "store"
+    },
+    {
+      "id": "middle",
+      "col": 1,
+      "row": 0,
+      "label": "XID 2~99",
+      "sub": "기존 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "last",
+      "col": 1,
+      "row": 1,
+      "label": "XID 100",
+      "sub": "예시의 마지막 ID",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "first",
+      "to": "middle",
+      "label": "증가"
+    },
+    {
+      "from": "middle",
+      "to": "last",
+      "label": "증가"
+    },
+    {
+      "from": "last",
+      "to": "first",
+      "label": "재사용"
+    }
+  ]
+}

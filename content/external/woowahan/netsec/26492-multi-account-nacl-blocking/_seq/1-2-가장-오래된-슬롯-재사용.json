@@ -1,0 +1,65 @@
+{
+  "caption": "침해대응 슬롯 30개가 모두 차면 DynamoDB에 가장 먼저 기록된 룰을 삭제하고 같은 번호에 새 차단 룰을 등록합니다.",
+  "participants": [
+    {
+      "id": "lambda",
+      "label": "차단 람다"
+    },
+    {
+      "id": "ddb",
+      "label": "DynamoDB"
+    },
+    {
+      "id": "nacl",
+      "label": "계정별 NACL"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "lambda",
+        "nacl"
+      ],
+      "lines": [
+        "침해대응 슬롯 21~50번",
+        "30개 슬롯이 모두 사용 중인 경우"
+      ]
+    },
+    {
+      "msg": [
+        "lambda",
+        "ddb"
+      ],
+      "label": "최초 등록 룰 조회"
+    },
+    {
+      "msg": [
+        "ddb",
+        "lambda"
+      ],
+      "label": "가장 오래된 룰 번호",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "lambda",
+        "nacl"
+      ],
+      "label": "해당 번호의 룰 삭제"
+    },
+    {
+      "msg": [
+        "lambda",
+        "nacl"
+      ],
+      "label": "같은 번호로 새 룰 등록"
+    },
+    {
+      "msg": [
+        "lambda",
+        "ddb"
+      ],
+      "label": "새 차단 이력 기록"
+    }
+  ]
+}

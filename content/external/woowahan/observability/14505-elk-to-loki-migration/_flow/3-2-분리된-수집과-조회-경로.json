@@ -1,0 +1,113 @@
+{
+  "caption": "Loki의 로그 수집과 Grafana 조회는 서로 다른 진입점과 클러스터 내부 컴포넌트를 거치며 S3 저장소를 공유합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "log-cluster",
+      "label": "로그 시스템 Kubernetes 클러스터",
+      "members": [
+        "fluentd",
+        "write",
+        "read"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fluent-bit",
+      "col": 0,
+      "row": 0,
+      "label": "Fluent-bit",
+      "sub": "외부 노드 · EC2",
+      "kind": "src"
+    },
+    {
+      "id": "nlb",
+      "col": 1,
+      "row": 0,
+      "label": "NLB",
+      "kind": "proc"
+    },
+    {
+      "id": "fluentd",
+      "col": 2,
+      "row": 0,
+      "label": "Fluentd",
+      "kind": "proc"
+    },
+    {
+      "id": "write",
+      "col": 2,
+      "row": 1,
+      "label": "쓰기 컴포넌트",
+      "sub": "Distributor · Ingester",
+      "kind": "proc"
+    },
+    {
+      "id": "s3",
+      "col": 3,
+      "row": 1,
+      "label": "AWS S3",
+      "kind": "store"
+    },
+    {
+      "id": "read",
+      "col": 2,
+      "row": 2,
+      "label": "조회 컴포넌트",
+      "kind": "query"
+    },
+    {
+      "id": "alb",
+      "col": 1,
+      "row": 2,
+      "label": "ALB",
+      "kind": "proc"
+    },
+    {
+      "id": "grafana",
+      "col": 0,
+      "row": 2,
+      "label": "Grafana",
+      "sub": "외부 Kubernetes 노드",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fluent-bit",
+      "to": "nlb",
+      "label": "로그"
+    },
+    {
+      "from": "nlb",
+      "to": "fluentd",
+      "label": "전달"
+    },
+    {
+      "from": "fluentd",
+      "to": "write",
+      "label": "로그 전달"
+    },
+    {
+      "from": "write",
+      "to": "s3",
+      "label": "저장"
+    },
+    {
+      "from": "s3",
+      "to": "read",
+      "label": "읽기"
+    },
+    {
+      "from": "read",
+      "to": "alb",
+      "label": "결과"
+    },
+    {
+      "from": "alb",
+      "to": "grafana",
+      "label": "결과"
+    }
+  ]
+}

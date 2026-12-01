@@ -1,0 +1,57 @@
+{
+  "caption": "MLOps는 머신러닝, DevOps, 데이터 공학의 교차점에서 모델의 개발과 운영을 통합합니다.",
+  "nodes": [
+    {
+      "id": "ml",
+      "col": 0,
+      "row": 0,
+      "label": "머신러닝",
+      "sub": "데이터 학습·모델 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "devops",
+      "col": 0,
+      "row": 1,
+      "label": "DevOps",
+      "sub": "개발 자동화·팀 간 협력",
+      "kind": "proc"
+    },
+    {
+      "id": "data",
+      "col": 0,
+      "row": 2,
+      "label": "데이터 공학",
+      "sub": "데이터 수집·저장·처리",
+      "kind": "proc"
+    },
+    {
+      "id": "mlops",
+      "col": 1,
+      "row": 1,
+      "label": "MLOps",
+      "sub": "세 분야의 교차점",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ml",
+      "to": "mlops",
+      "label": "교차",
+      "dashed": true
+    },
+    {
+      "from": "devops",
+      "to": "mlops",
+      "label": "교차",
+      "dashed": true
+    },
+    {
+      "from": "data",
+      "to": "mlops",
+      "label": "교차",
+      "dashed": true
+    }
+  ]
+}

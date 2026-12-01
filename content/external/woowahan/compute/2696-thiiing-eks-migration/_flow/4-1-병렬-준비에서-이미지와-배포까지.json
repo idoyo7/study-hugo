@@ -1,0 +1,108 @@
+{
+  "caption": "Jenkins Pipeline은 환경 검증과 Agent Pod 준비를 병렬로 진행한 뒤 빌드하며, 생성한 이미지는 Amazon ECR에 저장하고 배포에는 Helm을 사용합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "prepare",
+      "col": 0,
+      "row": 1,
+      "label": "Prepare",
+      "kind": "src"
+    },
+    {
+      "id": "check",
+      "col": 1,
+      "row": 0,
+      "label": "환경 검증",
+      "sub": "파라미터 설정",
+      "kind": "query"
+    },
+    {
+      "id": "warm",
+      "col": 1,
+      "row": 2,
+      "label": "Agent Pod",
+      "sub": "Warm Up",
+      "kind": "proc"
+    },
+    {
+      "id": "build",
+      "col": 2,
+      "row": 1,
+      "label": "Build",
+      "sub": "checkout · Gradle · Jib",
+      "kind": "proc"
+    },
+    {
+      "id": "image",
+      "col": 3,
+      "row": 1,
+      "label": "Build Image",
+      "sub": "Kaniko",
+      "kind": "proc"
+    },
+    {
+      "id": "deploy",
+      "col": 4,
+      "row": 1,
+      "label": "Deploy",
+      "kind": "proc"
+    },
+    {
+      "id": "ecr",
+      "col": 3,
+      "row": 2,
+      "label": "Amazon ECR",
+      "kind": "store"
+    },
+    {
+      "id": "helm",
+      "col": 4,
+      "row": 2,
+      "label": "Helm",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prepare",
+      "to": "check",
+      "label": "병렬"
+    },
+    {
+      "from": "prepare",
+      "to": "warm",
+      "label": "병렬"
+    },
+    {
+      "from": "check",
+      "to": "build",
+      "label": "준비 완료"
+    },
+    {
+      "from": "warm",
+      "to": "build",
+      "label": "준비 완료"
+    },
+    {
+      "from": "build",
+      "to": "image",
+      "label": "이미지"
+    },
+    {
+      "from": "image",
+      "to": "deploy",
+      "label": "다음 단계"
+    },
+    {
+      "from": "image",
+      "to": "ecr",
+      "label": "push"
+    },
+    {
+      "from": "deploy",
+      "to": "helm",
+      "label": "배포"
+    }
+  ]
+}

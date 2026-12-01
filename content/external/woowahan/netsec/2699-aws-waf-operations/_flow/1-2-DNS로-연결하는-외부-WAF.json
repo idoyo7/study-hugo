@@ -1,0 +1,102 @@
+{
+  "caption": "SECaaS 구성은 DNS의 CNAME 설정으로 외부 WAF를 경유하게 하고, 필터링한 요청을 VPC의 Public Origin ELB로 전달합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "secaas",
+      "label": "SECaaS Zone",
+      "members": [
+        "waf"
+      ],
+      "pad": 16
+    },
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "members": [
+        "origin",
+        "web-a",
+        "web-c"
+      ],
+      "pad": 36
+    },
+    {
+      "id": "public",
+      "label": "Public Subnet",
+      "members": [
+        "origin"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "private",
+      "label": "Private Subnet",
+      "members": [
+        "web-a",
+        "web-c"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dns",
+      "col": 0,
+      "row": 1,
+      "label": "서비스 DNS",
+      "kind": "src"
+    },
+    {
+      "id": "waf",
+      "col": 1,
+      "row": 1,
+      "label": "SECaaS WAF",
+      "kind": "proc"
+    },
+    {
+      "id": "origin",
+      "col": 2,
+      "row": 1,
+      "label": "Origin ELB",
+      "kind": "proc"
+    },
+    {
+      "id": "web-a",
+      "col": 3,
+      "row": 0,
+      "label": "WEB/WAS",
+      "sub": "AZ A · 자동 확장",
+      "kind": "sink"
+    },
+    {
+      "id": "web-c",
+      "col": 3,
+      "row": 2,
+      "label": "WEB/WAS",
+      "sub": "AZ C · 자동 확장",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dns",
+      "to": "waf",
+      "label": "CNAME"
+    },
+    {
+      "from": "waf",
+      "to": "origin",
+      "label": "정상 요청"
+    },
+    {
+      "from": "origin",
+      "to": "web-a",
+      "label": "분산"
+    },
+    {
+      "from": "origin",
+      "to": "web-c",
+      "label": "분산"
+    }
+  ]
+}

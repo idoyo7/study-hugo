@@ -1,0 +1,89 @@
+{
+  "caption": "인증서버는 유·무선 접속 장비와 RADIUS로 연결되고, 주소 관리·보안 장비·AD와 연동합니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자 단말",
+      "sub": "PC · IoT · Phone",
+      "kind": "src"
+    },
+    {
+      "id": "access",
+      "col": 0,
+      "row": 2,
+      "label": "유·무선 접속 장비",
+      "sub": "SW · AP · Wireless Controller",
+      "kind": "proc"
+    },
+    {
+      "id": "address",
+      "col": 1,
+      "row": 0,
+      "label": "주소 관리",
+      "sub": "DHCP · IPAM",
+      "kind": "proc"
+    },
+    {
+      "id": "auth",
+      "col": 1,
+      "row": 2,
+      "label": "인증서버",
+      "kind": "query"
+    },
+    {
+      "id": "security",
+      "col": 2,
+      "row": 0,
+      "label": "FW · NAC",
+      "kind": "sink"
+    },
+    {
+      "id": "siem",
+      "col": 2,
+      "row": 2,
+      "label": "SIEM",
+      "kind": "src"
+    },
+    {
+      "id": "ad",
+      "col": 2,
+      "row": 3,
+      "label": "AD",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "access",
+      "label": "유·무선 접속"
+    },
+    {
+      "from": "access",
+      "to": "auth",
+      "label": "RADIUS"
+    },
+    {
+      "from": "address",
+      "to": "auth",
+      "label": "IP 할당"
+    },
+    {
+      "from": "auth",
+      "to": "security",
+      "label": "API Push"
+    },
+    {
+      "from": "siem",
+      "to": "auth",
+      "label": "API Push"
+    },
+    {
+      "from": "auth",
+      "to": "ad",
+      "label": "사용자조회"
+    }
+  ]
+}

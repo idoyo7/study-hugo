@@ -1,0 +1,113 @@
+{
+  "caption": "32·64개 스레드에서도 Aurora MySQL의 QPS가 더 높으며, 64개 스레드의 r5.2xlarge에서는 MySQL 약 26,300과 PostgreSQL 약 19,500으로 나타납니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30000,
+    "unit": " QPS",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "MySQL · 32개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9000,
+          "label": "약 9,000 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 32개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7400,
+          "label": "약 7,400 QPS",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 32개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21600,
+          "label": "약 21,600 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 32개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15000,
+          "label": "약 15,000 QPS",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 64개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10300,
+          "label": "약 10,300 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 64개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7600,
+          "label": "약 7,600 QPS",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 64개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26300,
+          "label": "약 26,300 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 64개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19500,
+          "label": "약 19,500 QPS",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

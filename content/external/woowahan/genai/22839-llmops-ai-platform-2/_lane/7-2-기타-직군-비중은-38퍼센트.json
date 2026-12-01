@@ -1,0 +1,114 @@
+{
+  "caption": "기타 직군의 활용 비중은 2022년과 2024년의 25.0%에서 2025년 38.3%로 확대됐습니다.",
+  "note": "각 연도의 DS/MLE와 기타 직군 비중을 각각 0부터 표시했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2022년",
+      "sub": "DS/MLE",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "75.0%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "2022년",
+      "sub": "기타 직군",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "25.0%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2023년",
+      "sub": "DS/MLE",
+      "segments": [
+        {
+          "start": 0,
+          "end": 79.3,
+          "label": "79.3%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "2023년",
+      "sub": "기타 직군",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20.7,
+          "label": "20.7%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2024년",
+      "sub": "DS/MLE",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "label": "75.0%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "2024년",
+      "sub": "기타 직군",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "label": "25.0%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "2025년",
+      "sub": "DS/MLE",
+      "segments": [
+        {
+          "start": 0,
+          "end": 61.7,
+          "label": "61.7%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "2025년",
+      "sub": "기타 직군",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38.3,
+          "label": "38.3%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

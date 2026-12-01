@@ -1,0 +1,148 @@
+{
+  "caption": "기존 시스템은 Kafka의 로그를 Elasticsearch와 S3로 나누어 저장하고, Kubernetes 클러스터 안에서 수집·조회·인덱스 관리를 수행합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "ec2",
+      "label": "AWS EC2",
+      "members": [
+        "filebeat"
+      ]
+    },
+    {
+      "id": "cluster",
+      "label": "Kubernetes 클러스터",
+      "members": [
+        "connect",
+        "logstash",
+        "elasticsearch",
+        "curator",
+        "view"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "filebeat",
+      "col": 0,
+      "row": 1,
+      "label": "Filebeat",
+      "kind": "src"
+    },
+    {
+      "id": "kafka",
+      "col": 1,
+      "row": 1,
+      "label": "Kafka",
+      "kind": "store"
+    },
+    {
+      "id": "connect",
+      "col": 2,
+      "row": 0,
+      "label": "Kafka Connect",
+      "kind": "proc"
+    },
+    {
+      "id": "logs",
+      "col": 1,
+      "row": 0,
+      "label": "AWS S3",
+      "sub": "로그 보관",
+      "kind": "store"
+    },
+    {
+      "id": "logstash",
+      "col": 2,
+      "row": 1,
+      "label": "Logstash",
+      "kind": "proc"
+    },
+    {
+      "id": "elasticsearch",
+      "col": 3,
+      "row": 1,
+      "label": "Elasticsearch",
+      "sub": "Master · Data · Client",
+      "kind": "store"
+    },
+    {
+      "id": "pv",
+      "col": 4,
+      "row": 1,
+      "label": "PV",
+      "sub": "디스크 보관",
+      "kind": "store"
+    },
+    {
+      "id": "curator",
+      "col": 3,
+      "row": 0,
+      "label": "Curator",
+      "kind": "proc"
+    },
+    {
+      "id": "snapshots",
+      "col": 4,
+      "row": 0,
+      "label": "AWS S3",
+      "sub": "스냅샷 보관",
+      "kind": "store"
+    },
+    {
+      "id": "view",
+      "col": 3,
+      "row": 2,
+      "label": "Grafana · Kibana",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "filebeat",
+      "to": "kafka",
+      "label": "전송"
+    },
+    {
+      "from": "kafka",
+      "to": "connect",
+      "label": "소비"
+    },
+    {
+      "from": "connect",
+      "to": "logs",
+      "label": "업로드"
+    },
+    {
+      "from": "kafka",
+      "to": "logstash",
+      "label": "소비"
+    },
+    {
+      "from": "logstash",
+      "to": "elasticsearch",
+      "label": "전송"
+    },
+    {
+      "from": "elasticsearch",
+      "to": "pv",
+      "label": "저장"
+    },
+    {
+      "from": "curator",
+      "to": "elasticsearch",
+      "label": "인덱스 관리",
+      "dashed": true
+    },
+    {
+      "from": "curator",
+      "to": "snapshots",
+      "label": "업로드"
+    },
+    {
+      "from": "elasticsearch",
+      "to": "view",
+      "label": "조회 결과"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "caption": "민감정보는 Gateway를 거쳐 사내 자체 서빙으로 보내고, 일반 업무 정보는 승인된 외부 Provider로 보낼 수 있습니다.",
+  "groups": [
+    {
+      "id": "internal",
+      "label": "사내 자체 서빙",
+      "members": [
+        "internal-model"
+      ]
+    },
+    {
+      "id": "external",
+      "label": "외부 Provider",
+      "members": [
+        "external-model"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "col": 0,
+      "row": 1,
+      "label": "AI 요청",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "AI Gateway",
+      "sub": "승인된 모델·경로",
+      "kind": "query"
+    },
+    {
+      "id": "internal-model",
+      "col": 2,
+      "row": 0,
+      "label": "AI Platform",
+      "sub": "외부 전송 없음",
+      "kind": "sink"
+    },
+    {
+      "id": "external-model",
+      "col": 2,
+      "row": 2,
+      "label": "외부 모델",
+      "sub": "Bedrock·Azure·GCP",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "internal-model",
+      "label": "민감정보"
+    },
+    {
+      "from": "gateway",
+      "to": "external-model",
+      "label": "일반업무"
+    }
+  ]
+}

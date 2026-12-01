@@ -1,0 +1,102 @@
+{
+  "caption": "Router Supervisor는 질문 의도에 맞는 쿼리·테이블·로그 체인으로 연결하고, 각 체인은 기능별 retriever로 VectorDB를 검색합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "question",
+      "col": 0,
+      "row": 1,
+      "label": "사용자 질문",
+      "kind": "src"
+    },
+    {
+      "id": "router",
+      "col": 1,
+      "row": 1,
+      "label": "Router Supervisor",
+      "sub": "질문 의도 분류",
+      "kind": "query"
+    },
+    {
+      "id": "sql",
+      "col": 2,
+      "row": 0,
+      "label": "쿼리 지원",
+      "sub": "생성·해설·검증·지원",
+      "kind": "proc"
+    },
+    {
+      "id": "tables",
+      "col": 2,
+      "row": 1,
+      "label": "테이블 안내",
+      "sub": "해설·칼럼·테이블 탐색",
+      "kind": "proc"
+    },
+    {
+      "id": "logs",
+      "col": 2,
+      "row": 2,
+      "label": "로그 활용 안내",
+      "sub": "앱 로그 테이블 탐색",
+      "kind": "proc"
+    },
+    {
+      "id": "retrievers",
+      "col": 3,
+      "row": 1,
+      "label": "체인별 검색",
+      "sub": "retriever",
+      "kind": "query"
+    },
+    {
+      "id": "vectors",
+      "col": 3,
+      "row": 3,
+      "label": "VectorDB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "question",
+      "to": "router",
+      "label": "질문"
+    },
+    {
+      "from": "router",
+      "to": "sql",
+      "label": "쿼리"
+    },
+    {
+      "from": "router",
+      "to": "tables",
+      "label": "테이블"
+    },
+    {
+      "from": "router",
+      "to": "logs",
+      "label": "로그"
+    },
+    {
+      "from": "sql",
+      "to": "retrievers",
+      "label": "검색"
+    },
+    {
+      "from": "tables",
+      "to": "retrievers",
+      "label": "검색"
+    },
+    {
+      "from": "logs",
+      "to": "retrievers",
+      "label": "검색"
+    },
+    {
+      "from": "retrievers",
+      "to": "vectors",
+      "label": "조회"
+    }
+  ]
+}

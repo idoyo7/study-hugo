@@ -1,0 +1,79 @@
+{
+  "caption": "서비스 서버의 교차 계정 접근은 IAM Role의 대상 버킷 권한과 보안 계정 버킷 정책의 해당 Role 허용을 함께 설정하는 방식입니다.",
+  "groups": [
+    {
+      "id": "service",
+      "label": "서비스 계정",
+      "members": [
+        "server",
+        "role"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "보안 계정",
+      "members": [
+        "bucket",
+        "policy"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "server",
+      "col": 0,
+      "row": 0,
+      "label": "EC2 서버",
+      "kind": "src"
+    },
+    {
+      "id": "role",
+      "col": 0,
+      "row": 1,
+      "label": "IAM Role",
+      "sub": "대상 버킷 최소 권한",
+      "kind": "query"
+    },
+    {
+      "id": "bucket",
+      "col": 1,
+      "row": 0,
+      "label": "민감 버킷",
+      "sub": "퍼블릭 접근 차단",
+      "kind": "store"
+    },
+    {
+      "id": "policy",
+      "col": 1,
+      "row": 1,
+      "label": "버킷 정책",
+      "sub": "Principal: 서버 Role",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "server",
+      "to": "bucket",
+      "label": "접근"
+    },
+    {
+      "from": "server",
+      "to": "role",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "role",
+      "to": "policy",
+      "label": "허용 대상",
+      "dashed": true
+    },
+    {
+      "from": "policy",
+      "to": "bucket",
+      "label": "접근 허용",
+      "dashed": true
+    }
+  ]
+}

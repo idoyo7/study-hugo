@@ -1,0 +1,126 @@
+{
+  "caption": "동기 추론은 앞 모델의 완료를 기다려 다음 모델을 시작하고, 비동기 추론은 두 CUDA stream에서 모델별로 추론을 반복합니다.",
+  "participants": [
+    {
+      "id": "executor",
+      "label": "Executor"
+    },
+    {
+      "id": "m0",
+      "label": "model_0"
+    },
+    {
+      "id": "m1",
+      "label": "model_1"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "동기 추론",
+      "steps": [
+        {
+          "msg": [
+            "executor",
+            "m0"
+          ],
+          "label": "추론 시작"
+        },
+        {
+          "msg": [
+            "m0",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "executor",
+            "m1"
+          ],
+          "label": "추론 시작"
+        },
+        {
+          "msg": [
+            "m1",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "note": [
+            "executor",
+            "m0",
+            "m1"
+          ],
+          "lines": [
+            "모든 모델의 추론 1회로 iteration 종료"
+          ]
+        }
+      ],
+      "elseLabel": "비동기 추론 · iteration 대기 없음",
+      "elseSteps": [
+        {
+          "msg": [
+            "executor",
+            "m0"
+          ],
+          "label": "추론 시작",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "executor",
+            "m1"
+          ],
+          "label": "추론 시작",
+          "dashed": true
+        },
+        {
+          "note": [
+            "executor",
+            "m0",
+            "m1"
+          ],
+          "lines": [
+            "두 CUDA stream에서 병렬 실행",
+            "모델별 완료 후 다음 추론 시작"
+          ]
+        },
+        {
+          "msg": [
+            "m0",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "executor",
+            "m0"
+          ],
+          "label": "다음 추론 시작",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "m1",
+            "executor"
+          ],
+          "label": "추론 완료",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "executor",
+            "m1"
+          ],
+          "label": "다음 추론 시작",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

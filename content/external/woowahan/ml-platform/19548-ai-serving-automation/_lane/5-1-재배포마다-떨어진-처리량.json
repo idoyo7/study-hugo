@@ -1,0 +1,90 @@
+{
+  "caption": "재배포 재현 시험에서는 평소 약 55 TPS였던 처리량이 다섯 차례 거의 0까지 떨어졌습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 시점은 원문 가로축 표기이며 각 중단 구간의 대표값입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": " TPS",
+    "ticks": [
+      0,
+      15,
+      30,
+      45,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "정상 구간",
+      "sub": "00:30 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "label": "약 55 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "첫 중단",
+      "sub": "01:30 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 TPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "두 번째 중단",
+      "sub": "03:40 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 TPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "세 번째 중단",
+      "sub": "05:45 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 TPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "네 번째 중단",
+      "sub": "06:45 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 TPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "다섯 번째 중단",
+      "sub": "09:15 부근",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0 TPS",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

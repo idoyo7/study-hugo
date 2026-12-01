@@ -1,0 +1,43 @@
+{
+  "caption": "ALB의 유휴 연결 제한은 60초였지만 Uvicorn의 기본값은 5초여서 서버 쪽 연결이 먼저 종료됐습니다.",
+  "note": "두 값은 당시 적용된 timeout 설정값이며 요청 처리시간 실측값이 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "초",
+    "ticks": [
+      0,
+      5,
+      15,
+      30,
+      45,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "ALB",
+      "sub": "idle timeout",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Uvicorn",
+      "sub": "keep-alive 기본값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5초",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

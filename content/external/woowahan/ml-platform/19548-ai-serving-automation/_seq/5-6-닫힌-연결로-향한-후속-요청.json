@@ -1,0 +1,47 @@
+{
+  "caption": "서버가 유휴 연결을 먼저 닫으면 ALB가 이를 인지하기 전에 같은 연결로 보낸 후속 요청이 실패할 수 있습니다.",
+  "participants": [
+    {
+      "id": "alb",
+      "label": "ALB"
+    },
+    {
+      "id": "server",
+      "label": "BentoML 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "alb",
+        "server"
+      ],
+      "label": "1. 첫 번째 요청"
+    },
+    {
+      "note": [
+        "server"
+      ],
+      "lines": [
+        "유휴 상태 5초 경과",
+        "Uvicorn의 연결 종료"
+      ]
+    },
+    {
+      "note": [
+        "alb"
+      ],
+      "lines": [
+        "idle timeout은 60초",
+        "서버의 연결 종료 미인지"
+      ]
+    },
+    {
+      "msg": [
+        "alb",
+        "server"
+      ],
+      "label": "2. 후속 요청 실패 가능"
+    }
+  ]
+}

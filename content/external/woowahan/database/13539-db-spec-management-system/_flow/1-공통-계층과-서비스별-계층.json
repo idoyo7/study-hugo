@@ -1,0 +1,80 @@
+{
+  "caption": "모놀리식 구조는 표현·비즈니스·영속성 계층을 하나의 경계에 모으고, 마이크로서비스 구조는 각 서비스 안에 세 계층을 둡니다.",
+  "groups": [
+    {
+      "id": "monolith",
+      "label": "모놀리식",
+      "members": [
+        "presentation",
+        "business",
+        "persistence"
+      ]
+    },
+    {
+      "id": "microservices",
+      "label": "마이크로서비스",
+      "members": [
+        "service1",
+        "service2",
+        "service3",
+        "service4"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "presentation",
+      "col": 0,
+      "row": 0,
+      "label": "표현 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "business",
+      "col": 0,
+      "row": 1,
+      "label": "비즈니스 계층",
+      "kind": "proc"
+    },
+    {
+      "id": "persistence",
+      "col": 0,
+      "row": 2,
+      "label": "영속성 계층",
+      "kind": "store"
+    },
+    {
+      "id": "service1",
+      "col": 1,
+      "row": 0,
+      "label": "Service1",
+      "sub": "표현 · 비즈니스 · 영속성",
+      "kind": "proc"
+    },
+    {
+      "id": "service2",
+      "col": 2,
+      "row": 0,
+      "label": "Service2",
+      "sub": "표현 · 비즈니스 · 영속성",
+      "kind": "proc"
+    },
+    {
+      "id": "service3",
+      "col": 1,
+      "row": 2,
+      "label": "Service3",
+      "sub": "표현 · 비즈니스 · 영속성",
+      "kind": "proc"
+    },
+    {
+      "id": "service4",
+      "col": 2,
+      "row": 2,
+      "label": "Service4",
+      "sub": "표현 · 비즈니스 · 영속성",
+      "kind": "proc"
+    }
+  ],
+  "edges": []
+}

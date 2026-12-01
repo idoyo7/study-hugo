@@ -1,0 +1,120 @@
+{
+  "caption": "LLM Trace는 Studio와 ClickHouse를 거치고 서비스·시스템 메트릭은 Prometheus를 거쳐 각각의 관측 화면으로 전달됩니다.",
+  "groups": [
+    {
+      "id": "application",
+      "label": "Application",
+      "members": [
+        "sdk"
+      ]
+    },
+    {
+      "id": "collection",
+      "label": "Collection",
+      "members": [
+        "studio",
+        "clickhouse",
+        "prometheus"
+      ]
+    },
+    {
+      "id": "observation",
+      "label": "Observability",
+      "members": [
+        "langfuse",
+        "superset",
+        "grafana"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sdk",
+      "col": 0,
+      "row": 1,
+      "label": "GenAI SDK",
+      "sub": "LLM 호출 기록",
+      "kind": "src"
+    },
+    {
+      "id": "studio",
+      "col": 1,
+      "row": 0,
+      "label": "GenAI Studio",
+      "sub": "Trace 수집",
+      "kind": "proc"
+    },
+    {
+      "id": "clickhouse",
+      "col": 1,
+      "row": 1,
+      "label": "ClickHouse",
+      "sub": "Trace 집계·분석",
+      "kind": "store"
+    },
+    {
+      "id": "prometheus",
+      "col": 1,
+      "row": 3,
+      "label": "Prometheus",
+      "sub": "서비스·시스템 메트릭",
+      "kind": "store"
+    },
+    {
+      "id": "langfuse",
+      "col": 2,
+      "row": 0,
+      "label": "Langfuse",
+      "sub": "LLM 지표·Trace",
+      "kind": "sink"
+    },
+    {
+      "id": "superset",
+      "col": 2,
+      "row": 1,
+      "label": "Superset",
+      "sub": "프로젝트별 분석",
+      "kind": "sink"
+    },
+    {
+      "id": "grafana",
+      "col": 2,
+      "row": 3,
+      "label": "Grafana",
+      "sub": "서비스·시스템 관측",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sdk",
+      "to": "studio",
+      "label": "Trace"
+    },
+    {
+      "from": "sdk",
+      "to": "prometheus",
+      "label": "메트릭"
+    },
+    {
+      "from": "studio",
+      "to": "clickhouse",
+      "label": "저장"
+    },
+    {
+      "from": "clickhouse",
+      "to": "langfuse",
+      "label": "시각화"
+    },
+    {
+      "from": "clickhouse",
+      "to": "superset",
+      "label": "시각화"
+    },
+    {
+      "from": "prometheus",
+      "to": "grafana",
+      "label": "시각화"
+    }
+  ]
+}

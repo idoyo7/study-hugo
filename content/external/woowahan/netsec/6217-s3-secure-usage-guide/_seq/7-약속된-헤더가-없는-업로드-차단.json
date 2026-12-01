@@ -1,0 +1,86 @@
+{
+  "caption": "원문은 비공개 S3의 업로드 경로를 CloudFront로 제한하고, check 헤더에 woowa-check 문자열이 없는 요청을 WAF에서 차단하는 구성을 제안합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "고객 프로그램"
+    },
+    {
+      "id": "cloudfront",
+      "label": "CloudFront"
+    },
+    {
+      "id": "waf",
+      "label": "AWS WAF"
+    },
+    {
+      "id": "bucket",
+      "label": "비공개 S3"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "cloudfront"
+      ],
+      "label": "1. 로그 업로드 요청"
+    },
+    {
+      "msg": [
+        "cloudfront",
+        "waf"
+      ],
+      "label": "2. check 헤더 검사"
+    },
+    {
+      "alt": "check에 woowa-check 포함",
+      "steps": [
+        {
+          "msg": [
+            "waf",
+            "cloudfront"
+          ],
+          "label": "3. 통과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "cloudfront",
+            "bucket"
+          ],
+          "label": "4. OAI 경유 업로드"
+        }
+      ],
+      "elseLabel": "약속된 문자열 미포함",
+      "elseSteps": [
+        {
+          "msg": [
+            "waf",
+            "cloudfront"
+          ],
+          "label": "3. Block",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "cloudfront",
+            "client"
+          ],
+          "label": "4. 요청 차단",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "client",
+        "bucket"
+      ],
+      "lines": [
+        "버킷 직접 접근 차단",
+        "헤더와 값을 알아낸 공격자는 우회 가능"
+      ]
+    }
+  ]
+}

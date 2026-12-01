@@ -1,0 +1,94 @@
+{
+  "caption": "10월 31일 CPU 사용률은 급증할 때 예측 밴드 상한을 넘었고, 스케일 아웃 뒤에는 낮아진 사용률이 밴드 하한을 밑돌아 다시 이상으로 탐지됐습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 10/31 급증 구간과 조치 뒤 하락 구간의 대표 시점을 비교합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 60,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ]
+  },
+  "lanes": [
+    {
+      "label": "급증 시점",
+      "sub": "CPU 사용률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "약 40%",
+          "sub": "예측 상한 초과",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "급증 시점",
+      "sub": "예측 밴드 하한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "급증 시점",
+      "sub": "예측 밴드 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "조치 뒤",
+      "sub": "CPU 사용률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "약 15%",
+          "sub": "예측 하한 미달",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "조치 뒤",
+      "sub": "예측 밴드 하한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "약 20%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "조치 뒤",
+      "sub": "예측 밴드 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "약 45%",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

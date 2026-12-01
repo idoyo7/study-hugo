@@ -1,0 +1,107 @@
+{
+  "caption": "단말이 5a 단계에서 새 R6 루트를 신뢰하지 못하면 서버 인증서 검증에 실패해, 12단계의 암호화 채널과 온라인 상태에 도달하지 못합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "단말"
+    },
+    {
+      "id": "authenticator",
+      "label": "인증 장치"
+    },
+    {
+      "id": "server",
+      "label": "RADIUS 인증서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "authenticator"
+      ],
+      "label": "3. EAPOL 시작"
+    },
+    {
+      "msg": [
+        "authenticator",
+        "client"
+      ],
+      "label": "4a. 신원 요청"
+    },
+    {
+      "msg": [
+        "client",
+        "authenticator"
+      ],
+      "label": "4b. 익명 신원 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "authenticator",
+        "server"
+      ],
+      "label": "5. RADIUS 요청(익명)"
+    },
+    {
+      "msg": [
+        "server",
+        "client"
+      ],
+      "label": "5a. 서버 인증서",
+      "dashed": true
+    },
+    {
+      "alt": "이번 장애 · 서버 인증서 검증 실패",
+      "steps": [
+        {
+          "note": [
+            "client"
+          ],
+          "lines": [
+            "로컬 인증서로 검증",
+            "R6 루트 신뢰 불가",
+            "12단계 미도달"
+          ]
+        }
+      ],
+      "elseLabel": "상호 인증 성공 경로",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "server"
+          ],
+          "label": "5b. 단말 인증서"
+        },
+        {
+          "msg": [
+            "server",
+            "authenticator"
+          ],
+          "label": "6. RADIUS 인증 승인",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "authenticator",
+            "client"
+          ],
+          "label": "7. EAP 성공",
+          "dashed": true
+        },
+        {
+          "note": [
+            "client",
+            "authenticator"
+          ],
+          "lines": [
+            "8~11. EAPOL-Key 4회 교환",
+            "12. 암호화 채널 · 온라인"
+          ]
+        }
+      ]
+    }
+  ]
+}

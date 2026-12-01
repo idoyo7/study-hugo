@@ -1,0 +1,69 @@
+{
+  "caption": "세 후보 중 비즈니스 영역과 인프라 장애를 함께 선택해, 인프라 복구와 업무 처리가 모두 필요한 복합 장애를 구성합니다.",
+  "nodes": [
+    {
+      "id": "candidates",
+      "col": 0,
+      "row": 1,
+      "label": "시나리오 후보",
+      "kind": "src"
+    },
+    {
+      "id": "business",
+      "col": 1,
+      "row": 0,
+      "label": "비즈니스 영역",
+      "sub": "기존 장애 재활용",
+      "kind": "proc"
+    },
+    {
+      "id": "logic",
+      "col": 1,
+      "row": 1,
+      "label": "비즈니스 로직",
+      "kind": "proc"
+    },
+    {
+      "id": "infrastructure",
+      "col": 1,
+      "row": 2,
+      "label": "인프라",
+      "kind": "proc"
+    },
+    {
+      "id": "combined",
+      "col": 2,
+      "row": 1,
+      "label": "복합 장애",
+      "sub": "인프라·업무 복구 필요",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "candidates",
+      "to": "business",
+      "label": "후보"
+    },
+    {
+      "from": "candidates",
+      "to": "logic",
+      "label": "후보"
+    },
+    {
+      "from": "candidates",
+      "to": "infrastructure",
+      "label": "후보"
+    },
+    {
+      "from": "business",
+      "to": "combined",
+      "label": "선택"
+    },
+    {
+      "from": "infrastructure",
+      "to": "combined",
+      "label": "선택"
+    }
+  ]
+}

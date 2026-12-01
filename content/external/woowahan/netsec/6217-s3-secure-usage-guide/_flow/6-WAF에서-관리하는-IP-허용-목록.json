@@ -1,0 +1,92 @@
+{
+  "caption": "CloudFront에 연결한 WAF가 Global 범위의 IP Set을 기준으로 허용 IP의 요청만 비공개 S3로 보내고, 목록에 없는 IP의 요청은 차단합니다.",
+  "groups": [
+    {
+      "id": "edge",
+      "label": "Global Edge",
+      "members": [
+        "ipset",
+        "cloudfront",
+        "blocked"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dns",
+      "col": 0,
+      "row": 0,
+      "label": "Route53",
+      "sub": "서비스 도메인",
+      "kind": "query"
+    },
+    {
+      "id": "user",
+      "col": 0,
+      "row": 1,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "ipset",
+      "col": 1,
+      "row": 0,
+      "label": "IP Set",
+      "sub": "보안팀 관리",
+      "kind": "store"
+    },
+    {
+      "id": "cloudfront",
+      "col": 1,
+      "row": 1,
+      "label": "CloudFront",
+      "sub": "AWS WAF IP 검사",
+      "kind": "query"
+    },
+    {
+      "id": "blocked",
+      "col": 1,
+      "row": 2,
+      "label": "요청 차단",
+      "sub": "Block",
+      "kind": "sink"
+    },
+    {
+      "id": "bucket",
+      "col": 2,
+      "row": 1,
+      "label": "S3",
+      "sub": "OAI · 비공개",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dns",
+      "to": "cloudfront",
+      "label": "CNAME",
+      "dashed": true
+    },
+    {
+      "from": "user",
+      "to": "cloudfront",
+      "label": "HTTPS"
+    },
+    {
+      "from": "ipset",
+      "to": "cloudfront",
+      "label": "검사 기준",
+      "dashed": true
+    },
+    {
+      "from": "cloudfront",
+      "to": "bucket",
+      "label": "허용 IP"
+    },
+    {
+      "from": "cloudfront",
+      "to": "blocked",
+      "label": "목록 외"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "caption": "원문 LTE 시험 기록에서 2023년 2월 11~16일의 일별 총사용량은 4.74~10.33GB였습니다.",
+  "note": "2023년 2월 기록 · 막대는 일별 합계이며 In·Out은 원문 표시값",
+  "axis": {
+    "kind": "linear",
+    "max": 12,
+    "unit": "GB",
+    "ticks": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ]
+  },
+  "lanes": [
+    {
+      "label": "2월 11일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.97,
+          "label": "합계 5.97GB",
+          "sub": "In 4.61GB · Out 1.36GB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2월 12일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.15,
+          "label": "합계 6.15GB",
+          "sub": "In 4.88GB · Out 1.28GB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2월 13일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.74,
+          "label": "합계 4.74GB",
+          "sub": "In 3.59GB · Out 1.15GB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2월 14일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.14,
+          "label": "합계 6.14GB",
+          "sub": "In 4.95GB · Out 1.19GB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2월 15일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10.33,
+          "label": "합계 10.33GB",
+          "sub": "In 9.09GB · Out 1.23GB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2월 16일",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6.24,
+          "label": "합계 6.24GB",
+          "sub": "In 5.00GB · Out 1.25GB",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "caption": "GitLab CI는 서빙 코드와 모델 파일을 같은 Docker 이미지에 넣어 서빙 중 Model Registry 연결을 생략할 수 있게 합니다.",
+  "groups": [
+    {
+      "id": "image",
+      "label": "Docker 이미지",
+      "members": [
+        "code",
+        "model"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ci",
+      "col": 0,
+      "row": 0,
+      "label": "GitLab CI",
+      "kind": "proc"
+    },
+    {
+      "id": "code",
+      "col": 1,
+      "row": 0,
+      "label": "서빙 코드",
+      "kind": "store"
+    },
+    {
+      "id": "model",
+      "col": 1,
+      "row": 1,
+      "label": "모델 파일",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ci",
+      "to": "code",
+      "label": "포함"
+    },
+    {
+      "from": "ci",
+      "to": "model",
+      "label": "포함"
+    }
+  ]
+}

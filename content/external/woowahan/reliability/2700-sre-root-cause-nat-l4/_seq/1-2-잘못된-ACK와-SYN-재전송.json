@@ -1,0 +1,96 @@
+{
+  "caption": "정상 연결에서는 SYN,ACK가 돌아오지만, 비정상 연결에서는 잘못된 번호의 ACK만 돌아와 요청자가 SYN을 3회 재전송했습니다.",
+  "participants": [
+    {
+      "id": "nat",
+      "label": "NAT Gateway :10141"
+    },
+    {
+      "id": "b",
+      "label": "B 서비스 :443"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "nat",
+        "b"
+      ],
+      "label": "SYN"
+    },
+    {
+      "alt": "정상 연결",
+      "steps": [
+        {
+          "msg": [
+            "b",
+            "nat"
+          ],
+          "label": "SYN,ACK",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "nat",
+            "b"
+          ],
+          "label": "ACK",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "nat",
+            "b"
+          ],
+          "label": "데이터 전송"
+        },
+        {
+          "note": [
+            "nat",
+            "b"
+          ],
+          "lines": [
+            "데이터 전송 이후",
+            "4way-handshake로 연결 종료"
+          ]
+        }
+      ],
+      "elseLabel": "비정상 연결",
+      "elseSteps": [
+        {
+          "msg": [
+            "b",
+            "nat"
+          ],
+          "label": "ACK 2812932054",
+          "dashed": true
+        },
+        {
+          "note": [
+            "nat",
+            "b"
+          ],
+          "lines": [
+            "SYN,ACK 대신 잘못된 번호의 ACK",
+            "아래 재전송·응답이 3회 반복"
+          ]
+        },
+        {
+          "msg": [
+            "nat",
+            "b"
+          ],
+          "label": "SYN 재전송"
+        },
+        {
+          "msg": [
+            "b",
+            "nat"
+          ],
+          "label": "ACK 2812932054",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

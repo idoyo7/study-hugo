@@ -1,0 +1,113 @@
+{
+  "caption": "단순 CRUD 테스트의 2·4개 스레드에서는 두 인스턴스 크기 모두 Aurora MySQL의 QPS가 Aurora PostgreSQL보다 높습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 30000,
+    "unit": " QPS",
+    "ticks": [
+      0,
+      10000,
+      20000,
+      30000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "MySQL · 2개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1400,
+          "label": "약 1,400 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 2개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 800,
+          "label": "약 800 QPS",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 2개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1900,
+          "label": "약 1,900 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 2개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 900,
+          "label": "약 900 QPS",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 4개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2800,
+          "label": "약 2,800 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 4개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1600,
+          "label": "약 1,600 QPS",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 4개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4200,
+          "label": "약 4,200 QPS",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 4개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1700,
+          "label": "약 1,700 QPS",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

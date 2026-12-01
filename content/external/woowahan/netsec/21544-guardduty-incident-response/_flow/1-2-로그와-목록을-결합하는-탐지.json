@@ -1,0 +1,90 @@
+{
+  "caption": "GuardDuty는 기본·선택 데이터 소스를 분석하고 신뢰 목록과 위협 목록을 탐지에 활용합니다.",
+  "nodes": [
+    {
+      "id": "flowlogs",
+      "col": 0,
+      "row": 0,
+      "label": "VPC Flow Logs",
+      "sub": "기본 데이터 소스",
+      "kind": "src"
+    },
+    {
+      "id": "dnslogs",
+      "col": 0,
+      "row": 1,
+      "label": "DNS Logs",
+      "sub": "기본 데이터 소스",
+      "kind": "src"
+    },
+    {
+      "id": "cloudtrail",
+      "col": 0,
+      "row": 2,
+      "label": "CloudTrail",
+      "sub": "기본 데이터 소스",
+      "kind": "src"
+    },
+    {
+      "id": "optional",
+      "col": 0,
+      "row": 3,
+      "label": "선택 데이터 소스",
+      "sub": "S3 · RDS · Lambda\nEKS · EBS",
+      "kind": "src"
+    },
+    {
+      "id": "guardduty",
+      "col": 1,
+      "row": 1,
+      "label": "GuardDuty",
+      "kind": "proc"
+    },
+    {
+      "id": "trusted",
+      "col": 2,
+      "row": 0,
+      "label": "신뢰 목록",
+      "kind": "store"
+    },
+    {
+      "id": "threat",
+      "col": 2,
+      "row": 2,
+      "label": "위협 목록",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "flowlogs",
+      "to": "guardduty",
+      "label": "분석"
+    },
+    {
+      "from": "dnslogs",
+      "to": "guardduty",
+      "label": "분석"
+    },
+    {
+      "from": "cloudtrail",
+      "to": "guardduty",
+      "label": "분석"
+    },
+    {
+      "from": "optional",
+      "to": "guardduty",
+      "label": "분석"
+    },
+    {
+      "from": "trusted",
+      "to": "guardduty",
+      "label": "참조"
+    },
+    {
+      "from": "threat",
+      "to": "guardduty",
+      "label": "참조"
+    }
+  ]
+}

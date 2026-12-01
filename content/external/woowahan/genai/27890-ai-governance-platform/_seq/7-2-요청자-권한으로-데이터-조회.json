@@ -1,0 +1,84 @@
+{
+  "caption": "Text-to-SQL 호출 끝까지 요청자 계정을 전달하므로 같은 질문이라도 권한이 없는 데이터는 조회되지 않습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "요청자"
+    },
+    {
+      "id": "agent",
+      "label": "Agent"
+    },
+    {
+      "id": "mcp",
+      "label": "Text-to-SQL MCP"
+    },
+    {
+      "id": "data",
+      "label": "사내 데이터"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "agent"
+      ],
+      "label": "Slack 질문·계정 정보"
+    },
+    {
+      "msg": [
+        "agent",
+        "mcp"
+      ],
+      "label": "질문·요청자 계정 전달"
+    },
+    {
+      "msg": [
+        "mcp",
+        "data"
+      ],
+      "label": "요청자 계정으로 쿼리"
+    },
+    {
+      "alt": "데이터 조회 권한 있음",
+      "steps": [
+        {
+          "msg": [
+            "data",
+            "mcp"
+          ],
+          "label": "허용된 데이터 결과",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "데이터 조회 권한 없음",
+      "elseSteps": [
+        {
+          "msg": [
+            "data",
+            "mcp"
+          ],
+          "label": "해당 데이터 조회 불가",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "msg": [
+        "mcp",
+        "agent"
+      ],
+      "label": "권한에 따른 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "agent",
+        "user"
+      ],
+      "label": "질문 응답",
+      "dashed": true
+    }
+  ]
+}

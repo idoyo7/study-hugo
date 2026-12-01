@@ -1,0 +1,125 @@
+{
+  "caption": "도메인을 분리한 구성에서는 정적 파일 요청이 CloudFront와 S3로 향하고, 동적 서비스 요청은 WAF와 ALB를 거쳐 EC2로 향합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "asg",
+      "label": "Auto Scaling Group",
+      "members": [
+        "ec2-a",
+        "ec2-c"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dns",
+      "col": 0,
+      "row": 1,
+      "label": "Route53",
+      "kind": "query"
+    },
+    {
+      "id": "cloudfront",
+      "col": 1,
+      "row": 0,
+      "label": "CloudFront",
+      "sub": "정적 리소스 도메인",
+      "kind": "proc"
+    },
+    {
+      "id": "edge",
+      "col": 2,
+      "row": 0,
+      "label": "Edge 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "bucket",
+      "col": 3,
+      "row": 0,
+      "label": "S3",
+      "kind": "store"
+    },
+    {
+      "id": "igw",
+      "col": 1,
+      "row": 1,
+      "label": "IGW",
+      "sub": "서비스 도메인",
+      "kind": "proc"
+    },
+    {
+      "id": "waf",
+      "col": 1,
+      "row": 2,
+      "label": "AWS WAF",
+      "kind": "query"
+    },
+    {
+      "id": "alb",
+      "col": 1,
+      "row": 3,
+      "label": "ALB",
+      "kind": "proc"
+    },
+    {
+      "id": "ec2-a",
+      "col": 2,
+      "row": 2,
+      "label": "EC2",
+      "sub": "가용 영역 A",
+      "kind": "sink"
+    },
+    {
+      "id": "ec2-c",
+      "col": 2,
+      "row": 3,
+      "label": "EC2",
+      "sub": "가용 영역 C",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dns",
+      "to": "cloudfront",
+      "label": "정적 요청"
+    },
+    {
+      "from": "cloudfront",
+      "to": "edge",
+      "label": "요청"
+    },
+    {
+      "from": "edge",
+      "to": "bucket",
+      "label": "조회"
+    },
+    {
+      "from": "dns",
+      "to": "igw",
+      "label": "동적 요청"
+    },
+    {
+      "from": "igw",
+      "to": "waf",
+      "label": "요청"
+    },
+    {
+      "from": "waf",
+      "to": "alb",
+      "label": "통과"
+    },
+    {
+      "from": "alb",
+      "to": "ec2-a",
+      "label": "분산"
+    },
+    {
+      "from": "alb",
+      "to": "ec2-c",
+      "label": "분산"
+    }
+  ]
+}

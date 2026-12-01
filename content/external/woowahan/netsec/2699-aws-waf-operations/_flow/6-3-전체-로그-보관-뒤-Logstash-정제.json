@@ -1,0 +1,80 @@
+{
+  "caption": "Logstash 구성은 보안 계정 S3에 전체 로그를 먼저 보관하고, Count·Block만 별도 버킷으로 옮겨 SIEM 분석에 제공합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "security",
+      "label": "보안 S 계정",
+      "members": [
+        "all-bucket",
+        "logstash",
+        "filtered-bucket",
+        "siem"
+      ],
+      "pad": 16
+    }
+  ],
+  "nodes": [
+    {
+      "id": "firehose",
+      "col": 0,
+      "row": 1,
+      "label": "Firehose",
+      "sub": "A·B·C 계정",
+      "kind": "proc"
+    },
+    {
+      "id": "all-bucket",
+      "col": 1,
+      "row": 1,
+      "label": "Security-WAF-Bucket",
+      "sub": "Allow·Count·Block",
+      "kind": "store"
+    },
+    {
+      "id": "logstash",
+      "col": 2,
+      "row": 1,
+      "label": "Logstash",
+      "sub": "Count·Block 선별",
+      "kind": "proc"
+    },
+    {
+      "id": "filtered-bucket",
+      "col": 3,
+      "row": 1,
+      "label": "Count-Block-WAF-Bucket",
+      "sub": "Count·Block",
+      "kind": "store"
+    },
+    {
+      "id": "siem",
+      "col": 3,
+      "row": 2,
+      "label": "SIEM",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "firehose",
+      "to": "all-bucket",
+      "label": "전체 적재"
+    },
+    {
+      "from": "all-bucket",
+      "to": "logstash",
+      "label": "가져옴"
+    },
+    {
+      "from": "logstash",
+      "to": "filtered-bucket",
+      "label": "정제 적재"
+    },
+    {
+      "from": "filtered-bucket",
+      "to": "siem",
+      "label": "분석"
+    }
+  ]
+}

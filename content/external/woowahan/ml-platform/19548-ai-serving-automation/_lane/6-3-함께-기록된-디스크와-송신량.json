@@ -1,0 +1,51 @@
+{
+  "caption": "메모리 릭 사례에 첨부된 자원 사용 화면은 디스크 읽기 58.1MB·쓰기 1.9MB와 네트워크 송신 546MB도 함께 보여 줍니다.",
+  "note": "원문 화면에 표시된 데이터 양이며 처리 속도나 메모리 릭의 원인 비중을 뜻하지 않습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 600,
+    "unit": "MB",
+    "ticks": [
+      0,
+      150,
+      300,
+      450,
+      600
+    ]
+  },
+  "lanes": [
+    {
+      "label": "디스크 읽기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 58.1,
+          "label": "58.1MB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "디스크 쓰기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.9,
+          "label": "1.9MB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "네트워크 송신",
+      "segments": [
+        {
+          "start": 0,
+          "end": 546,
+          "label": "546MB",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

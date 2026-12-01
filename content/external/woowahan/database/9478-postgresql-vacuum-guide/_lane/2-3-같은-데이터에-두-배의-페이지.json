@@ -1,0 +1,42 @@
+{
+  "caption": "원문의 예시에서는 같은 ID 1~8을 읽어도 Dead Tuple이 많으면 필요한 페이지가 2개에서 4개로 늘어납니다.",
+  "note": "페이지 기본 크기 8KB · 원문 개념 예시",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "개",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Dead Tuple 없음",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2개 페이지",
+          "sub": "ID 1~8 조회",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Dead Tuple 다수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4개 페이지",
+          "sub": "ID 1~8 조회",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

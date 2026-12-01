@@ -1,0 +1,138 @@
+{
+  "caption": "SOAR의 차단 요청은 보안 계정의 큐와 소비자를 거쳐 운영·베타 Lambda로 전달되며 각 Lambda는 담당 계정의 NACL을 갱신합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "security",
+      "label": "보안 계정",
+      "members": [
+        "gateway",
+        "sqs",
+        "consumer",
+        "ir",
+        "beta",
+        "ddb"
+      ]
+    },
+    {
+      "id": "accounts",
+      "label": "여러 계정",
+      "members": [
+        "nacl",
+        "beta-nacl"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "soar",
+      "col": 0,
+      "row": 1,
+      "label": "SOAR",
+      "sub": "자동 · 수동 요청",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 0,
+      "label": "API Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "sqs",
+      "col": 1,
+      "row": 1,
+      "label": "SQS",
+      "kind": "store"
+    },
+    {
+      "id": "consumer",
+      "col": 1,
+      "row": 2,
+      "label": "sqs-consumer",
+      "kind": "proc"
+    },
+    {
+      "id": "ddb",
+      "col": 2,
+      "row": 0,
+      "label": "DynamoDB",
+      "kind": "store"
+    },
+    {
+      "id": "ir",
+      "col": 2,
+      "row": 1,
+      "label": "NACL-IR",
+      "sub": "IAM Role · STS",
+      "kind": "proc"
+    },
+    {
+      "id": "beta",
+      "col": 2,
+      "row": 3,
+      "label": "NACL-BETA-IR",
+      "sub": "IAM Role · STS",
+      "kind": "proc"
+    },
+    {
+      "id": "nacl",
+      "col": 3,
+      "row": 1,
+      "label": "NACL",
+      "sub": "운영 대상 계정",
+      "kind": "sink"
+    },
+    {
+      "id": "beta-nacl",
+      "col": 3,
+      "row": 3,
+      "label": "NACL",
+      "sub": "베타 대상 계정",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "soar",
+      "to": "gateway",
+      "label": "요청"
+    },
+    {
+      "from": "gateway",
+      "to": "sqs",
+      "label": "적재"
+    },
+    {
+      "from": "sqs",
+      "to": "consumer",
+      "label": "소비"
+    },
+    {
+      "from": "consumer",
+      "to": "ir",
+      "label": "전달"
+    },
+    {
+      "from": "consumer",
+      "to": "beta",
+      "label": "전달"
+    },
+    {
+      "from": "ir",
+      "to": "ddb",
+      "label": "기록"
+    },
+    {
+      "from": "ir",
+      "to": "nacl",
+      "label": "갱신"
+    },
+    {
+      "from": "beta",
+      "to": "beta-nacl",
+      "label": "갱신"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "caption": "스레드를 32개에서 64개로 늘리면 네 구성 모두 지연 값이 증가하며, r5.xlarge의 Aurora PostgreSQL이 약 122에서 237로 가장 크게 증가합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값 · 원문 LATENCY 축에 단위 미표기",
+  "axis": {
+    "kind": "linear",
+    "max": 250,
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ]
+  },
+  "lanes": [
+    {
+      "label": "MySQL · 32개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 101,
+          "label": "지연 약 101",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 32개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 122,
+          "label": "지연 약 122",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 32개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42,
+          "label": "지연 약 42",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 32개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "지연 약 60",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 64개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 174,
+          "label": "지연 약 174",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 64개",
+      "sub": "r5.xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 237,
+          "label": "지연 약 237",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "MySQL · 64개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 69,
+          "label": "지연 약 69",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "PostgreSQL · 64개",
+      "sub": "r5.2xlarge",
+      "segments": [
+        {
+          "start": 0,
+          "end": 94,
+          "label": "지연 약 94",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

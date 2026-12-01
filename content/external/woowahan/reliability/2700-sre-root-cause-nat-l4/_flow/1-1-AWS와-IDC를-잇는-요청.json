@@ -1,0 +1,94 @@
+{
+  "caption": "AWS EC2의 A 서비스는 NAT Gateway와 Public 구간을 거쳐 IDC의 방화벽·L4 뒤에 있는 B 서비스에 REST API를 요청합니다.",
+  "groups": [
+    {
+      "id": "aws",
+      "label": "AWS",
+      "members": [
+        "a",
+        "nat"
+      ]
+    },
+    {
+      "id": "idc",
+      "label": "IDC",
+      "members": [
+        "firewall",
+        "l4",
+        "b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "label": "A 서비스",
+      "sub": "EC2",
+      "kind": "src"
+    },
+    {
+      "id": "nat",
+      "col": 0,
+      "row": 1,
+      "label": "NAT Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "public",
+      "col": 1,
+      "row": 1,
+      "label": "Public",
+      "kind": "proc"
+    },
+    {
+      "id": "firewall",
+      "col": 2,
+      "row": 1,
+      "label": "방화벽",
+      "kind": "proc"
+    },
+    {
+      "id": "l4",
+      "col": 2,
+      "row": 2,
+      "label": "L4",
+      "kind": "proc"
+    },
+    {
+      "id": "b",
+      "col": 2,
+      "row": 3,
+      "label": "B 서비스",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "nat",
+      "label": "API 요청"
+    },
+    {
+      "from": "nat",
+      "to": "public",
+      "label": "API 요청"
+    },
+    {
+      "from": "public",
+      "to": "firewall",
+      "label": "API 요청"
+    },
+    {
+      "from": "firewall",
+      "to": "l4",
+      "label": "API 요청"
+    },
+    {
+      "from": "l4",
+      "to": "b",
+      "label": "API 요청"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "caption": "GenAI 플랫폼은 Studio와 SDK를 중심으로 Labs·API Gateway를 연결하고 외부 LLM 및 관측 도구와 연동합니다.",
+  "groups": [
+    {
+      "id": "platform",
+      "label": "GenAI 플랫폼",
+      "members": [
+        "labs",
+        "studio",
+        "gateway",
+        "sdk"
+      ]
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "members": [
+        "observe"
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "외부 LLM",
+      "members": [
+        "provider"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "labs",
+      "col": 0,
+      "row": 0,
+      "label": "GenAI Labs",
+      "kind": "src"
+    },
+    {
+      "id": "studio",
+      "col": 1,
+      "row": 0,
+      "label": "GenAI Studio",
+      "sub": "Langfuse",
+      "kind": "store"
+    },
+    {
+      "id": "observe",
+      "col": 2,
+      "row": 0,
+      "label": "관측 도구",
+      "sub": "Superset·Grafana·Slack",
+      "kind": "query"
+    },
+    {
+      "id": "gateway",
+      "col": 0,
+      "row": 2,
+      "label": "GenAI API Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "sdk",
+      "col": 1,
+      "row": 2,
+      "label": "GenAI SDK",
+      "sub": "LiteLLM",
+      "kind": "proc"
+    },
+    {
+      "id": "provider",
+      "col": 2,
+      "row": 2,
+      "label": "LLM Provider",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "labs",
+      "to": "studio",
+      "label": "연동"
+    },
+    {
+      "from": "labs",
+      "to": "gateway",
+      "label": "호출"
+    },
+    {
+      "from": "gateway",
+      "to": "sdk",
+      "label": "호출"
+    },
+    {
+      "from": "sdk",
+      "to": "studio",
+      "label": "연동"
+    },
+    {
+      "from": "sdk",
+      "to": "provider",
+      "label": "호출"
+    },
+    {
+      "from": "observe",
+      "to": "studio",
+      "label": "연동"
+    }
+  ]
+}

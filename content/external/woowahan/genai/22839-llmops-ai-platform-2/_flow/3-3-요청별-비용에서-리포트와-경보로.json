@@ -1,0 +1,66 @@
+{
+  "caption": "Studio의 요청별 토큰·비용 기록은 ClickHouse와 Superset을 거쳐 팀·프로젝트 리포트와 이상 비용 경보로 이어집니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "studio",
+      "col": 0,
+      "row": 1,
+      "label": "GenAI Studio",
+      "sub": "토큰·비용 기록",
+      "kind": "src"
+    },
+    {
+      "id": "clickhouse",
+      "col": 1,
+      "row": 1,
+      "label": "ClickHouse",
+      "kind": "store"
+    },
+    {
+      "id": "superset",
+      "col": 2,
+      "row": 1,
+      "label": "Superset",
+      "kind": "proc"
+    },
+    {
+      "id": "report",
+      "col": 3,
+      "row": 0,
+      "label": "비용 리포트",
+      "sub": "팀·프로젝트 단위",
+      "kind": "sink"
+    },
+    {
+      "id": "slack",
+      "col": 3,
+      "row": 2,
+      "label": "Slack",
+      "sub": "예산 초과·이상 패턴",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "studio",
+      "to": "clickhouse",
+      "label": "저장"
+    },
+    {
+      "from": "clickhouse",
+      "to": "superset",
+      "label": "집계"
+    },
+    {
+      "from": "superset",
+      "to": "report",
+      "label": "생성"
+    },
+    {
+      "from": "superset",
+      "to": "slack",
+      "label": "경보"
+    }
+  ]
+}

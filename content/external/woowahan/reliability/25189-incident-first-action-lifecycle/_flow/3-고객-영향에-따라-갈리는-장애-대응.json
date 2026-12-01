@@ -1,0 +1,133 @@
+{
+  "caption": "잠재적 장애는 고객 영향에 따라 종료되거나 실제 장애 대응으로 넘어가며, 영향이 완화될 때까지 분석과 조치를 반복한 뒤 해소·이행 추적으로 이어집니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "potential",
+      "label": "잠재적 장애 상태",
+      "members": [
+        "anomaly"
+      ]
+    },
+    {
+      "id": "incident",
+      "label": "실제 장애 상태",
+      "members": [
+        "open",
+        "investigating",
+        "identified",
+        "monitoring",
+        "resolved",
+        "closure"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "anomaly",
+      "col": 0,
+      "row": 0,
+      "label": "Anomaly",
+      "sub": "이상 탐지·인지",
+      "kind": "src"
+    },
+    {
+      "id": "end",
+      "col": 0,
+      "row": 1,
+      "label": "내부 조치·종료",
+      "kind": "sink"
+    },
+    {
+      "id": "open",
+      "col": 1,
+      "row": 0,
+      "label": "Open",
+      "sub": "장애 전파·채널 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "investigating",
+      "col": 2,
+      "row": 0,
+      "label": "Investigating",
+      "sub": "영향도·변경 분석",
+      "kind": "proc"
+    },
+    {
+      "id": "identified",
+      "col": 3,
+      "row": 0,
+      "label": "Identified",
+      "sub": "First Action 우선",
+      "kind": "proc"
+    },
+    {
+      "id": "monitoring",
+      "col": 2,
+      "row": 1,
+      "label": "Monitoring",
+      "sub": "고객 영향 완화 확인",
+      "kind": "query"
+    },
+    {
+      "id": "resolved",
+      "col": 2,
+      "row": 2,
+      "label": "Resolved",
+      "sub": "해소 확인·전파",
+      "kind": "proc"
+    },
+    {
+      "id": "closure",
+      "col": 3,
+      "row": 2,
+      "label": "Closure Time",
+      "sub": "이행 추적",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "anomaly",
+      "to": "open",
+      "label": "영향 있음"
+    },
+    {
+      "from": "anomaly",
+      "to": "end",
+      "label": "영향 없음"
+    },
+    {
+      "from": "open",
+      "to": "investigating",
+      "label": "분석"
+    },
+    {
+      "from": "investigating",
+      "to": "identified",
+      "label": "조치"
+    },
+    {
+      "from": "identified",
+      "to": "monitoring",
+      "label": "확인"
+    },
+    {
+      "from": "monitoring",
+      "to": "investigating",
+      "label": "미완화",
+      "dashed": true
+    },
+    {
+      "from": "monitoring",
+      "to": "resolved",
+      "label": "완화"
+    },
+    {
+      "from": "resolved",
+      "to": "closure",
+      "label": "이행 추적"
+    }
+  ]
+}

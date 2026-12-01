@@ -1,0 +1,53 @@
+{
+  "caption": "실제 운영과 유사한 베타 환경에 장애를 만들고, 평소 대응하지 않던 팀원이 복구와 전파를 함께 체험합니다.",
+  "nodes": [
+    {
+      "id": "beta",
+      "col": 0,
+      "row": 1,
+      "label": "베타 환경",
+      "sub": "설계자가 장애 유발",
+      "kind": "src"
+    },
+    {
+      "id": "participants",
+      "col": 1,
+      "row": 1,
+      "label": "참가자",
+      "sub": "평소 대응하지 않던 팀원",
+      "kind": "proc"
+    },
+    {
+      "id": "recovery",
+      "col": 2,
+      "row": 0,
+      "label": "장애 복구",
+      "kind": "sink"
+    },
+    {
+      "id": "communication",
+      "col": 2,
+      "row": 2,
+      "label": "상황 전파",
+      "sub": "유관부서와 소통",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "beta",
+      "to": "participants",
+      "label": "장애 탐지"
+    },
+    {
+      "from": "participants",
+      "to": "recovery",
+      "label": "복구"
+    },
+    {
+      "from": "participants",
+      "to": "communication",
+      "label": "전파"
+    }
+  ]
+}

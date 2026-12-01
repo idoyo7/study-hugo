@@ -1,0 +1,100 @@
+{
+  "caption": "GenAI API Gateway는 OpenAI-Compatible API를 통해 Python 외 애플리케이션과 기존 도구에 SDK의 공통 기능을 제공합니다.",
+  "groups": [
+    {
+      "id": "gateway",
+      "label": "GenAI API Gateway",
+      "members": [
+        "endpoint",
+        "auth"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "applications",
+      "col": 0,
+      "row": 0,
+      "label": "웹·모바일 앱",
+      "sub": "Python 외 언어·REST",
+      "kind": "src"
+    },
+    {
+      "id": "webui",
+      "col": 0,
+      "row": 1,
+      "label": "OpenWebUI",
+      "kind": "src"
+    },
+    {
+      "id": "playground",
+      "col": 0,
+      "row": 2,
+      "label": "Langfuse Playground",
+      "kind": "src"
+    },
+    {
+      "id": "tools",
+      "col": 0,
+      "row": 3,
+      "label": "기타 호환 도구",
+      "sub": "LangChain·LlamaIndex",
+      "kind": "src"
+    },
+    {
+      "id": "endpoint",
+      "col": 1,
+      "row": 1,
+      "label": "API Endpoint",
+      "sub": "OpenAI-Compatible",
+      "kind": "proc"
+    },
+    {
+      "id": "auth",
+      "col": 1,
+      "row": 3,
+      "label": "인증",
+      "kind": "query"
+    },
+    {
+      "id": "sdk",
+      "col": 2,
+      "row": 1,
+      "label": "GenAI SDK",
+      "sub": "라우팅·Trace·키 관리",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "applications",
+      "to": "endpoint",
+      "label": "호출"
+    },
+    {
+      "from": "webui",
+      "to": "endpoint",
+      "label": "호출"
+    },
+    {
+      "from": "playground",
+      "to": "endpoint",
+      "label": "호출"
+    },
+    {
+      "from": "tools",
+      "to": "endpoint",
+      "label": "호출"
+    },
+    {
+      "from": "endpoint",
+      "to": "auth",
+      "label": "인증"
+    },
+    {
+      "from": "endpoint",
+      "to": "sdk",
+      "label": "호출"
+    }
+  ]
+}

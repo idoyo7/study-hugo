@@ -1,0 +1,92 @@
+{
+  "caption": "원문의 서버 침해 시나리오에서는 민감 버킷을 분리하고 IAM 정책 조회 권한을 제한하면, 같은 계정의 버킷 목록만으로 민감 버킷을 발견하는 경로가 끊깁니다.",
+  "participants": [
+    {
+      "id": "server",
+      "label": "침해된 A 서버"
+    },
+    {
+      "id": "service",
+      "label": "서비스 계정 S3"
+    },
+    {
+      "id": "security",
+      "label": "보안 계정 S3"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "같은 계정에 민감 버킷 보관 · 서버 권한 S3:*",
+      "steps": [
+        {
+          "msg": [
+            "server",
+            "service"
+          ],
+          "label": "1. 버킷 목록 조회"
+        },
+        {
+          "msg": [
+            "service",
+            "server"
+          ],
+          "label": "2. 민감 버킷 정보",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "server",
+            "service"
+          ],
+          "label": "3. 객체 목록·파일 조회"
+        },
+        {
+          "msg": [
+            "service",
+            "server"
+          ],
+          "label": "4. 민감 파일",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "민감 버킷을 보안 계정에 분리 · 서버 최소 권한",
+      "elseSteps": [
+        {
+          "msg": [
+            "server",
+            "service"
+          ],
+          "label": "1. 버킷 목록 조회"
+        },
+        {
+          "msg": [
+            "service",
+            "server"
+          ],
+          "label": "2. 일반 버킷 정보",
+          "dashed": true
+        },
+        {
+          "note": [
+            "server",
+            "security"
+          ],
+          "lines": [
+            "전제: 보안 계정의 대상 버킷 정보 미상",
+            "서버 Role에 IAM 정책 조회 권한 없음"
+          ]
+        },
+        {
+          "note": [
+            "server",
+            "security"
+          ],
+          "lines": [
+            "교차 계정 접근이 허용된 서버라도",
+            "접근하려면 대상 버킷 정보를 알아야 함"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "caption": "오프라인 검증 뒤 운영에서 수집한 Trace와 평가 결과를 데이터셋·실험에 되돌려 다음 검증에 활용합니다.",
+  "groups": [
+    {
+      "id": "offline",
+      "label": "오프라인",
+      "members": [
+        "dataset",
+        "runs",
+        "offline-eval"
+      ]
+    },
+    {
+      "id": "online",
+      "label": "온라인",
+      "members": [
+        "online-eval",
+        "observe"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dataset",
+      "col": 0,
+      "row": 0,
+      "label": "데이터셋",
+      "sub": "정상·경계·공격 입력",
+      "kind": "store"
+    },
+    {
+      "id": "runs",
+      "col": 0,
+      "row": 1,
+      "label": "데이터셋 실행",
+      "sub": "모델·프롬프트·코드",
+      "kind": "proc"
+    },
+    {
+      "id": "offline-eval",
+      "col": 0,
+      "row": 2,
+      "label": "오프라인 평가",
+      "sub": "수동·LLM·API 평가",
+      "kind": "query"
+    },
+    {
+      "id": "online-eval",
+      "col": 1,
+      "row": 0,
+      "label": "온라인 평가",
+      "sub": "평가·사용자 피드백",
+      "kind": "query"
+    },
+    {
+      "id": "observe",
+      "col": 1,
+      "row": 2,
+      "label": "Observability",
+      "sub": "Trace·디버깅·검토",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dataset",
+      "to": "runs",
+      "label": "실행"
+    },
+    {
+      "from": "runs",
+      "to": "offline-eval",
+      "label": "평가"
+    },
+    {
+      "from": "offline-eval",
+      "to": "observe",
+      "label": "배포"
+    },
+    {
+      "from": "observe",
+      "to": "online-eval",
+      "label": "운영 평가"
+    },
+    {
+      "from": "online-eval",
+      "to": "dataset",
+      "label": "사례추가"
+    },
+    {
+      "from": "online-eval",
+      "to": "runs",
+      "label": "문제수정",
+      "dashed": true
+    }
+  ]
+}

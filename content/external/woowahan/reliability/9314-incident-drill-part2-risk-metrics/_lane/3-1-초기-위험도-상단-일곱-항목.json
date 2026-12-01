@@ -1,0 +1,109 @@
+{
+  "caption": "최초 측정 표의 1~7행에서는 7행의 위험도가 187.8포인트로, 아주 큰 관심군에 해당합니다.",
+  "note": "관심군 기준(포인트): 작은 ~40 · 덜 큰 40~75 · 큰 75~115 · 좀 더 큰 115~150 · 아주 큰 150~",
+  "axis": {
+    "kind": "linear",
+    "max": 200,
+    "unit": "pt",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ]
+  },
+  "lanes": [
+    {
+      "label": "원문 1행",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "44.0포인트",
+          "sub": "덜 큰 관심군",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "원문 2행",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "label": "36.0포인트",
+          "sub": "작은 관심군",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "원문 3행",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35.2,
+          "label": "35.2포인트",
+          "sub": "작은 관심군",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "원문 4행",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "20.0포인트",
+          "sub": "작은 관심군",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "원문 5행",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "label": "43.0포인트",
+          "sub": "덜 큰 관심군",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "원문 6행",
+      "segments": [
+        {
+          "start": 0,
+          "end": 108.4,
+          "label": "108.4포인트",
+          "sub": "큰 관심군",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "원문 7행",
+      "segments": [
+        {
+          "start": 0,
+          "end": 187.8,
+          "label": "187.8포인트",
+          "sub": "아주 큰 관심군",
+          "kind": "proc"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "at": 58.2,
+      "label": "전체 평균 58.2",
+      "kind": "query"
+    }
+  ]
+}

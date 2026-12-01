@@ -1,0 +1,42 @@
+{
+  "caption": "Vision 대시보드 예시에서 imagegeneration@006의 생성 이미지 수는 10분당 최대 16장이고 표시 기간의 합계는 1,110장입니다.",
+  "note": "원문 표에 표시된 최대·합계 값이며, 가려진 프로젝트명은 제외했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 1200,
+    "unit": "장",
+    "ticks": [
+      0,
+      300,
+      600,
+      900,
+      1200
+    ]
+  },
+  "lanes": [
+    {
+      "label": "10분당 최대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "최대 16장",
+          "sub": "imagegeneration@006",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "표시 기간 합계",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1110,
+          "label": "합계 1,110장",
+          "sub": "imagegeneration@006",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

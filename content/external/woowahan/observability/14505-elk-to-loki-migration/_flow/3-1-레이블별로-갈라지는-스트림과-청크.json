@@ -1,0 +1,101 @@
+{
+  "caption": "component와 location이 같아도 level이 다르면 스트림과 청크가 갈라지고, 같은 레이블의 로그는 한 청크로 모여 압축됩니다.",
+  "nodes": [
+    {
+      "id": "unsupported",
+      "col": 0,
+      "row": 0,
+      "label": "인쇄 미지원",
+      "sub": "level=error",
+      "kind": "src"
+    },
+    {
+      "id": "out",
+      "col": 0,
+      "row": 1,
+      "label": "용지 없음",
+      "sub": "level=error",
+      "kind": "src"
+    },
+    {
+      "id": "excess",
+      "col": 0,
+      "row": 2,
+      "label": "용지 초과",
+      "sub": "level=error",
+      "kind": "src"
+    },
+    {
+      "id": "error-stream",
+      "col": 1,
+      "row": 1,
+      "label": "error 스트림",
+      "sub": "component=printer\nlocation=f2c16",
+      "kind": "proc"
+    },
+    {
+      "id": "error-chunk",
+      "col": 2,
+      "row": 1,
+      "label": "압축 청크",
+      "sub": "오류 로그 3개",
+      "kind": "store"
+    },
+    {
+      "id": "environment",
+      "col": 0,
+      "row": 3,
+      "label": "인쇄 전 환경 확인",
+      "sub": "level=info",
+      "kind": "src"
+    },
+    {
+      "id": "info-stream",
+      "col": 1,
+      "row": 3,
+      "label": "info 스트림",
+      "sub": "component=printer\nlocation=f2c16",
+      "kind": "proc"
+    },
+    {
+      "id": "info-chunk",
+      "col": 2,
+      "row": 3,
+      "label": "별도 압축 청크",
+      "sub": "정보 로그",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "unsupported",
+      "to": "error-stream",
+      "label": "분류"
+    },
+    {
+      "from": "out",
+      "to": "error-stream",
+      "label": "분류"
+    },
+    {
+      "from": "excess",
+      "to": "error-stream",
+      "label": "분류"
+    },
+    {
+      "from": "error-stream",
+      "to": "error-chunk",
+      "label": "압축"
+    },
+    {
+      "from": "environment",
+      "to": "info-stream",
+      "label": "분류"
+    },
+    {
+      "from": "info-stream",
+      "to": "info-chunk",
+      "label": "압축"
+    }
+  ]
+}

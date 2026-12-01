@@ -1,0 +1,118 @@
+{
+  "caption": "원문의 RBAC 예시에서 IT Sec와 Sales는 공통 역할로 Email 접근 권한을 공유하고, 직무별 역할로 서로 다른 자원에 접근합니다.",
+  "nodes": [
+    {
+      "id": "it-user",
+      "col": 0,
+      "row": 0,
+      "label": "IT Sec",
+      "kind": "src"
+    },
+    {
+      "id": "sales-user",
+      "col": 0,
+      "row": 3,
+      "label": "Sales",
+      "kind": "src"
+    },
+    {
+      "id": "it-role",
+      "col": 1,
+      "row": 0,
+      "label": "IT 역할",
+      "kind": "query"
+    },
+    {
+      "id": "general-role",
+      "col": 1,
+      "row": 1,
+      "label": "공통 역할",
+      "kind": "query"
+    },
+    {
+      "id": "sales-role",
+      "col": 1,
+      "row": 3,
+      "label": "영업 역할",
+      "kind": "query"
+    },
+    {
+      "id": "data-center",
+      "col": 2,
+      "row": 0,
+      "label": "데이터센터",
+      "kind": "sink"
+    },
+    {
+      "id": "email",
+      "col": 2,
+      "row": 1,
+      "label": "Email",
+      "kind": "sink"
+    },
+    {
+      "id": "customer-db",
+      "col": 2,
+      "row": 2,
+      "label": "고객 데이터베이스",
+      "kind": "sink"
+    },
+    {
+      "id": "sap",
+      "col": 2,
+      "row": 3,
+      "label": "SAP",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "it-user",
+      "to": "it-role",
+      "label": "역할 배정",
+      "dashed": true
+    },
+    {
+      "from": "it-user",
+      "to": "general-role",
+      "label": "역할 배정",
+      "dashed": true
+    },
+    {
+      "from": "sales-user",
+      "to": "general-role",
+      "label": "역할 배정",
+      "dashed": true
+    },
+    {
+      "from": "sales-user",
+      "to": "sales-role",
+      "label": "역할 배정",
+      "dashed": true
+    },
+    {
+      "from": "it-role",
+      "to": "data-center",
+      "label": "접근 권한",
+      "dashed": true
+    },
+    {
+      "from": "general-role",
+      "to": "email",
+      "label": "접근 권한",
+      "dashed": true
+    },
+    {
+      "from": "sales-role",
+      "to": "customer-db",
+      "label": "접근 권한",
+      "dashed": true
+    },
+    {
+      "from": "sales-role",
+      "to": "sap",
+      "label": "접근 권한",
+      "dashed": true
+    }
+  ]
+}

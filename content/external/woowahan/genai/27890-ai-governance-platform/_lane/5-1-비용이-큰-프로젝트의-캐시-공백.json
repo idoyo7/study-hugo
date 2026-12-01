@@ -1,0 +1,97 @@
+{
+  "caption": "가상 대시보드에서 프로젝트 A는 전체 비용의 45%와 예산의 92%를 사용하면서도 캐시 비율은 0%여서 최적화 대상으로 드러납니다.",
+  "note": "프로젝트 이름·비용·비율은 모두 설명용 가상 값이며, 캐시 비율은 입력 토큰 중 캐시에서 읽은 비율입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "A 비용 비중",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "label": "45%",
+          "sub": "프로젝트 A 비용 $4,120",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "A 예산 사용률",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "92%",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "전체 캐시 비율",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "label": "68%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "B 캐시 비율",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "label": "74%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "C 캐시 비율",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
+          "label": "81%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "D 캐시 비율",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62,
+          "label": "62%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "A 캐시 비율",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0%",
+          "sub": "캐시 사용 없음",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

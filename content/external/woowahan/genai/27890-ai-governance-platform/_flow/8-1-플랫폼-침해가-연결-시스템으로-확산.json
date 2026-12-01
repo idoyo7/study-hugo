@@ -1,0 +1,86 @@
+{
+  "caption": "일반 서비스에서 번진 침해와 플랫폼 직접 공격은 권한·크레덴셜·대화 데이터가 모인 AI플랫폼을 거쳐 연결된 시스템에 영향을 줄 수 있습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "service",
+      "col": 0,
+      "row": 0,
+      "label": "일반 서비스",
+      "sub": "취약점",
+      "kind": "src"
+    },
+    {
+      "id": "network",
+      "col": 1,
+      "row": 0,
+      "label": "같은 네트워크",
+      "sub": "동일한 통신 정책",
+      "kind": "proc"
+    },
+    {
+      "id": "attack-a",
+      "col": 1,
+      "row": 1,
+      "label": "직접 공격",
+      "sub": "인젝션·인증 우회",
+      "kind": "src"
+    },
+    {
+      "id": "attack-b",
+      "col": 1,
+      "row": 2,
+      "label": "직접 공격",
+      "sub": "원격 코드 실행·공급망",
+      "kind": "src"
+    },
+    {
+      "id": "platform",
+      "col": 2,
+      "row": 1,
+      "label": "AI플랫폼",
+      "sub": "권한·키·프롬프트·응답",
+      "kind": "store"
+    },
+    {
+      "id": "systems",
+      "col": 3,
+      "row": 1,
+      "label": "연결된 시스템",
+      "sub": "침해 영향 확산",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service",
+      "to": "network",
+      "label": "침해",
+      "dashed": true
+    },
+    {
+      "from": "network",
+      "to": "platform",
+      "label": "도달",
+      "dashed": true
+    },
+    {
+      "from": "attack-a",
+      "to": "platform",
+      "label": "공격",
+      "dashed": true
+    },
+    {
+      "from": "attack-b",
+      "to": "platform",
+      "label": "공격",
+      "dashed": true
+    },
+    {
+      "from": "platform",
+      "to": "systems",
+      "label": "확산",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "caption": "Agent는 허용된 채널과 사용자만 받고, Gateway는 허용된 도구만 통과시키며, MCP에는 요청자 정보를 전달합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "Slack 사용자"
+    },
+    {
+      "id": "agent",
+      "label": "Agent"
+    },
+    {
+      "id": "gateway",
+      "label": "AI Gateway"
+    },
+    {
+      "id": "mcp",
+      "label": "사내 MCP 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "agent"
+      ],
+      "label": "질문 요청"
+    },
+    {
+      "note": [
+        "agent"
+      ],
+      "lines": [
+        "허용 채널·사용자만 통과",
+        "새 Agent는 빈 허용 목록"
+      ]
+    },
+    {
+      "msg": [
+        "agent",
+        "gateway"
+      ],
+      "label": "MCP 도구 호출"
+    },
+    {
+      "note": [
+        "gateway",
+        "mcp"
+      ],
+      "lines": [
+        "새 도구는 기본 비허용",
+        "연결 대상 MCP는 보안 검토 완료"
+      ]
+    },
+    {
+      "alt": "허용된 도구",
+      "steps": [
+        {
+          "msg": [
+            "gateway",
+            "mcp"
+          ],
+          "label": "호출과 요청자 정보"
+        },
+        {
+          "msg": [
+            "mcp",
+            "gateway"
+          ],
+          "label": "요청자 권한 내 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "gateway",
+            "agent"
+          ],
+          "label": "도구 결과",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "허용되지 않은 도구",
+      "elseSteps": [
+        {
+          "msg": [
+            "gateway",
+            "agent"
+          ],
+          "label": "도구 호출 불가",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

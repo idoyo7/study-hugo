@@ -1,0 +1,101 @@
+{
+  "caption": "보안 검토 뒤 공용 키로 PoC를 시작하고, 성공한 과제는 예산 검토를 거쳐 필요한 모델의 정식 키를 발급받습니다.",
+  "participants": [
+    {
+      "id": "team",
+      "label": "과제 팀"
+    },
+    {
+      "id": "security",
+      "label": "보안 검토"
+    },
+    {
+      "id": "budget",
+      "label": "예산 검토"
+    },
+    {
+      "id": "keys",
+      "label": "키 발급"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "team",
+        "keys"
+      ],
+      "lines": [
+        "기존에는 예산·보안 검토와 키 발급을 마친 뒤 프로젝트 시작"
+      ]
+    },
+    {
+      "msg": [
+        "team",
+        "security"
+      ],
+      "label": "1. 보안 검토 요청"
+    },
+    {
+      "msg": [
+        "security",
+        "team"
+      ],
+      "label": "2. 보안 검토 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "team",
+        "keys"
+      ],
+      "label": "3. PoC 공용 키 요청"
+    },
+    {
+      "msg": [
+        "keys",
+        "team"
+      ],
+      "label": "4. 공용 키 제공",
+      "dashed": true
+    },
+    {
+      "note": [
+        "team"
+      ],
+      "lines": [
+        "PoC 실행",
+        "실패 시 개선 후 재시도"
+      ]
+    },
+    {
+      "msg": [
+        "team",
+        "budget"
+      ],
+      "label": "5. 성공 과제 예산 검토"
+    },
+    {
+      "msg": [
+        "budget",
+        "team"
+      ],
+      "label": "6. 예산 검토 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "team",
+        "keys"
+      ],
+      "label": "7. 필요한 모델 키 요청"
+    },
+    {
+      "msg": [
+        "keys",
+        "team"
+      ],
+      "label": "8. 정식 키 발급",
+      "dashed": true
+    }
+  ]
+}

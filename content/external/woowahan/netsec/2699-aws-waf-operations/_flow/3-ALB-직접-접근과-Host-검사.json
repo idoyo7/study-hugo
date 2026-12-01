@@ -1,0 +1,91 @@
+{
+  "caption": "ALB 기본 도메인으로 직접 접근하면 CloudFront WAF를 우회하므로, ALB WAF의 Custom 룰로 정식 서비스 도메인과 다른 Host 헤더를 차단할 수 있습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "members": [
+        "alb",
+        "blocked",
+        "app"
+      ],
+      "pad": 16
+    }
+  ],
+  "nodes": [
+    {
+      "id": "attacker",
+      "col": 0,
+      "row": 0,
+      "label": "직접 접근 요청",
+      "sub": "ALB 기본 도메인",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 0,
+      "row": 2,
+      "label": "서비스 요청",
+      "sub": "정식 서비스 도메인",
+      "kind": "src"
+    },
+    {
+      "id": "cloudfront",
+      "col": 1,
+      "row": 2,
+      "label": "CloudFront WAF",
+      "kind": "proc"
+    },
+    {
+      "id": "alb",
+      "col": 2,
+      "row": 2,
+      "label": "ALB WAF",
+      "sub": "Host 헤더 검사",
+      "kind": "query"
+    },
+    {
+      "id": "app",
+      "col": 3,
+      "row": 2,
+      "label": "EC2",
+      "kind": "sink"
+    },
+    {
+      "id": "blocked",
+      "col": 2,
+      "row": 3,
+      "label": "요청 차단",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "cloudfront",
+      "label": "요청"
+    },
+    {
+      "from": "cloudfront",
+      "to": "alb",
+      "label": "전달"
+    },
+    {
+      "from": "attacker",
+      "to": "alb",
+      "label": "직접 접근",
+      "dashed": true
+    },
+    {
+      "from": "alb",
+      "to": "app",
+      "label": "허용"
+    },
+    {
+      "from": "alb",
+      "to": "blocked",
+      "label": "Host 불일치"
+    }
+  ]
+}

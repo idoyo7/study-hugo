@@ -1,0 +1,60 @@
+{
+  "caption": "각 계정의 Firehose는 Lambda에 전체 WAF 로그를 보내고 Count·Block만 돌려받아 보안 계정의 S3 버킷에 적재합니다.",
+  "participants": [
+    {
+      "id": "waf",
+      "label": "계정별 WAF"
+    },
+    {
+      "id": "firehose",
+      "label": "Firehose"
+    },
+    {
+      "id": "lambda",
+      "label": "Lambda"
+    },
+    {
+      "id": "s3",
+      "label": "보안 계정 S3"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "waf",
+        "firehose"
+      ],
+      "label": "1. 전체 로그 전송"
+    },
+    {
+      "msg": [
+        "firehose",
+        "lambda"
+      ],
+      "label": "2. 전체 로그 전달"
+    },
+    {
+      "note": [
+        "lambda"
+      ],
+      "lines": [
+        "Allow 제외"
+      ]
+    },
+    {
+      "msg": [
+        "lambda",
+        "firehose"
+      ],
+      "label": "3. Count·Block 반환",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "firehose",
+        "s3"
+      ],
+      "label": "4. Count·Block 적재"
+    }
+  ]
+}

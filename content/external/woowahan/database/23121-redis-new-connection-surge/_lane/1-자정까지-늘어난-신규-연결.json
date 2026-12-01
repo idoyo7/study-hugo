@@ -1,0 +1,92 @@
+{
+  "caption": "개선 전 초록 선의 New Connection 구간 최댓값은 18~21시 약 250에서 21~24시 약 290으로 높아졌습니다.",
+  "note": "선 색으로 계열 구분 · 구간별 최댓값 비교 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "초록 선",
+      "sub": "18~21시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 250,
+          "label": "최댓값 약 250",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "초록 선",
+      "sub": "21~24시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 290,
+          "label": "최댓값 약 290",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "파랑 선",
+      "sub": "18~21시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "최댓값 약 18",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "파랑 선",
+      "sub": "21~24시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "최댓값 약 14",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "노랑 선",
+      "sub": "18~21시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "label": "최댓값 약 15",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "노랑 선",
+      "sub": "21~24시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "최댓값 약 14",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

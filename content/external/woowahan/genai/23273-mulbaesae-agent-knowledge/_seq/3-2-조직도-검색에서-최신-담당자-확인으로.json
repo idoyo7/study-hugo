@@ -1,0 +1,86 @@
+{
+  "caption": "복지 정책 담당자 질문에서 물어보새는 조직도 검색 결과를 관찰한 뒤 MCP로 최신 담당자를 확인하는 다음 행동을 선택합니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "agent",
+      "label": "물어보새"
+    },
+    {
+      "id": "vector",
+      "label": "벡터 스토어"
+    },
+    {
+      "id": "mcp",
+      "label": "Atlassian MCP"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "agent"
+      ],
+      "label": "1. 복지 정책 담당자 문의"
+    },
+    {
+      "note": [
+        "agent"
+      ],
+      "lines": [
+        "담당자 정보가 필요하다고 판단"
+      ]
+    },
+    {
+      "msg": [
+        "agent",
+        "vector"
+      ],
+      "label": "2. 조직도 검색"
+    },
+    {
+      "msg": [
+        "vector",
+        "agent"
+      ],
+      "label": "3. 조직도 검색 결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "agent",
+        "vector"
+      ],
+      "lines": [
+        "담당자가 여러 명으로 확인됨",
+        "최신 담당자 확인이 필요하다고 판단"
+      ]
+    },
+    {
+      "msg": [
+        "agent",
+        "mcp"
+      ],
+      "label": "4. Wiki 최신 담당자 검색"
+    },
+    {
+      "msg": [
+        "mcp",
+        "agent"
+      ],
+      "label": "5. 최신 담당자 정보",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "agent",
+        "user"
+      ],
+      "label": "6. 담당자 정보 종합 답변",
+      "dashed": true
+    }
+  ]
+}

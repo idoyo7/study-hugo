@@ -1,0 +1,92 @@
+{
+  "caption": "유휴 연결 정리 적용 후에는 세 계열 모두 21~24시의 New Connection 최댓값이 18~21시보다 낮았습니다.",
+  "note": "선 색으로 계열 구분 · 구간별 최댓값 비교 · 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "",
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "초록 선",
+      "sub": "18~21시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "label": "최댓값 약 37",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "초록 선",
+      "sub": "21~24시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "최댓값 약 26",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "파랑 선",
+      "sub": "18~21시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "label": "최댓값 약 26",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "파랑 선",
+      "sub": "21~24시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "최댓값 약 21",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "노랑 선",
+      "sub": "18~21시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "최댓값 약 21",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "노랑 선",
+      "sub": "21~24시",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "최댓값 약 18",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

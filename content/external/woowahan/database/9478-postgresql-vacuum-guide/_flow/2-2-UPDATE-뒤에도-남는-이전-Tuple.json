@@ -1,0 +1,81 @@
+{
+  "caption": "트랜잭션 102의 UPDATE는 같은 페이지에 이전 Tuple을 남기며, 이전 Tuple의 xmax와 새 Tuple의 xmin에 102를 기록합니다.",
+  "groups": [
+    {
+      "id": "before",
+      "label": "변경 전 데이터 페이지",
+      "members": [
+        "before1",
+        "before2"
+      ]
+    },
+    {
+      "id": "after",
+      "label": "변경 후 데이터 페이지",
+      "members": [
+        "after1",
+        "old2",
+        "new2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "before1",
+      "col": 0,
+      "row": 0,
+      "label": "값 1",
+      "sub": "xmin=100 · xmax=NULL",
+      "kind": "store"
+    },
+    {
+      "id": "before2",
+      "col": 0,
+      "row": 1,
+      "label": "값 2",
+      "sub": "xmin=101 · xmax=NULL",
+      "kind": "store"
+    },
+    {
+      "id": "after1",
+      "col": 1,
+      "row": 0,
+      "label": "값 1",
+      "sub": "xmin=100 · xmax=NULL",
+      "kind": "store"
+    },
+    {
+      "id": "old2",
+      "col": 1,
+      "row": 1,
+      "label": "이전 값 2",
+      "sub": "xmin=101 · xmax=102",
+      "kind": "store"
+    },
+    {
+      "id": "new2",
+      "col": 1,
+      "row": 2,
+      "label": "새 값 2_update",
+      "sub": "xmin=102 · xmax=NULL",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before1",
+      "to": "after1",
+      "label": "유지"
+    },
+    {
+      "from": "before2",
+      "to": "old2",
+      "label": "이전 보존"
+    },
+    {
+      "from": "before2",
+      "to": "new2",
+      "label": "신규 기록"
+    }
+  ]
+}

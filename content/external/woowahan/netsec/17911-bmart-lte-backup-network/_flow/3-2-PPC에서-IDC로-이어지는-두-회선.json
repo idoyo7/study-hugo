@@ -1,0 +1,109 @@
+{
+  "caption": "PPC 내부 단말은 방화벽을 거쳐 유선 메인 회선과 LTE 백업 회선으로 인터넷에 연결되며, 인터넷 너머에 MAIN IDC와 DR IDC가 있습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "ppc",
+      "label": "PPC",
+      "members": [
+        "client",
+        "fw",
+        "main",
+        "backup"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 1,
+      "label": "PC / PDA",
+      "kind": "src"
+    },
+    {
+      "id": "fw",
+      "col": 1,
+      "row": 1,
+      "label": "방화벽",
+      "kind": "proc"
+    },
+    {
+      "id": "main",
+      "col": 2,
+      "row": 0,
+      "label": "메인 회선",
+      "sub": "유선 모뎀",
+      "kind": "proc"
+    },
+    {
+      "id": "backup",
+      "col": 2,
+      "row": 2,
+      "label": "백업 회선",
+      "sub": "LTE 모뎀",
+      "kind": "proc"
+    },
+    {
+      "id": "internet",
+      "col": 3,
+      "row": 1,
+      "label": "인터넷",
+      "kind": "proc"
+    },
+    {
+      "id": "main-idc",
+      "col": 4,
+      "row": 0,
+      "label": "MAIN IDC",
+      "kind": "sink"
+    },
+    {
+      "id": "dr-idc",
+      "col": 4,
+      "row": 2,
+      "label": "DR IDC",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "fw",
+      "label": "통신"
+    },
+    {
+      "from": "fw",
+      "to": "main",
+      "label": "통신"
+    },
+    {
+      "from": "fw",
+      "to": "backup",
+      "label": "절체",
+      "dashed": true
+    },
+    {
+      "from": "main",
+      "to": "internet",
+      "label": "통신"
+    },
+    {
+      "from": "backup",
+      "to": "internet",
+      "label": "통신",
+      "dashed": true
+    },
+    {
+      "from": "internet",
+      "to": "main-idc",
+      "label": "통신"
+    },
+    {
+      "from": "internet",
+      "to": "dr-idc",
+      "label": "통신",
+      "dashed": true
+    }
+  ]
+}

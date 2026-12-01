@@ -1,0 +1,102 @@
+{
+  "caption": "장애 사례의 CPU 사용률은 11시에도 세 계열 모두 50% 미만이었지만, 그래프 끝의 급등에서는 두 계열이 50%를 넘습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 계열 이름은 원문 선 색상으로 구분합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 70,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      70
+    ]
+  },
+  "markers": [
+    {
+      "at": 50,
+      "label": "알람 50%",
+      "kind": "query"
+    },
+    {
+      "at": 70,
+      "label": "알람 70%",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "11:00",
+      "sub": "파란 계열",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22,
+          "label": "약 22%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:00",
+      "sub": "주황 계열",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "11:00",
+      "sub": "초록 계열",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "약 18%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 급등",
+      "sub": "파란 계열",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "label": "약 53%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 급등",
+      "sub": "주황 계열",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "약 16%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "마지막 급등",
+      "sub": "초록 계열",
+      "segments": [
+        {
+          "start": 0,
+          "end": 57,
+          "label": "약 57%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}
