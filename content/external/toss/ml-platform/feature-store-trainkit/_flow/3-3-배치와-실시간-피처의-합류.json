@@ -1,0 +1,66 @@
+{
+  "caption": "배치와 실시간으로 기록한 Feature는 Aerospike에 모이고, Feature Serving API를 통해 추론 서버에 제공됩니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "offline",
+      "col": 0,
+      "row": 0,
+      "label": "Hive",
+      "sub": "Impala",
+      "kind": "store"
+    },
+    {
+      "id": "stream",
+      "col": 0,
+      "row": 2,
+      "label": "Kafka",
+      "sub": "스트리밍 입력",
+      "kind": "src"
+    },
+    {
+      "id": "online",
+      "col": 1,
+      "row": 1,
+      "label": "Aerospike",
+      "sub": "온라인 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "serving",
+      "col": 2,
+      "row": 1,
+      "label": "Feature Serving API",
+      "kind": "proc"
+    },
+    {
+      "id": "inference",
+      "col": 3,
+      "row": 1,
+      "label": "추론 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "offline",
+      "to": "online",
+      "label": "배치"
+    },
+    {
+      "from": "stream",
+      "to": "online",
+      "label": "실시간"
+    },
+    {
+      "from": "online",
+      "to": "serving",
+      "label": "Feature"
+    },
+    {
+      "from": "serving",
+      "to": "inference",
+      "label": "제공"
+    }
+  ]
+}

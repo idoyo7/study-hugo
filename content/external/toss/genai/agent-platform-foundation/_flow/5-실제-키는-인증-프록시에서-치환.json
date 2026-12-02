@@ -1,0 +1,91 @@
+{
+  "caption": "지원되는 HTTP(S) 연동에서는 하네스가 대체 키로 요청하고, OpenSandbox 인증 프록시가 Runner의 설정에 따라 실제 키로 치환해 Gateway로 전달합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "isolation",
+      "label": "격리 환경",
+      "members": [
+        "harness"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "harness",
+      "col": 0,
+      "row": 1,
+      "label": "Agent 하네스",
+      "sub": "대체 키 사용",
+      "kind": "proc"
+    },
+    {
+      "id": "runtime-proxy",
+      "col": 1,
+      "row": 1,
+      "label": "Runtime HTTP 프록시",
+      "sub": "목적지 검사",
+      "kind": "query"
+    },
+    {
+      "id": "runner",
+      "col": 2,
+      "row": 0,
+      "label": "Runner",
+      "sub": "인증정보·치환 규칙",
+      "kind": "proc"
+    },
+    {
+      "id": "auth-proxy",
+      "col": 2,
+      "row": 1,
+      "label": "OpenSandbox 인증 프록시",
+      "sub": "대체 키를 실제 키로 치환",
+      "kind": "proc"
+    },
+    {
+      "id": "genai",
+      "col": 3,
+      "row": 0,
+      "label": "GenAI Gateway",
+      "sub": "모델 사용 권한",
+      "kind": "query"
+    },
+    {
+      "id": "mcp",
+      "col": 3,
+      "row": 2,
+      "label": "MCP Gateway",
+      "sub": "도구 사용 권한",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "harness",
+      "to": "runtime-proxy",
+      "label": "대체 키"
+    },
+    {
+      "from": "runtime-proxy",
+      "to": "auth-proxy",
+      "label": "대체 키"
+    },
+    {
+      "from": "runner",
+      "to": "auth-proxy",
+      "label": "규칙 설정",
+      "dashed": true
+    },
+    {
+      "from": "auth-proxy",
+      "to": "genai",
+      "label": "실제 키"
+    },
+    {
+      "from": "auth-proxy",
+      "to": "mcp",
+      "label": "실제 키"
+    }
+  ]
+}

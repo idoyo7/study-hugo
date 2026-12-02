@@ -1,0 +1,98 @@
+{
+  "caption": "서버 A의 GPU 데이터는 양쪽 CPU 메모리와 NIC를 거쳐 서버 B의 GPU에 도착하며, 원문이 설명한 경로에서는 총 5회 복사됩니다.",
+  "token": true,
+  "groups": [
+    {
+      "id": "a",
+      "label": "서버 A",
+      "members": [
+        "ga",
+        "ca",
+        "na"
+      ]
+    },
+    {
+      "id": "b",
+      "label": "서버 B",
+      "members": [
+        "gb",
+        "cb",
+        "nb"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ga",
+      "col": 0,
+      "row": 0,
+      "label": "GPU 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "ca",
+      "col": 0,
+      "row": 1,
+      "label": "CPU 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "na",
+      "col": 0,
+      "row": 2,
+      "label": "NIC",
+      "sub": "네트워크 카드",
+      "kind": "proc"
+    },
+    {
+      "id": "gb",
+      "col": 1,
+      "row": 0,
+      "label": "GPU 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "cb",
+      "col": 1,
+      "row": 1,
+      "label": "CPU 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "nb",
+      "col": 1,
+      "row": 2,
+      "label": "NIC",
+      "sub": "네트워크 카드",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ga",
+      "to": "ca",
+      "label": "① 복사"
+    },
+    {
+      "from": "ca",
+      "to": "na",
+      "label": "② 복사"
+    },
+    {
+      "from": "na",
+      "to": "nb",
+      "label": "③ 복사",
+      "cross": true
+    },
+    {
+      "from": "nb",
+      "to": "cb",
+      "label": "④ 복사"
+    },
+    {
+      "from": "cb",
+      "to": "gb",
+      "label": "⑤ 복사"
+    }
+  ]
+}

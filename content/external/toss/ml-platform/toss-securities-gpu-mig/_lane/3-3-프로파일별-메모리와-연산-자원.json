@@ -1,0 +1,109 @@
+{
+  "caption": "H100의 MIG 프로파일은 메모리 용량뿐 아니라 SM과 부속 엔진 수, 생성 가능한 인스턴스 수에서도 차이가 납니다.",
+  "note": "원문 프로파일 조회값 · 개수는 Free/Total · 모든 프로파일에서 P2P No, ENC 0",
+  "axis": {
+    "kind": "linear",
+    "max": 80,
+    "unit": "GiB",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1g.10gb",
+      "sub": "ID 19 · OFA 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.75,
+          "label": "9.75 GiB · 7/7개",
+          "sub": "SM 16 · CE 1 · DEC/JPG 1/1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "1g.10gb+me",
+      "sub": "ID 20 · OFA 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.75,
+          "label": "9.75 GiB · 1/1개",
+          "sub": "SM 16 · CE 1 · DEC/JPG 1/1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "1g.20gb",
+      "sub": "ID 15 · OFA 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19.62,
+          "label": "19.62 GiB · 4/4개",
+          "sub": "SM 26 · CE 1 · DEC/JPG 1/1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "2g.20gb",
+      "sub": "ID 14 · OFA 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19.62,
+          "label": "19.62 GiB · 3/3개",
+          "sub": "SM 32 · CE 2 · DEC/JPG 2/2",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "3g.40gb",
+      "sub": "ID 9 · OFA 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39.38,
+          "label": "39.38 GiB · 2/2개",
+          "sub": "SM 60 · CE 3 · DEC/JPG 3/3",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "4g.40gb",
+      "sub": "ID 5 · OFA 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39.38,
+          "label": "39.38 GiB · 1/1개",
+          "sub": "SM 64 · CE 4 · DEC/JPG 4/4",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "7g.80gb",
+      "sub": "ID 0 · OFA 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 79.12,
+          "label": "79.12 GiB · 1/1개",
+          "sub": "SM 132 · CE 8 · DEC/JPG 7/7",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "caption": "원문 화면 예시에서는 호출 기록의 평균 토큰 수에 선택 모델과 예상 요청량을 적용해 월 예상 비용을 15,191원으로 계산합니다.",
+  "nodes": [
+    {
+      "id": "records",
+      "col": 0,
+      "row": 0,
+      "label": "호출 기록",
+      "sub": "glm-5.3-flash · 4건",
+      "kind": "store"
+    },
+    {
+      "id": "tokens",
+      "col": 1,
+      "row": 0,
+      "label": "평균 토큰 수",
+      "sub": "입력 3,238.3 · 출력 1,829.3",
+      "kind": "proc"
+    },
+    {
+      "id": "model",
+      "col": 0,
+      "row": 1,
+      "label": "계산 모델",
+      "sub": "gpt-4.1-mini",
+      "kind": "src"
+    },
+    {
+      "id": "calculation",
+      "col": 1,
+      "row": 1,
+      "label": "월 비용 계산",
+      "kind": "proc"
+    },
+    {
+      "id": "cost",
+      "col": 2,
+      "row": 1,
+      "label": "월 예상 비용",
+      "sub": "15,191원",
+      "kind": "sink"
+    },
+    {
+      "id": "volume",
+      "col": 0,
+      "row": 2,
+      "label": "예상 요청량",
+      "sub": "하루 120건 · 월 22일",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "records",
+      "to": "tokens",
+      "label": "평균 산출"
+    },
+    {
+      "from": "tokens",
+      "to": "calculation",
+      "label": "토큰 수 반영"
+    },
+    {
+      "from": "model",
+      "to": "calculation",
+      "label": "단가 적용"
+    },
+    {
+      "from": "volume",
+      "to": "calculation",
+      "label": "요청량"
+    },
+    {
+      "from": "calculation",
+      "to": "cost",
+      "label": "비용 추정"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "caption": "시범운행은 다섯 검증 관문을 모두 통과한 노드만 preflight=passed로 표시하고 cordon을 해제해 서비스 풀에 넣습니다.",
+  "participants": [
+    {
+      "id": "preflight",
+      "label": "시범운행"
+    },
+    {
+      "id": "node",
+      "label": "GPU 노드"
+    },
+    {
+      "id": "pool",
+      "label": "서비스 풀"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "preflight",
+        "node"
+      ],
+      "label": "검증 시작 · cordon"
+    },
+    {
+      "note": [
+        "preflight",
+        "node"
+      ],
+      "lines": [
+        "① OS·커널·드라이버·CUDA 표준 대조",
+        "② dcgmi diag·NVLink 성능",
+        "③ Device Plugin·GFD",
+        "④ CUDA 연산 · ⑤ 모델 로드·토큰 출력",
+        "한 관문이라도 실패하면 남은 검증 중단"
+      ]
+    },
+    {
+      "msg": [
+        "node",
+        "preflight"
+      ],
+      "label": "관문별 검증 결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "preflight",
+        "node"
+      ],
+      "lines": [
+        "각 관문 결과를 메트릭으로 수집"
+      ]
+    },
+    {
+      "alt": "모든 관문 통과",
+      "steps": [
+        {
+          "msg": [
+            "preflight",
+            "node"
+          ],
+          "label": "preflight=passed"
+        },
+        {
+          "msg": [
+            "preflight",
+            "node"
+          ],
+          "label": "cordon 해제"
+        },
+        {
+          "msg": [
+            "node",
+            "pool"
+          ],
+          "label": "서비스 풀 투입"
+        }
+      ],
+      "elseLabel": "하나 이상의 관문 실패",
+      "elseSteps": [
+        {
+          "msg": [
+            "preflight",
+            "node"
+          ],
+          "label": "preflight=failed"
+        },
+        {
+          "msg": [
+            "preflight",
+            "node"
+          ],
+          "label": "cordon 유지"
+        }
+      ]
+    }
+  ]
+}

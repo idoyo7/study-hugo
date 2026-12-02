@@ -1,0 +1,71 @@
+{
+  "caption": "기존 IDC에서는 암호화 트래픽을 분석하지 못해 IPS와 WAF가 있어도 암호화된 악성 트래픽이 서비스까지 도달할 수 있었습니다.",
+  "groups": [
+    {
+      "id": "idc",
+      "label": "기존 IDC",
+      "members": [
+        "ips",
+        "waf",
+        "service"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "internet",
+      "col": 0,
+      "row": 1,
+      "label": "Internet",
+      "sub": "암호화된 악성 트래픽",
+      "kind": "src"
+    },
+    {
+      "id": "ips",
+      "col": 1,
+      "row": 0,
+      "label": "IPS",
+      "sub": "암호화 트래픽 분석 불가",
+      "kind": "query"
+    },
+    {
+      "id": "waf",
+      "col": 1,
+      "row": 2,
+      "label": "WAF",
+      "sub": "암호화 트래픽 분석 불가",
+      "kind": "query"
+    },
+    {
+      "id": "service",
+      "col": 2,
+      "row": 1,
+      "label": "서비스",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "internet",
+      "to": "ips",
+      "label": "HTTPS"
+    },
+    {
+      "from": "internet",
+      "to": "waf",
+      "label": "HTTPS"
+    },
+    {
+      "from": "ips",
+      "to": "service",
+      "label": "미탐지",
+      "dashed": true
+    },
+    {
+      "from": "waf",
+      "to": "service",
+      "label": "미탐지",
+      "dashed": true
+    }
+  ]
+}

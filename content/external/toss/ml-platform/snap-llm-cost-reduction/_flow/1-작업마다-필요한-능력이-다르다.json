@@ -1,0 +1,65 @@
+{
+  "caption": "범용 LLM이 처리하는 동일상품 판별, 카테고리 분류, 추출·요약은 서로 다른 능력과 품질을 요구합니다.",
+  "nodes": [
+    {
+      "id": "prompt",
+      "col": 0,
+      "row": 1,
+      "label": "작업 프롬프트",
+      "kind": "src"
+    },
+    {
+      "id": "llm",
+      "col": 1,
+      "row": 1,
+      "label": "범용 LLM",
+      "kind": "proc"
+    },
+    {
+      "id": "binary",
+      "col": 2,
+      "row": 0,
+      "label": "동일상품 판별",
+      "sub": "두 상품의 동일 여부",
+      "kind": "sink"
+    },
+    {
+      "id": "category",
+      "col": 2,
+      "row": 1,
+      "label": "카테고리 분류",
+      "sub": "후보 중 카테고리 선택",
+      "kind": "sink"
+    },
+    {
+      "id": "extract",
+      "col": 2,
+      "row": 2,
+      "label": "추출·요약",
+      "sub": "정해진 값·문서 요약",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prompt",
+      "to": "llm",
+      "label": "요청"
+    },
+    {
+      "from": "llm",
+      "to": "binary",
+      "label": "판별"
+    },
+    {
+      "from": "llm",
+      "to": "category",
+      "label": "분류"
+    },
+    {
+      "from": "llm",
+      "to": "extract",
+      "label": "생성"
+    }
+  ]
+}

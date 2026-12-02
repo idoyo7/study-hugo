@@ -1,0 +1,60 @@
+{
+  "caption": "TDS를 추가할 때도 Yarn은 서비스가 사용 중인 카탈로그를 참조해 그 카탈로그에 정의된 TDS 3을 설치합니다.",
+  "participants": [
+    {
+      "id": "service",
+      "label": "ATM 현금 찾기"
+    },
+    {
+      "id": "yarn",
+      "label": "Yarn"
+    },
+    {
+      "id": "catalog",
+      "label": "사용 중 카탈로그"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "service",
+        "yarn",
+        "catalog"
+      ],
+      "lines": [
+        "서비스와 카탈로그: React 19 · Next.js 16",
+        "카탈로그의 추가 라이브러리: TDS 3"
+      ]
+    },
+    {
+      "msg": [
+        "service",
+        "yarn"
+      ],
+      "label": "1. TDS 추가 설치"
+    },
+    {
+      "msg": [
+        "yarn",
+        "catalog"
+      ],
+      "label": "2. 정의된 버전 확인"
+    },
+    {
+      "msg": [
+        "catalog",
+        "yarn"
+      ],
+      "label": "3. TDS 3",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "yarn",
+        "service"
+      ],
+      "label": "4. TDS 3 설치",
+      "dashed": true
+    }
+  ]
+}

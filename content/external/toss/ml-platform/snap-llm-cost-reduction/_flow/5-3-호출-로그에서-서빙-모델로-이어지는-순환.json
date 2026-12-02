@@ -1,0 +1,69 @@
+{
+  "caption": "GenAI Gateway의 호출 로그는 Airflow 일일 배치의 후보 발굴·데이터 구성·학습을 거쳐 레지스트리에 쌓이고, 배포된 내재화 모델은 다시 요청을 처리합니다.",
+  "nodes": [
+    {
+      "id": "gateway",
+      "col": 0,
+      "row": 0,
+      "label": "GenAI Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "logs",
+      "col": 1,
+      "row": 0,
+      "label": "호출 로그",
+      "kind": "store"
+    },
+    {
+      "id": "batch",
+      "col": 2,
+      "row": 0,
+      "label": "Airflow 일일 배치",
+      "sub": "후보·데이터·학습",
+      "kind": "proc"
+    },
+    {
+      "id": "registry",
+      "col": 2,
+      "row": 2,
+      "label": "모델 레지스트리",
+      "kind": "store"
+    },
+    {
+      "id": "model",
+      "col": 1,
+      "row": 2,
+      "label": "내재화 모델",
+      "sub": "서빙 엔진",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gateway",
+      "to": "logs",
+      "label": "기록"
+    },
+    {
+      "from": "logs",
+      "to": "batch",
+      "label": "집계"
+    },
+    {
+      "from": "batch",
+      "to": "registry",
+      "label": "모델 등록"
+    },
+    {
+      "from": "registry",
+      "to": "model",
+      "label": "배포"
+    },
+    {
+      "from": "model",
+      "to": "gateway",
+      "label": "판정"
+    }
+  ]
+}

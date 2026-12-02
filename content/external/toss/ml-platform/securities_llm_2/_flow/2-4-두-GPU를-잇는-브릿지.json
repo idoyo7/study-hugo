@@ -1,0 +1,43 @@
+{
+  "caption": "NVLink bridge는 PCIe에 연결된 GPU 두 장 사이에 추가하는 외부 연결 장치이며, 여러 GPU를 엮는 대신 두 장을 1대1로 연결합니다.",
+  "nodes": [
+    {
+      "id": "g0",
+      "col": 0,
+      "row": 0,
+      "label": "GPU",
+      "kind": "store"
+    },
+    {
+      "id": "g1",
+      "col": 1,
+      "row": 0,
+      "label": "GPU",
+      "kind": "store"
+    },
+    {
+      "id": "pcie",
+      "col": 0,
+      "row": 2,
+      "label": "PCIe 스위치",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g0",
+      "to": "g1",
+      "label": "브릿지"
+    },
+    {
+      "from": "pcie",
+      "to": "g0",
+      "label": "PCIe"
+    },
+    {
+      "from": "pcie",
+      "to": "g1",
+      "label": "PCIe"
+    }
+  ]
+}

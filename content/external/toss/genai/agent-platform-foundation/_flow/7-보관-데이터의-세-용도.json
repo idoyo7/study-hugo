@@ -1,0 +1,94 @@
+{
+  "caption": "Workspace PV의 작업 파일은 재사용에, 하네스 고유 상태는 같은 하네스의 세션 재개에, 공통 실행 기록은 이력 조회와 새 세션으로의 요약 인계에 사용합니다.",
+  "groups": [
+    {
+      "id": "pv",
+      "label": "Workspace PV",
+      "members": [
+        "files",
+        "state",
+        "records"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "files",
+      "col": 0,
+      "row": 0,
+      "label": "작업 파일",
+      "sub": "코드·분석 결과",
+      "kind": "store"
+    },
+    {
+      "id": "reuse",
+      "col": 1,
+      "row": 0,
+      "label": "현재 파일 재사용",
+      "sub": "같은 Workspace",
+      "kind": "sink"
+    },
+    {
+      "id": "state",
+      "col": 0,
+      "row": 1,
+      "label": "하네스 고유 상태",
+      "sub": "도구 호출·내부 세션 상태",
+      "kind": "store"
+    },
+    {
+      "id": "resume",
+      "col": 1,
+      "row": 1,
+      "label": "같은 하네스 재개",
+      "sub": "저장된 세션 상태 사용",
+      "kind": "sink"
+    },
+    {
+      "id": "records",
+      "col": 0,
+      "row": 2,
+      "label": "공통 실행 기록",
+      "sub": "메시지·도구 실행 이력",
+      "kind": "store"
+    },
+    {
+      "id": "history",
+      "col": 1,
+      "row": 2,
+      "label": "대화 이력 조회",
+      "sub": "하네스 실행 불필요",
+      "kind": "sink"
+    },
+    {
+      "id": "handoff",
+      "col": 1,
+      "row": 3,
+      "label": "새 Session",
+      "sub": "별도 요청에 따른 인계",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "files",
+      "to": "reuse",
+      "label": "읽기"
+    },
+    {
+      "from": "state",
+      "to": "resume",
+      "label": "상태 읽기"
+    },
+    {
+      "from": "records",
+      "to": "history",
+      "label": "조회"
+    },
+    {
+      "from": "records",
+      "to": "handoff",
+      "label": "요약"
+    }
+  ]
+}

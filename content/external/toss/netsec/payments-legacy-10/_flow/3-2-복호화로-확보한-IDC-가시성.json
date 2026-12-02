@@ -1,0 +1,82 @@
+{
+  "caption": "IDC는 DDoS 방어 아래 SSL/TLS 복호화 장비를 배치해 암호화 트래픽의 가시성을 확보하고 IPS와 WAF로 서비스를 보호합니다.",
+  "groups": [
+    {
+      "id": "idc",
+      "label": "IDC",
+      "members": [
+        "ddos",
+        "tls",
+        "ips",
+        "waf",
+        "service"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ddos",
+      "col": 0,
+      "row": 0,
+      "label": "DDoS 방어",
+      "sub": "최상위 방어 계층",
+      "kind": "query"
+    },
+    {
+      "id": "tls",
+      "col": 0,
+      "row": 1,
+      "label": "SSL/TLS 복호화",
+      "sub": "암호화 트래픽 분석",
+      "kind": "proc"
+    },
+    {
+      "id": "ips",
+      "col": 1,
+      "row": 0,
+      "label": "IPS",
+      "kind": "query"
+    },
+    {
+      "id": "waf",
+      "col": 1,
+      "row": 2,
+      "label": "WAF",
+      "kind": "query"
+    },
+    {
+      "id": "service",
+      "col": 2,
+      "row": 1,
+      "label": "서비스",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ddos",
+      "to": "tls",
+      "label": "트래픽 전달"
+    },
+    {
+      "from": "tls",
+      "to": "ips",
+      "label": "분석"
+    },
+    {
+      "from": "tls",
+      "to": "waf",
+      "label": "분석"
+    },
+    {
+      "from": "ips",
+      "to": "service",
+      "label": "검사"
+    },
+    {
+      "from": "waf",
+      "to": "service",
+      "label": "검사"
+    }
+  ]
+}

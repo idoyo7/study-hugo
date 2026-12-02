@@ -1,0 +1,106 @@
+{
+  "caption": "ConfigMap과 노드 라벨로 선택한 구성을 MIG Manager가 조각으로 만들고, Device Plugin이 만들어진 조각을 파드에 할당합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "config",
+      "col": 0,
+      "row": 0,
+      "label": "ConfigMap",
+      "sub": "MIG 프로파일",
+      "kind": "store"
+    },
+    {
+      "id": "label",
+      "col": 0,
+      "row": 1,
+      "label": "노드 라벨",
+      "sub": "nvidia.com/mig.config",
+      "kind": "store"
+    },
+    {
+      "id": "manager",
+      "col": 0,
+      "row": 2,
+      "label": "MIG Manager",
+      "sub": "구성 담당",
+      "kind": "proc"
+    },
+    {
+      "id": "instances",
+      "col": 1,
+      "row": 2,
+      "label": "MIG 인스턴스",
+      "sub": "선언한 프로파일",
+      "kind": "store"
+    },
+    {
+      "id": "plugin",
+      "col": 2,
+      "row": 2,
+      "label": "Device Plugin",
+      "sub": "할당 담당",
+      "kind": "proc"
+    },
+    {
+      "id": "pod-a",
+      "col": 3,
+      "row": 1,
+      "label": "Pod A",
+      "kind": "sink"
+    },
+    {
+      "id": "pod-b",
+      "col": 3,
+      "row": 2,
+      "label": "Pod B",
+      "kind": "sink"
+    },
+    {
+      "id": "pod-c",
+      "col": 3,
+      "row": 3,
+      "label": "Pod C",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "label",
+      "label": "구성 선택",
+      "dashed": true
+    },
+    {
+      "from": "label",
+      "to": "manager",
+      "label": "구성 지정",
+      "dashed": true
+    },
+    {
+      "from": "manager",
+      "to": "instances",
+      "label": "분할"
+    },
+    {
+      "from": "instances",
+      "to": "plugin",
+      "label": "자원 제공"
+    },
+    {
+      "from": "plugin",
+      "to": "pod-a",
+      "label": "할당"
+    },
+    {
+      "from": "plugin",
+      "to": "pod-b",
+      "label": "할당"
+    },
+    {
+      "from": "plugin",
+      "to": "pod-c",
+      "label": "할당"
+    }
+  ]
+}

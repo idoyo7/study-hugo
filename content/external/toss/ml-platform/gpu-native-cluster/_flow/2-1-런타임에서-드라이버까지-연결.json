@@ -1,0 +1,107 @@
+{
+  "caption": "원문 구조에서 runc는 컨테이너를 실행하고, NVIDIA prestart hook은 libnvidia-container를 통해 드라이버 사용 경로를 연결합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "docker",
+      "col": 0,
+      "row": 0,
+      "label": "docker",
+      "kind": "src"
+    },
+    {
+      "id": "containerd",
+      "col": 0,
+      "row": 2,
+      "label": "containerd",
+      "kind": "src"
+    },
+    {
+      "id": "runtime",
+      "col": 1,
+      "row": 1,
+      "label": "nvidia-container-runtime",
+      "sub": "shim",
+      "kind": "proc"
+    },
+    {
+      "id": "runc",
+      "col": 2,
+      "row": 1,
+      "label": "runc",
+      "kind": "proc"
+    },
+    {
+      "id": "hook",
+      "col": 3,
+      "row": 1,
+      "label": "nvidia-container-runtime-hook",
+      "sub": "prestart hook",
+      "kind": "proc"
+    },
+    {
+      "id": "library",
+      "col": 3,
+      "row": 2,
+      "label": "libnvidia-container",
+      "kind": "proc"
+    },
+    {
+      "id": "process",
+      "col": 2,
+      "row": 2,
+      "label": "컨테이너 프로세스",
+      "kind": "sink"
+    },
+    {
+      "id": "driver",
+      "col": 3,
+      "row": 3,
+      "label": "NVIDIA driver",
+      "sub": "CUDA · NVML",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "docker",
+      "to": "runtime",
+      "label": "실행"
+    },
+    {
+      "from": "containerd",
+      "to": "runtime",
+      "label": "실행"
+    },
+    {
+      "from": "runtime",
+      "to": "runc",
+      "label": "실행"
+    },
+    {
+      "from": "runc",
+      "to": "hook",
+      "label": "호출"
+    },
+    {
+      "from": "runc",
+      "to": "process",
+      "label": "실행"
+    },
+    {
+      "from": "hook",
+      "to": "library",
+      "label": "호출"
+    },
+    {
+      "from": "library",
+      "to": "process",
+      "label": "연결"
+    },
+    {
+      "from": "library",
+      "to": "driver",
+      "label": "접근"
+    }
+  ]
+}

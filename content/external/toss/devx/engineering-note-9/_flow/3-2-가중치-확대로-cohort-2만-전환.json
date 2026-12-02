@@ -1,0 +1,109 @@
+{
+  "caption": "원문의 설정 변경 예시에서는 canary weight가 20%에서 30%로 늘면 Lambda@Edge의 판정 결과 중 cohort 2만 stable에서 canary로 바뀝니다.",
+  "nodes": [
+    {
+      "id": "cohort01",
+      "col": 0,
+      "row": 0,
+      "label": "cohort 0·1",
+      "sub": "X-Toss-Cohort",
+      "kind": "src"
+    },
+    {
+      "id": "before01",
+      "col": 1,
+      "row": 0,
+      "label": "canary",
+      "sub": "weight 20%",
+      "kind": "sink"
+    },
+    {
+      "id": "after01",
+      "col": 2,
+      "row": 0,
+      "label": "canary",
+      "sub": "weight 30%",
+      "kind": "sink"
+    },
+    {
+      "id": "cohort2",
+      "col": 0,
+      "row": 1,
+      "label": "cohort 2",
+      "sub": "X-Toss-Cohort",
+      "kind": "src"
+    },
+    {
+      "id": "before2",
+      "col": 1,
+      "row": 1,
+      "label": "stable",
+      "sub": "weight 20%",
+      "kind": "sink"
+    },
+    {
+      "id": "after2",
+      "col": 2,
+      "row": 1,
+      "label": "canary",
+      "sub": "weight 30%",
+      "kind": "sink"
+    },
+    {
+      "id": "cohort39",
+      "col": 0,
+      "row": 2,
+      "label": "cohort 3~9",
+      "sub": "3·4·5·6·7·8·9",
+      "kind": "src"
+    },
+    {
+      "id": "before39",
+      "col": 1,
+      "row": 2,
+      "label": "stable",
+      "sub": "weight 20%",
+      "kind": "sink"
+    },
+    {
+      "id": "after39",
+      "col": 2,
+      "row": 2,
+      "label": "stable",
+      "sub": "weight 30%",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cohort01",
+      "to": "before01",
+      "label": "값 < 2"
+    },
+    {
+      "from": "before01",
+      "to": "after01",
+      "label": "값 < 3"
+    },
+    {
+      "from": "cohort2",
+      "to": "before2",
+      "label": "값 ≥ 2"
+    },
+    {
+      "from": "before2",
+      "to": "after2",
+      "label": "값 < 3"
+    },
+    {
+      "from": "cohort39",
+      "to": "before39",
+      "label": "값 ≥ 2"
+    },
+    {
+      "from": "before39",
+      "to": "after39",
+      "label": "값 ≥ 3"
+    }
+  ]
+}

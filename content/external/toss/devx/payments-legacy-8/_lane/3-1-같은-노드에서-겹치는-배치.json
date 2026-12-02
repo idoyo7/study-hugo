@@ -1,0 +1,51 @@
+{
+  "caption": "원문 타임라인 예시에서는 Node A에서 두 배치의 실행 시간이 겹치며 14시 무렵 메모리 부족이 발생합니다.",
+  "note": "0시간은 12시이며 막대 끝은 종료 시각이 아닌 표시 구간 끝입니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": "시간",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "batch-1",
+      "sub": "Node A",
+      "segments": [
+        {
+          "start": 0.3333,
+          "end": 4,
+          "label": "약 12:20부터 실행",
+          "sub": "16시까지 표시된 실행 구간",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "batch-2",
+      "sub": "Node A",
+      "segments": [
+        {
+          "start": 1.75,
+          "end": 4,
+          "label": "약 13:45부터 실행",
+          "sub": "batch-1과 자원 공유",
+          "kind": "proc"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "at": 2,
+      "label": "약 14시 · 메모리 부족",
+      "kind": "query"
+    }
+  ]
+}

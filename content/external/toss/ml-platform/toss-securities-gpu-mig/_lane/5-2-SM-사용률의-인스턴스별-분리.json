@@ -1,0 +1,42 @@
+{
+  "caption": "Prometheus 조회 예시에서는 GPU 1의 두 3g.40gb 인스턴스가 별도 시계열로 표시되며, SM 사용률 조회값은 둘 다 0입니다.",
+  "note": "DCGM_FI_PROF_SM_ACTIVE · GPU 1 · GPU_I_ID로 구분 · 원문 설명의 0~100 범위",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "GPU_I_ID 1",
+      "sub": "3g.40gb",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "SM 사용률 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GPU_I_ID 2",
+      "sub": "3g.40gb",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "SM 사용률 0",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

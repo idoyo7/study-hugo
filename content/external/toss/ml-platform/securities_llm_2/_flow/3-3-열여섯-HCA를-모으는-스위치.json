@@ -1,0 +1,116 @@
+{
+  "caption": "8GPU 서버 두 대를 GPU당 HCA 한 장으로 연결하는 예시에서는 총 16장의 HCA가 케이블을 통해 인피니밴드 네트워크 스위치에 모입니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "a",
+      "label": "서버 A",
+      "members": [
+        "ga",
+        "pa",
+        "ha"
+      ]
+    },
+    {
+      "id": "b",
+      "label": "서버 B",
+      "members": [
+        "gb",
+        "pb",
+        "hb"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ga",
+      "col": 0,
+      "row": 0,
+      "label": "GPU 메모리",
+      "sub": "GPU 8개",
+      "kind": "store"
+    },
+    {
+      "id": "pa",
+      "col": 0,
+      "row": 1,
+      "label": "PCIe 스위치",
+      "sub": "4개",
+      "kind": "proc"
+    },
+    {
+      "id": "ha",
+      "col": 1,
+      "row": 1,
+      "label": "HCA",
+      "sub": "8장",
+      "kind": "proc"
+    },
+    {
+      "id": "sw",
+      "col": 2,
+      "row": 1,
+      "label": "인피니밴드",
+      "sub": "네트워크 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "hb",
+      "col": 3,
+      "row": 1,
+      "label": "HCA",
+      "sub": "8장",
+      "kind": "proc"
+    },
+    {
+      "id": "pb",
+      "col": 4,
+      "row": 1,
+      "label": "PCIe 스위치",
+      "sub": "4개",
+      "kind": "proc"
+    },
+    {
+      "id": "gb",
+      "col": 4,
+      "row": 0,
+      "label": "GPU 메모리",
+      "sub": "GPU 8개",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ga",
+      "to": "pa",
+      "label": "PCIe"
+    },
+    {
+      "from": "pa",
+      "to": "ha",
+      "label": "PCIe"
+    },
+    {
+      "from": "ha",
+      "to": "sw",
+      "label": "케이블",
+      "cross": true
+    },
+    {
+      "from": "sw",
+      "to": "hb",
+      "label": "케이블",
+      "cross": true
+    },
+    {
+      "from": "hb",
+      "to": "pb",
+      "label": "PCIe"
+    },
+    {
+      "from": "pb",
+      "to": "gb",
+      "label": "PCIe"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "caption": "PTU에서 요청을 처리하기 어려우면 같은 모델의 PAYG 경로를 사용하며, 기존 PTU 배포의 복구를 확인한 뒤 확보한 용량을 다시 활용합니다.",
+  "participants": [
+    {
+      "id": "gateway",
+      "label": "GenAI Gateway"
+    },
+    {
+      "id": "ptu",
+      "label": "PTU 배포"
+    },
+    {
+      "id": "payg",
+      "label": "동일 모델 PAYG"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "gateway",
+        "ptu"
+      ],
+      "label": "1. 확보 용량 우선 호출"
+    },
+    {
+      "msg": [
+        "ptu",
+        "gateway"
+      ],
+      "label": "2. 처리 불가 오류",
+      "dashed": true
+    },
+    {
+      "note": [
+        "gateway",
+        "ptu"
+      ],
+      "lines": [
+        "오류 유형에 따라 요청을 잠시 중단하거나",
+        "재시도 간격을 늘리는 처리"
+      ]
+    },
+    {
+      "msg": [
+        "gateway",
+        "payg"
+      ],
+      "label": "3. 동일 모델 호출"
+    },
+    {
+      "msg": [
+        "payg",
+        "gateway"
+      ],
+      "label": "4. 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "gateway",
+        "ptu"
+      ],
+      "label": "5. 기존 배포 복구 확인"
+    },
+    {
+      "msg": [
+        "ptu",
+        "gateway"
+      ],
+      "label": "6. 복구 확인 결과",
+      "dashed": true
+    },
+    {
+      "note": [
+        "gateway",
+        "ptu"
+      ],
+      "lines": [
+        "다시 사용할 수 있게 된 경우"
+      ]
+    },
+    {
+      "msg": [
+        "gateway",
+        "ptu"
+      ],
+      "label": "7. 확보 용량 사용 재개"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "caption": "CircleCI 배포 트리거는 두 서비스의 빌드 6개를 생성하고 각각 독립된 가상 머신에서 병렬 실행합니다.",
+  "groups": [
+    {
+      "id": "vm-a-1",
+      "label": "독립 VM",
+      "members": [
+        "a-1"
+      ]
+    },
+    {
+      "id": "vm-a-2",
+      "label": "독립 VM",
+      "members": [
+        "a-2"
+      ]
+    },
+    {
+      "id": "vm-a-3",
+      "label": "독립 VM",
+      "members": [
+        "a-3"
+      ]
+    },
+    {
+      "id": "vm-b-1",
+      "label": "독립 VM",
+      "members": [
+        "b-1"
+      ]
+    },
+    {
+      "id": "vm-b-2",
+      "label": "독립 VM",
+      "members": [
+        "b-2"
+      ]
+    },
+    {
+      "id": "vm-b-3",
+      "label": "독립 VM",
+      "members": [
+        "b-3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trigger",
+      "col": 1,
+      "row": 1,
+      "label": "배포 트리거",
+      "sub": "CircleCI",
+      "kind": "src"
+    },
+    {
+      "id": "a-1",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 A · 빌드 1",
+      "kind": "proc"
+    },
+    {
+      "id": "a-2",
+      "col": 1,
+      "row": 0,
+      "label": "서비스 A · 빌드 2",
+      "sub": "8 CPU · 16 GB RAM",
+      "kind": "proc"
+    },
+    {
+      "id": "a-3",
+      "col": 2,
+      "row": 0,
+      "label": "서비스 A · 빌드 3",
+      "sub": "8 CPU · 16 GB RAM",
+      "kind": "proc"
+    },
+    {
+      "id": "b-1",
+      "col": 0,
+      "row": 3,
+      "label": "서비스 B · 빌드 1",
+      "kind": "proc"
+    },
+    {
+      "id": "b-2",
+      "col": 1,
+      "row": 3,
+      "label": "서비스 B · 빌드 2",
+      "kind": "proc"
+    },
+    {
+      "id": "b-3",
+      "col": 2,
+      "row": 3,
+      "label": "서비스 B · 빌드 3",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trigger",
+      "to": "a-1",
+      "label": "실행"
+    },
+    {
+      "from": "trigger",
+      "to": "a-2",
+      "label": "실행"
+    },
+    {
+      "from": "trigger",
+      "to": "a-3",
+      "label": "실행"
+    },
+    {
+      "from": "trigger",
+      "to": "b-1",
+      "label": "실행"
+    },
+    {
+      "from": "trigger",
+      "to": "b-2",
+      "label": "실행"
+    },
+    {
+      "from": "trigger",
+      "to": "b-3",
+      "label": "실행"
+    }
+  ]
+}

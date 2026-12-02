@@ -1,0 +1,65 @@
+{
+  "caption": "가드레일의 탐지 결과에 프로젝트 설정을 적용해 모델 호출을 허용하거나 차단하므로, 탐지 자체와 실제 차단은 서로 다른 판단입니다.",
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 1,
+      "label": "입력",
+      "kind": "src"
+    },
+    {
+      "id": "guard",
+      "col": 1,
+      "row": 1,
+      "label": "가드레일",
+      "sub": "프롬프트 공격·개인정보",
+      "kind": "proc"
+    },
+    {
+      "id": "policy",
+      "col": 2,
+      "row": 1,
+      "label": "프로젝트 설정",
+      "sub": "탐지 유형별 차단 조건",
+      "kind": "query"
+    },
+    {
+      "id": "model",
+      "col": 2,
+      "row": 0,
+      "label": "모델 호출",
+      "kind": "sink"
+    },
+    {
+      "id": "blocked",
+      "col": 2,
+      "row": 2,
+      "label": "호출 중단",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "guard",
+      "label": "입력 검사"
+    },
+    {
+      "from": "guard",
+      "to": "policy",
+      "label": "탐지 결과"
+    },
+    {
+      "from": "policy",
+      "to": "model",
+      "label": "허용"
+    },
+    {
+      "from": "policy",
+      "to": "blocked",
+      "label": "차단",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "caption": "Data Module은 Target과 여러 Feature Package를 활용하며, 각 Package는 Feature Service와 전처리를 담당하는 Feature Processor를 묶습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "module",
+      "col": 0,
+      "row": 1,
+      "label": "Data Module",
+      "kind": "proc"
+    },
+    {
+      "id": "target",
+      "col": 1,
+      "row": 0,
+      "label": "Target",
+      "sub": "조인 기준 스펙",
+      "kind": "store"
+    },
+    {
+      "id": "package",
+      "col": 1,
+      "row": 2,
+      "label": "Feature Package",
+      "sub": "여러 Package",
+      "kind": "proc"
+    },
+    {
+      "id": "service",
+      "col": 2,
+      "row": 1,
+      "label": "Feature Service",
+      "sub": "메타정보·Join SQL",
+      "kind": "proc"
+    },
+    {
+      "id": "processor",
+      "col": 2,
+      "row": 3,
+      "label": "Feature Processor",
+      "sub": "Fit · Transform",
+      "kind": "proc"
+    },
+    {
+      "id": "casting",
+      "col": 3,
+      "row": 0,
+      "label": "Casting",
+      "kind": "proc"
+    },
+    {
+      "id": "imputation",
+      "col": 3,
+      "row": 1,
+      "label": "Imputation",
+      "kind": "proc"
+    },
+    {
+      "id": "scaling",
+      "col": 3,
+      "row": 2,
+      "label": "Scaling",
+      "sub": "minmax · log · robust",
+      "kind": "proc"
+    },
+    {
+      "id": "encoding",
+      "col": 3,
+      "row": 3,
+      "label": "Encoding",
+      "sub": "fnv · rotate",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "module",
+      "to": "target",
+      "label": "활용",
+      "dashed": true
+    },
+    {
+      "from": "module",
+      "to": "package",
+      "label": "활용",
+      "dashed": true
+    },
+    {
+      "from": "package",
+      "to": "service",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "package",
+      "to": "processor",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "processor",
+      "to": "casting",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "processor",
+      "to": "imputation",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "processor",
+      "to": "scaling",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "processor",
+      "to": "encoding",
+      "label": "지원",
+      "dashed": true
+    }
+  ]
+}

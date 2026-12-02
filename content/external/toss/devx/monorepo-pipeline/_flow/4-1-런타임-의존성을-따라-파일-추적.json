@@ -1,0 +1,80 @@
+{
+  "caption": "Node File Trace는 진입 파일에서 React·Next.js와 그 하위 의존성을 따라가며 런타임에 필요한 파일을 추립니다.",
+  "nodes": [
+    {
+      "id": "entry",
+      "col": 0,
+      "row": 1,
+      "label": "index.js",
+      "sub": "진입 파일",
+      "kind": "src"
+    },
+    {
+      "id": "react",
+      "col": 1,
+      "row": 0,
+      "label": "react/index.js",
+      "kind": "proc"
+    },
+    {
+      "id": "next",
+      "col": 1,
+      "row": 2,
+      "label": "next/index.js",
+      "kind": "proc"
+    },
+    {
+      "id": "object-assign",
+      "col": 2,
+      "row": 0,
+      "label": "object-assign",
+      "kind": "proc"
+    },
+    {
+      "id": "chalk",
+      "col": 2,
+      "row": 1,
+      "label": "chalk",
+      "kind": "proc"
+    },
+    {
+      "id": "node-fetch",
+      "col": 2,
+      "row": 2,
+      "label": "node-fetch",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "react",
+      "label": "require",
+      "dashed": true
+    },
+    {
+      "from": "entry",
+      "to": "next",
+      "label": "require",
+      "dashed": true
+    },
+    {
+      "from": "react",
+      "to": "object-assign",
+      "label": "require",
+      "dashed": true
+    },
+    {
+      "from": "next",
+      "to": "chalk",
+      "label": "require",
+      "dashed": true
+    },
+    {
+      "from": "next",
+      "to": "node-fetch",
+      "label": "require",
+      "dashed": true
+    }
+  ]
+}

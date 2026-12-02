@@ -1,0 +1,96 @@
+{
+  "caption": "원문의 생성 결과에서 GPU 0은 1g.10gb 일곱 개, GPU 1은 3g.40gb 두 개로 나뉘고 GPU 2·3은 전체 GPU로 남습니다.",
+  "nodes": [
+    {
+      "id": "device",
+      "col": 0,
+      "row": 1,
+      "label": "GPU 장비",
+      "sub": "H100 80GB × 4",
+      "kind": "src"
+    },
+    {
+      "id": "gpu0",
+      "col": 1,
+      "row": 0,
+      "label": "GPU 0",
+      "kind": "proc"
+    },
+    {
+      "id": "gpu1",
+      "col": 1,
+      "row": 1,
+      "label": "GPU 1",
+      "kind": "proc"
+    },
+    {
+      "id": "gpu23",
+      "col": 1,
+      "row": 2,
+      "label": "GPU 2·3",
+      "kind": "proc"
+    },
+    {
+      "id": "small",
+      "col": 2,
+      "row": 0,
+      "label": "1g.10gb",
+      "sub": "MIG 인스턴스 7개",
+      "kind": "sink"
+    },
+    {
+      "id": "medium",
+      "col": 2,
+      "row": 1,
+      "label": "3g.40gb",
+      "sub": "MIG 인스턴스 2개",
+      "kind": "sink"
+    },
+    {
+      "id": "whole",
+      "col": 2,
+      "row": 2,
+      "label": "전체 GPU",
+      "sub": "80GB GPU 2개",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "device",
+      "to": "gpu0",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "device",
+      "to": "gpu1",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "device",
+      "to": "gpu23",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "gpu0",
+      "to": "small",
+      "label": "분할",
+      "dashed": true
+    },
+    {
+      "from": "gpu1",
+      "to": "medium",
+      "label": "분할",
+      "dashed": true
+    },
+    {
+      "from": "gpu23",
+      "to": "whole",
+      "label": "유지",
+      "dashed": true
+    }
+  ]
+}

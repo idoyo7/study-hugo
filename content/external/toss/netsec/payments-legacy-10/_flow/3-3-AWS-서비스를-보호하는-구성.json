@@ -1,0 +1,82 @@
+{
+  "caption": "AWS의 서비스 보호 구성에는 AWS Shield, 암호화 트래픽 분석, AWS WAF와 GuardDuty의 위협 탐지가 포함됩니다.",
+  "groups": [
+    {
+      "id": "aws",
+      "label": "AWS",
+      "members": [
+        "shield",
+        "encrypted",
+        "waf",
+        "guardduty",
+        "service"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "shield",
+      "col": 0,
+      "row": 0,
+      "label": "AWS Shield",
+      "sub": "DDoS 방어",
+      "kind": "query"
+    },
+    {
+      "id": "encrypted",
+      "col": 0,
+      "row": 2,
+      "label": "암호화 트래픽 분석",
+      "kind": "proc"
+    },
+    {
+      "id": "service",
+      "col": 1,
+      "row": 1,
+      "label": "서비스",
+      "kind": "sink"
+    },
+    {
+      "id": "waf",
+      "col": 2,
+      "row": 0,
+      "label": "AWS WAF",
+      "sub": "트래픽 필터링",
+      "kind": "query"
+    },
+    {
+      "id": "guardduty",
+      "col": 2,
+      "row": 2,
+      "label": "GuardDuty",
+      "sub": "AI 기반 위협 탐지",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "shield",
+      "to": "service",
+      "label": "보호",
+      "dashed": true
+    },
+    {
+      "from": "encrypted",
+      "to": "service",
+      "label": "보호",
+      "dashed": true
+    },
+    {
+      "from": "waf",
+      "to": "service",
+      "label": "보호",
+      "dashed": true
+    },
+    {
+      "from": "guardduty",
+      "to": "service",
+      "label": "보호",
+      "dashed": true
+    }
+  ]
+}

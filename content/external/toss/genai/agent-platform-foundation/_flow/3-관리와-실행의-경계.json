@@ -1,0 +1,106 @@
+{
+  "caption": "Server·Runner와 관리 DB는 Workspace Pod 밖에 두고, Pod 안의 Runtime이 bubblewrap으로 격리한 환경에서 하네스와 도구를 실행합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "platform",
+      "label": "플랫폼 관리 영역",
+      "members": [
+        "server",
+        "runner",
+        "db"
+      ]
+    },
+    {
+      "id": "workspace",
+      "label": "Workspace Pod",
+      "members": [
+        "runtime",
+        "harness"
+      ]
+    },
+    {
+      "id": "isolation",
+      "label": "bubblewrap",
+      "members": [
+        "harness"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "server",
+      "col": 0,
+      "row": 0,
+      "label": "Server",
+      "sub": "인증·권한 검증",
+      "kind": "query"
+    },
+    {
+      "id": "runner",
+      "col": 1,
+      "row": 0,
+      "label": "Runner",
+      "sub": "실행 환경 준비",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 0,
+      "row": 1,
+      "label": "설정·관리 DB",
+      "kind": "store"
+    },
+    {
+      "id": "runtime",
+      "col": 2,
+      "row": 0,
+      "label": "Runtime",
+      "kind": "proc"
+    },
+    {
+      "id": "harness",
+      "col": 2,
+      "row": 2,
+      "label": "하네스·도구",
+      "kind": "proc"
+    },
+    {
+      "id": "pv",
+      "col": 3,
+      "row": 2,
+      "label": "Workspace PV",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "server",
+      "to": "runner",
+      "label": "실행요청"
+    },
+    {
+      "from": "server",
+      "to": "db",
+      "label": "설정 조회"
+    },
+    {
+      "from": "runner",
+      "to": "runtime",
+      "label": "설정전달",
+      "dashed": true
+    },
+    {
+      "from": "runtime",
+      "to": "harness",
+      "label": "격리 실행",
+      "dashed": true
+    },
+    {
+      "from": "harness",
+      "to": "pv",
+      "label": "저장"
+    }
+  ]
+}

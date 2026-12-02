@@ -1,0 +1,98 @@
+{
+  "caption": "OpenStack의 주요 자원 서비스는 플랫폼 안에 있으며, 클라이언트·연동·운영·수명주기 관리 도구는 플랫폼 바깥에서 연결됩니다.",
+  "groups": [
+    {
+      "id": "openstack",
+      "label": "OpenStack",
+      "members": [
+        "compute",
+        "storage",
+        "network"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "col": 0,
+      "row": 0,
+      "label": "클라이언트 도구",
+      "sub": "CLI · Python SDK",
+      "kind": "src"
+    },
+    {
+      "id": "integration",
+      "col": 0,
+      "row": 2,
+      "label": "연동 도구",
+      "sub": "Kuryr · Tacker",
+      "kind": "proc"
+    },
+    {
+      "id": "compute",
+      "col": 1,
+      "row": 0,
+      "label": "컴퓨트",
+      "sub": "Nova · Zun",
+      "kind": "proc"
+    },
+    {
+      "id": "storage",
+      "col": 1,
+      "row": 1,
+      "label": "스토리지",
+      "sub": "Swift · Cinder · Manila",
+      "kind": "store"
+    },
+    {
+      "id": "network",
+      "col": 1,
+      "row": 2,
+      "label": "네트워크",
+      "sub": "SDN · 로드밸런싱 · DNS",
+      "kind": "proc"
+    },
+    {
+      "id": "operations",
+      "col": 2,
+      "row": 0,
+      "label": "운영 도구",
+      "sub": "모니터링 · 최적화 · 테스트",
+      "kind": "proc"
+    },
+    {
+      "id": "lifecycle",
+      "col": 2,
+      "row": 2,
+      "label": "수명주기 관리",
+      "sub": "배포 도구 · 패키징",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "openstack",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "integration",
+      "to": "openstack",
+      "label": "연동",
+      "dashed": true
+    },
+    {
+      "from": "operations",
+      "to": "openstack",
+      "label": "운영",
+      "dashed": true
+    },
+    {
+      "from": "lifecycle",
+      "to": "openstack",
+      "label": "관리",
+      "dashed": true
+    }
+  ]
+}

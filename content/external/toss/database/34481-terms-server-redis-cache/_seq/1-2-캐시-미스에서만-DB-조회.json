@@ -1,0 +1,80 @@
+{
+  "caption": "약관 서버는 Redis 캐시에 값이 있으면 사용하고, 없으면 DB에서 읽은 값을 캐시에 저장한 뒤 응답합니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "약관 서버"
+    },
+    {
+      "id": "cache",
+      "label": "Redis 캐시"
+    },
+    {
+      "id": "db",
+      "label": "DB"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "app",
+        "cache"
+      ],
+      "label": "1. 동의 상태 조회"
+    },
+    {
+      "alt": "캐시 적중",
+      "steps": [
+        {
+          "msg": [
+            "cache",
+            "app"
+          ],
+          "label": "2. 캐시의 동의 상태",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "캐시 미스",
+      "elseSteps": [
+        {
+          "msg": [
+            "cache",
+            "app"
+          ],
+          "label": "2. 캐시 값 없음",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "app",
+            "db"
+          ],
+          "label": "3. 동의 상태 조회"
+        },
+        {
+          "msg": [
+            "db",
+            "app"
+          ],
+          "label": "4. DB의 동의 상태",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "app",
+            "cache"
+          ],
+          "label": "5. 동의 상태 저장"
+        }
+      ]
+    },
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "조회한 동의 상태로 응답"
+      ]
+    }
+  ]
+}

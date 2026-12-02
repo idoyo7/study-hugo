@@ -1,0 +1,105 @@
+{
+  "caption": "Falco는 컨테이너 이벤트와 시스템 호출을 수집하고 YAML 규칙으로 의심스러운 활동을 판별해 여러 출력 경로로 알립니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "container-events",
+      "col": 0,
+      "row": 0,
+      "label": "컨테이너 이벤트",
+      "sub": "컨테이너 생명주기",
+      "kind": "src"
+    },
+    {
+      "id": "syscalls",
+      "col": 0,
+      "row": 2,
+      "label": "시스템 호출",
+      "sub": "Sysdig·eBPF·커널 모듈",
+      "kind": "src"
+    },
+    {
+      "id": "analysis",
+      "col": 1,
+      "row": 1,
+      "label": "이벤트 분석",
+      "sub": "필터링·Falco 규칙 평가",
+      "kind": "query"
+    },
+    {
+      "id": "rules",
+      "col": 1,
+      "row": 3,
+      "label": "규칙 파일",
+      "sub": "YAML 기반 규칙",
+      "kind": "store"
+    },
+    {
+      "id": "alarm",
+      "col": 2,
+      "row": 1,
+      "label": "알림 엔진",
+      "kind": "proc"
+    },
+    {
+      "id": "logs",
+      "col": 3,
+      "row": 0,
+      "label": "로그 출력",
+      "sub": "Stdout·파일·Syslog",
+      "kind": "sink"
+    },
+    {
+      "id": "http",
+      "col": 3,
+      "row": 1,
+      "label": "웹훅·HTTP",
+      "kind": "sink"
+    },
+    {
+      "id": "grpc",
+      "col": 3,
+      "row": 2,
+      "label": "gRPC",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "container-events",
+      "to": "analysis",
+      "label": "수집"
+    },
+    {
+      "from": "syscalls",
+      "to": "analysis",
+      "label": "수집"
+    },
+    {
+      "from": "rules",
+      "to": "analysis",
+      "label": "규칙 적용",
+      "dashed": true
+    },
+    {
+      "from": "analysis",
+      "to": "alarm",
+      "label": "이상 탐지"
+    },
+    {
+      "from": "alarm",
+      "to": "logs",
+      "label": "출력"
+    },
+    {
+      "from": "alarm",
+      "to": "http",
+      "label": "출력"
+    },
+    {
+      "from": "alarm",
+      "to": "grpc",
+      "label": "출력"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "caption": "GenAI Portal에서 관리한 설정을 실제 요청에 적용하며, 모델 호출과 사내 도구 호출은 각각 GenAI Gateway와 MCP Gateway를 거칩니다.",
+  "nodes": [
+    {
+      "id": "team",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 팀",
+      "kind": "src"
+    },
+    {
+      "id": "portal",
+      "col": 1,
+      "row": 0,
+      "label": "GenAI Portal",
+      "sub": "사용 신청과 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "logs",
+      "col": 2,
+      "row": 0,
+      "label": "운영 정보",
+      "sub": "사용량·상태·로그",
+      "kind": "store"
+    },
+    {
+      "id": "service",
+      "col": 0,
+      "row": 1,
+      "label": "서비스",
+      "sub": "프로젝트 API 키",
+      "kind": "src"
+    },
+    {
+      "id": "genai",
+      "col": 1,
+      "row": 1,
+      "label": "GenAI Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "models",
+      "col": 2,
+      "row": 1,
+      "label": "AI 모델",
+      "sub": "외부 모델·내부 서빙",
+      "kind": "sink"
+    },
+    {
+      "id": "mcp",
+      "col": 1,
+      "row": 2,
+      "label": "MCP Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "tools",
+      "col": 2,
+      "row": 2,
+      "label": "사내 도구",
+      "sub": "MCP 도구 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "team",
+      "to": "portal",
+      "label": "사용 신청"
+    },
+    {
+      "from": "portal",
+      "to": "genai",
+      "label": "승인 설정 적용",
+      "dashed": true
+    },
+    {
+      "from": "service",
+      "to": "genai",
+      "label": "모델 호출"
+    },
+    {
+      "from": "service",
+      "to": "mcp",
+      "label": "도구 호출"
+    },
+    {
+      "from": "genai",
+      "to": "models",
+      "label": "요청 전달"
+    },
+    {
+      "from": "genai",
+      "to": "logs",
+      "label": "집계·기록"
+    },
+    {
+      "from": "mcp",
+      "to": "tools",
+      "label": "요청 전달"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "caption": "DCGM_FI_DEV_FB_USED 조회 예시에서는 GPU 1의 두 3g.40gb 인스턴스가 별도 시계열로 표시되며, 조회값은 각각 37입니다.",
+  "note": "GPU 1의 별도 조회 화면 · 화면에 단위가 표시되지 않아 지표값 그대로 표기",
+  "axis": {
+    "kind": "linear",
+    "max": 40,
+    "unit": "",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "lanes": [
+    {
+      "label": "GPU_I_ID 1",
+      "sub": "3g.40gb",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "label": "메모리 사용 지표 37",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "GPU_I_ID 2",
+      "sub": "3g.40gb",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "label": "메모리 사용 지표 37",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

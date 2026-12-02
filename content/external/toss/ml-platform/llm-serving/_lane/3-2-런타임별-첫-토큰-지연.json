@@ -1,0 +1,79 @@
+{
+  "caption": "Llama3 8B 내부 테스트에서 첫 토큰 지연은 lmdeploy가 0.009초로 가장 짧았고, vllm은 0.015초를 기록했습니다.",
+  "font": 1.1,
+  "note": "2024-09-05 토스증권 내부 테스트 · TTFT는 낮을수록 좋음",
+  "axis": {
+    "kind": "linear",
+    "max": 0.016,
+    "unit": "초",
+    "ticks": [
+      0,
+      0.004,
+      0.008,
+      0.012,
+      0.016
+    ]
+  },
+  "lanes": [
+    {
+      "label": "vllm",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.015,
+          "label": "0.015초",
+          "sub": "사용성 좋음 · 모델 전부 지원",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "tensorrt-llm",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.014,
+          "label": "0.014초",
+          "sub": "변환 필요 · 모델 전부 지원",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "lmdeploy",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.009,
+          "label": "0.009초",
+          "sub": "사용성 좋음 · 모델 제한적 지원",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "tgi",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.014,
+          "label": "0.014초",
+          "sub": "사용성 좋음 · 모델 전부 지원",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "llamacpp",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.012,
+          "label": "0.012초",
+          "sub": "변환 필요 · 모델 제한적 지원",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

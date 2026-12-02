@@ -1,0 +1,75 @@
+{
+  "caption": "카탈로그의 React, Next.js, TDS, TypeScript는 테스트 서비스에서 주요 사용 사례를 검증한 뒤 수정사항을 릴리즈합니다.",
+  "groups": [
+    {
+      "id": "test-service",
+      "label": "테스트 서비스 · 카탈로그",
+      "members": [
+        "react",
+        "next",
+        "tds",
+        "typescript"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cases",
+      "col": 0,
+      "row": 1,
+      "label": "주요 사용 사례",
+      "sub": "테스트 페이지",
+      "kind": "src"
+    },
+    {
+      "id": "react",
+      "col": 1,
+      "row": 0,
+      "label": "React 19",
+      "kind": "sink"
+    },
+    {
+      "id": "next",
+      "col": 1,
+      "row": 1,
+      "label": "Next.js 15",
+      "kind": "sink"
+    },
+    {
+      "id": "tds",
+      "col": 1,
+      "row": 2,
+      "label": "TDS",
+      "kind": "sink"
+    },
+    {
+      "id": "typescript",
+      "col": 1,
+      "row": 3,
+      "label": "TypeScript",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cases",
+      "to": "react",
+      "label": "테스트"
+    },
+    {
+      "from": "cases",
+      "to": "next",
+      "label": "테스트"
+    },
+    {
+      "from": "cases",
+      "to": "tds",
+      "label": "테스트"
+    },
+    {
+      "from": "cases",
+      "to": "typescript",
+      "label": "테스트"
+    }
+  ]
+}

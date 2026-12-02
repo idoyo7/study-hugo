@@ -1,0 +1,106 @@
+{
+  "caption": "L4 GPU 1장 부하 테스트에서 p50 응답 시간은 운영 피크 약 500건/초를 넘는 598건/초에서 7.24ms, 1,203건/초에서 9.02ms였습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 16,
+    "unit": "ms",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "lanes": [
+    {
+      "label": "약 10건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "p50 약 7.0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 40건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "p50 약 7.0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 300건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "p50 약 7.0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 450건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "p50 약 7.0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "598건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7.24,
+          "label": "p50 7.24ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 800건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "p50 약 8.0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 1,000건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "p50 약 8.0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "1,203건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.02,
+          "label": "p50 9.02ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

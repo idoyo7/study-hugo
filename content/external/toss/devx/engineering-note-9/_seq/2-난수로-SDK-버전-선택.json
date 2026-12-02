@@ -1,0 +1,99 @@
+{
+  "caption": "초기 설계에서는 Lambda@Edge가 난수와 canary weight를 비교해 S3의 stable 또는 canary SDK를 선택합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "cf",
+      "label": "CloudFront"
+    },
+    {
+      "id": "lambda",
+      "label": "Lambda@Edge"
+    },
+    {
+      "id": "s3",
+      "label": "S3"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "cf"
+      ],
+      "label": "JavaScript SDK 요청"
+    },
+    {
+      "msg": [
+        "cf",
+        "lambda"
+      ],
+      "label": "오리진 요청"
+    },
+    {
+      "note": [
+        "lambda"
+      ],
+      "lines": [
+        "난수 생성"
+      ]
+    },
+    {
+      "alt": "난수 ≥ canary weight",
+      "steps": [
+        {
+          "msg": [
+            "lambda",
+            "s3"
+          ],
+          "label": "canary 파일 조회"
+        },
+        {
+          "msg": [
+            "s3",
+            "lambda"
+          ],
+          "label": "canary SDK",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "난수 < canary weight",
+      "elseSteps": [
+        {
+          "msg": [
+            "lambda",
+            "s3"
+          ],
+          "label": "stable 파일 조회"
+        },
+        {
+          "msg": [
+            "s3",
+            "lambda"
+          ],
+          "label": "stable SDK",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "msg": [
+        "lambda",
+        "cf"
+      ],
+      "label": "SDK 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "cf",
+        "client"
+      ],
+      "label": "SDK 응답",
+      "dashed": true
+    }
+  ]
+}

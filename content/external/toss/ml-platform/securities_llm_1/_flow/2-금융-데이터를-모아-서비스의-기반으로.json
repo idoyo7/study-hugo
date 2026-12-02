@@ -1,0 +1,118 @@
+{
+  "caption": "대도서관은 경제지표부터 커뮤니티까지 다양한 금융 데이터를 취합해 종목상세정보, 투자전략, 뉴스 번역과 추천 등 여러 서비스의 기반이 됩니다.",
+  "nodes": [
+    {
+      "id": "input-1",
+      "col": 0,
+      "row": 0,
+      "label": "경제지표·금리",
+      "sub": "환율·산업동향",
+      "kind": "src"
+    },
+    {
+      "id": "input-2",
+      "col": 0,
+      "row": 1,
+      "label": "원자재·지수",
+      "sub": "시세·공시",
+      "kind": "src"
+    },
+    {
+      "id": "input-3",
+      "col": 0,
+      "row": 2,
+      "label": "재무·배당",
+      "sub": "뉴스",
+      "kind": "src"
+    },
+    {
+      "id": "input-4",
+      "col": 0,
+      "row": 3,
+      "label": "이슈&테마·기업권리",
+      "sub": "커뮤니티",
+      "kind": "src"
+    },
+    {
+      "id": "library",
+      "col": 1,
+      "row": 1,
+      "label": "대도서관",
+      "kind": "store"
+    },
+    {
+      "id": "service-1",
+      "col": 2,
+      "row": 0,
+      "label": "종목상세정보·스크리너",
+      "sub": "퀀트·자산운용",
+      "kind": "sink"
+    },
+    {
+      "id": "service-2",
+      "col": 2,
+      "row": 1,
+      "label": "투자전략·리포트",
+      "sub": "신용리스크 관리",
+      "kind": "sink"
+    },
+    {
+      "id": "service-3",
+      "col": 2,
+      "row": 2,
+      "label": "실시간 랭킹·캘린더",
+      "sub": "뉴스 번역&추천",
+      "kind": "sink"
+    },
+    {
+      "id": "service-4",
+      "col": 2,
+      "row": 3,
+      "label": "실적발표 요약·권리분석",
+      "sub": "시황정리·실시간 이슈",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input-1",
+      "to": "library",
+      "label": "취합"
+    },
+    {
+      "from": "input-2",
+      "to": "library",
+      "label": "취합"
+    },
+    {
+      "from": "input-3",
+      "to": "library",
+      "label": "취합"
+    },
+    {
+      "from": "input-4",
+      "to": "library",
+      "label": "취합"
+    },
+    {
+      "from": "library",
+      "to": "service-1",
+      "label": "활용"
+    },
+    {
+      "from": "library",
+      "to": "service-2",
+      "label": "활용"
+    },
+    {
+      "from": "library",
+      "to": "service-3",
+      "label": "활용"
+    },
+    {
+      "from": "library",
+      "to": "service-4",
+      "label": "활용"
+    }
+  ]
+}

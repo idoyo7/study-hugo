@@ -1,0 +1,65 @@
+{
+  "caption": "동일한 MIG 워크로드 3개를 GPU 4장에 배치한 원문 예시에서 Packed Allocation은 GPU 0에 조각을 모아 빈 GPU 3장을 남깁니다.",
+  "note": "단순화한 배치 예시 · 가로축은 GPU별 사용 중인 MIG 조각 수",
+  "axis": {
+    "kind": "linear",
+    "max": 3,
+    "unit": "개",
+    "ticks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "lanes": [
+    {
+      "label": "GPU 0",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3개",
+          "sub": "집중 사용",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GPU 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0개",
+          "sub": "완전히 비어 있음",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GPU 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0개",
+          "sub": "완전히 비어 있음",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "GPU 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0개",
+          "sub": "완전히 비어 있음",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

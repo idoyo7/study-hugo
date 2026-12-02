@@ -1,0 +1,102 @@
+{
+  "caption": "설명을 위한 가상 비용 예시에서는 추정 비용 순위 30위까지 후속 검증 대상으로 선정하고 31위부터 제외합니다.",
+  "note": "비용은 설명을 위한 가상 값이며, 원문에서 생략한 4~28위는 표시하지 않음",
+  "axis": {
+    "kind": "linear",
+    "max": 10000,
+    "unit": " USD",
+    "ticks": [
+      0,
+      2500,
+      5000,
+      7500,
+      10000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "1위",
+      "sub": "선정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9200,
+          "label": "9,200.00 USD",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "2위",
+      "sub": "선정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7850,
+          "label": "7,850.00 USD",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "3위",
+      "sub": "선정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6400,
+          "label": "6,400.00 USD",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "29위",
+      "sub": "선정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 350,
+          "label": "350.00 USD",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "30위",
+      "sub": "선정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 310,
+          "label": "310.00 USD",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "31위",
+      "sub": "미선정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 275,
+          "label": "275.00 USD",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "32위",
+      "sub": "미선정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 245,
+          "label": "245.00 USD",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

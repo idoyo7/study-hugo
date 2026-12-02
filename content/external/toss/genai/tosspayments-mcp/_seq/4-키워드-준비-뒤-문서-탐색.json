@@ -1,0 +1,104 @@
+{
+  "caption": "첫 버전은 NPM에서 받은 MCP가 연결 시 llms.txt의 버전과 키워드를 준비한 뒤, Cursor의 요청에 따라 문서 탐색 도구를 제공합니다.",
+  "participants": [
+    {
+      "id": "cursor",
+      "label": "Cursor"
+    },
+    {
+      "id": "npm",
+      "label": "NPM"
+    },
+    {
+      "id": "mcp",
+      "label": "tosspayments MCP"
+    },
+    {
+      "id": "docs",
+      "label": "개발자 센터"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "cursor",
+        "npm"
+      ],
+      "label": "1. MCP 다운로드 요청"
+    },
+    {
+      "msg": [
+        "npm",
+        "cursor"
+      ],
+      "label": "2. MCP 패키지",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "cursor",
+        "mcp"
+      ],
+      "label": "3. 연결 요청"
+    },
+    {
+      "msg": [
+        "mcp",
+        "docs"
+      ],
+      "label": "4. llms.txt 조회"
+    },
+    {
+      "msg": [
+        "docs",
+        "mcp"
+      ],
+      "label": "5. llms.txt",
+      "dashed": true
+    },
+    {
+      "note": [
+        "mcp"
+      ],
+      "lines": [
+        "llms.txt 파싱",
+        "문서 버전 정보",
+        "문서별 키워드"
+      ]
+    },
+    {
+      "msg": [
+        "mcp",
+        "cursor"
+      ],
+      "label": "6. 연결 성공",
+      "dashed": true
+    },
+    {
+      "note": [
+        "cursor",
+        "mcp"
+      ],
+      "lines": [
+        "사용자 요청에 따라 도구 선택",
+        "get-keywords · documents-by-keywords",
+        "documents-by-link · document-by-id"
+      ]
+    },
+    {
+      "msg": [
+        "cursor",
+        "mcp"
+      ],
+      "label": "7. 선택한 도구 호출"
+    },
+    {
+      "msg": [
+        "mcp",
+        "cursor"
+      ],
+      "label": "8. 조회 결과",
+      "dashed": true
+    }
+  ]
+}

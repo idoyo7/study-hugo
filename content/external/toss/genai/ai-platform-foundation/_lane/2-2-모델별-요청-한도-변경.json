@@ -1,0 +1,68 @@
+{
+  "caption": "원문 변경 검토 예시에서는 gemini-3.1-flash-lite를 추가하고, 두 모델의 요청 한도를 각각 2,000,000 TPM으로 변경하도록 신청합니다.",
+  "note": "변경 검토 화면의 요청 한도 설정값이며 실제 사용량이 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 2000000,
+    "unit": " TPM",
+    "ticks": [
+      0,
+      1000000,
+      2000000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "추가 모델",
+      "sub": "변경 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "gemini-3.1-flash-lite",
+          "sub": "0 TPM",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "추가 모델",
+      "sub": "변경 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000000,
+          "label": "gemini-3.1-flash-lite",
+          "sub": "2,000,000 TPM",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "기존 모델",
+      "sub": "변경 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 67108,
+          "label": "gemini-3.5-flash-lite",
+          "sub": "67,108 TPM",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "기존 모델",
+      "sub": "변경 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2000000,
+          "label": "gemini-3.5-flash-lite",
+          "sub": "2,000,000 TPM",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

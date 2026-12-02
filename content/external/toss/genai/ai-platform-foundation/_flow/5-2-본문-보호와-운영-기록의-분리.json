@@ -1,0 +1,101 @@
+{
+  "caption": "일반 운영 로그는 전송 전에 본문을 제외하거나 개인정보를 마스킹하면서도, 운영 메타데이터와 탐지·차단 결과를 별도로 남깁니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "record",
+      "col": 0,
+      "row": 1,
+      "label": "호출 기록",
+      "kind": "src"
+    },
+    {
+      "id": "body",
+      "col": 1,
+      "row": 0,
+      "label": "요청·응답 본문",
+      "kind": "proc"
+    },
+    {
+      "id": "protection",
+      "col": 2,
+      "row": 0,
+      "label": "본문 보호",
+      "sub": "본문 제외 또는 마스킹",
+      "kind": "proc"
+    },
+    {
+      "id": "detection",
+      "col": 1,
+      "row": 1,
+      "label": "탐지·차단 기록",
+      "sub": "탐지 유형과 차단 여부",
+      "kind": "proc"
+    },
+    {
+      "id": "metadata",
+      "col": 1,
+      "row": 2,
+      "label": "운영 메타데이터",
+      "sub": "상태·지연·사용량·실패",
+      "kind": "proc"
+    },
+    {
+      "id": "payload",
+      "col": 2,
+      "row": 2,
+      "label": "전송할 기록",
+      "sub": "기록 정책 적용",
+      "kind": "proc"
+    },
+    {
+      "id": "logs",
+      "col": 3,
+      "row": 2,
+      "label": "일반 운영 로그",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "record",
+      "to": "body",
+      "label": "본문"
+    },
+    {
+      "from": "record",
+      "to": "detection",
+      "label": "검사 결과"
+    },
+    {
+      "from": "record",
+      "to": "metadata",
+      "label": "운영 정보"
+    },
+    {
+      "from": "body",
+      "to": "protection",
+      "label": "보호 처리"
+    },
+    {
+      "from": "protection",
+      "to": "payload",
+      "label": "본문 정책 반영"
+    },
+    {
+      "from": "detection",
+      "to": "payload",
+      "label": "결과 기록"
+    },
+    {
+      "from": "metadata",
+      "to": "payload",
+      "label": "정보 기록"
+    },
+    {
+      "from": "payload",
+      "to": "logs",
+      "label": "비동기"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "caption": "Redis의 많은 키가 동시에 만료되면 캐시 미스가 한꺼번에 발생해 MySQL로 조회 요청이 집중됩니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "Application"
+    },
+    {
+      "id": "redis",
+      "label": "Redis"
+    },
+    {
+      "id": "db",
+      "label": "MySQL"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "redis"
+      ],
+      "lines": [
+        "다량의 키 동시 만료"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "1. 캐시 조회"
+    },
+    {
+      "msg": [
+        "redis",
+        "app"
+      ],
+      "label": "2. 캐시 미스",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "db"
+      ],
+      "label": "3. 조회 요청 폭증"
+    }
+  ]
+}

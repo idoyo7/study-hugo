@@ -1,0 +1,99 @@
+{
+  "caption": "SwaggerTool은 API 상세 응답에 컴포넌트의 참조 경로만 남기고, 별도 조회에서 해당 컴포넌트의 스키마 정의를 반환합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "tool",
+      "label": "SwaggerTool"
+    },
+    {
+      "id": "service",
+      "label": "대상 서비스"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client",
+        "tool"
+      ],
+      "lines": [
+        "serviceName · apiGroup",
+        "requestUrl · httpMethod"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "tool"
+      ],
+      "label": "3. 특정 API 상세 조회"
+    },
+    {
+      "msg": [
+        "tool",
+        "service"
+      ],
+      "label": "Swagger 스펙 조회"
+    },
+    {
+      "msg": [
+        "service",
+        "tool"
+      ],
+      "label": "원본 Swagger JSON",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "tool"
+      ],
+      "lines": [
+        "parameters · requestBody · responses",
+        "$ref는 참조 경로만 포함"
+      ]
+    },
+    {
+      "msg": [
+        "tool",
+        "client"
+      ],
+      "label": "API 상세·참조 경로",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "tool"
+      ],
+      "label": "4. 참조 컴포넌트 조회"
+    },
+    {
+      "msg": [
+        "tool",
+        "service"
+      ],
+      "label": "Swagger 스펙 조회"
+    },
+    {
+      "msg": [
+        "service",
+        "tool"
+      ],
+      "label": "원본 Swagger JSON",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "tool",
+        "client"
+      ],
+      "label": "컴포넌트 스키마",
+      "dashed": true
+    }
+  ]
+}

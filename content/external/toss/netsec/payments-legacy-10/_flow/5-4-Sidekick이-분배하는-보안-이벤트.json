@@ -1,0 +1,107 @@
+{
+  "caption": "Falco Sidekick은 Falco의 보안 이벤트를 알림·로깅·클라우드 시스템으로 분배하고, 보안 운영자는 Sidekick UI에서 이벤트를 확인합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes 클러스터",
+      "members": [
+        "falco",
+        "sidekick",
+        "alerts",
+        "logs",
+        "cloud",
+        "ui"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "falco",
+      "col": 0,
+      "row": 1,
+      "label": "Falco",
+      "sub": "보안 이벤트 출력",
+      "kind": "src"
+    },
+    {
+      "id": "sidekick",
+      "col": 1,
+      "row": 1,
+      "label": "Falco Sidekick",
+      "sub": "수신·필터링·라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "alerts",
+      "col": 2,
+      "row": 0,
+      "label": "알림 시스템",
+      "sub": "Grafana·Kibana",
+      "kind": "sink"
+    },
+    {
+      "id": "logs",
+      "col": 2,
+      "row": 1,
+      "label": "로깅 시스템",
+      "sub": "Elasticsearch·Loki",
+      "kind": "sink"
+    },
+    {
+      "id": "cloud",
+      "col": 2,
+      "row": 2,
+      "label": "클라우드 서비스",
+      "sub": "AWS Lambda·GCP PubSub",
+      "kind": "sink"
+    },
+    {
+      "id": "ui",
+      "col": 2,
+      "row": 3,
+      "label": "Falco Sidekick UI",
+      "sub": "이벤트 표시",
+      "kind": "proc"
+    },
+    {
+      "id": "operator",
+      "col": 3,
+      "row": 3,
+      "label": "보안 운영자",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "falco",
+      "to": "sidekick",
+      "label": "이벤트"
+    },
+    {
+      "from": "sidekick",
+      "to": "alerts",
+      "label": "전달"
+    },
+    {
+      "from": "sidekick",
+      "to": "logs",
+      "label": "전달"
+    },
+    {
+      "from": "sidekick",
+      "to": "cloud",
+      "label": "전달"
+    },
+    {
+      "from": "sidekick",
+      "to": "ui",
+      "label": "표시"
+    },
+    {
+      "from": "ui",
+      "to": "operator",
+      "label": "모니터링"
+    }
+  ]
+}

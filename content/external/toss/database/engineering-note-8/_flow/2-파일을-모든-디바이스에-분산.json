@@ -1,0 +1,118 @@
+{
+  "caption": "LVM의 Linear 방식은 앞쪽 디바이스부터 채우지만, OpenZFS의 Striped 방식은 파일 하나를 모든 디바이스에 분산합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "linear",
+      "col": 0,
+      "row": 1,
+      "label": "파일",
+      "sub": "LVM · Linear",
+      "kind": "src"
+    },
+    {
+      "id": "l1",
+      "col": 1,
+      "row": 0,
+      "label": "디바이스 1",
+      "sub": "전체 사용",
+      "kind": "store"
+    },
+    {
+      "id": "l2",
+      "col": 1,
+      "row": 1,
+      "label": "디바이스 2",
+      "sub": "일부 사용",
+      "kind": "store"
+    },
+    {
+      "id": "l3",
+      "col": 1,
+      "row": 2,
+      "label": "디바이스 3",
+      "sub": "빈 공간",
+      "kind": "store"
+    },
+    {
+      "id": "l4",
+      "col": 1,
+      "row": 3,
+      "label": "디바이스 4",
+      "sub": "빈 공간",
+      "kind": "store"
+    },
+    {
+      "id": "striped",
+      "col": 2,
+      "row": 1,
+      "label": "파일",
+      "sub": "OpenZFS · Striped",
+      "kind": "src"
+    },
+    {
+      "id": "s1",
+      "col": 3,
+      "row": 0,
+      "label": "디바이스 1",
+      "sub": "파일 일부",
+      "kind": "store"
+    },
+    {
+      "id": "s2",
+      "col": 3,
+      "row": 1,
+      "label": "디바이스 2",
+      "sub": "파일 일부",
+      "kind": "store"
+    },
+    {
+      "id": "s3",
+      "col": 3,
+      "row": 2,
+      "label": "디바이스 3",
+      "sub": "파일 일부",
+      "kind": "store"
+    },
+    {
+      "id": "s4",
+      "col": 3,
+      "row": 3,
+      "label": "디바이스 4",
+      "sub": "파일 일부",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "linear",
+      "to": "l1",
+      "label": "저장"
+    },
+    {
+      "from": "linear",
+      "to": "l2",
+      "label": "저장"
+    },
+    {
+      "from": "striped",
+      "to": "s1",
+      "label": "분산"
+    },
+    {
+      "from": "striped",
+      "to": "s2",
+      "label": "분산"
+    },
+    {
+      "from": "striped",
+      "to": "s3",
+      "label": "분산"
+    },
+    {
+      "from": "striped",
+      "to": "s4",
+      "label": "분산"
+    }
+  ]
+}

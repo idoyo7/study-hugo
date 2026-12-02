@@ -1,0 +1,114 @@
+{
+  "caption": "16k와 32k 블록 모두에서 st1 2TB 4개·OpenZFS 구성의 읽기와 쓰기 처리량이 기존 8TB 1개·ext4 구성보다 높습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 400,
+    "unit": "MB/s",
+    "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "lanes": [
+    {
+      "label": "16k · ext4",
+      "sub": "8TB 1개 · 읽기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "약 7 MB/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "16k · ZFS",
+      "sub": "2TB 4개 · 읽기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "약 16 MB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "16k · ext4",
+      "sub": "8TB 1개 · 쓰기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "약 2 MB/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "16k · ZFS",
+      "sub": "2TB 4개 · 쓰기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5 MB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "32k · ext4",
+      "sub": "8TB 1개 · 읽기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "label": "약 13 MB/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "32k · ZFS",
+      "sub": "2TB 4개 · 읽기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "label": "약 34 MB/s",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "32k · ext4",
+      "sub": "8TB 1개 · 쓰기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4 MB/s",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "32k · ZFS",
+      "sub": "2TB 4개 · 쓰기",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "약 12 MB/s",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

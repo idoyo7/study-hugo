@@ -1,0 +1,66 @@
+{
+  "caption": "GPU 4대가 각각 링크 3개를 갖는 예시에서 NVSwitch에 링크를 모으면 GPU 0은 어느 상대와 통신하든 양방향 최대 150GB/s를 활용할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "g0",
+      "col": 0,
+      "row": 1,
+      "label": "GPU 0",
+      "sub": "3링크 · 총 150GB/s",
+      "kind": "store"
+    },
+    {
+      "id": "sw",
+      "col": 1,
+      "row": 1,
+      "label": "NVSwitch",
+      "kind": "proc"
+    },
+    {
+      "id": "g1",
+      "col": 2,
+      "row": 0,
+      "label": "GPU 1",
+      "sub": "3링크 · 총 150GB/s",
+      "kind": "store"
+    },
+    {
+      "id": "g2",
+      "col": 2,
+      "row": 1,
+      "label": "GPU 2",
+      "sub": "3링크 · 총 150GB/s",
+      "kind": "store"
+    },
+    {
+      "id": "g3",
+      "col": 2,
+      "row": 2,
+      "label": "GPU 3",
+      "sub": "3링크 · 총 150GB/s",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g0",
+      "to": "sw",
+      "label": "NVLink"
+    },
+    {
+      "from": "sw",
+      "to": "g1",
+      "label": "NVLink"
+    },
+    {
+      "from": "sw",
+      "to": "g2",
+      "label": "NVLink"
+    },
+    {
+      "from": "sw",
+      "to": "g3",
+      "label": "NVLink"
+    }
+  ]
+}

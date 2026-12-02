@@ -1,0 +1,76 @@
+{
+  "caption": "원문의 단순화된 구조에서 CPU는 소수의 고성능 코어와 큰 L1 캐시를, GPU는 다수의 저성능 코어와 작은 L1 캐시를 갖습니다.",
+  "groups": [
+    {
+      "id": "cpu",
+      "label": "CPU",
+      "members": [
+        "cpu-cores",
+        "cpu-l2",
+        "cpu-l3"
+      ]
+    },
+    {
+      "id": "gpu",
+      "label": "GPU",
+      "members": [
+        "gpu-cores",
+        "gpu-l2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cpu-cores",
+      "col": 0,
+      "row": 0,
+      "label": "소수의 고성능 코어",
+      "sub": "큰 L1 캐시·컨트롤러",
+      "kind": "proc"
+    },
+    {
+      "id": "gpu-cores",
+      "col": 1,
+      "row": 0,
+      "label": "다수의 저성능 코어",
+      "sub": "작은 L1 캐시·컨트롤러",
+      "kind": "proc"
+    },
+    {
+      "id": "cpu-l2",
+      "col": 0,
+      "row": 1,
+      "label": "L2 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "gpu-l2",
+      "col": 1,
+      "row": 1,
+      "label": "L2 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "cpu-l3",
+      "col": 0,
+      "row": 2,
+      "label": "L3 캐시",
+      "kind": "store"
+    },
+    {
+      "id": "cpu-dram",
+      "col": 0,
+      "row": 3,
+      "label": "DRAM",
+      "kind": "store"
+    },
+    {
+      "id": "gpu-dram",
+      "col": 1,
+      "row": 3,
+      "label": "DRAM",
+      "kind": "store"
+    }
+  ],
+  "edges": []
+}

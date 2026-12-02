@@ -1,0 +1,81 @@
+{
+  "caption": "`yarn catalogs apply`는 stable-26.07/canary의 TypeScript를 7.0.2-rc로 재정의하고 나머지 기본 패키지 버전을 상속한 Yarn 설정을 만듭니다.",
+  "groups": [
+    {
+      "id": "definitions",
+      "label": "catalogs.yml",
+      "members": [
+        "base-packages",
+        "base-typescript",
+        "override"
+      ]
+    },
+    {
+      "id": "resolved",
+      "label": "yarnrc.yml",
+      "members": [
+        "inherited-packages",
+        "canary-typescript"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "base-packages",
+      "col": 0,
+      "row": 0,
+      "label": "기본 패키지",
+      "sub": "es-toolkit 1.50.0\noverlay-kit 1.9.0",
+      "kind": "store"
+    },
+    {
+      "id": "base-typescript",
+      "col": 0,
+      "row": 1,
+      "label": "stable-26.07",
+      "sub": "TypeScript 7.0.0",
+      "kind": "store"
+    },
+    {
+      "id": "override",
+      "col": 1,
+      "row": 1,
+      "label": "canary 재정의",
+      "sub": "TypeScript 7.0.2-rc",
+      "kind": "proc"
+    },
+    {
+      "id": "inherited-packages",
+      "col": 2,
+      "row": 0,
+      "label": "상속한 패키지",
+      "sub": "es-toolkit 1.50.0\noverlay-kit 1.9.0",
+      "kind": "store"
+    },
+    {
+      "id": "canary-typescript",
+      "col": 2,
+      "row": 1,
+      "label": "canary",
+      "sub": "TypeScript 7.0.2-rc",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "base-packages",
+      "to": "inherited-packages",
+      "label": "상속"
+    },
+    {
+      "from": "base-typescript",
+      "to": "override",
+      "label": "재정의"
+    },
+    {
+      "from": "override",
+      "to": "canary-typescript",
+      "label": "변환"
+    }
+  ]
+}

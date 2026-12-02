@@ -1,0 +1,85 @@
+{
+  "caption": "동일상품 분류기는 상품 텍스트 쌍과 기존 LLM의 pseudo label로 학습하며, 별도로 분리한 데이터에서 LLM 판단과의 일치 여부를 검증합니다.",
+  "nodes": [
+    {
+      "id": "labels",
+      "col": 0,
+      "row": 0,
+      "label": "LLM 응답",
+      "sub": "pseudo label",
+      "kind": "src"
+    },
+    {
+      "id": "sample",
+      "col": 0,
+      "row": 1,
+      "label": "상품 텍스트 쌍",
+      "sub": "매일 1M건 샘플링",
+      "kind": "src"
+    },
+    {
+      "id": "train",
+      "col": 1,
+      "row": 0,
+      "label": "학습 데이터",
+      "sub": "90%",
+      "kind": "store"
+    },
+    {
+      "id": "holdout",
+      "col": 1,
+      "row": 2,
+      "label": "검증 데이터",
+      "sub": "최근 7일 · 약 10%",
+      "kind": "store"
+    },
+    {
+      "id": "model",
+      "col": 2,
+      "row": 0,
+      "label": "동일상품 분류기",
+      "sub": "약 110M 파라미터\n입력 최대 256토큰",
+      "kind": "proc"
+    },
+    {
+      "id": "evaluation",
+      "col": 2,
+      "row": 2,
+      "label": "일치율 평가",
+      "sub": "사람 정답 아닌 LLM 기준",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "labels",
+      "to": "sample",
+      "label": "레이블 추출"
+    },
+    {
+      "from": "sample",
+      "to": "train",
+      "label": "분리"
+    },
+    {
+      "from": "sample",
+      "to": "holdout",
+      "label": "분리"
+    },
+    {
+      "from": "train",
+      "to": "model",
+      "label": "학습"
+    },
+    {
+      "from": "model",
+      "to": "evaluation",
+      "label": "예측"
+    },
+    {
+      "from": "holdout",
+      "to": "evaluation",
+      "label": "대조"
+    }
+  ]
+}

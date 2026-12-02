@@ -1,0 +1,64 @@
+{
+  "caption": "Docker 이미지에 모노레포 코드와 1,000개 커밋 이력을 담고 의존성도 선택적으로 설치해 빌드 Job에서 재사용합니다.",
+  "groups": [
+    {
+      "id": "base-image",
+      "label": "Docker 베이스 이미지",
+      "members": [
+        "code",
+        "history",
+        "dependencies"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "code",
+      "col": 0,
+      "row": 0,
+      "label": "모노레포 코드",
+      "sub": "main 브랜치",
+      "kind": "store"
+    },
+    {
+      "id": "history",
+      "col": 0,
+      "row": 1,
+      "label": "커밋 이력",
+      "sub": "1,000개 커밋",
+      "kind": "store"
+    },
+    {
+      "id": "dependencies",
+      "col": 0,
+      "row": 2,
+      "label": "설치된 의존성",
+      "sub": "yarn · 선택 사항",
+      "kind": "store"
+    },
+    {
+      "id": "job",
+      "col": 1,
+      "row": 1,
+      "label": "빌드 Job",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "job",
+      "label": "재사용"
+    },
+    {
+      "from": "history",
+      "to": "job",
+      "label": "재사용"
+    },
+    {
+      "from": "dependencies",
+      "to": "job",
+      "label": "재사용"
+    }
+  ]
+}

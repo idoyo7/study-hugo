@@ -1,0 +1,118 @@
+{
+  "caption": "Feature Store의 메타데이터 API와 온라인 저장소는 Trainkit의 학습 경로 및 추론 서버의 Feature 제공 경로를 연결합니다.",
+  "groups": [
+    {
+      "id": "feature-store",
+      "label": "Feature Store",
+      "members": [
+        "online",
+        "metadata",
+        "serving"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "online",
+      "col": 0,
+      "row": 0,
+      "label": "Aerospike",
+      "sub": "온라인 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "metadata",
+      "col": 0,
+      "row": 1,
+      "label": "메타데이터 API",
+      "sub": "MySQL 기반",
+      "kind": "proc"
+    },
+    {
+      "id": "admin",
+      "col": 0,
+      "row": 2,
+      "label": "Admin",
+      "sub": "Feature 정의",
+      "kind": "src"
+    },
+    {
+      "id": "serving",
+      "col": 1,
+      "row": 0,
+      "label": "Feature Serving API",
+      "kind": "proc"
+    },
+    {
+      "id": "trainkit",
+      "col": 1,
+      "row": 2,
+      "label": "Trainkit",
+      "kind": "proc"
+    },
+    {
+      "id": "training",
+      "col": 2,
+      "row": 2,
+      "label": "모델 학습·저장",
+      "sub": "Model Metastore",
+      "kind": "store"
+    },
+    {
+      "id": "model",
+      "col": 2,
+      "row": 1,
+      "label": "ML Model 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "inference",
+      "col": 2,
+      "row": 0,
+      "label": "추론 서버",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "admin",
+      "to": "metadata",
+      "label": "정의 등록"
+    },
+    {
+      "from": "metadata",
+      "to": "serving",
+      "label": "메타정보"
+    },
+    {
+      "from": "metadata",
+      "to": "trainkit",
+      "label": "메타정보"
+    },
+    {
+      "from": "online",
+      "to": "serving",
+      "label": "Feature"
+    },
+    {
+      "from": "serving",
+      "to": "inference",
+      "label": "Feature"
+    },
+    {
+      "from": "trainkit",
+      "to": "training",
+      "label": "학습자료"
+    },
+    {
+      "from": "training",
+      "to": "model",
+      "label": "모델 로드"
+    },
+    {
+      "from": "model",
+      "to": "inference",
+      "label": "추론 결과"
+    }
+  ]
+}

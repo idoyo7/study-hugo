@@ -1,0 +1,78 @@
+{
+  "caption": "GPU 0의 MIG 활성화는 권한 부족으로 실패하지만 root 권한으로 재시도하면 성공하며, 활성화 직후에는 아직 MIG 장치가 없습니다.",
+  "participants": [
+    {
+      "id": "operator",
+      "label": "작업자"
+    },
+    {
+      "id": "gpu",
+      "label": "GPU 0"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "operator",
+        "gpu"
+      ],
+      "label": "1. MIG 상태 조회"
+    },
+    {
+      "msg": [
+        "gpu",
+        "operator"
+      ],
+      "label": "2. Disabled",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "operator",
+        "gpu"
+      ],
+      "label": "3. MIG 활성화 요청"
+    },
+    {
+      "msg": [
+        "gpu",
+        "operator"
+      ],
+      "label": "4. 권한 부족",
+      "dashed": true
+    },
+    {
+      "note": [
+        "operator"
+      ],
+      "lines": [
+        "root 권한으로 전환"
+      ]
+    },
+    {
+      "msg": [
+        "operator",
+        "gpu"
+      ],
+      "label": "5. 활성화 재시도"
+    },
+    {
+      "msg": [
+        "gpu",
+        "operator"
+      ],
+      "label": "6. Enabled",
+      "dashed": true
+    },
+    {
+      "note": [
+        "operator",
+        "gpu"
+      ],
+      "lines": [
+        "활성화 직후 MIG 장치 없음",
+        "GI와 CI 생성은 별도 작업"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "caption": "원문 검증 대시보드의 노드 예시에서는 물리 GPU 수와 Device Plugin이 노출한 자원 수가 각각 8개로 일치합니다.",
+  "note": "원문 대시보드에 표시된 한 노드의 수량",
+  "axis": {
+    "kind": "linear",
+    "max": 8,
+    "unit": "개",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "lanes": [
+    {
+      "label": "물리 GPU",
+      "sub": "PCI",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "8개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "노출 자원",
+      "sub": "Device Plugin",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "8개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

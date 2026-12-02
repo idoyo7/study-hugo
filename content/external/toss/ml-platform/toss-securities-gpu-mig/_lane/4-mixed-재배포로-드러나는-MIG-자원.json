@@ -1,0 +1,69 @@
+{
+  "caption": "원문 예시에서는 mixed 설정으로 플러그인을 재배포한 뒤 전체 GPU 네 개 대신 전체 GPU 두 개와 MIG 인스턴스 일곱 개·두 개가 노출됩니다.",
+  "note": "nvidia-device-plugin · MIG_STRATEGY=mixed 재배포 전후 · 개수는 자원 유형별 수량이며 성능 합계가 아닙니다",
+  "axis": {
+    "kind": "linear",
+    "max": 7,
+    "unit": "개",
+    "ticks": [
+      0,
+      1,
+      2,
+      4,
+      7
+    ]
+  },
+  "lanes": [
+    {
+      "label": "재배포 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "nvidia.com/gpu",
+          "sub": "4개",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "재배포 후",
+      "sub": "전체 GPU",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "nvidia.com/gpu",
+          "sub": "2개",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "재배포 후",
+      "sub": "1g.10gb",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "nvidia.com/mig-1g.10gb",
+          "sub": "7개",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "재배포 후",
+      "sub": "3g.40gb",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "nvidia.com/mig-3g.40gb",
+          "sub": "2개",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

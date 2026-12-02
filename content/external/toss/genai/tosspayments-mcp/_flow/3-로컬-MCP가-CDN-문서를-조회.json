@@ -1,0 +1,61 @@
+{
+  "caption": "Cursor와 토스페이먼츠 MCP는 개발자의 장비에서 실행되며, 로컬 MCP가 장비 밖 CDN의 개발자 센터 문서를 조회합니다.",
+  "groups": [
+    {
+      "id": "desktop",
+      "label": "가맹점 개발자 장비",
+      "members": [
+        "cursor",
+        "mcp"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "developer",
+      "col": 0,
+      "row": 0,
+      "label": "가맹점 개발자",
+      "kind": "src"
+    },
+    {
+      "id": "cursor",
+      "col": 1,
+      "row": 0,
+      "label": "Cursor",
+      "kind": "proc"
+    },
+    {
+      "id": "mcp",
+      "col": 1,
+      "row": 1,
+      "label": "tosspayments MCP",
+      "kind": "proc"
+    },
+    {
+      "id": "docs",
+      "col": 2,
+      "row": 1,
+      "label": "개발자 센터",
+      "sub": "CDN · llms.txt",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "developer",
+      "to": "cursor",
+      "label": "요청"
+    },
+    {
+      "from": "cursor",
+      "to": "mcp",
+      "label": "STDIO"
+    },
+    {
+      "from": "mcp",
+      "to": "docs",
+      "label": "조회"
+    }
+  ]
+}

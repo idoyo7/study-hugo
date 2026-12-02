@@ -1,0 +1,41 @@
+{
+  "caption": "트래픽이 많은 상황에서 캐시 요청이 실패하면 MySQL로 조회가 몰려 데이터베이스에 과부하가 걸릴 수 있습니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "Application"
+    },
+    {
+      "id": "redis",
+      "label": "Redis"
+    },
+    {
+      "id": "db",
+      "label": "MySQL"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "redis"
+      ],
+      "lines": [
+        "캐시 시스템 장애"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "1. 캐시 요청 실패"
+    },
+    {
+      "msg": [
+        "app",
+        "db"
+      ],
+      "label": "2. 조회 요청 폭증"
+    }
+  ]
+}

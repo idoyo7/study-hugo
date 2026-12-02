@@ -1,0 +1,188 @@
+{
+  "caption": "H100의 분할 구성 1~7에서는 큰 인스턴스를 함께 배치할 수 있으며, 구성 5~7에는 할당되지 않는 GPC 슬라이스가 남습니다.",
+  "note": "가능한 분할 구성 · 막대 숫자는 GPC·NVDEC·NVJPG 각각의 수 · OFA는 구성 1에서만 1, 나머지는 0",
+  "axis": {
+    "kind": "linear",
+    "max": 7,
+    "unit": "",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "lanes": [
+    {
+      "label": "구성 1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "7",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "구성 2",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4",
+          "kind": "proc"
+        },
+        {
+          "start": 4,
+          "end": 7,
+          "label": "3",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "구성 3",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4",
+          "kind": "proc"
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "label": "2",
+          "kind": "proc"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "label": "1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "구성 4",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "4",
+          "kind": "proc"
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "label": "1",
+          "kind": "proc"
+        },
+        {
+          "start": 5,
+          "end": 6,
+          "label": "1",
+          "kind": "proc"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "label": "1",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "구성 5",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3",
+          "kind": "proc"
+        },
+        {
+          "start": 3,
+          "end": 6,
+          "label": "3",
+          "kind": "proc"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "label": "미할당",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "구성 6",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3",
+          "kind": "proc"
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "label": "2",
+          "kind": "proc"
+        },
+        {
+          "start": 5,
+          "end": 6,
+          "label": "1",
+          "kind": "proc"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "label": "미할당",
+          "empty": true
+        }
+      ]
+    },
+    {
+      "label": "구성 7",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3",
+          "kind": "proc"
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "label": "1",
+          "kind": "proc"
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "label": "1",
+          "kind": "proc"
+        },
+        {
+          "start": 5,
+          "end": 6,
+          "label": "1",
+          "kind": "proc"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "label": "미할당",
+          "empty": true
+        }
+      ]
+    }
+  ]
+}

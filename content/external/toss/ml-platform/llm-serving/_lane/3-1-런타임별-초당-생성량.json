@@ -1,0 +1,75 @@
+{
+  "caption": "Llama3 8B 내부 테스트에서 초당 생성량은 tensorrt-llm이 141.2 TPS로 가장 높았고, vllm은 124.9 TPS를 기록했습니다.",
+  "font": 1.1,
+  "note": "2024-09-05 토스증권 내부 테스트 · 높을수록 좋음",
+  "axis": {
+    "kind": "linear",
+    "max": 150,
+    "unit": " TPS",
+    "ticks": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150
+    ]
+  },
+  "lanes": [
+    {
+      "label": "vllm",
+      "segments": [
+        {
+          "start": 0,
+          "end": 124.9,
+          "label": "124.9 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "tensorrt-llm",
+      "segments": [
+        {
+          "start": 0,
+          "end": 141.2,
+          "label": "141.2 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "lmdeploy",
+      "segments": [
+        {
+          "start": 0,
+          "end": 139.2,
+          "label": "139.2 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "tgi",
+      "segments": [
+        {
+          "start": 0,
+          "end": 72.8,
+          "label": "72.8 TPS",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "llamacpp",
+      "segments": [
+        {
+          "start": 0,
+          "end": 93.1,
+          "label": "93.1 TPS",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

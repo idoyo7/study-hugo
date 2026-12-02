@@ -1,0 +1,80 @@
+{
+  "caption": "Device Plugin이 등록한 GPU 목록과 헬스 상태는 kubelet을 거쳐 노드 자원 상태로 반영되며, 원문 예시는 GPU 4개를 광고합니다.",
+  "participants": [
+    {
+      "id": "plugin",
+      "label": "NVIDIA Device Plugin"
+    },
+    {
+      "id": "kubelet",
+      "label": "kubelet"
+    },
+    {
+      "id": "api",
+      "label": "API Server"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "plugin",
+        "kubelet"
+      ],
+      "lines": [
+        "GPU 4개 탐색 · gRPC 서버",
+        "/var/lib/kubelet/device-plugins/"
+      ]
+    },
+    {
+      "msg": [
+        "plugin",
+        "kubelet"
+      ],
+      "label": "1. 소켓·자원명 등록"
+    },
+    {
+      "msg": [
+        "kubelet",
+        "plugin"
+      ],
+      "label": "2. ListAndWatch()"
+    },
+    {
+      "msg": [
+        "plugin",
+        "kubelet"
+      ],
+      "label": "3. GPU 목록·헬스 상태",
+      "dashed": true
+    },
+    {
+      "note": [
+        "plugin",
+        "kubelet"
+      ],
+      "lines": [
+        "목록과 헬스 상태를 지속 전달",
+        "Capacity · Allocatable 반영",
+        "nvidia.com/gpu: 4"
+      ]
+    },
+    {
+      "msg": [
+        "kubelet",
+        "api"
+      ],
+      "label": "4. 노드 자원 상태 갱신"
+    },
+    {
+      "msg": [
+        "api",
+        "etcd"
+      ],
+      "label": "5. 노드 상태 저장"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "caption": "AI 모델이 도구 호출을 요청하면 Spring AI가 도구를 실행하고 결과를 모델에 전달하며, 모델은 그 결과를 바탕으로 대화 응답을 반환합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "model",
+      "label": "AI Model"
+    },
+    {
+      "id": "spring",
+      "label": "Spring AI"
+    },
+    {
+      "id": "tool",
+      "label": "Tool"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "client",
+        "model"
+      ],
+      "lines": [
+        "도구 정의: name · description",
+        "input schema"
+      ]
+    },
+    {
+      "msg": [
+        "client",
+        "model"
+      ],
+      "label": "1. 대화 요청·도구 정의"
+    },
+    {
+      "msg": [
+        "model",
+        "spring"
+      ],
+      "label": "2. 도구 호출 요청",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "spring",
+        "tool"
+      ],
+      "label": "3. 도구 실행"
+    },
+    {
+      "msg": [
+        "tool",
+        "spring"
+      ],
+      "label": "4. 실행 결과",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "spring",
+        "model"
+      ],
+      "label": "5. 도구 결과 전달"
+    },
+    {
+      "msg": [
+        "model",
+        "client"
+      ],
+      "label": "6. 대화 응답",
+      "dashed": true
+    }
+  ]
+}

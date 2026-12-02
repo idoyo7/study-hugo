@@ -1,0 +1,128 @@
+{
+  "caption": "개발자는 Groovy 선언형 인터페이스로 배치를 정의하고, DevOps는 Kubernetes의 컨트롤러에 대응하는 Job-DSL 어댑터 구현과 Jenkins 운영을 맡습니다.",
+  "groups": [
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "members": [
+        "resource",
+        "controller",
+        "api"
+      ]
+    },
+    {
+      "id": "jenkins",
+      "label": "Jenkins",
+      "members": [
+        "declaration",
+        "adapter",
+        "master"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "resource",
+      "col": 0,
+      "row": 0,
+      "label": "ConfigMap / CRD",
+      "sub": "배치 정의 리소스",
+      "kind": "src"
+    },
+    {
+      "id": "controller",
+      "col": 0,
+      "row": 1,
+      "label": "Custom Controller",
+      "sub": "CronJob Controller",
+      "kind": "proc"
+    },
+    {
+      "id": "api",
+      "col": 0,
+      "row": 2,
+      "label": "Kubernetes API Server",
+      "sub": "리소스 생성·관리",
+      "kind": "sink"
+    },
+    {
+      "id": "developer",
+      "col": 1,
+      "row": 0,
+      "label": "개발자",
+      "sub": "인터페이스 사용자",
+      "kind": "src"
+    },
+    {
+      "id": "devops",
+      "col": 1,
+      "row": 1,
+      "label": "DevOps",
+      "sub": "구현·운영 담당",
+      "kind": "src"
+    },
+    {
+      "id": "declaration",
+      "col": 2,
+      "row": 0,
+      "label": "Groovy DSL",
+      "sub": "빌더 패턴 선언",
+      "kind": "src"
+    },
+    {
+      "id": "adapter",
+      "col": 2,
+      "row": 1,
+      "label": "Job-DSL 어댑터",
+      "sub": "Groovy 파서·생성기",
+      "kind": "proc"
+    },
+    {
+      "id": "master",
+      "col": 2,
+      "row": 2,
+      "label": "Jenkins Master",
+      "sub": "Job 파일 시스템 반영",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "resource",
+      "to": "controller",
+      "label": "해석"
+    },
+    {
+      "from": "controller",
+      "to": "api",
+      "label": "반영"
+    },
+    {
+      "from": "developer",
+      "to": "declaration",
+      "label": "선언"
+    },
+    {
+      "from": "declaration",
+      "to": "adapter",
+      "label": "해석"
+    },
+    {
+      "from": "adapter",
+      "to": "master",
+      "label": "반영"
+    },
+    {
+      "from": "devops",
+      "to": "adapter",
+      "label": "구현",
+      "dashed": true
+    },
+    {
+      "from": "devops",
+      "to": "master",
+      "label": "관리",
+      "dashed": true
+    }
+  ]
+}

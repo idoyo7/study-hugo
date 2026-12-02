@@ -1,0 +1,94 @@
+{
+  "caption": "NGINX의 비율 기반 카나리는 X%를 canary로 보내고, 사용자 기반 카나리는 헤더·쿠키 값에 따라 stable과 canary를 구분합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "사용자"
+    },
+    {
+      "id": "nginx",
+      "label": "NGINX"
+    },
+    {
+      "id": "stable",
+      "label": "stable 서비스"
+    },
+    {
+      "id": "canary",
+      "label": "canary 서비스"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "stable",
+        "canary"
+      ],
+      "lines": [
+        "각 버전의 서비스 연결",
+        "A → B → C → D"
+      ]
+    },
+    {
+      "alt": "비율 기반 카나리",
+      "steps": [
+        {
+          "msg": [
+            "client",
+            "nginx"
+          ],
+          "label": "전체 요청 100%"
+        },
+        {
+          "msg": [
+            "nginx",
+            "stable"
+          ],
+          "label": "100% − X%"
+        },
+        {
+          "msg": [
+            "nginx",
+            "canary"
+          ],
+          "label": "X%"
+        }
+      ],
+      "elseLabel": "사용자 기반 카나리",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "nginx"
+          ],
+          "label": "헤더·쿠키 포함 요청"
+        },
+        {
+          "msg": [
+            "nginx",
+            "stable"
+          ],
+          "label": "never 또는 빈 값"
+        },
+        {
+          "msg": [
+            "nginx",
+            "canary"
+          ],
+          "label": "always"
+        }
+      ]
+    },
+    {
+      "note": [
+        "client",
+        "nginx",
+        "stable",
+        "canary"
+      ],
+      "lines": [
+        "각 방식의 두 공급 경로는 서로 다른 요청에 해당"
+      ]
+    }
+  ]
+}

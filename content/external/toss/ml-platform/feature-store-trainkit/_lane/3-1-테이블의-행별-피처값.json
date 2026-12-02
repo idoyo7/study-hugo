@@ -1,0 +1,114 @@
+{
+  "caption": "원문 예시 테이블은 네 행의 trips_today와 rating을 각각 Feature 값으로 저장합니다.",
+  "note": "원문 표의 예시값입니다. 운행 횟수와 평점은 서로 다른 지표이며, 모든 행의 timestamp는 2021-05-22 00:00:00입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 8,
+    "unit": "",
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "lanes": [
+    {
+      "label": "운행 · 1행",
+      "sub": "trips_today",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5회",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "운행 · 2행",
+      "sub": "trips_today",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0회",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "운행 · 3행",
+      "sub": "trips_today",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "8회",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "운행 · 4행",
+      "sub": "trips_today",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3회",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "평점 · 1행",
+      "sub": "rating",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.8,
+          "label": "4.8점",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "평점 · 2행",
+      "sub": "rating",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.2,
+          "label": "4.2점",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "평점 · 3행",
+      "sub": "rating",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.5,
+          "label": "4.5점",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "평점 · 4행",
+      "sub": "rating",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4.2,
+          "label": "4.2점",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

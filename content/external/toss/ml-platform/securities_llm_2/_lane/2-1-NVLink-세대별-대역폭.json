@@ -1,0 +1,54 @@
+{
+  "caption": "원문 표에서 NVLink는 링크당 양방향 대역폭을 50GB/s로 유지하면서 GPU당 링크 수를 늘려 총 대역폭을 300GB/s에서 900GB/s로 높입니다.",
+  "note": "원문 표 기준 · GPU당 대역폭과 링크당 대역폭은 모두 양방향 합계",
+  "axis": {
+    "kind": "linear",
+    "max": 900,
+    "unit": "GB/s",
+    "ticks": [
+      0,
+      300,
+      600,
+      900
+    ]
+  },
+  "lanes": [
+    {
+      "label": "NVLink 2세대",
+      "sub": "Volta",
+      "segments": [
+        {
+          "start": 0,
+          "end": 300,
+          "label": "300GB/s",
+          "sub": "GPU당 6링크 · 링크당 50GB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "NVLink 3세대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 600,
+          "label": "600GB/s",
+          "sub": "GPU당 12링크 · 링크당 50GB/s",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "NVLink 4세대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 900,
+          "label": "900GB/s",
+          "sub": "GPU당 18링크 · 링크당 50GB/s",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

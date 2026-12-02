@@ -1,0 +1,72 @@
+{
+  "caption": "사용 가능한 전용 노드에 Jar가 있으면 그대로 실행하고, 없으면 CI/CD에서 실행 파일을 가져온 뒤 실행합니다.",
+  "participants": [
+    {
+      "id": "jenkins",
+      "label": "Jenkins"
+    },
+    {
+      "id": "node",
+      "label": "전용 노드"
+    },
+    {
+      "id": "cicd",
+      "label": "CI/CD"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "jenkins",
+        "node"
+      ],
+      "lines": [
+        "사용 가능한 전용 노드가 있는 경우"
+      ]
+    },
+    {
+      "msg": [
+        "jenkins",
+        "node"
+      ],
+      "label": "1. 배치 실행 요청"
+    },
+    {
+      "alt": "노드에 Jar 있음",
+      "steps": [
+        {
+          "msg": [
+            "jenkins",
+            "node"
+          ],
+          "label": "2. 기존 Jar 실행"
+        }
+      ],
+      "elseLabel": "노드에 Jar 없음",
+      "elseSteps": [
+        {
+          "msg": [
+            "node",
+            "cicd"
+          ],
+          "label": "2. Jar 가져오기"
+        },
+        {
+          "msg": [
+            "cicd",
+            "node"
+          ],
+          "label": "3. Jar 전달",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "jenkins",
+            "node"
+          ],
+          "label": "4. 배치 실행"
+        }
+      ]
+    }
+  ]
+}

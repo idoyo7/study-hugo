@@ -1,0 +1,91 @@
+{
+  "caption": "오버레이는 아래 계층의 설정을 우선하므로 원문 예시의 C는 global, B는 app, A는 phase에서 최종 결과로 선택됩니다.",
+  "nodes": [
+    {
+      "id": "global-c",
+      "col": 0,
+      "row": 0,
+      "label": "global · C",
+      "kind": "src"
+    },
+    {
+      "id": "global-a",
+      "col": 2,
+      "row": 0,
+      "label": "global · A",
+      "kind": "src"
+    },
+    {
+      "id": "phase-b",
+      "col": 1,
+      "row": 1,
+      "label": "phase · B",
+      "kind": "proc"
+    },
+    {
+      "id": "phase-a",
+      "col": 2,
+      "row": 1,
+      "label": "phase · A",
+      "kind": "proc"
+    },
+    {
+      "id": "app-b",
+      "col": 1,
+      "row": 2,
+      "label": "app · B",
+      "kind": "proc"
+    },
+    {
+      "id": "result-c",
+      "col": 0,
+      "row": 3,
+      "label": "최종 C",
+      "sub": "global 설정",
+      "kind": "sink"
+    },
+    {
+      "id": "result-b",
+      "col": 1,
+      "row": 3,
+      "label": "최종 B",
+      "sub": "app 설정",
+      "kind": "sink"
+    },
+    {
+      "id": "result-a",
+      "col": 2,
+      "row": 3,
+      "label": "최종 A",
+      "sub": "phase 설정",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "global-c",
+      "to": "result-c",
+      "label": "상속"
+    },
+    {
+      "from": "global-a",
+      "to": "phase-a",
+      "label": "덮어쓰기"
+    },
+    {
+      "from": "phase-b",
+      "to": "app-b",
+      "label": "덮어쓰기"
+    },
+    {
+      "from": "app-b",
+      "to": "result-b",
+      "label": "선택"
+    },
+    {
+      "from": "phase-a",
+      "to": "result-a",
+      "label": "선택"
+    }
+  ]
+}

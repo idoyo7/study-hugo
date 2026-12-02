@@ -1,0 +1,83 @@
+{
+  "caption": "원문 화면에서 토큰 한도가 모두 128K인 다섯 모델의 입력 가격은 $0.05부터 $0.35까지 다르며, 출력과 캐시 입력 가격도 함께 비교할 수 있습니다.",
+  "note": "원문 화면의 가격 표기 기준: USD, Azure·GA; 캐시 —는 값 미표시",
+  "axis": {
+    "kind": "linear",
+    "max": 0.4,
+    "unit": " USD",
+    "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "gpt-5-nano",
+      "sub": "토큰 한도 128K",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.05,
+          "label": "입력 $0.05",
+          "sub": "출력 0.4 · 캐시 0.005",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "gpt-5.4-nano",
+      "sub": "토큰 한도 128K",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.2,
+          "label": "입력 $0.2",
+          "sub": "출력 1.25 · 캐시 0.02",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "gpt-5.6-luna",
+      "sub": "토큰 한도 128K",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.2,
+          "label": "입력 $0.2",
+          "sub": "출력 1.2 · 캐시 0.02",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "gpt-5-mini",
+      "sub": "토큰 한도 128K",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.25,
+          "label": "입력 $0.25",
+          "sub": "출력 2 · 캐시 0.025",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "gpt-5.4-mini-batch",
+      "sub": "토큰 한도 128K",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.35,
+          "label": "입력 $0.35",
+          "sub": "출력 2.25 · 캐시 —",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "네 데이터셋이 등록된 예시처럼 Trainkit은 Target을 기준으로 여러 FeaturePack을 결합하며, 결합할 Pack 수를 제한하지 않습니다.",
+  "nodes": [
+    {
+      "id": "profile",
+      "col": 0,
+      "row": 0,
+      "label": "사용자 프로파일",
+      "sub": "FeaturePack",
+      "kind": "store"
+    },
+    {
+      "id": "behavior",
+      "col": 0,
+      "row": 1,
+      "label": "사용자 행동 이력",
+      "sub": "FeaturePack",
+      "kind": "store"
+    },
+    {
+      "id": "catalog",
+      "col": 0,
+      "row": 2,
+      "label": "쇼핑 상품 카탈로그",
+      "sub": "FeaturePack",
+      "kind": "store"
+    },
+    {
+      "id": "item-meta",
+      "col": 0,
+      "row": 3,
+      "label": "쇼핑 상품 메타 정보",
+      "sub": "FeaturePack",
+      "kind": "store"
+    },
+    {
+      "id": "target",
+      "col": 1,
+      "row": 1,
+      "label": "Target",
+      "sub": "사용자 반응 기준",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "profile",
+      "to": "target",
+      "label": "조인"
+    },
+    {
+      "from": "behavior",
+      "to": "target",
+      "label": "조인"
+    },
+    {
+      "from": "catalog",
+      "to": "target",
+      "label": "조인"
+    },
+    {
+      "from": "item-meta",
+      "to": "target",
+      "label": "조인"
+    }
+  ]
+}

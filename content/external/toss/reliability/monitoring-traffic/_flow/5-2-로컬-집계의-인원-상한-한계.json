@@ -1,0 +1,58 @@
+{
+  "caption": "각 서버의 Local Cache에서 동시성을 고려해 집계한 값을 ScheduleJob으로 Redis에 일괄 반영하면 호출은 줄지만 엄격한 인원 상한은 보장하지 못합니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "유저",
+      "kind": "src"
+    },
+    {
+      "id": "server-a",
+      "col": 1,
+      "row": 0,
+      "label": "서버",
+      "sub": "Local Cache 집계",
+      "kind": "proc"
+    },
+    {
+      "id": "server-b",
+      "col": 1,
+      "row": 1,
+      "label": "서버",
+      "sub": "Local Cache 집계",
+      "kind": "proc"
+    },
+    {
+      "id": "redis",
+      "col": 2,
+      "row": 0,
+      "label": "Redis",
+      "sub": "지급 인원 누적",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "server-a",
+      "label": "요청"
+    },
+    {
+      "from": "user",
+      "to": "server-b",
+      "label": "요청"
+    },
+    {
+      "from": "server-a",
+      "to": "redis",
+      "label": "일괄 반영"
+    },
+    {
+      "from": "server-b",
+      "to": "redis",
+      "label": "일괄 반영"
+    }
+  ]
+}

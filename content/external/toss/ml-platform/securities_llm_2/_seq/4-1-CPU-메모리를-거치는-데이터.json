@@ -1,0 +1,60 @@
+{
+  "caption": "SATA3의 데이터는 PCIe 스위치를 거쳐 CPU 메모리에 올라간 뒤 같은 스위치를 통해 GPU 메모리로 이동하며, 첫 구간의 대역폭은 600MB/s입니다.",
+  "participants": [
+    {
+      "id": "disk",
+      "label": "SATA3"
+    },
+    {
+      "id": "pcie",
+      "label": "PCIe 스위치"
+    },
+    {
+      "id": "cpu",
+      "label": "CPU 메모리"
+    },
+    {
+      "id": "gpu",
+      "label": "GPU 메모리"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "disk",
+        "gpu"
+      ],
+      "lines": [
+        "서버 내부 데이터 이동 · 원문 그림의 대역폭"
+      ]
+    },
+    {
+      "msg": [
+        "disk",
+        "pcie"
+      ],
+      "label": "① 전송 · 600MB/s"
+    },
+    {
+      "msg": [
+        "pcie",
+        "cpu"
+      ],
+      "label": "② 전송 · 64GB/s"
+    },
+    {
+      "msg": [
+        "cpu",
+        "pcie"
+      ],
+      "label": "③ 데이터 전송"
+    },
+    {
+      "msg": [
+        "pcie",
+        "gpu"
+      ],
+      "label": "④ 전송 · 64GB/s"
+    }
+  ]
+}

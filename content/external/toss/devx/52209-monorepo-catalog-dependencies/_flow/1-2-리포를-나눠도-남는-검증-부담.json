@@ -1,0 +1,97 @@
+{
+  "caption": "서비스별로 리포지토리를 나누더라도 의존성 버전 차이가 남아 플랫폼 라이브러리의 검증 부담은 해결되지 않을 것으로 판단했습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "atm-repo",
+      "label": "개별 리포지토리",
+      "members": [
+        "atm"
+      ]
+    },
+    {
+      "id": "lottery-repo",
+      "label": "개별 리포지토리",
+      "members": [
+        "lottery"
+      ]
+    },
+    {
+      "id": "steps-repo",
+      "label": "개별 리포지토리",
+      "members": [
+        "steps"
+      ]
+    },
+    {
+      "id": "other-repos",
+      "label": "기타 리포지토리",
+      "members": [
+        "others"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "atm",
+      "col": 0,
+      "row": 0,
+      "label": "ATM 현금 찾기",
+      "sub": "React 17\nNext.js 11",
+      "kind": "sink"
+    },
+    {
+      "id": "lottery",
+      "col": 1,
+      "row": 0,
+      "label": "행운복권 뽑기",
+      "sub": "React 19\nNext.js 15",
+      "kind": "sink"
+    },
+    {
+      "id": "steps",
+      "col": 2,
+      "row": 0,
+      "label": "만보기",
+      "sub": "React 18\nNext.js 12",
+      "kind": "sink"
+    },
+    {
+      "id": "others",
+      "col": 3,
+      "row": 0,
+      "label": "기타 서비스",
+      "sub": "수백 개",
+      "kind": "sink"
+    },
+    {
+      "id": "platform",
+      "col": 1,
+      "row": 2,
+      "label": "플랫폼 라이브러리",
+      "kind": "src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "platform",
+      "to": "atm",
+      "label": "테스트"
+    },
+    {
+      "from": "platform",
+      "to": "lottery",
+      "label": "테스트"
+    },
+    {
+      "from": "platform",
+      "to": "steps",
+      "label": "테스트"
+    },
+    {
+      "from": "platform",
+      "to": "others",
+      "label": "테스트"
+    }
+  ]
+}

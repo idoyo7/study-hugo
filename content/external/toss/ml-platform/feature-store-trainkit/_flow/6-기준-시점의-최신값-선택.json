@@ -1,0 +1,75 @@
+{
+  "caption": "PIT 조인은 기준 시점 직전의 최신 관측값을 선택하며, 원문 예시의 timestamp_1에는 feature_1만, timestamp_2에는 세 Feature의 값이 대응합니다.",
+  "nodes": [
+    {
+      "id": "feature1-first",
+      "col": 0,
+      "row": 0,
+      "label": "feature_1",
+      "sub": "첫 기준 직전 최신값",
+      "kind": "store"
+    },
+    {
+      "id": "first",
+      "col": 1,
+      "row": 0,
+      "label": "timestamp_1",
+      "sub": "첫 기준 시점",
+      "kind": "sink"
+    },
+    {
+      "id": "feature1-second",
+      "col": 0,
+      "row": 1,
+      "label": "feature_1",
+      "sub": "둘째 기준 직전 최신값",
+      "kind": "store"
+    },
+    {
+      "id": "feature2-second",
+      "col": 0,
+      "row": 2,
+      "label": "feature_2",
+      "sub": "둘째 기준 직전 최신값",
+      "kind": "store"
+    },
+    {
+      "id": "feature3-second",
+      "col": 0,
+      "row": 3,
+      "label": "feature_3",
+      "sub": "둘째 기준 직전 최신값",
+      "kind": "store"
+    },
+    {
+      "id": "second",
+      "col": 1,
+      "row": 2,
+      "label": "timestamp_2",
+      "sub": "둘째 기준 시점",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "feature1-first",
+      "to": "first",
+      "label": "병합"
+    },
+    {
+      "from": "feature1-second",
+      "to": "second",
+      "label": "병합"
+    },
+    {
+      "from": "feature2-second",
+      "to": "second",
+      "label": "병합"
+    },
+    {
+      "from": "feature3-second",
+      "to": "second",
+      "label": "병합"
+    }
+  ]
+}

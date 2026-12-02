@@ -1,0 +1,49 @@
+{
+  "caption": "GPU 0에 MIG를 활성화하면 GPU 1·2·3과의 연결은 NV18에서 SYS로 바뀌지만, GPU 1·2·3 사이의 NV18 연결은 유지됩니다.",
+  "nodes": [
+    {
+      "id": "before0",
+      "col": 0,
+      "row": 0,
+      "label": "활성화 전 GPU 0",
+      "sub": "MIG Disabled",
+      "kind": "proc"
+    },
+    {
+      "id": "beforeOthers",
+      "col": 1,
+      "row": 0,
+      "label": "GPU 1·2·3",
+      "sub": "상호 연결 NV18",
+      "kind": "proc"
+    },
+    {
+      "id": "after0",
+      "col": 0,
+      "row": 2,
+      "label": "활성화 후 GPU 0",
+      "sub": "MIG Enabled",
+      "kind": "proc"
+    },
+    {
+      "id": "afterOthers",
+      "col": 1,
+      "row": 2,
+      "label": "GPU 1·2·3",
+      "sub": "상호 연결 NV18",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before0",
+      "to": "beforeOthers",
+      "label": "NV18"
+    },
+    {
+      "from": "after0",
+      "to": "afterOthers",
+      "label": "SYS"
+    }
+  ]
+}

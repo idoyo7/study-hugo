@@ -1,0 +1,76 @@
+{
+  "caption": "MCP 호스트는 클라이언트와 MCP 서버를 통해 원격 서비스와 로컬 데이터에 접근합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "host",
+      "col": 0,
+      "row": 1,
+      "label": "MCP 호스트",
+      "sub": "Cursor · Claude 등",
+      "kind": "src"
+    },
+    {
+      "id": "client",
+      "col": 1,
+      "row": 1,
+      "label": "MCP 클라이언트",
+      "kind": "proc"
+    },
+    {
+      "id": "remote-server",
+      "col": 2,
+      "row": 0,
+      "label": "MCP 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "local-server",
+      "col": 2,
+      "row": 2,
+      "label": "MCP 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "services",
+      "col": 3,
+      "row": 0,
+      "label": "원격 서비스",
+      "kind": "sink"
+    },
+    {
+      "id": "data",
+      "col": 3,
+      "row": 2,
+      "label": "로컬 데이터",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "client",
+      "label": "연결"
+    },
+    {
+      "from": "client",
+      "to": "remote-server",
+      "label": "MCP"
+    },
+    {
+      "from": "client",
+      "to": "local-server",
+      "label": "MCP"
+    },
+    {
+      "from": "remote-server",
+      "to": "services",
+      "label": "접근"
+    },
+    {
+      "from": "local-server",
+      "to": "data",
+      "label": "접근"
+    }
+  ]
+}

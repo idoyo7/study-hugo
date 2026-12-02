@@ -1,0 +1,103 @@
+{
+  "caption": "SwaggerTool은 SwaggerCenter에서 서비스 목록을 얻고, 선택한 서비스에서 Swagger JSON을 가져와 API 탐색에 필요한 핵심 정보만 반환합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "tool",
+      "label": "SwaggerTool"
+    },
+    {
+      "id": "center",
+      "label": "SwaggerCenter"
+    },
+    {
+      "id": "service",
+      "label": "대상 서비스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "tool"
+      ],
+      "label": "1. 전체 서비스 목록 조회"
+    },
+    {
+      "msg": [
+        "tool",
+        "center"
+      ],
+      "label": "서비스 정보 조회"
+    },
+    {
+      "msg": [
+        "center",
+        "tool"
+      ],
+      "label": "서비스 정보",
+      "dashed": true
+    },
+    {
+      "note": [
+        "tool",
+        "center"
+      ],
+      "lines": [
+        "테스트용 서비스 제외",
+        "유효한 Swagger 주소만 포함"
+      ]
+    },
+    {
+      "msg": [
+        "tool",
+        "client"
+      ],
+      "label": "서비스·API 그룹 목록",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "client",
+        "tool"
+      ],
+      "label": "2. 서비스·그룹별 API 조회"
+    },
+    {
+      "msg": [
+        "tool",
+        "service"
+      ],
+      "label": "Swagger 스펙 조회"
+    },
+    {
+      "msg": [
+        "service",
+        "tool"
+      ],
+      "label": "원본 Swagger JSON",
+      "dashed": true
+    },
+    {
+      "note": [
+        "tool",
+        "service"
+      ],
+      "lines": [
+        "URL · HTTP Method",
+        "operationId · summary"
+      ]
+    },
+    {
+      "msg": [
+        "tool",
+        "client"
+      ],
+      "label": "핵심 API 스펙 목록",
+      "dashed": true
+    }
+  ]
+}

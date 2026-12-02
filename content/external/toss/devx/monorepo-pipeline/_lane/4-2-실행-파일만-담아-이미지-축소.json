@@ -1,0 +1,40 @@
+{
+  "caption": "런타임에 필요한 파일만 담은 SSR Docker 이미지는 원문 그림의 표시값 기준으로 4,070.02MB에서 219.28MB로 줄었습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 4500,
+    "unit": "MB",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      4500
+    ]
+  },
+  "lanes": [
+    {
+      "label": "최적화 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4070.02,
+          "label": "4,070.02MB",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "최적화 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 219.28,
+          "label": "219.28MB",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

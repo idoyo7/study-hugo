@@ -1,0 +1,103 @@
+{
+  "caption": "같은 Workspace Pod에서도 Agent마다 허용된 폴더만 노출하고, 격리 환경의 HTTP(S) 요청은 Runtime HTTP 프록시를 통해 전달합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "workspace",
+      "label": "개인 Workspace Pod",
+      "members": [
+        "runtime",
+        "agent-a",
+        "agent-b",
+        "proxy"
+      ]
+    },
+    {
+      "id": "isolation-a",
+      "label": "Agent A 격리 영역",
+      "members": [
+        "agent-a"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "isolation-b",
+      "label": "Agent B 격리 영역",
+      "members": [
+        "agent-b"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "runtime",
+      "col": 0,
+      "row": 1,
+      "label": "Runtime",
+      "sub": "프로세스·격리 관리",
+      "kind": "proc"
+    },
+    {
+      "id": "agent-a",
+      "col": 1,
+      "row": 0,
+      "label": "Agent A",
+      "sub": "A 폴더·허용 폴더",
+      "kind": "proc"
+    },
+    {
+      "id": "agent-b",
+      "col": 1,
+      "row": 2,
+      "label": "Agent B",
+      "sub": "B 폴더·허용 폴더",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy",
+      "col": 2,
+      "row": 1,
+      "label": "Runtime HTTP 프록시",
+      "sub": "제어 주소 접근 차단",
+      "kind": "query"
+    },
+    {
+      "id": "services",
+      "col": 3,
+      "row": 1,
+      "label": "모델·업무 도구",
+      "sub": "환경별 통신 정책",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "runtime",
+      "to": "agent-a",
+      "label": "격리실행",
+      "dashed": true
+    },
+    {
+      "from": "runtime",
+      "to": "agent-b",
+      "label": "격리실행",
+      "dashed": true
+    },
+    {
+      "from": "agent-a",
+      "to": "proxy",
+      "label": "HTTP(S)"
+    },
+    {
+      "from": "agent-b",
+      "to": "proxy",
+      "label": "HTTP(S)"
+    },
+    {
+      "from": "proxy",
+      "to": "services",
+      "label": "중계"
+    }
+  ]
+}

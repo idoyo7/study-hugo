@@ -1,0 +1,82 @@
+{
+  "caption": "서비스별로 기존 카탈로그와 새 카탈로그를 참조하는 동안 마이그레이션 CLI와 Skill이 새 버전으로의 전환을 지원합니다.",
+  "nodes": [
+    {
+      "id": "atm",
+      "col": 0,
+      "row": 0,
+      "label": "ATM 현금 찾기",
+      "kind": "src"
+    },
+    {
+      "id": "lottery",
+      "col": 0,
+      "row": 2,
+      "label": "행운복권 뽑기",
+      "kind": "src"
+    },
+    {
+      "id": "old",
+      "col": 1,
+      "row": 1,
+      "label": "기존 카탈로그",
+      "sub": "React 18 · Next.js 15\nTypeScript 6",
+      "kind": "store"
+    },
+    {
+      "id": "steps",
+      "col": 2,
+      "row": 0,
+      "label": "만보기",
+      "kind": "src"
+    },
+    {
+      "id": "new",
+      "col": 2,
+      "row": 1,
+      "label": "새 카탈로그",
+      "sub": "React 19 · Next.js 16\nTypeScript 7",
+      "kind": "store"
+    },
+    {
+      "id": "migration",
+      "col": 1,
+      "row": 2,
+      "label": "CLI · AI Skill",
+      "sub": "마이그레이션 도구",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "atm",
+      "to": "old",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "lottery",
+      "to": "old",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "steps",
+      "to": "new",
+      "label": "참조",
+      "dashed": true
+    },
+    {
+      "from": "old",
+      "to": "new",
+      "label": "업데이트",
+      "dashed": true
+    },
+    {
+      "from": "migration",
+      "to": "new",
+      "label": "전환 지원",
+      "dashed": true
+    }
+  ]
+}

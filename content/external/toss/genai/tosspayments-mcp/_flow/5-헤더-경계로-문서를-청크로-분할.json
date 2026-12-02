@@ -1,0 +1,51 @@
+{
+  "caption": "마크다운 문서는 #·## 헤더 경계에서 여러 청크로 나뉘어 검색 단위가 됩니다.",
+  "nodes": [
+    {
+      "id": "markdown",
+      "col": 0,
+      "row": 1,
+      "label": "마크다운 문서",
+      "sub": "헤더 # · ##",
+      "kind": "src"
+    },
+    {
+      "id": "chunk-a",
+      "col": 1,
+      "row": 0,
+      "label": "문서 청크",
+      "kind": "sink"
+    },
+    {
+      "id": "chunk-b",
+      "col": 1,
+      "row": 1,
+      "label": "문서 청크",
+      "kind": "sink"
+    },
+    {
+      "id": "chunk-c",
+      "col": 1,
+      "row": 2,
+      "label": "문서 청크",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "markdown",
+      "to": "chunk-a",
+      "label": "분할"
+    },
+    {
+      "from": "markdown",
+      "to": "chunk-b",
+      "label": "분할"
+    },
+    {
+      "from": "markdown",
+      "to": "chunk-c",
+      "label": "분할"
+    }
+  ]
+}

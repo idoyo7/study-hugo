@@ -1,0 +1,53 @@
+{
+  "caption": "모델·Threshold 선택에 사용한 검증 데이터에서 목표 LLM 일치율이 99.9%, 99%, 95%일 때 Coverage는 각각 34.74%, 51.59%, 72.35%였습니다.",
+  "note": "첫 배포 선택: 목표 99.9% · 100,648건 중 34,963건 채택 · 불일치 34건 · 실제 일치율 99.9028%",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "목표 99.9%",
+      "sub": "첫 배포 기준",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34.74,
+          "label": "Coverage 34.74%",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "목표 99%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 51.59,
+          "label": "Coverage 51.59%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "목표 95%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 72.35,
+          "label": "Coverage 72.35%",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

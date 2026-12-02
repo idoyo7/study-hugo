@@ -1,0 +1,108 @@
+{
+  "caption": "클라이언트는 GenAI Gateway를 통해 내재화 모델을 먼저 호출하고, Confidence가 Threshold 미만일 때만 기존 LLM을 추가 호출합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "gateway",
+      "label": "GenAI Gateway"
+    },
+    {
+      "id": "internal",
+      "label": "내재화 모델"
+    },
+    {
+      "id": "llm",
+      "label": "기존 LLM"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "gateway"
+      ],
+      "label": "1. SNAP 요청"
+    },
+    {
+      "msg": [
+        "gateway",
+        "internal"
+      ],
+      "label": "2. 내재화 모델 호출"
+    },
+    {
+      "msg": [
+        "internal",
+        "gateway"
+      ],
+      "label": "3. 판정·Confidence",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "gateway",
+        "client"
+      ],
+      "label": "4. 판정·Confidence",
+      "dashed": true
+    },
+    {
+      "note": [
+        "client",
+        "internal"
+      ],
+      "lines": [
+        "Confidence = max(softmax(logits))"
+      ]
+    },
+    {
+      "alt": "Confidence ≥ Threshold",
+      "steps": [
+        {
+          "note": [
+            "client"
+          ],
+          "lines": [
+            "내재화 결과 채택"
+          ]
+        }
+      ],
+      "elseLabel": "Confidence < Threshold",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "gateway"
+          ],
+          "label": "5. LLM 추가 요청"
+        },
+        {
+          "msg": [
+            "gateway",
+            "llm"
+          ],
+          "label": "6. LLM 호출"
+        },
+        {
+          "msg": [
+            "llm",
+            "gateway"
+          ],
+          "label": "7. LLM 결과",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "gateway",
+            "client"
+          ],
+          "label": "8. LLM 결과",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "caption": "기존 배포에서는 추론 코드로 만든 Docker 이미지와 Helm 배포 설정을 ArgoCD에서 모아 Kubernetes에 올렸습니다.",
+  "nodes": [
+    {
+      "id": "code",
+      "col": 0,
+      "row": 0,
+      "label": "LLM 추론 코드",
+      "sub": "Triton · vllm",
+      "kind": "src"
+    },
+    {
+      "id": "docker",
+      "col": 1,
+      "row": 0,
+      "label": "Docker 이미지",
+      "kind": "proc"
+    },
+    {
+      "id": "manifests",
+      "col": 0,
+      "row": 2,
+      "label": "배포용 yaml",
+      "sub": "deployment · service\nvirtualservice",
+      "kind": "src"
+    },
+    {
+      "id": "helm",
+      "col": 1,
+      "row": 2,
+      "label": "Helm Charts",
+      "kind": "proc"
+    },
+    {
+      "id": "argocd",
+      "col": 2,
+      "row": 1,
+      "label": "ArgoCD",
+      "kind": "proc"
+    },
+    {
+      "id": "kubernetes",
+      "col": 2,
+      "row": 2,
+      "label": "Kubernetes",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "docker",
+      "label": "빌드"
+    },
+    {
+      "from": "manifests",
+      "to": "helm",
+      "label": "구성"
+    },
+    {
+      "from": "docker",
+      "to": "argocd",
+      "label": "이미지"
+    },
+    {
+      "from": "helm",
+      "to": "argocd",
+      "label": "배포 설정"
+    },
+    {
+      "from": "argocd",
+      "to": "kubernetes",
+      "label": "배포"
+    }
+  ]
+}

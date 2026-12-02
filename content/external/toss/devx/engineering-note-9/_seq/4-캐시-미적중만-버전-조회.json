@@ -1,0 +1,91 @@
+{
+  "caption": "CloudFront는 cohort별 캐시를 조회하고 미적중일 때만 Lambda@Edge와 S3에서 SDK를 가져오며, 응답 함수에서 일관성 보조용 쿠키를 설정합니다.",
+  "participants": [
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "cf",
+      "label": "CloudFront"
+    },
+    {
+      "id": "lambda",
+      "label": "Lambda@Edge"
+    },
+    {
+      "id": "s3",
+      "label": "S3"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "cf"
+      ],
+      "label": "SDK 요청"
+    },
+    {
+      "note": [
+        "cf"
+      ],
+      "lines": [
+        "요청 함수: JA3·쿠키로",
+        "cohort 0~9 설정 후 캐시 조회"
+      ]
+    },
+    {
+      "alt": "cohort별 캐시 미적중",
+      "steps": [
+        {
+          "msg": [
+            "cf",
+            "lambda"
+          ],
+          "label": "cohort 전달"
+        },
+        {
+          "msg": [
+            "lambda",
+            "s3"
+          ],
+          "label": "stable/canary 조회"
+        },
+        {
+          "msg": [
+            "s3",
+            "lambda"
+          ],
+          "label": "선택한 SDK",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "lambda",
+            "cf"
+          ],
+          "label": "SDK 응답",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "note": [
+        "cf"
+      ],
+      "lines": [
+        "응답 함수: JA3·cohort",
+        "쿠키 설정"
+      ]
+    },
+    {
+      "msg": [
+        "cf",
+        "client"
+      ],
+      "label": "SDK·쿠키 응답",
+      "dashed": true
+    }
+  ]
+}

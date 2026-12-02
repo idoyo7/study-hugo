@@ -1,0 +1,92 @@
+{
+  "caption": "하나의 설정 체계가 API 서버의 오버레이·템플릿과 배치 서버의 Job-DSL 어댑터·동적 프로비저닝을 포괄합니다.",
+  "nodes": [
+    {
+      "id": "config",
+      "col": 0,
+      "row": 1,
+      "label": "하나의 설정 체계",
+      "kind": "src"
+    },
+    {
+      "id": "api",
+      "col": 1,
+      "row": 0,
+      "label": "API 서버 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "batch",
+      "col": 1,
+      "row": 2,
+      "label": "배치 서버 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "overlay",
+      "col": 2,
+      "row": 0,
+      "label": "오버레이",
+      "kind": "proc"
+    },
+    {
+      "id": "template",
+      "col": 2,
+      "row": 1,
+      "label": "템플릿 패턴",
+      "kind": "proc"
+    },
+    {
+      "id": "dsl",
+      "col": 2,
+      "row": 2,
+      "label": "Job-DSL 어댑터",
+      "kind": "proc"
+    },
+    {
+      "id": "provision",
+      "col": 2,
+      "row": 3,
+      "label": "동적 프로비저닝",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "api",
+      "label": "포괄",
+      "dashed": true
+    },
+    {
+      "from": "config",
+      "to": "batch",
+      "label": "포괄",
+      "dashed": true
+    },
+    {
+      "from": "api",
+      "to": "overlay",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "api",
+      "to": "template",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "batch",
+      "to": "dsl",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "batch",
+      "to": "provision",
+      "label": "사용",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "caption": "DB 그래프에서 노란색 Insert QPS는 20시 직후 약 9,800까지 치솟아 순간적인 쓰기 부하를 보여 줍니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 막대는 각 곡선의 표시 구간 최고점이며 가려진 계열명은 색으로 구분합니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 12000,
+    "unit": " QPS",
+    "ticks": [
+      0,
+      4000,
+      8000,
+      12000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "초록 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11500,
+          "label": "약 11,500 QPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "Insert",
+      "sub": "노란 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9800,
+          "label": "약 9,800 QPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "주황 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4500,
+          "label": "약 4,500 QPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "보라 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2200,
+          "label": "약 2,200 QPS",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "하늘 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 150,
+          "label": "약 150 QPS",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

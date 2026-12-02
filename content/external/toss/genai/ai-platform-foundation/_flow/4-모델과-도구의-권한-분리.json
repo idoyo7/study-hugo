@@ -1,0 +1,93 @@
+{
+  "caption": "프로젝트의 모델 호출과 도구 호출은 서로 다른 Gateway에서 권한을 확인하며, 도구 실행이 허용돼도 데이터 접근 권한은 연결된 서비스가 따로 검사합니다.",
+  "nodes": [
+    {
+      "id": "approval",
+      "col": 0,
+      "row": 0,
+      "label": "프로젝트 승인",
+      "sub": "모델·도구 사용 범위",
+      "kind": "query"
+    },
+    {
+      "id": "genai",
+      "col": 1,
+      "row": 0,
+      "label": "GenAI Gateway",
+      "sub": "모델 권한·사용량·가드",
+      "kind": "proc"
+    },
+    {
+      "id": "model",
+      "col": 2,
+      "row": 0,
+      "label": "AI 모델",
+      "sub": "외부 모델·내부 서빙",
+      "kind": "sink"
+    },
+    {
+      "id": "project",
+      "col": 0,
+      "row": 1,
+      "label": "서비스 프로젝트",
+      "sub": "프로젝트 API 키",
+      "kind": "src"
+    },
+    {
+      "id": "mcp",
+      "col": 1,
+      "row": 2,
+      "label": "MCP Gateway",
+      "sub": "서버·RPC·도구 권한",
+      "kind": "query"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 2,
+      "label": "도구 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "data",
+      "col": 2,
+      "row": 3,
+      "label": "연결된 서비스",
+      "sub": "데이터 접근 권한",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "approval",
+      "to": "project",
+      "label": "승인 반영",
+      "dashed": true
+    },
+    {
+      "from": "project",
+      "to": "genai",
+      "label": "모델 호출"
+    },
+    {
+      "from": "genai",
+      "to": "model",
+      "label": "요청 전달"
+    },
+    {
+      "from": "project",
+      "to": "mcp",
+      "label": "도구 호출"
+    },
+    {
+      "from": "mcp",
+      "to": "server",
+      "label": "실행 허용"
+    },
+    {
+      "from": "server",
+      "to": "data",
+      "label": "접근 검사"
+    }
+  ]
+}

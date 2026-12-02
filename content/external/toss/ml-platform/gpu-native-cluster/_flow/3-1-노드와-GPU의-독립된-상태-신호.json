@@ -1,0 +1,84 @@
+{
+  "caption": "Node Ready가 True여도 같은 노드의 개별 GPU에서는 ERR!·Xid가 나타날 수 있어 GPU Ready는 별도 기준으로 판단해야 합니다.",
+  "groups": [
+    {
+      "id": "gpu-node",
+      "label": "하나의 GPU 노드",
+      "members": [
+        "node",
+        "gpu"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node",
+      "col": 0,
+      "row": 0,
+      "label": "노드",
+      "kind": "src"
+    },
+    {
+      "id": "gpu",
+      "col": 0,
+      "row": 2,
+      "label": "내부 GPU",
+      "kind": "src"
+    },
+    {
+      "id": "kubelet",
+      "col": 1,
+      "row": 0,
+      "label": "kubelet",
+      "sub": "노드 상태 보고",
+      "kind": "proc"
+    },
+    {
+      "id": "driver",
+      "col": 1,
+      "row": 2,
+      "label": "NVIDIA 드라이버",
+      "sub": "GPU 상태·오류 노출",
+      "kind": "proc"
+    },
+    {
+      "id": "node-ready",
+      "col": 2,
+      "row": 0,
+      "label": "Node Ready",
+      "sub": "True",
+      "kind": "sink"
+    },
+    {
+      "id": "gpu-error",
+      "col": 2,
+      "row": 2,
+      "label": "GPU 오류 감지",
+      "sub": "ERR! · Xid",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "node",
+      "to": "kubelet",
+      "label": "상태"
+    },
+    {
+      "from": "kubelet",
+      "to": "node-ready",
+      "label": "보고"
+    },
+    {
+      "from": "gpu",
+      "to": "driver",
+      "label": "상태"
+    },
+    {
+      "from": "driver",
+      "to": "gpu-error",
+      "label": "오류 보고",
+      "dashed": true
+    }
+  ]
+}

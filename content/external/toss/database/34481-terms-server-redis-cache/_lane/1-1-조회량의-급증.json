@@ -1,0 +1,73 @@
+{
+  "caption": "원문 Select 지표는 18:50경 약 7천에서 19:00경 약 1만 9천으로 급증합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 20000,
+    "unit": "",
+    "ticks": [
+      0,
+      5000,
+      10000,
+      15000,
+      20000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "16:10",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8000,
+          "label": "Select 약 8,000",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "17:40",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12000,
+          "label": "Select 약 12,000",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7500,
+          "label": "Select 약 7,500",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "18:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7000,
+          "label": "Select 약 7,000",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "19:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19000,
+          "label": "Select 약 19,000",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

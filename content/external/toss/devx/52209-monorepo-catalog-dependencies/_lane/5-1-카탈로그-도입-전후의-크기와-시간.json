@@ -1,0 +1,93 @@
+{
+  "caption": "카탈로그 도입 뒤 .pnp.cjs 크기는 84.37%, 개발 서버 실행 시간은 23.97%, 의존성 설치 시간은 52.69% 줄었습니다.",
+  "note": "항목별 도입 전을 100%로 놓고 원문 그림의 감소율로 막대를 환산했습니다. 실제 값은 원문 그림 표기입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": ".pnp.cjs",
+      "sub": "도입 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "96MB",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": ".pnp.cjs",
+      "sub": "도입 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15.63,
+          "label": "15MB",
+          "sub": "84.37% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "개발 서버 실행",
+      "sub": "도입 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "26.7초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "개발 서버 실행",
+      "sub": "도입 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 76.03,
+          "label": "20.3초",
+          "sub": "23.97% 감소",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "의존성 설치",
+      "sub": "도입 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "528.43초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "의존성 설치",
+      "sub": "도입 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 47.31,
+          "label": "249.97초",
+          "sub": "52.69% 감소",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

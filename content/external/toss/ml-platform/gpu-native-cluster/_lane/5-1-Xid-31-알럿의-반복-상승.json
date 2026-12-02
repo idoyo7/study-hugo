@@ -1,0 +1,77 @@
+{
+  "caption": "원문 Xid 31 알럿 예시에서 GPU 4의 그래프 값은 약 0에서 약 1로 네 차례 상승했다가 되돌아갑니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 2,
+    "unit": "",
+    "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+    ]
+  },
+  "lanes": [
+    {
+      "label": "상승 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "첫째 상승",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1",
+          "sub": "상승 뒤 약 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "둘째 상승",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1",
+          "sub": "상승 뒤 약 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "셋째 상승",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1",
+          "sub": "상승 뒤 약 0",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "넷째 상승",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "약 1",
+          "sub": "상승 뒤 약 0",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

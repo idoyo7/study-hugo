@@ -1,0 +1,114 @@
+{
+  "caption": "경계·서버·컨테이너의 각 방어선은 앞선 계층을 우회한 공격을 탐지하며, 모든 방어선을 우회한 공격은 결제 시스템까지 침투할 수 있습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "internal",
+      "label": "내부 시스템",
+      "members": [
+        "payment"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "attacker",
+      "col": 0,
+      "row": 1,
+      "label": "공격자",
+      "kind": "src"
+    },
+    {
+      "id": "perimeter",
+      "col": 1,
+      "row": 1,
+      "label": "경계 보안",
+      "sub": "방화벽·IPS·WAF",
+      "kind": "query"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 1,
+      "label": "서버 보안",
+      "sub": "서버 모니터링",
+      "kind": "query"
+    },
+    {
+      "id": "container",
+      "col": 3,
+      "row": 1,
+      "label": "컨테이너 보안",
+      "sub": "런타임 모니터링",
+      "kind": "query"
+    },
+    {
+      "id": "payment",
+      "col": 4,
+      "row": 1,
+      "label": "결제 시스템",
+      "kind": "sink"
+    },
+    {
+      "id": "perimeter-stop",
+      "col": 1,
+      "row": 0,
+      "label": "경계 방어",
+      "kind": "sink"
+    },
+    {
+      "id": "server-stop",
+      "col": 2,
+      "row": 0,
+      "label": "서버 방어",
+      "kind": "sink"
+    },
+    {
+      "id": "container-stop",
+      "col": 3,
+      "row": 0,
+      "label": "컨테이너 방어",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "attacker",
+      "to": "perimeter",
+      "label": "공격"
+    },
+    {
+      "from": "perimeter",
+      "to": "perimeter-stop",
+      "label": "탐지"
+    },
+    {
+      "from": "perimeter",
+      "to": "server",
+      "label": "우회",
+      "dashed": true
+    },
+    {
+      "from": "server",
+      "to": "server-stop",
+      "label": "탐지"
+    },
+    {
+      "from": "server",
+      "to": "container",
+      "label": "우회",
+      "dashed": true
+    },
+    {
+      "from": "container",
+      "to": "container-stop",
+      "label": "탐지"
+    },
+    {
+      "from": "container",
+      "to": "payment",
+      "label": "침투",
+      "dashed": true
+    }
+  ]
+}

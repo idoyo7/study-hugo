@@ -1,0 +1,79 @@
+{
+  "caption": "MySQL에 값이 없다는 결과를 캐싱하지 않으면 이후 요청에서도 캐시 미스와 불필요한 데이터베이스 조회가 반복됩니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "Application"
+    },
+    {
+      "id": "redis",
+      "label": "Redis"
+    },
+    {
+      "id": "db",
+      "label": "MySQL"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "1. 캐시 조회"
+    },
+    {
+      "msg": [
+        "redis",
+        "app"
+      ],
+      "label": "2. 캐시 미스",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "db"
+      ],
+      "label": "3. 조회 요청"
+    },
+    {
+      "msg": [
+        "db",
+        "app"
+      ],
+      "label": "4. 데이터 없음",
+      "dashed": true
+    },
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "값의 부재를 캐싱하지 않음"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "5. 다음 요청의 캐시 조회"
+    },
+    {
+      "msg": [
+        "redis",
+        "app"
+      ],
+      "label": "6. 계속 캐시 미스",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "db"
+      ],
+      "label": "7. 반복 조회 요청"
+    }
+  ]
+}

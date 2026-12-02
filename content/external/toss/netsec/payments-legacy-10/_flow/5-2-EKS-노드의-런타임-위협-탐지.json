@@ -1,0 +1,124 @@
+{
+  "caption": "EKS의 각 워커 노드에 배치된 GuardDuty 에이전트는 컨테이너 런타임 위협 탐지를 지원하며, 탐지 결과는 알림과 자동 대응에 연계됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "eks",
+      "label": "EKS 클러스터",
+      "members": [
+        "pods-ab",
+        "agent-1",
+        "pods-cd",
+        "agent-2"
+      ],
+      "pad": 36
+    },
+    {
+      "id": "worker-1",
+      "label": "워커 노드 1",
+      "members": [
+        "pods-ab",
+        "agent-1"
+      ],
+      "pad": 6
+    },
+    {
+      "id": "worker-2",
+      "label": "워커 노드 2",
+      "members": [
+        "pods-cd",
+        "agent-2"
+      ],
+      "pad": 6
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pods-ab",
+      "col": 0,
+      "row": 0,
+      "label": "파드 A·B",
+      "kind": "src"
+    },
+    {
+      "id": "agent-1",
+      "col": 0,
+      "row": 1,
+      "label": "GuardDuty",
+      "sub": "에이전트",
+      "kind": "proc"
+    },
+    {
+      "id": "pods-cd",
+      "col": 1,
+      "row": 0,
+      "label": "파드 C·D",
+      "kind": "src"
+    },
+    {
+      "id": "agent-2",
+      "col": 1,
+      "row": 1,
+      "label": "GuardDuty",
+      "sub": "에이전트",
+      "kind": "proc"
+    },
+    {
+      "id": "guardduty",
+      "col": 2,
+      "row": 2,
+      "label": "AWS GuardDuty",
+      "sub": "런타임 위협 탐지",
+      "kind": "query"
+    },
+    {
+      "id": "alerts",
+      "col": 3,
+      "row": 1,
+      "label": "알림 및 대응",
+      "sub": "CloudWatch·EventBridge·Security Hub",
+      "kind": "sink"
+    },
+    {
+      "id": "response",
+      "col": 3,
+      "row": 3,
+      "label": "자동 대응",
+      "sub": "위협 격리·종료·로그 수집",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pods-ab",
+      "to": "agent-1",
+      "label": "런타임 활동"
+    },
+    {
+      "from": "pods-cd",
+      "to": "agent-2",
+      "label": "런타임 활동"
+    },
+    {
+      "from": "agent-1",
+      "to": "guardduty",
+      "label": "수집"
+    },
+    {
+      "from": "agent-2",
+      "to": "guardduty",
+      "label": "수집"
+    },
+    {
+      "from": "guardduty",
+      "to": "alerts",
+      "label": "연계"
+    },
+    {
+      "from": "guardduty",
+      "to": "response",
+      "label": "연계",
+      "dashed": true
+    }
+  ]
+}

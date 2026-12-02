@@ -1,0 +1,54 @@
+{
+  "caption": "SNAP은 검증 데이터에서 모델과 Threshold를 함께 비교해 목표 일치율을 만족하면서 Coverage가 가장 큰 조합을 고릅니다.",
+  "nodes": [
+    {
+      "id": "models",
+      "col": 0,
+      "row": 0,
+      "label": "저장된 모델",
+      "sub": "학습 중 저장한 후보",
+      "kind": "src"
+    },
+    {
+      "id": "thresholds",
+      "col": 0,
+      "row": 2,
+      "label": "Threshold 후보",
+      "sub": "높을수록 채택 범위 감소",
+      "kind": "query"
+    },
+    {
+      "id": "quality",
+      "col": 1,
+      "row": 1,
+      "label": "검증 결과",
+      "sub": "목표 일치율 충족",
+      "kind": "query"
+    },
+    {
+      "id": "selected",
+      "col": 2,
+      "row": 1,
+      "label": "선택한 조합",
+      "sub": "Coverage 최대",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "models",
+      "to": "quality",
+      "label": "평가"
+    },
+    {
+      "from": "thresholds",
+      "to": "quality",
+      "label": "비교"
+    },
+    {
+      "from": "quality",
+      "to": "selected",
+      "label": "선택"
+    }
+  ]
+}

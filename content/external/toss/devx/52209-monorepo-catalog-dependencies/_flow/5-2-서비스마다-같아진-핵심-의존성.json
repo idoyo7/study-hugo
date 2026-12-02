@@ -1,0 +1,123 @@
+{
+  "caption": "각 서비스는 기타 라이브러리와 함께 쓰는 핵심 의존성의 버전을 React 19와 Next.js 15로 같게 유지합니다.",
+  "groups": [
+    {
+      "id": "monorepo",
+      "label": "프론트엔드 모노리포",
+      "members": [
+        "atm-other",
+        "lottery-other",
+        "steps-other",
+        "atm",
+        "lottery",
+        "steps",
+        "others",
+        "core"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "atm-other",
+      "col": 0,
+      "row": 0,
+      "label": "기타 라이브러리",
+      "kind": "store"
+    },
+    {
+      "id": "lottery-other",
+      "col": 0,
+      "row": 1,
+      "label": "기타 라이브러리",
+      "kind": "store"
+    },
+    {
+      "id": "steps-other",
+      "col": 0,
+      "row": 2,
+      "label": "기타 라이브러리",
+      "kind": "store"
+    },
+    {
+      "id": "atm",
+      "col": 1,
+      "row": 0,
+      "label": "ATM 현금 찾기",
+      "kind": "src"
+    },
+    {
+      "id": "lottery",
+      "col": 1,
+      "row": 1,
+      "label": "행운복권 뽑기",
+      "kind": "src"
+    },
+    {
+      "id": "steps",
+      "col": 1,
+      "row": 2,
+      "label": "만보기",
+      "kind": "src"
+    },
+    {
+      "id": "others",
+      "col": 1,
+      "row": 3,
+      "label": "기타 서비스",
+      "sub": "수백 개",
+      "kind": "src"
+    },
+    {
+      "id": "core",
+      "col": 2,
+      "row": 1,
+      "label": "핵심 의존성 버전",
+      "sub": "React 19 · Next.js 15",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "atm",
+      "to": "atm-other",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "lottery",
+      "to": "lottery-other",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "steps",
+      "to": "steps-other",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "atm",
+      "to": "core",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "lottery",
+      "to": "core",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "steps",
+      "to": "core",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "others",
+      "to": "core",
+      "label": "사용",
+      "dashed": true
+    }
+  ]
+}

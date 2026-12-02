@@ -1,0 +1,69 @@
+{
+  "caption": "사용 가능한 노드가 부족하면 Jenkins는 EC2에 전용 노드를 요청하고, 초기화와 Jar 배포를 거쳐 배치를 실행합니다.",
+  "participants": [
+    {
+      "id": "jenkins",
+      "label": "Jenkins"
+    },
+    {
+      "id": "ec2",
+      "label": "AWS EC2"
+    },
+    {
+      "id": "node",
+      "label": "전용 노드"
+    },
+    {
+      "id": "cicd",
+      "label": "CI/CD"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "jenkins",
+        "ec2"
+      ],
+      "label": "1. 노드 생성 요청"
+    },
+    {
+      "msg": [
+        "ec2",
+        "node"
+      ],
+      "label": "2. 전용 노드 생성"
+    },
+    {
+      "note": [
+        "node"
+      ],
+      "lines": [
+        "JVM 설치",
+        "공통 모니터링 도구 설정"
+      ]
+    },
+    {
+      "msg": [
+        "cicd",
+        "node"
+      ],
+      "label": "3. Jar 배포"
+    },
+    {
+      "msg": [
+        "jenkins",
+        "node"
+      ],
+      "label": "4. 배치 실행"
+    },
+    {
+      "note": [
+        "node"
+      ],
+      "lines": [
+        "1 Job = 1 Node",
+        "장기 미사용 시 자동 종료"
+      ]
+    }
+  ]
+}

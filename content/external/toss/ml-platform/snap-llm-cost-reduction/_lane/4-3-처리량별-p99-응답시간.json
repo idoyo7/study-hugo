@@ -1,0 +1,106 @@
+{
+  "caption": "L4 GPU 1장 부하 테스트에서 p99 응답 시간은 저부하 구간의 약 9ms에서 1,203건/초 구간의 15.23ms로 증가했습니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "axis": {
+    "kind": "linear",
+    "max": 16,
+    "unit": "ms",
+    "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "lanes": [
+    {
+      "label": "약 10건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "p99 약 9.0ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 40건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.6,
+          "label": "p99 약 8.6ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 300건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8.9,
+          "label": "p99 약 8.9ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 450건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9.4,
+          "label": "p99 약 9.4ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "598건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10.4,
+          "label": "p99 약 10.4ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 800건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 11.5,
+          "label": "p99 약 11.5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "약 1,000건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13.3,
+          "label": "p99 약 13.3ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "1,203건/초",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15.23,
+          "label": "p99 15.23ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

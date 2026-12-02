@@ -1,0 +1,52 @@
+{
+  "caption": "원문 시범운행 결과 예시는 PASS 46개, WARN 3개, FAIL 0개로 집계됩니다.",
+  "note": "원문 검증 결과 화면 상단의 PASS/WARN/FAIL 집계",
+  "axis": {
+    "kind": "linear",
+    "max": 50,
+    "unit": "개",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "PASS",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "label": "46개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "WARN",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "3개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "FAIL",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

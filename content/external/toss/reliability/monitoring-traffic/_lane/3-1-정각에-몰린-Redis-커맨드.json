@@ -1,0 +1,106 @@
+{
+  "caption": "Redis 커맨드는 정각 직후 여러 곡선에서 함께 급증하며, 노란 곡선의 최고점은 3.01 Mil입니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값; 계열명이 가려져 곡선 색으로 구분하며 Mil은 원문 단위입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 4,
+    "unit": " Mil",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "lanes": [
+    {
+      "label": "노란 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3.01,
+          "label": "최고점 3.01 Mil",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "보라 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.7,
+          "label": "최고점 약 2.7 Mil",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "흰 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.6,
+          "label": "최고점 약 1.6 Mil",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "파란 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "label": "최고점 약 1.4 Mil",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "연두 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.5,
+          "label": "최고점 약 0.5 Mil",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "하늘 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.4,
+          "label": "최고점 약 0.4 Mil",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "주황 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "label": "최고점 약 0.1 Mil",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "빨간 곡선",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.05,
+          "label": "최고점 약 0.05 Mil",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

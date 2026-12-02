@@ -1,0 +1,98 @@
+{
+  "caption": "인피니밴드는 GPU 데이터를 PCIe 스위치와 HCA를 통해 상대 GPU 메모리로 전달하여, 원문 기준 서버 간 복사를 5회에서 1회로 줄입니다.",
+  "token": true,
+  "groups": [
+    {
+      "id": "a",
+      "label": "서버 A",
+      "members": [
+        "ga",
+        "pa",
+        "ha"
+      ]
+    },
+    {
+      "id": "b",
+      "label": "서버 B",
+      "members": [
+        "gb",
+        "pb",
+        "hb"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ga",
+      "col": 0,
+      "row": 0,
+      "label": "GPU 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "pa",
+      "col": 0,
+      "row": 1,
+      "label": "PCIe 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "ha",
+      "col": 0,
+      "row": 2,
+      "label": "HCA",
+      "sub": "인피니밴드 카드",
+      "kind": "proc"
+    },
+    {
+      "id": "gb",
+      "col": 1,
+      "row": 0,
+      "label": "GPU 메모리",
+      "kind": "store"
+    },
+    {
+      "id": "pb",
+      "col": 1,
+      "row": 1,
+      "label": "PCIe 스위치",
+      "kind": "proc"
+    },
+    {
+      "id": "hb",
+      "col": 1,
+      "row": 2,
+      "label": "HCA",
+      "sub": "인피니밴드 카드",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ga",
+      "to": "pa",
+      "label": "전송"
+    },
+    {
+      "from": "pa",
+      "to": "ha",
+      "label": "전송"
+    },
+    {
+      "from": "ha",
+      "to": "hb",
+      "label": "전송",
+      "cross": true
+    },
+    {
+      "from": "hb",
+      "to": "pb",
+      "label": "전송"
+    },
+    {
+      "from": "pb",
+      "to": "gb",
+      "label": "전송"
+    }
+  ]
+}

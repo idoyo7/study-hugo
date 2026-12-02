@@ -1,0 +1,78 @@
+{
+  "caption": "서버는 Redis에서 지급 조건을 확인하고, 지급 내역의 DB 저장은 Kafka와 Consumer를 거쳐 중복 확인과 Throttling을 적용합니다.",
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "유저",
+      "kind": "src"
+    },
+    {
+      "id": "servers",
+      "col": 1,
+      "row": 0,
+      "label": "서버",
+      "kind": "proc"
+    },
+    {
+      "id": "redis",
+      "col": 2,
+      "row": 0,
+      "label": "Redis",
+      "sub": "RedLock·중복 확인\n인원 확인·INCR",
+      "kind": "store"
+    },
+    {
+      "id": "kafka",
+      "col": 1,
+      "row": 1,
+      "label": "Kafka",
+      "sub": "지급 내역 비동기 전달",
+      "kind": "store"
+    },
+    {
+      "id": "consumer",
+      "col": 2,
+      "row": 1,
+      "label": "Consumer",
+      "sub": "중복 확인·Throttling",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 2,
+      "row": 2,
+      "label": "DB",
+      "sub": "포인트 지급 내역 원장",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "servers",
+      "label": "지급 요청"
+    },
+    {
+      "from": "servers",
+      "to": "redis",
+      "label": "확인"
+    },
+    {
+      "from": "servers",
+      "to": "kafka",
+      "label": "미지급 내역 발행"
+    },
+    {
+      "from": "kafka",
+      "to": "consumer",
+      "label": "전달"
+    },
+    {
+      "from": "consumer",
+      "to": "db",
+      "label": "조회·저장"
+    }
+  ]
+}

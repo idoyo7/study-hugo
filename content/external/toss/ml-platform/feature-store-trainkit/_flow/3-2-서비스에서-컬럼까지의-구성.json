@@ -1,0 +1,71 @@
+{
+  "caption": "FeatureService는 여러 FeatureTable을 묶고, 각 FeatureTable은 Entity·Feature·Partition으로 컬럼을 구조화합니다.",
+  "nodes": [
+    {
+      "id": "service",
+      "col": 0,
+      "row": 1,
+      "label": "FeatureService",
+      "sub": "학습·추론의 논리 단위",
+      "kind": "proc"
+    },
+    {
+      "id": "table",
+      "col": 1,
+      "row": 1,
+      "label": "FeatureTable",
+      "sub": "물리 테이블 명세",
+      "kind": "store"
+    },
+    {
+      "id": "entity",
+      "col": 2,
+      "row": 0,
+      "label": "Entity",
+      "sub": "예시 컬럼: driver_id",
+      "kind": "store"
+    },
+    {
+      "id": "feature",
+      "col": 2,
+      "row": 1,
+      "label": "Feature",
+      "sub": "trips_today · rating",
+      "kind": "store"
+    },
+    {
+      "id": "partition",
+      "col": 2,
+      "row": 2,
+      "label": "Partition",
+      "sub": "파티션 컬럼",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service",
+      "to": "table",
+      "label": "구성",
+      "dashed": true
+    },
+    {
+      "from": "table",
+      "to": "entity",
+      "label": "구분",
+      "dashed": true
+    },
+    {
+      "from": "table",
+      "to": "feature",
+      "label": "구분",
+      "dashed": true
+    },
+    {
+      "from": "table",
+      "to": "partition",
+      "label": "구분",
+      "dashed": true
+    }
+  ]
+}

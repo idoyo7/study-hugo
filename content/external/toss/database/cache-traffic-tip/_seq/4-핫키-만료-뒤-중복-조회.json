@@ -1,0 +1,85 @@
+{
+  "caption": "핫키 만료 뒤 요청 A가 캐시를 채우기 전에 요청 B도 캐시 미스를 만나면 MySQL 조회와 Redis 쓰기가 중복됩니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "Application"
+    },
+    {
+      "id": "redis",
+      "label": "Redis"
+    },
+    {
+      "id": "db",
+      "label": "MySQL"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "redis"
+      ],
+      "lines": [
+        "핫키 만료"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "A · 캐시 조회"
+    },
+    {
+      "msg": [
+        "redis",
+        "app"
+      ],
+      "label": "A · 캐시 미스",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "db"
+      ],
+      "label": "A · 조회"
+    },
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "B · 캐시 조회"
+    },
+    {
+      "msg": [
+        "redis",
+        "app"
+      ],
+      "label": "B · 캐시 미스",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "db"
+      ],
+      "label": "B · 중복 조회"
+    },
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "A · 캐시 쓰기"
+    },
+    {
+      "msg": [
+        "app",
+        "redis"
+      ],
+      "label": "B · 중복 캐시 쓰기"
+    }
+  ]
+}

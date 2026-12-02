@@ -1,0 +1,135 @@
+{
+  "caption": "Wazuh는 서버의 로그·명령·파일·인벤토리를 통합하고 중앙 설정과 예외 규칙을 적용해 실시간 알림, 종합 검토와 자동 대응으로 연결합니다.",
+  "nodes": [
+    {
+      "id": "logs",
+      "col": 0,
+      "row": 0,
+      "label": "서버 로그",
+      "sub": "Windows Sysmon·Linux Auditd",
+      "kind": "src"
+    },
+    {
+      "id": "commands",
+      "col": 0,
+      "row": 1,
+      "label": "명령 실행",
+      "sub": "Bash·PowerShell",
+      "kind": "src"
+    },
+    {
+      "id": "files",
+      "col": 0,
+      "row": 2,
+      "label": "파일 무결성",
+      "sub": "FIM·TI 매칭·Malware",
+      "kind": "src"
+    },
+    {
+      "id": "inventory",
+      "col": 0,
+      "row": 3,
+      "label": "시스템 인벤토리",
+      "sub": "CVE 점검·패키지 현황",
+      "kind": "src"
+    },
+    {
+      "id": "config",
+      "col": 1,
+      "row": 0,
+      "label": "에이전트 설정",
+      "sub": "중앙 관리·일괄 배포",
+      "kind": "store"
+    },
+    {
+      "id": "wazuh",
+      "col": 1,
+      "row": 1,
+      "label": "Wazuh",
+      "sub": "4000+ 룰·커스텀 룰",
+      "kind": "proc"
+    },
+    {
+      "id": "exceptions",
+      "col": 1,
+      "row": 3,
+      "label": "화이트리스트",
+      "sub": "규칙 예외 관리",
+      "kind": "store"
+    },
+    {
+      "id": "alerts",
+      "col": 2,
+      "row": 0,
+      "label": "실시간 알림",
+      "sub": "이상 행위 탐지",
+      "kind": "sink"
+    },
+    {
+      "id": "review",
+      "col": 2,
+      "row": 1,
+      "label": "종합 검토",
+      "sub": "파일 변경·인증·행위",
+      "kind": "sink"
+    },
+    {
+      "id": "response",
+      "col": 2,
+      "row": 2,
+      "label": "자동 대응",
+      "sub": "연결 차단·프로세스 중지",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "logs",
+      "to": "wazuh",
+      "label": "수집"
+    },
+    {
+      "from": "commands",
+      "to": "wazuh",
+      "label": "감시"
+    },
+    {
+      "from": "files",
+      "to": "wazuh",
+      "label": "감시"
+    },
+    {
+      "from": "inventory",
+      "to": "wazuh",
+      "label": "수집"
+    },
+    {
+      "from": "config",
+      "to": "wazuh",
+      "label": "설정 적용",
+      "dashed": true
+    },
+    {
+      "from": "exceptions",
+      "to": "wazuh",
+      "label": "예외 적용",
+      "dashed": true
+    },
+    {
+      "from": "wazuh",
+      "to": "alerts",
+      "label": "알림"
+    },
+    {
+      "from": "wazuh",
+      "to": "review",
+      "label": "분석"
+    },
+    {
+      "from": "wazuh",
+      "to": "response",
+      "label": "대응",
+      "dashed": true
+    }
+  ]
+}

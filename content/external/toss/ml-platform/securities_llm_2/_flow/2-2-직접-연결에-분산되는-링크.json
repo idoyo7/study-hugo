@@ -1,0 +1,54 @@
+{
+  "caption": "GPU 4대가 각각 링크 3개를 갖는 all-to-all 예시에서 GPU 0의 링크는 상대 GPU마다 하나씩 나뉘므로 각 쌍의 양방향 대역폭은 50GB/s입니다.",
+  "nodes": [
+    {
+      "id": "g0",
+      "col": 0,
+      "row": 1,
+      "label": "GPU 0",
+      "sub": "3링크 · 총 150GB/s",
+      "kind": "store"
+    },
+    {
+      "id": "g1",
+      "col": 1,
+      "row": 0,
+      "label": "GPU 1",
+      "sub": "1링크 · 양방향 50GB/s",
+      "kind": "store"
+    },
+    {
+      "id": "g2",
+      "col": 1,
+      "row": 1,
+      "label": "GPU 2",
+      "sub": "1링크 · 양방향 50GB/s",
+      "kind": "store"
+    },
+    {
+      "id": "g3",
+      "col": 1,
+      "row": 2,
+      "label": "GPU 3",
+      "sub": "1링크 · 양방향 50GB/s",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g0",
+      "to": "g1",
+      "label": "NVLink"
+    },
+    {
+      "from": "g0",
+      "to": "g2",
+      "label": "NVLink"
+    },
+    {
+      "from": "g0",
+      "to": "g3",
+      "label": "NVLink"
+    }
+  ]
+}

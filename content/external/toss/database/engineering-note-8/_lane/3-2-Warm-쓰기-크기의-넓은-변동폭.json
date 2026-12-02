@@ -1,0 +1,114 @@
+{
+  "caption": "관측 구간에서 Warm 존의 쓰기 크기는 Hot 존보다 넓은 범위로 변동하며 약 245 KiB/op까지 올라갑니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 전체 관측 구간의 최솟값·최댓값이며 기간 평균이 아닙니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 256,
+    "unit": "KiB/op",
+    "ticks": [
+      0,
+      64,
+      128,
+      192,
+      256
+    ]
+  },
+  "lanes": [
+    {
+      "label": "Hot 읽기",
+      "sub": "관측 최솟값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "label": "약 12 KiB/op",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Hot 읽기",
+      "sub": "관측 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 117,
+          "label": "약 117 KiB/op",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Warm 읽기",
+      "sub": "관측 최솟값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 17,
+          "label": "약 17 KiB/op",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Warm 읽기",
+      "sub": "관측 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 127,
+          "label": "약 127 KiB/op",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Hot 쓰기",
+      "sub": "관측 최솟값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10 KiB/op",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Hot 쓰기",
+      "sub": "관측 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38,
+          "label": "약 38 KiB/op",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "Warm 쓰기",
+      "sub": "관측 최솟값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5 KiB/op",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "Warm 쓰기",
+      "sub": "관측 최댓값",
+      "segments": [
+        {
+          "start": 0,
+          "end": 245,
+          "label": "약 245 KiB/op",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

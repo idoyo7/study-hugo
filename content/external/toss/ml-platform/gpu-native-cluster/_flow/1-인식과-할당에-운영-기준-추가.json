@@ -1,0 +1,83 @@
+{
+  "caption": "GPU-native는 GPU 인식·할당에 정상 여부 판정, 서비스 투입 검증, 자원 분할·배치 기준을 더한 운영 상태입니다.",
+  "nodes": [
+    {
+      "id": "aware",
+      "col": 0,
+      "row": 1,
+      "label": "GPU-aware",
+      "sub": "GPU 인식·할당",
+      "kind": "src"
+    },
+    {
+      "id": "health",
+      "col": 1,
+      "row": 0,
+      "label": "정상 여부 판정",
+      "sub": "개별 GPU 상태·오류",
+      "kind": "query"
+    },
+    {
+      "id": "preflight",
+      "col": 1,
+      "row": 1,
+      "label": "서비스 투입 검증",
+      "sub": "검증된 노드만 수용",
+      "kind": "query"
+    },
+    {
+      "id": "allocation",
+      "col": 1,
+      "row": 2,
+      "label": "자원 분할·배치",
+      "sub": "서비스별 제공 단위",
+      "kind": "proc"
+    },
+    {
+      "id": "native",
+      "col": 2,
+      "row": 1,
+      "label": "GPU-native",
+      "sub": "운영 기준 통합",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "aware",
+      "to": "health",
+      "label": "보완",
+      "dashed": true
+    },
+    {
+      "from": "aware",
+      "to": "preflight",
+      "label": "보완",
+      "dashed": true
+    },
+    {
+      "from": "aware",
+      "to": "allocation",
+      "label": "보완",
+      "dashed": true
+    },
+    {
+      "from": "health",
+      "to": "native",
+      "label": "통합",
+      "dashed": true
+    },
+    {
+      "from": "preflight",
+      "to": "native",
+      "label": "통합",
+      "dashed": true
+    },
+    {
+      "from": "allocation",
+      "to": "native",
+      "label": "통합",
+      "dashed": true
+    }
+  ]
+}

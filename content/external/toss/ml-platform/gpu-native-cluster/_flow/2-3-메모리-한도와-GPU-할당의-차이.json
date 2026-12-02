@@ -1,0 +1,103 @@
+{
+  "caption": "시스템 메모리 한도는 cgroup과 커널이 집행하지만, GPU 한 장의 할당은 VRAM 한도를 설정하지 않아 부족 시 애플리케이션이 CUDA OOM을 만납니다.",
+  "nodes": [
+    {
+      "id": "memory-request",
+      "col": 0,
+      "row": 0,
+      "label": "메모리 한도",
+      "sub": "memory: 4Gi",
+      "kind": "src"
+    },
+    {
+      "id": "gpu-request",
+      "col": 1,
+      "row": 0,
+      "label": "GPU 요청",
+      "sub": "nvidia.com/gpu: 1",
+      "kind": "src"
+    },
+    {
+      "id": "cgroup",
+      "col": 0,
+      "row": 1,
+      "label": "kubelet",
+      "sub": "cgroup 한도 설정",
+      "kind": "proc"
+    },
+    {
+      "id": "allocation",
+      "col": 1,
+      "row": 1,
+      "label": "GPU 할당",
+      "sub": "Device Plugin·kubelet",
+      "kind": "proc"
+    },
+    {
+      "id": "kernel",
+      "col": 0,
+      "row": 2,
+      "label": "Linux 커널",
+      "sub": "메모리 사용량 제한",
+      "kind": "proc"
+    },
+    {
+      "id": "toolkit",
+      "col": 1,
+      "row": 2,
+      "label": "Container Toolkit",
+      "sub": "디바이스·라이브러리 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "memory-oom",
+      "col": 0,
+      "row": 3,
+      "label": "커널 OOM",
+      "sub": "쿠버네티스가 실패 인지",
+      "kind": "sink"
+    },
+    {
+      "id": "cuda-oom",
+      "col": 1,
+      "row": 3,
+      "label": "CUDA OOM",
+      "sub": "애플리케이션 오류",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "memory-request",
+      "to": "cgroup",
+      "label": "한도 설정"
+    },
+    {
+      "from": "cgroup",
+      "to": "kernel",
+      "label": "제한 적용"
+    },
+    {
+      "from": "kernel",
+      "to": "memory-oom",
+      "label": "한도 초과",
+      "dashed": true
+    },
+    {
+      "from": "gpu-request",
+      "to": "allocation",
+      "label": "장치 요청"
+    },
+    {
+      "from": "allocation",
+      "to": "toolkit",
+      "label": "장치 선택"
+    },
+    {
+      "from": "toolkit",
+      "to": "cuda-oom",
+      "label": "VRAM 부족",
+      "dashed": true
+    }
+  ]
+}
