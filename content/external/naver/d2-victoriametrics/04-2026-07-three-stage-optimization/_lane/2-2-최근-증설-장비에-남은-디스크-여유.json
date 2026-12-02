@@ -1,0 +1,53 @@
+{
+  "caption": "최근 증설한 장비 세 대는 디스크 사용률이 24~32%로, 초기 장비와 사용률 차이가 큽니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "node-07",
+      "sub": "최근 증설",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "label": "32%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "node-08",
+      "sub": "최근 증설",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "label": "28%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "node-09",
+      "sub": "최근 증설",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "label": "24%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

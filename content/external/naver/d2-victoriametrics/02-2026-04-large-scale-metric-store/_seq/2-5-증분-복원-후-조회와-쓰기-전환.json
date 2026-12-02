@@ -1,0 +1,71 @@
+{
+  "caption": "Warm Tier는 세트별로 기존 장비의 쓰기를 중단하고 증분 백업·복원을 마친 뒤, 조회 대상을 신규 장비로 바꾸고 신규 쓰기를 재개합니다.",
+  "participants": [
+    {
+      "id": "insert",
+      "label": "vminsert"
+    },
+    {
+      "id": "old",
+      "label": "기존 vmstorage"
+    },
+    {
+      "id": "new",
+      "label": "신규 vmstorage"
+    },
+    {
+      "id": "select",
+      "label": "vmselect"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "insert",
+        "old"
+      ],
+      "lines": [
+        "① 전환 세트를 vminsert 대상에서 제외",
+        "다른 기존 장비의 수집·조회 유지"
+      ]
+    },
+    {
+      "msg": [
+        "select",
+        "old"
+      ],
+      "label": "기존 데이터 조회"
+    },
+    {
+      "note": [
+        "old",
+        "new"
+      ],
+      "lines": [
+        "vmbackup · vmrestore로 변경분 이전",
+        "복원 중 신규 vmstorage 중지"
+      ]
+    },
+    {
+      "msg": [
+        "old",
+        "new"
+      ],
+      "label": "② 증분 데이터 이전"
+    },
+    {
+      "msg": [
+        "select",
+        "new"
+      ],
+      "label": "③ 조회 대상 교체"
+    },
+    {
+      "msg": [
+        "insert",
+        "new"
+      ],
+      "label": "④ 신규 쓰기 재개"
+    }
+  ]
+}

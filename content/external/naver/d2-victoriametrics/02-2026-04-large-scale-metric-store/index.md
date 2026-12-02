@@ -31,12 +31,16 @@ url: "/monitoring/victoriametrics/by-source/02-2026-04-large-scale-metric-store/
 
 2022년부터 2026년까지 네이버 검색 인프라는 급격히 성장했습니다.
 
+{{< flow src="_flow/1-2-독립된-두-계층의-쓰기와-조회.json" />}}
+
 | 항목 | 2022년 1월 | 2024년 1월 | 2026년 1월 | 4년간 증가율 |
 | --- | --- | --- | --- | --- |
 | 물리 서버 | 수만 대 | 수만 대 | 수만 대 | 약 1.9배 |
 | 컨테이너 | 수만 개 | 수만 개 | 수백만 개 | 약 58배 |
 
 컨테이너는 4년 만에 **약 58배** 늘었습니다. 쿠버네티스 전환이 본격 가속화된 결과입니다. 물리 서버 한 대에 수십 개의 컨테이너가 올라가고 각 컨테이너가 독립적으로 메트릭을 만들면서 수집 대상 시계열도 기하급수적으로 늘었습니다. 문제는 수집량 증가에 그치지 않았습니다. 컨테이너 ID, 파드 이름, 네임스페이스 같은 레이블 조합이 달라지면 같은 메트릭도 서로 다른 시계열로 저장됩니다. 그래서 컨테이너가 늘면 메트릭 카디널리티도 늘고 검색용 인덱스 크기와 디스크 사용량도 함께 증가합니다.
+
+{{< lane src="_lane/1-1-컨테이너의-가파른-증가.json" />}}
 
 ### 현재 클러스터 규모
 
@@ -109,9 +113,15 @@ VictoriaMetrics 공식 사례에 공개된 다른 운영 환경과 비교한 결
 
 VictoriaMetrics 공식 문서는 이런 상황을 피하려면 전체 노드 RAM의 50%를 여유 공간으로 남겨 두라고 권장합니다.
 
+{{< seq src="_seq/2-3-순방향-추가의-기존-노드-부하.json" />}}
+
 > "50% of free RAM across all the node types for reducing the probability of OOM crashes and slowdowns during temporary spikes in workload."
 
+{{< seq src="_seq/2-4-역순-추가로-복제-부하-이전.json" />}}
+
 메인테이너의 추가 설명에 따르면 이 수치는 RSS anonymous 메모리를 기준으로 한 보수적인 권장값입니다.
+
+{{< seq src="_seq/2-5-증분-복원-후-조회와-쓰기-전환.json" />}}
 
 > "The 50% recommendation is for RSS anonymous. It is conservative, but it is very likely you'd see no problems with stability if you'll get 50% RSS anon usage."
 
@@ -121,11 +131,15 @@ VictoriaMetrics 공식 문서는 이런 상황을 피하려면 전체 노드 RAM
 
 Hot Tier는 보관 기간이 12개월로 상대적으로 짧았습니다. 그래서 기존 128GB 장비군을 그대로 둔 채 512GB 신규 장비군을 붙이고 기존 장비의 데이터가 만료되면 순차적으로 걷어내는 방식을 택했습니다. 절차는 3단계입니다.
 
+{{< seq src="_seq/2-1-기존-데이터-만료까지-조회-유지.json" />}}
+
 1. `vmselect`가 기존 장비와 신규 장비를 모두 읽도록 설정
 2. `vminsert`는 신규 장비에만 새 데이터를 쓰도록 수정
 3. 12개월이 지나 기존 장비 데이터가 모두 만료된 시점에 `vmselect`에서도 기존 장비 제거
 
 절차는 단순해 보이지만 2단계에서는 저장 노드와 복제본의 배치 방식에 주의해야 합니다. `vminsert`는 랑데부 해싱으로 저장 노드를 정하고 `-replicationFactor=N` 설정으로 복제본 위치를 정합니다. 이 배치 방식을 이해하지 못한 채 `-storageNode` 설정 목록만 바꾸면 전환 과정 자체가 장애를 일으킬 수 있습니다. 이 샤딩·복제 메커니즘의 원리는 {{< relref "/observability/metrics/victoriametrics/concepts/03-ingestion/index.md" >}}에서 자세히 다룹니다.
+
+{{< flow src="_flow/2-2-주-노드와-후속-노드에-복제.json" />}}
 
 {{% details title="왜 -storageNode 목록을 한 번에 바꾸면 위험한가" closed="true" %}}
 신규 장비군에는 기존 시계열 정보가 전혀 없습니다. 이 상태에서 `-storageNode` 설정 목록을 전면 교체하면 모든 시계열의 위치가 다시 계산되어 들어오는 거의 모든 시계열이 새 시계열로 등록됩니다. `vmstorage`에서 새 시계열을 등록하려면 `indexdb` 쓰기 연산이 따라붙습니다. 단순한 데이터포인트 추가보다 CPU와 메모리를 훨씬 많이 씁니다.

@@ -1,0 +1,103 @@
+{
+  "caption": "IndexDB는 레이블별 TSID 목록을 보관하며, container와 status 조건의 교집합으로 조회할 시계열을 좁힙니다.",
+  "groups": [
+    {
+      "id": "indexdb",
+      "label": "vmstorage · IndexDB",
+      "members": [
+        "metric",
+        "container",
+        "status",
+        "metric_ids",
+        "container_ids",
+        "status_ids",
+        "intersection"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "metric",
+      "col": 0,
+      "row": 0,
+      "label": "__name__",
+      "sub": "http_requests_total",
+      "kind": "query"
+    },
+    {
+      "id": "container",
+      "col": 0,
+      "row": 1,
+      "label": "container",
+      "sub": "search-api",
+      "kind": "query"
+    },
+    {
+      "id": "status",
+      "col": 0,
+      "row": 2,
+      "label": "status",
+      "sub": "200",
+      "kind": "query"
+    },
+    {
+      "id": "metric_ids",
+      "col": 1,
+      "row": 0,
+      "label": "TSID 목록",
+      "sub": "1, 3, 5, …",
+      "kind": "store"
+    },
+    {
+      "id": "container_ids",
+      "col": 1,
+      "row": 1,
+      "label": "TSID 목록",
+      "sub": "3, 5, 9, …",
+      "kind": "store"
+    },
+    {
+      "id": "status_ids",
+      "col": 1,
+      "row": 2,
+      "label": "TSID 목록",
+      "sub": "5, 9, 12, …",
+      "kind": "store"
+    },
+    {
+      "id": "intersection",
+      "col": 2,
+      "row": 1,
+      "label": "조건 교집합",
+      "sub": "TSID 5 · TSID 9",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "metric",
+      "to": "metric_ids",
+      "label": "조회"
+    },
+    {
+      "from": "container",
+      "to": "container_ids",
+      "label": "조회"
+    },
+    {
+      "from": "status",
+      "to": "status_ids",
+      "label": "조회"
+    },
+    {
+      "from": "container_ids",
+      "to": "intersection",
+      "label": "교집합"
+    },
+    {
+      "from": "status_ids",
+      "to": "intersection",
+      "label": "교집합"
+    }
+  ]
+}

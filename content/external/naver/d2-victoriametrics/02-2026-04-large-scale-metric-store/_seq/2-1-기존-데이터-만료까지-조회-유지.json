@@ -1,0 +1,71 @@
+{
+  "caption": "Hot Tier는 기존·신규 장비를 함께 조회하면서 신규 장비에만 쓰고, 12개월 뒤 기존 데이터가 만료되면 조회 대상에서도 기존 장비를 제거합니다.",
+  "participants": [
+    {
+      "id": "insert",
+      "label": "vminsert"
+    },
+    {
+      "id": "old",
+      "label": "기존 vmstorage"
+    },
+    {
+      "id": "new",
+      "label": "신규 vmstorage"
+    },
+    {
+      "id": "select",
+      "label": "vmselect"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "old",
+        "new"
+      ],
+      "lines": [
+        "Hot Tier",
+        "기존 128GB · 신규 512GB"
+      ]
+    },
+    {
+      "msg": [
+        "select",
+        "old"
+      ],
+      "label": "① 기존 데이터 조회"
+    },
+    {
+      "msg": [
+        "select",
+        "new"
+      ],
+      "label": "① 신규 데이터 조회"
+    },
+    {
+      "msg": [
+        "insert",
+        "new"
+      ],
+      "label": "② 신규 장비만 쓰기"
+    },
+    {
+      "note": [
+        "old",
+        "select"
+      ],
+      "lines": [
+        "12개월 후 기존 데이터 만료",
+        "vmselect의 기존 장비 제거"
+      ]
+    },
+    {
+      "msg": [
+        "select",
+        "new"
+      ],
+      "label": "③ 신규 장비만 조회"
+    }
+  ]
+}

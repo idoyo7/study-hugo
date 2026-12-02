@@ -1,0 +1,94 @@
+{
+  "caption": "IndexDB 로테이션은 기존 prev를 삭제하고 current와 next의 역할을 한 단계씩 넘긴 뒤 새로운 빈 next를 만듭니다.",
+  "nodes": [
+    {
+      "id": "old_prev",
+      "col": 0,
+      "row": 0,
+      "label": "기존 prev",
+      "sub": "과거 인덱스",
+      "kind": "store"
+    },
+    {
+      "id": "deleted",
+      "col": 1,
+      "row": 0,
+      "label": "삭제된 슬롯",
+      "kind": "sink",
+      "ghost": true
+    },
+    {
+      "id": "old_current",
+      "col": 0,
+      "row": 1,
+      "label": "기존 current",
+      "sub": "현재 읽기·쓰기",
+      "kind": "store"
+    },
+    {
+      "id": "new_prev",
+      "col": 1,
+      "row": 1,
+      "label": "이후 prev",
+      "sub": "과거 인덱스",
+      "kind": "store"
+    },
+    {
+      "id": "old_next",
+      "col": 0,
+      "row": 2,
+      "label": "기존 next",
+      "sub": "예비 인덱스",
+      "kind": "store"
+    },
+    {
+      "id": "new_current",
+      "col": 1,
+      "row": 2,
+      "label": "이후 current",
+      "sub": "현재 읽기·쓰기",
+      "kind": "store"
+    },
+    {
+      "id": "rotation",
+      "col": 0,
+      "row": 3,
+      "label": "로테이션",
+      "kind": "proc"
+    },
+    {
+      "id": "new_next",
+      "col": 1,
+      "row": 3,
+      "label": "새 next",
+      "sub": "빈 예비 인덱스",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "old_prev",
+      "to": "deleted",
+      "label": "삭제",
+      "dashed": true
+    },
+    {
+      "from": "old_current",
+      "to": "new_prev",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "old_next",
+      "to": "new_current",
+      "label": "전환",
+      "dashed": true
+    },
+    {
+      "from": "rotation",
+      "to": "new_next",
+      "label": "생성",
+      "dashed": true
+    }
+  ]
+}

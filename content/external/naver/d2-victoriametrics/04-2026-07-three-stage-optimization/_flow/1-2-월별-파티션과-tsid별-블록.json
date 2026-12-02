@@ -1,0 +1,114 @@
+{
+  "caption": "Data 영역은 월별 파티션 아래 Part와 TSID별 블록을 보관하며, 같은 TSID의 샘플도 여러 Part에 나뉘어 저장됩니다.",
+  "groups": [
+    {
+      "id": "data",
+      "label": "vmstorage · Data",
+      "members": [
+        "partition",
+        "part_a",
+        "part_b",
+        "a1",
+        "a2",
+        "b1",
+        "b2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "partition",
+      "col": 0,
+      "row": 1,
+      "label": "2026_05",
+      "sub": "월별 파티션",
+      "kind": "store"
+    },
+    {
+      "id": "part_a",
+      "col": 1,
+      "row": 0,
+      "label": "part-A",
+      "sub": "최소·최대 시각 보관",
+      "kind": "store"
+    },
+    {
+      "id": "part_b",
+      "col": 1,
+      "row": 2,
+      "label": "part-B",
+      "sub": "최소·최대 시각 보관",
+      "kind": "store"
+    },
+    {
+      "id": "a1",
+      "col": 2,
+      "row": 0,
+      "label": "Block 1",
+      "sub": "TSID 5 · 시간순 샘플",
+      "kind": "store"
+    },
+    {
+      "id": "a2",
+      "col": 2,
+      "row": 1,
+      "label": "Block 2",
+      "sub": "TSID 9 · 시간순 샘플",
+      "kind": "store"
+    },
+    {
+      "id": "b1",
+      "col": 2,
+      "row": 2,
+      "label": "Block 1",
+      "sub": "TSID 12 · 시간순 샘플",
+      "kind": "store"
+    },
+    {
+      "id": "b2",
+      "col": 2,
+      "row": 3,
+      "label": "Block 2",
+      "sub": "TSID 5 · 시간순 샘플",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "partition",
+      "to": "part_a",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "partition",
+      "to": "part_b",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "part_a",
+      "to": "a1",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "part_a",
+      "to": "a2",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "part_b",
+      "to": "b1",
+      "label": "포함",
+      "dashed": true
+    },
+    {
+      "from": "part_b",
+      "to": "b2",
+      "label": "포함",
+      "dashed": true
+    }
+  ]
+}

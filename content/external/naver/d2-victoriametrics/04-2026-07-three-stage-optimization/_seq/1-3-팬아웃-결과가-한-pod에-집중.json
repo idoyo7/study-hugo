@@ -1,0 +1,69 @@
+{
+  "caption": "vmselect는 모든 vmstorage에 동시에 조회를 보내지만, 반환된 결과셋 전체는 한 Pod의 노드별 메모리 버퍼에 모여 병합됩니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "select",
+      "label": "vmselect"
+    },
+    {
+      "id": "storage",
+      "label": "vmstorage A·B·C"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "select"
+      ],
+      "label": "1. 쿼리 요청"
+    },
+    {
+      "note": [
+        "select",
+        "storage"
+      ],
+      "lines": [
+        "파싱: 함수 rate · 윈도우 5m · 레이블 필터",
+        "파싱 결과 캐싱 · 모든 노드에 동시 요청"
+      ]
+    },
+    {
+      "msg": [
+        "select",
+        "storage"
+      ],
+      "label": "2. 필터·시간 범위"
+    },
+    {
+      "msg": [
+        "storage",
+        "select"
+      ],
+      "label": "3. 데이터 블록",
+      "dashed": true
+    },
+    {
+      "note": [
+        "select",
+        "storage"
+      ],
+      "lines": [
+        "vmselect 한 Pod의 Buffer-A·B·C에 저장",
+        "시간순 병합 · 중복 데이터포인트 제거"
+      ]
+    },
+    {
+      "msg": [
+        "select",
+        "user"
+      ],
+      "label": "4. 최종 응답",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "caption": "변경 전에는 서비스 여부와 관계없이 모든 컨테이너의 지표를 수집해 vmstorage에 시계열이 유입되었습니다.",
+  "groups": [
+    {
+      "id": "node",
+      "label": "Kubernetes Node",
+      "members": [
+        "service",
+        "nonservice",
+        "agent"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "service",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 컨테이너",
+      "kind": "src"
+    },
+    {
+      "id": "nonservice",
+      "col": 0,
+      "row": 1,
+      "label": "비서비스 컨테이너",
+      "kind": "src"
+    },
+    {
+      "id": "agent",
+      "col": 1,
+      "row": 0,
+      "label": "수집 Agent",
+      "sub": "DaemonSet",
+      "kind": "proc"
+    },
+    {
+      "id": "storage",
+      "col": 2,
+      "row": 0,
+      "label": "vmstorage",
+      "sub": "카디널리티·디스크 압박",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service",
+      "to": "agent",
+      "label": "지표"
+    },
+    {
+      "from": "nonservice",
+      "to": "agent",
+      "label": "지표"
+    },
+    {
+      "from": "agent",
+      "to": "storage",
+      "label": "전체 유입"
+    }
+  ]
+}

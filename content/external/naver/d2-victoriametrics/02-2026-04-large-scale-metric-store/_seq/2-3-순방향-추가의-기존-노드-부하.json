@@ -1,0 +1,96 @@
+{
+  "caption": "복제 계수가 3일 때 신규 노드를 목록 끝에 순방향으로 추가하면, 새 노드가 주 노드인 시계열의 복제 부하가 old-A·old-B에 반복해서 쌓입니다.",
+  "participants": [
+    {
+      "id": "insert",
+      "label": "vminsert"
+    },
+    {
+      "id": "primary",
+      "label": "주 노드"
+    },
+    {
+      "id": "next",
+      "label": "다음 노드"
+    },
+    {
+      "id": "next2",
+      "label": "그다음 노드"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "insert",
+        "next2"
+      ],
+      "lines": [
+        "각 추가 단계에서 새 노드가 주 노드인 시계열 예시",
+        "복제 대상은 목록 끝에서 처음으로 순환"
+      ]
+    },
+    {
+      "msg": [
+        "insert",
+        "primary"
+      ],
+      "label": "① new-A 쓰기"
+    },
+    {
+      "msg": [
+        "insert",
+        "next"
+      ],
+      "label": "① old-A 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "next2"
+      ],
+      "label": "① old-B 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "primary"
+      ],
+      "label": "② new-B 쓰기"
+    },
+    {
+      "msg": [
+        "insert",
+        "next"
+      ],
+      "label": "② old-A 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "next2"
+      ],
+      "label": "② old-B 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "primary"
+      ],
+      "label": "③ new-C 쓰기"
+    },
+    {
+      "msg": [
+        "insert",
+        "next"
+      ],
+      "label": "③ old-A 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "next2"
+      ],
+      "label": "③ old-B 복제"
+    }
+  ]
+}

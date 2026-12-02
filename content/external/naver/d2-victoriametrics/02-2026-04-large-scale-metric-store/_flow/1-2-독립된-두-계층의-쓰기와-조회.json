@@ -1,0 +1,128 @@
+{
+  "caption": "vmagent는 독립된 Hot·Warm 클러스터에 같은 메트릭을 쓰고, 클라이언트 API는 조회 기간에 따라 최근 12개월은 Hot으로, 이전 기간은 Warm으로 분기합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "hot",
+      "label": "Hot · 보관 12개월",
+      "members": [
+        "hot-insert",
+        "hot-storage",
+        "hot-select"
+      ]
+    },
+    {
+      "id": "warm",
+      "label": "Warm · 보관 36개월",
+      "members": [
+        "warm-insert",
+        "warm-storage",
+        "warm-select"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "col": 0,
+      "row": 1,
+      "label": "vmagent",
+      "sub": "메트릭 수집",
+      "kind": "src"
+    },
+    {
+      "id": "hot-insert",
+      "col": 1,
+      "row": 0,
+      "label": "vminsert",
+      "kind": "proc"
+    },
+    {
+      "id": "hot-storage",
+      "col": 2,
+      "row": 0,
+      "label": "vmstorage",
+      "sub": "SSD · 120대",
+      "kind": "store"
+    },
+    {
+      "id": "hot-select",
+      "col": 3,
+      "row": 0,
+      "label": "vmselect",
+      "kind": "query"
+    },
+    {
+      "id": "warm-insert",
+      "col": 1,
+      "row": 2,
+      "label": "vminsert",
+      "kind": "proc"
+    },
+    {
+      "id": "warm-storage",
+      "col": 2,
+      "row": 2,
+      "label": "vmstorage",
+      "sub": "HDD · 60대",
+      "kind": "store"
+    },
+    {
+      "id": "warm-select",
+      "col": 3,
+      "row": 2,
+      "label": "vmselect",
+      "kind": "query"
+    },
+    {
+      "id": "api",
+      "col": 4,
+      "row": 1,
+      "label": "클라이언트 API",
+      "sub": "조회 기간 분기",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agent",
+      "to": "hot-insert",
+      "label": "쓰기"
+    },
+    {
+      "from": "agent",
+      "to": "warm-insert",
+      "label": "쓰기"
+    },
+    {
+      "from": "hot-insert",
+      "to": "hot-storage",
+      "label": "저장"
+    },
+    {
+      "from": "warm-insert",
+      "to": "warm-storage",
+      "label": "저장"
+    },
+    {
+      "from": "api",
+      "to": "hot-select",
+      "label": "최근"
+    },
+    {
+      "from": "api",
+      "to": "warm-select",
+      "label": "이전"
+    },
+    {
+      "from": "hot-select",
+      "to": "hot-storage",
+      "label": "조회"
+    },
+    {
+      "from": "warm-select",
+      "to": "warm-storage",
+      "label": "조회"
+    }
+  ]
+}

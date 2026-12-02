@@ -1,0 +1,54 @@
+{
+  "caption": "복제 계수가 3이고 랑데부 해싱이 C를 주 노드로 선택하면, vminsert는 C와 목록에서 이어지는 D·E에 같은 데이터를 씁니다.",
+  "nodes": [
+    {
+      "id": "insert",
+      "col": 0,
+      "row": 1,
+      "label": "vminsert",
+      "sub": "복제 계수 3",
+      "kind": "proc"
+    },
+    {
+      "id": "c",
+      "col": 1,
+      "row": 0,
+      "label": "vmstorage C",
+      "sub": "주 노드 · 인덱스 2",
+      "kind": "store"
+    },
+    {
+      "id": "d",
+      "col": 1,
+      "row": 1,
+      "label": "vmstorage D",
+      "sub": "복제본 · 인덱스 3",
+      "kind": "store"
+    },
+    {
+      "id": "e",
+      "col": 1,
+      "row": 2,
+      "label": "vmstorage E",
+      "sub": "복제본 · 인덱스 4",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "insert",
+      "to": "c",
+      "label": "주 저장"
+    },
+    {
+      "from": "insert",
+      "to": "d",
+      "label": "복제"
+    },
+    {
+      "from": "insert",
+      "to": "e",
+      "label": "복제"
+    }
+  ]
+}

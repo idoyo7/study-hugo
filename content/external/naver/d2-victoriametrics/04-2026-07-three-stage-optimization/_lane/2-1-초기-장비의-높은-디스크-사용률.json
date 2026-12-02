@@ -1,0 +1,89 @@
+{
+  "caption": "초기 투입 장비 세 대의 디스크 사용률은 87~92%로, 2차 증설 장비의 71~78%보다 높습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "node-01",
+      "sub": "초기 투입",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "label": "92%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "node-02",
+      "sub": "초기 투입",
+      "segments": [
+        {
+          "start": 0,
+          "end": 89,
+          "label": "89%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "node-03",
+      "sub": "초기 투입",
+      "segments": [
+        {
+          "start": 0,
+          "end": 87,
+          "label": "87%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "node-04",
+      "sub": "2차 증설",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "label": "78%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "node-05",
+      "sub": "2차 증설",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "label": "74%",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "node-06",
+      "sub": "2차 증설",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "label": "71%",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

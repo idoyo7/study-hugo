@@ -1,0 +1,96 @@
+{
+  "caption": "복제 계수가 3일 때 new-E·new-D·new-C 순서로 추가하면, 세 번째 단계부터 새 주 노드의 복제본이 모두 신규 장비로 향합니다.",
+  "participants": [
+    {
+      "id": "insert",
+      "label": "vminsert"
+    },
+    {
+      "id": "primary",
+      "label": "주 노드"
+    },
+    {
+      "id": "next",
+      "label": "다음 노드"
+    },
+    {
+      "id": "next2",
+      "label": "그다음 노드"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "insert",
+        "next2"
+      ],
+      "lines": [
+        "각 추가 단계에서 새 노드가 주 노드인 시계열 예시",
+        "새 노드는 앞서 추가한 신규 노드의 앞에 배치"
+      ]
+    },
+    {
+      "msg": [
+        "insert",
+        "primary"
+      ],
+      "label": "① new-E 쓰기"
+    },
+    {
+      "msg": [
+        "insert",
+        "next"
+      ],
+      "label": "① old-A 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "next2"
+      ],
+      "label": "① old-B 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "primary"
+      ],
+      "label": "② new-D 쓰기"
+    },
+    {
+      "msg": [
+        "insert",
+        "next"
+      ],
+      "label": "② new-E 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "next2"
+      ],
+      "label": "② old-A 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "primary"
+      ],
+      "label": "③ new-C 쓰기"
+    },
+    {
+      "msg": [
+        "insert",
+        "next"
+      ],
+      "label": "③ new-D 복제"
+    },
+    {
+      "msg": [
+        "insert",
+        "next2"
+      ],
+      "label": "③ new-E 복제"
+    }
+  ]
+}
