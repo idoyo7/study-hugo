@@ -1,0 +1,89 @@
+{
+  "caption": "Redis 적용 전 약 1만 2천 건까지 증가했던 조회 쿼리 요청은 적용 후 수백 건 수준으로 줄어듭니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 같은 감소를 보여 주는 두 패널 중 하단 꺾은선의 시점별 값을 옮겼으며 집계 간격은 표시되지 않았습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 15000,
+    "unit": "건",
+    "ticks": [
+      0,
+      5000,
+      10000,
+      15000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "06:00",
+      "sub": "Redis 적용 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4000,
+          "label": "약 4,000건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "07:00",
+      "sub": "Redis 적용 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6000,
+          "label": "약 6,000건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "08:00",
+      "sub": "Redis 적용 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12000,
+          "label": "약 12,000건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "08:35",
+      "sub": "Redis 적용 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 500,
+          "label": "약 500건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "09:00",
+      "sub": "Redis 적용 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 400,
+          "label": "약 400건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "09:30",
+      "sub": "Redis 적용 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 400,
+          "label": "약 400건",
+          "kind": "query"
+        }
+      ]
+    }
+  ]
+}

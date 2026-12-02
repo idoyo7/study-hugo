@@ -1,0 +1,77 @@
+{
+  "caption": "Rancher는 release 머지로 검증 환경에 배포하며, master 머지 후 새 버전 Tag가 지정된 경우에만 운영 환경에 배포합니다.",
+  "participants": [
+    {
+      "id": "git",
+      "label": "Git"
+    },
+    {
+      "id": "rancher",
+      "label": "Rancher"
+    },
+    {
+      "id": "validation",
+      "label": "검증 환경"
+    },
+    {
+      "id": "operation",
+      "label": "운영 환경"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "git",
+        "rancher"
+      ],
+      "label": "release 머지 이벤트"
+    },
+    {
+      "msg": [
+        "rancher",
+        "validation"
+      ],
+      "label": "빌드한 이미지 배포"
+    },
+    {
+      "note": [
+        "git",
+        "validation"
+      ],
+      "lines": [
+        "시험 통과 후 master 머지"
+      ]
+    },
+    {
+      "alt": "새 버전 Tag 지정",
+      "steps": [
+        {
+          "msg": [
+            "git",
+            "rancher"
+          ],
+          "label": "새 버전 Tag 이벤트"
+        },
+        {
+          "msg": [
+            "rancher",
+            "operation"
+          ],
+          "label": "Tag로 빌드한 이미지 배포"
+        }
+      ],
+      "elseLabel": "master 머지만 수행",
+      "elseSteps": [
+        {
+          "note": [
+            "rancher",
+            "operation"
+          ],
+          "lines": [
+            "운영 배포 없음"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "caption": "로컬 Airflow는 개인별 GCP Service Account로 Secret Manager와 BigQuery에 접근하고, 개발 GKE의 로컬 전용 Namespace에서 Pod을 조작합니다.",
+  "groups": [
+    {
+      "id": "local",
+      "label": "사용자 로컬 · Docker Compose",
+      "members": [
+        "airflow",
+        "account"
+      ]
+    },
+    {
+      "id": "gcp",
+      "label": "GCP 개발 환경",
+      "members": [
+        "secret",
+        "bigquery",
+        "pods"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "airflow",
+      "col": 0,
+      "row": 1,
+      "label": "Airflow",
+      "sub": "LocalExecutor",
+      "kind": "src"
+    },
+    {
+      "id": "account",
+      "col": 1,
+      "row": 1,
+      "label": "Service Account",
+      "sub": "개인별 인증",
+      "kind": "store"
+    },
+    {
+      "id": "secret",
+      "col": 2,
+      "row": 0,
+      "label": "Secret Manager",
+      "sub": "Connection · Variable",
+      "kind": "store"
+    },
+    {
+      "id": "bigquery",
+      "col": 2,
+      "row": 1,
+      "label": "BigQuery",
+      "sub": "DW · DM",
+      "kind": "store"
+    },
+    {
+      "id": "pods",
+      "col": 2,
+      "row": 2,
+      "label": "GKE Pod",
+      "sub": "airflow-feature",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "airflow",
+      "to": "account",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "account",
+      "to": "secret",
+      "label": "인증",
+      "dashed": true
+    },
+    {
+      "from": "account",
+      "to": "bigquery",
+      "label": "인증",
+      "dashed": true
+    },
+    {
+      "from": "account",
+      "to": "pods",
+      "label": "조작 권한",
+      "dashed": true
+    }
+  ]
+}

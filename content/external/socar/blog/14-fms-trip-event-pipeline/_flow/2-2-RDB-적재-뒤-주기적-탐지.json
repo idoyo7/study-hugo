@@ -1,0 +1,116 @@
+{
+  "caption": "1차 개선은 IoT 데이터를 RDB에 먼저 적재하고, 이벤트 발행 서버가 스케줄링에 따라 조회하도록 바꿔 순서를 제어할 기반을 마련합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "movement",
+      "col": 0,
+      "row": 0,
+      "label": "이동 데이터",
+      "sub": "위치·속도",
+      "kind": "src"
+    },
+    {
+      "id": "status",
+      "col": 0,
+      "row": 1,
+      "label": "상태 데이터",
+      "sub": "엔진 상태·주유량",
+      "kind": "src"
+    },
+    {
+      "id": "queue",
+      "col": 1,
+      "row": 0,
+      "label": "IoT 메시지 큐",
+      "kind": "store"
+    },
+    {
+      "id": "processor",
+      "col": 2,
+      "row": 0,
+      "label": "IoT 처리 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "iotdb",
+      "col": 2,
+      "row": 1,
+      "label": "IoT 데이터 DB",
+      "sub": "RDB",
+      "kind": "store"
+    },
+    {
+      "id": "publisher",
+      "col": 3,
+      "row": 1,
+      "label": "이벤트 발행 서버",
+      "sub": "주기적 탐지",
+      "kind": "proc"
+    },
+    {
+      "id": "cache",
+      "col": 3,
+      "row": 0,
+      "label": "최근 차량 상태",
+      "sub": "Redis",
+      "kind": "store"
+    },
+    {
+      "id": "writer",
+      "col": 3,
+      "row": 2,
+      "label": "이벤트 저장 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 2,
+      "row": 2,
+      "label": "이벤트 DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "movement",
+      "to": "queue",
+      "label": "전송"
+    },
+    {
+      "from": "status",
+      "to": "queue",
+      "label": "전송"
+    },
+    {
+      "from": "queue",
+      "to": "processor",
+      "label": "전달"
+    },
+    {
+      "from": "processor",
+      "to": "iotdb",
+      "label": "적재"
+    },
+    {
+      "from": "iotdb",
+      "to": "publisher",
+      "label": "조회 결과"
+    },
+    {
+      "from": "publisher",
+      "to": "cache",
+      "label": "캐싱"
+    },
+    {
+      "from": "publisher",
+      "to": "writer",
+      "label": "이벤트"
+    },
+    {
+      "from": "writer",
+      "to": "database",
+      "label": "저장"
+    }
+  ]
+}

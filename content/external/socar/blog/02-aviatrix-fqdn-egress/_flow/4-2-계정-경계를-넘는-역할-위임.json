@@ -1,0 +1,96 @@
+{
+  "caption": "컨트롤러에 연결된 aviatrix-role-ec2는 AssumeRole 권한과 대상 역할의 신뢰 관계를 바탕으로 같은 계정 및 다른 계정의 aviatrix-role-app을 사용합니다.",
+  "groups": [
+    {
+      "id": "controller-account",
+      "label": "컨트롤러 계정",
+      "members": [
+        "controller",
+        "ec2-role",
+        "local-app"
+      ]
+    },
+    {
+      "id": "account-a",
+      "label": "Account-A",
+      "members": [
+        "app-a"
+      ]
+    },
+    {
+      "id": "account-b",
+      "label": "Account-B",
+      "members": [
+        "app-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "controller",
+      "col": 0,
+      "row": 0,
+      "label": "Aviatrix Controller",
+      "sub": "EC2 인스턴스",
+      "kind": "src"
+    },
+    {
+      "id": "ec2-role",
+      "col": 0,
+      "row": 1,
+      "label": "aviatrix-role-ec2",
+      "sub": "sts:AssumeRole 허용",
+      "kind": "query"
+    },
+    {
+      "id": "local-app",
+      "col": 0,
+      "row": 2,
+      "label": "aviatrix-role-app",
+      "sub": "컨트롤러 계정 신뢰",
+      "kind": "query"
+    },
+    {
+      "id": "app-a",
+      "col": 1,
+      "row": 0,
+      "label": "aviatrix-role-app",
+      "sub": "컨트롤러 계정 신뢰",
+      "kind": "query"
+    },
+    {
+      "id": "app-b",
+      "col": 1,
+      "row": 2,
+      "label": "aviatrix-role-app",
+      "sub": "컨트롤러 계정 신뢰",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "controller",
+      "to": "ec2-role",
+      "label": "역할 사용",
+      "dashed": true
+    },
+    {
+      "from": "ec2-role",
+      "to": "local-app",
+      "label": "역할 전환",
+      "dashed": true
+    },
+    {
+      "from": "ec2-role",
+      "to": "app-a",
+      "label": "역할 전환",
+      "dashed": true
+    },
+    {
+      "from": "ec2-role",
+      "to": "app-b",
+      "label": "역할 전환",
+      "dashed": true
+    }
+  ]
+}

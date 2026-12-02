@@ -1,0 +1,57 @@
+{
+  "caption": "스마트폰의 예약·제어 요청은 서버나 관제 장치로 전달되며, 차량 제어는 관제 장치가 맡습니다.",
+  "nodes": [
+    {
+      "id": "phone",
+      "col": 0,
+      "row": 0,
+      "label": "스마트폰",
+      "kind": "src"
+    },
+    {
+      "id": "server",
+      "col": 1,
+      "row": 0,
+      "label": "서버",
+      "kind": "proc"
+    },
+    {
+      "id": "device",
+      "col": 1,
+      "row": 1,
+      "label": "관제 장치",
+      "kind": "proc"
+    },
+    {
+      "id": "vehicle",
+      "col": 2,
+      "row": 1,
+      "label": "차량",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phone",
+      "to": "server",
+      "label": "예약·요청"
+    },
+    {
+      "from": "server",
+      "to": "device",
+      "label": "암호화 정보"
+    },
+    {
+      "from": "phone",
+      "to": "device",
+      "label": "제어 요청",
+      "dashed": true
+    },
+    {
+      "from": "device",
+      "to": "vehicle",
+      "label": "제어",
+      "dashed": true
+    }
+  ]
+}

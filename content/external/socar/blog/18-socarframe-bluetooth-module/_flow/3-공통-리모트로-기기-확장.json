@@ -1,0 +1,69 @@
+{
+  "caption": "새 기기도 BluetoothRemote 인터페이스를 따르면 STS·일레클·따릉이와 같은 BluetoothHost의 관리 대상이 됩니다.",
+  "nodes": [
+    {
+      "id": "host",
+      "col": 0,
+      "row": 1,
+      "label": "BluetoothHost",
+      "sub": "연결·생명주기 관리",
+      "kind": "src"
+    },
+    {
+      "id": "sts",
+      "col": 1,
+      "row": 0,
+      "label": "STS",
+      "sub": "BluetoothRemote",
+      "kind": "proc"
+    },
+    {
+      "id": "elecle",
+      "col": 1,
+      "row": 1,
+      "label": "일레클",
+      "sub": "BluetoothRemote",
+      "kind": "proc"
+    },
+    {
+      "id": "seoul-bike",
+      "col": 1,
+      "row": 2,
+      "label": "따릉이",
+      "sub": "BluetoothRemote",
+      "kind": "proc"
+    },
+    {
+      "id": "new-device",
+      "col": 1,
+      "row": 3,
+      "label": "새 기기",
+      "sub": "BluetoothRemote",
+      "kind": "proc",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "sts",
+      "label": "콜백"
+    },
+    {
+      "from": "host",
+      "to": "elecle",
+      "label": "콜백"
+    },
+    {
+      "from": "host",
+      "to": "seoul-bike",
+      "label": "콜백"
+    },
+    {
+      "from": "host",
+      "to": "new-device",
+      "label": "콜백",
+      "dashed": true
+    }
+  ]
+}

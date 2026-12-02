@@ -1,0 +1,93 @@
+{
+  "caption": "게이트웨이 강제 중지 시험의 관측 화면은 패킷 손실 0%와 가용성 100%를 나타내며, 선택한 시점의 평균 응답 시간은 약 5~10ms입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "",
+    "ticks": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "note": "응답 시간의 단위는 ms, 손실과 가용성의 단위는 %입니다. 서로 다른 지표의 막대 길이는 직접 비교하지 않습니다. 표시 없는 값은 원문 그림 눈금에서 읽은 근삿값",
+  "lanes": [
+    {
+      "label": "평균 응답 시간",
+      "sub": "22:54 · ms",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "평균 응답 시간",
+      "sub": "23:24 · ms",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "평균 응답 시간",
+      "sub": "23:50 부근 · ms",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "평균 응답 시간",
+      "sub": "23:52 · ms",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "약 5ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "패킷 손실",
+      "sub": "표시 구간 · %",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0%",
+          "sub": "본문에서도 손실 없음 확인",
+          "kind": "sink"
+        }
+      ]
+    },
+    {
+      "label": "가용성",
+      "sub": "화면 표시값 · %",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100.0000%",
+          "kind": "sink"
+        }
+      ]
+    }
+  ]
+}

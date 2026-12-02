@@ -1,0 +1,64 @@
+{
+  "caption": "여러 차량 단말기의 메시지는 IoT Core에서 object 필드에 따라 MSK 토픽으로 모이며, 한 토픽에 여러 프로토콜이 함께 들어갑니다.",
+  "nodes": [
+    {
+      "id": "device-a",
+      "col": 0,
+      "row": 0,
+      "label": "차량 단말기",
+      "kind": "src"
+    },
+    {
+      "id": "device-b",
+      "col": 0,
+      "row": 1,
+      "label": "차량 단말기",
+      "kind": "src"
+    },
+    {
+      "id": "device-c",
+      "col": 0,
+      "row": 2,
+      "label": "차량 단말기",
+      "kind": "src"
+    },
+    {
+      "id": "iot",
+      "col": 1,
+      "row": 1,
+      "label": "IoT Core",
+      "sub": "object 기준 라우팅",
+      "kind": "proc"
+    },
+    {
+      "id": "msk",
+      "col": 2,
+      "row": 1,
+      "label": "MSK",
+      "sub": "토픽별 여러 프로토콜",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "device-a",
+      "to": "iot",
+      "label": "MQTT"
+    },
+    {
+      "from": "device-b",
+      "to": "iot",
+      "label": "MQTT"
+    },
+    {
+      "from": "device-c",
+      "to": "iot",
+      "label": "MQTT"
+    },
+    {
+      "from": "iot",
+      "to": "msk",
+      "label": "라우팅"
+    }
+  ]
+}

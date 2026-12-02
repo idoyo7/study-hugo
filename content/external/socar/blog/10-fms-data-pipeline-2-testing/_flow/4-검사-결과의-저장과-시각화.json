@@ -1,0 +1,78 @@
+{
+  "caption": "Airflow는 Redshift와 데이터 마트를 검사하고, 결과를 RDS에 저장해 Grafana에서 확인할 수 있게 합니다.",
+  "nodes": [
+    {
+      "id": "s3",
+      "col": 0,
+      "row": 0,
+      "label": "S3",
+      "kind": "store"
+    },
+    {
+      "id": "redshift",
+      "col": 0,
+      "row": 1,
+      "label": "AWS Redshift",
+      "kind": "store"
+    },
+    {
+      "id": "mart",
+      "col": 0,
+      "row": 2,
+      "label": "데이터 마트",
+      "sub": "RDS · MySQL",
+      "kind": "store"
+    },
+    {
+      "id": "airflow",
+      "col": 1,
+      "row": 1,
+      "label": "Airflow",
+      "sub": "MWAA · 품질 검사",
+      "kind": "query"
+    },
+    {
+      "id": "results",
+      "col": 2,
+      "row": 1,
+      "label": "검사 결과 저장소",
+      "sub": "RDS · MySQL",
+      "kind": "store"
+    },
+    {
+      "id": "grafana",
+      "col": 2,
+      "row": 2,
+      "label": "Grafana",
+      "sub": "검사 결과 대시보드",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s3",
+      "to": "redshift",
+      "label": "적재"
+    },
+    {
+      "from": "redshift",
+      "to": "airflow",
+      "label": "조회"
+    },
+    {
+      "from": "mart",
+      "to": "airflow",
+      "label": "조회"
+    },
+    {
+      "from": "airflow",
+      "to": "results",
+      "label": "결과 저장"
+    },
+    {
+      "from": "results",
+      "to": "grafana",
+      "label": "조회"
+    }
+  ]
+}

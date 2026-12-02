@@ -1,0 +1,74 @@
+{
+  "caption": "주행 시작 뒤에는 주행 멈춤·지점 진입·지점 출발·공회전·주행 종료가 올 수 있으며, 후행 이벤트는 선행 이벤트를 기준으로 탐지됩니다.",
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "row": 1,
+      "label": "주행 시작",
+      "kind": "src"
+    },
+    {
+      "id": "stop",
+      "col": 0,
+      "row": 0,
+      "label": "주행 멈춤",
+      "kind": "proc"
+    },
+    {
+      "id": "end",
+      "col": 0,
+      "row": 2,
+      "label": "주행 종료",
+      "kind": "sink"
+    },
+    {
+      "id": "enter",
+      "col": 1,
+      "row": 0,
+      "label": "지점 진입",
+      "kind": "proc"
+    },
+    {
+      "id": "leave",
+      "col": 1,
+      "row": 1,
+      "label": "지점 출발",
+      "kind": "proc"
+    },
+    {
+      "id": "idle",
+      "col": 1,
+      "row": 2,
+      "label": "공회전",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "stop",
+      "label": "후행 후보"
+    },
+    {
+      "from": "start",
+      "to": "end",
+      "label": "후행 후보"
+    },
+    {
+      "from": "start",
+      "to": "enter",
+      "label": "후행 후보"
+    },
+    {
+      "from": "start",
+      "to": "leave",
+      "label": "후행 후보"
+    },
+    {
+      "from": "start",
+      "to": "idle",
+      "label": "후행 후보"
+    }
+  ]
+}

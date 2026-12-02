@@ -1,0 +1,66 @@
+{
+  "caption": "11시 20분 전후로 master의 조회 요청이 거의 사라지고 read DB가 약 3천 건 수준의 요청을 처리합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 전환 전후 두 시점의 비교이며 집계 간격은 원문에 표시되지 않았습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 4000,
+    "unit": "건",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "master",
+      "sub": "11:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2800,
+          "label": "약 2,800건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "read DB",
+      "sub": "11:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50건",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "master",
+      "sub": "11:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "read DB",
+      "sub": "11:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3000,
+          "label": "약 3,000건",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

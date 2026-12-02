@@ -1,0 +1,39 @@
+{
+  "caption": "구형 차량 단말은 상태 정보를 HTTP로 서버에 보내고, 서버는 차량 제어 명령을 SMS로 단말에 보냅니다.",
+  "participants": [
+    {
+      "id": "device",
+      "label": "차량 내 서비스 단말"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "device",
+        "server"
+      ],
+      "lines": [
+        "수집과 제어의 통신 방향을 표시하며",
+        "두 흐름 사이의 발생 순서를 뜻하지 않음"
+      ]
+    },
+    {
+      "msg": [
+        "device",
+        "server"
+      ],
+      "label": "HTTP · 상태 정보"
+    },
+    {
+      "msg": [
+        "server",
+        "device"
+      ],
+      "label": "SMS · 제어 명령"
+    }
+  ]
+}

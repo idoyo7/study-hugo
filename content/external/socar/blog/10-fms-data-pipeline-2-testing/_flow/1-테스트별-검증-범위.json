@@ -1,0 +1,70 @@
+{
+  "caption": "단위 테스트는 개별 기능을, 통합 테스트는 요소 간 연동을, E2E 테스트는 외부 의존성을 포함한 입출력을, UI 테스트는 화면까지 포함한 범위를 검증합니다.",
+  "nodes": [
+    {
+      "id": "tests",
+      "col": 0,
+      "row": 1,
+      "label": "소프트웨어 테스트",
+      "kind": "query"
+    },
+    {
+      "id": "unit",
+      "col": 1,
+      "row": 0,
+      "label": "단위 테스트",
+      "sub": "단일 함수·메서드",
+      "kind": "query"
+    },
+    {
+      "id": "integration",
+      "col": 1,
+      "row": 1,
+      "label": "통합 테스트",
+      "sub": "코드·DB 등 요소 간 연동",
+      "kind": "query"
+    },
+    {
+      "id": "e2e",
+      "col": 1,
+      "row": 2,
+      "label": "E2E 테스트",
+      "sub": "외부 의존성과 입출력",
+      "kind": "query"
+    },
+    {
+      "id": "ui",
+      "col": 1,
+      "row": 3,
+      "label": "UI 테스트",
+      "sub": "화면을 포함한 전체",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tests",
+      "to": "unit",
+      "label": "분류",
+      "dashed": true
+    },
+    {
+      "from": "tests",
+      "to": "integration",
+      "label": "분류",
+      "dashed": true
+    },
+    {
+      "from": "tests",
+      "to": "e2e",
+      "label": "분류",
+      "dashed": true
+    },
+    {
+      "from": "tests",
+      "to": "ui",
+      "label": "분류",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "caption": "만료 토큰 분리 배치는 이력 테이블에 만료 토큰을 저장하고 인증 토큰 테이블에서는 삭제해 이력을 보존합니다.",
+  "nodes": [
+    {
+      "id": "batch",
+      "col": 0,
+      "row": 1,
+      "label": "만료 토큰 배치",
+      "kind": "proc"
+    },
+    {
+      "id": "tokens",
+      "col": 1,
+      "row": 0,
+      "label": "인증 토큰 테이블",
+      "sub": "token · expired_at",
+      "kind": "store"
+    },
+    {
+      "id": "history",
+      "col": 1,
+      "row": 2,
+      "label": "만료 토큰 이력",
+      "sub": "token · expired_at",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "batch",
+      "to": "tokens",
+      "label": "삭제"
+    },
+    {
+      "from": "batch",
+      "to": "history",
+      "label": "저장"
+    }
+  ]
+}

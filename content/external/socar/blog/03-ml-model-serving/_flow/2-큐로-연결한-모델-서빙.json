@@ -1,0 +1,100 @@
+{
+  "caption": "사내 시스템은 SQS로 EKS 클러스터의 모델 서빙에 판정 대상을 전달하고, 모델 서빙은 결과 이미지와 정보를 각각 S3와 데이터베이스에 저장합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "eks",
+      "label": "EKS cluster",
+      "members": [
+        "serving"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "col": 0,
+      "row": 0,
+      "label": "사용자",
+      "kind": "src"
+    },
+    {
+      "id": "photos",
+      "col": 1,
+      "row": 0,
+      "label": "S3",
+      "sub": "차량 사진",
+      "kind": "store"
+    },
+    {
+      "id": "internal",
+      "col": 1,
+      "row": 1,
+      "label": "사내 시스템",
+      "kind": "proc"
+    },
+    {
+      "id": "queue",
+      "col": 2,
+      "row": 1,
+      "label": "AWS SQS",
+      "sub": "이미지 URL·정보",
+      "kind": "store"
+    },
+    {
+      "id": "serving",
+      "col": 3,
+      "row": 1,
+      "label": "모델 서빙",
+      "kind": "proc"
+    },
+    {
+      "id": "results",
+      "col": 4,
+      "row": 0,
+      "label": "S3",
+      "sub": "판정 결과 이미지",
+      "kind": "store"
+    },
+    {
+      "id": "database",
+      "col": 4,
+      "row": 2,
+      "label": "데이터베이스",
+      "sub": "판정 결과 정보",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "photos",
+      "label": "업로드"
+    },
+    {
+      "from": "photos",
+      "to": "internal",
+      "label": "이미지"
+    },
+    {
+      "from": "internal",
+      "to": "queue",
+      "label": "push"
+    },
+    {
+      "from": "queue",
+      "to": "serving",
+      "label": "폴링"
+    },
+    {
+      "from": "serving",
+      "to": "results",
+      "label": "업로드"
+    },
+    {
+      "from": "serving",
+      "to": "database",
+      "label": "저장"
+    }
+  ]
+}

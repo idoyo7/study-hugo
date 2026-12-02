@@ -1,0 +1,80 @@
+{
+  "caption": "정리 DAG는 설정 출력 태스크 뒤에 열 종류의 오래된 메타데이터를 정리하는 태스크들을 실행합니다.",
+  "nodes": [
+    {
+      "id": "configuration",
+      "col": 1,
+      "row": 0,
+      "label": "설정 출력 태스크",
+      "sub": "print_configuration",
+      "kind": "src"
+    },
+    {
+      "id": "xcom-log",
+      "col": 0,
+      "row": 1,
+      "label": "XCom·로그 정리",
+      "sub": "BaseXCom · Log",
+      "kind": "proc"
+    },
+    {
+      "id": "job-import",
+      "col": 2,
+      "row": 1,
+      "label": "실행·가져오기 정리",
+      "sub": "BaseJob · ImportError",
+      "kind": "proc"
+    },
+    {
+      "id": "task",
+      "col": 0,
+      "row": 2,
+      "label": "태스크 상태 정리",
+      "sub": "TaskInstance · TaskFail",
+      "kind": "proc"
+    },
+    {
+      "id": "sla-reschedule",
+      "col": 1,
+      "row": 2,
+      "label": "SLA·재예약 정리",
+      "sub": "SlaMiss · TaskReschedule",
+      "kind": "proc"
+    },
+    {
+      "id": "dag-rendered",
+      "col": 2,
+      "row": 2,
+      "label": "DAG·템플릿 정리",
+      "sub": "DagRun · 렌더링 필드",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "configuration",
+      "to": "xcom-log",
+      "label": "후속 실행"
+    },
+    {
+      "from": "configuration",
+      "to": "job-import",
+      "label": "후속 실행"
+    },
+    {
+      "from": "configuration",
+      "to": "task",
+      "label": "후속 실행"
+    },
+    {
+      "from": "configuration",
+      "to": "sla-reschedule",
+      "label": "후속 실행"
+    },
+    {
+      "from": "configuration",
+      "to": "dag-rendered",
+      "label": "후속 실행"
+    }
+  ]
+}

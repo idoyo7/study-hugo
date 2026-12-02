@@ -1,0 +1,54 @@
+{
+  "caption": "Kafka Connect의 Sink Connector는 보존 기간이 48시간인 MSK의 데이터를 S3의 장기 보관 경로와 Elasticsearch의 최신 데이터 분석 경로로 나누어 적재합니다.",
+  "nodes": [
+    {
+      "id": "msk",
+      "col": 0,
+      "row": 1,
+      "label": "MSK",
+      "sub": "보존 설정 48시간",
+      "kind": "store"
+    },
+    {
+      "id": "connect",
+      "col": 1,
+      "row": 1,
+      "label": "Kafka Connect",
+      "sub": "Sink Connector",
+      "kind": "proc"
+    },
+    {
+      "id": "s3",
+      "col": 2,
+      "row": 0,
+      "label": "S3",
+      "sub": "장기 보관",
+      "kind": "store"
+    },
+    {
+      "id": "es",
+      "col": 2,
+      "row": 2,
+      "label": "Elasticsearch",
+      "sub": "최신 데이터 분석",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "msk",
+      "to": "connect",
+      "label": "소비"
+    },
+    {
+      "from": "connect",
+      "to": "s3",
+      "label": "적재"
+    },
+    {
+      "from": "connect",
+      "to": "es",
+      "label": "적재"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "caption": "원문의 운영 설정에서는 메시지가 쌓이면 노드 1대·Pod 2개에서 최대 노드 5대·Pod 14개까지 확장하고, 큐가 비면 대기 수량으로 돌아옵니다.",
+  "note": "원문 운영 설정의 대기 수량·최대 확장 수량·큐 소진 후 복귀 수량입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 14,
+    "ticks": [
+      0,
+      2,
+      5,
+      10,
+      14
+    ]
+  },
+  "lanes": [
+    {
+      "label": "대기 · 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "최대 확장 · 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "복귀 · 노드",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1대",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "대기 · Pod",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "최대 확장 · Pod",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "14개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "복귀 · Pod",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "2개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

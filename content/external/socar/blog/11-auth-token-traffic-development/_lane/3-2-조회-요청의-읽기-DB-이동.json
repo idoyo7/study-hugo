@@ -1,0 +1,114 @@
+{
+  "caption": "전환 전후의 두 시점을 비교하면, 수천 건 규모의 주요 인증 토큰 조회가 쓰기 DB에서 읽기 DB로 이동합니다.",
+  "note": "표시 없는 값은 원문 그림 눈금에서 읽은 근삿값. 표시된 4계열의 두 시점이며, +3으로 숨겨진 계열은 이름과 값을 판독할 수 없어 제외했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 4000,
+    "unit": "건",
+    "ticks": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000
+    ]
+  },
+  "lanes": [
+    {
+      "label": "쓰기 DB 조회",
+      "sub": "10:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2800,
+          "label": "약 2,800건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "쓰기 DB 조회",
+      "sub": "12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "읽기 DB 조회",
+      "sub": "10:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "약 50건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "읽기 DB 조회",
+      "sub": "12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2900,
+          "label": "약 2,900건",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "id·member_id",
+      "sub": "보라 계열 · 10:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "id·member_id",
+      "sub": "보라 계열 · 12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "accesstoke0_…",
+      "sub": "연한 파랑 · 10:30",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "accesstoke0_…",
+      "sub": "연한 파랑 · 12:00",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "약 0건",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

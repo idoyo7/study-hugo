@@ -1,0 +1,75 @@
+{
+  "caption": "차량 데이터는 AWS IoT Core와 Amazon EC2를 거쳐 Amazon Aurora와 Amazon MSK로 나뉘어 전달되며, MSK 경로는 Amazon S3로 이어집니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "car",
+      "col": 0,
+      "row": 0,
+      "label": "차량 단말",
+      "kind": "src"
+    },
+    {
+      "id": "iot",
+      "col": 1,
+      "row": 0,
+      "label": "AWS IoT Core",
+      "kind": "proc"
+    },
+    {
+      "id": "ec2",
+      "col": 2,
+      "row": 0,
+      "label": "Amazon EC2",
+      "kind": "proc"
+    },
+    {
+      "id": "aurora",
+      "col": 3,
+      "row": 0,
+      "label": "Amazon Aurora",
+      "kind": "store"
+    },
+    {
+      "id": "msk",
+      "col": 2,
+      "row": 1,
+      "label": "Amazon MSK",
+      "kind": "store"
+    },
+    {
+      "id": "s3",
+      "col": 3,
+      "row": 1,
+      "label": "Amazon S3",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "car",
+      "to": "iot",
+      "label": "수집"
+    },
+    {
+      "from": "iot",
+      "to": "ec2",
+      "label": "전달"
+    },
+    {
+      "from": "ec2",
+      "to": "aurora",
+      "label": "저장"
+    },
+    {
+      "from": "ec2",
+      "to": "msk",
+      "label": "전달"
+    },
+    {
+      "from": "msk",
+      "to": "s3",
+      "label": "저장"
+    }
+  ]
+}

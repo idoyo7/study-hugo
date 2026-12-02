@@ -1,0 +1,49 @@
+{
+  "caption": "Worker Pod가 Cloud Storage에 저장한 로그를 Webserver가 읽어 출력하므로, Pod 사이에 로그 파일을 공유할 수 있습니다.",
+  "participants": [
+    {
+      "id": "worker",
+      "label": "Worker Pod"
+    },
+    {
+      "id": "storage",
+      "label": "Cloud Storage"
+    },
+    {
+      "id": "web",
+      "label": "Webserver Pod"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "worker",
+        "storage"
+      ],
+      "label": "1. 로그 파일 저장"
+    },
+    {
+      "msg": [
+        "web",
+        "storage"
+      ],
+      "label": "2. 로그 파일 조회"
+    },
+    {
+      "msg": [
+        "storage",
+        "web"
+      ],
+      "label": "3. 로그 파일 반환",
+      "dashed": true
+    },
+    {
+      "note": [
+        "web"
+      ],
+      "lines": [
+        "Airflow 화면에 로그 출력"
+      ]
+    }
+  ]
+}

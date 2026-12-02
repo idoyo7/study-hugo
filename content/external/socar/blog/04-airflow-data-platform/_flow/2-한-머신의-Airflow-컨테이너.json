@@ -1,0 +1,98 @@
+{
+  "caption": "Compute Engine 한 대에서 Airflow 구성 요소와 Jupyter Notebook을 컨테이너로 실행하고, 작성자는 같은 환경의 DAG 폴더를 편집합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "compute",
+      "label": "Compute Engine · Docker Compose",
+      "members": [
+        "web",
+        "scheduler",
+        "postgres",
+        "redis",
+        "worker",
+        "jupyter"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "author",
+      "col": 0,
+      "row": 2,
+      "label": "DAG 작성자",
+      "kind": "src"
+    },
+    {
+      "id": "web",
+      "col": 1,
+      "row": 0,
+      "label": "Airflow Webserver",
+      "kind": "proc"
+    },
+    {
+      "id": "scheduler",
+      "col": 1,
+      "row": 1,
+      "label": "Airflow Scheduler",
+      "sub": "Celery Executor",
+      "kind": "proc"
+    },
+    {
+      "id": "jupyter",
+      "col": 1,
+      "row": 2,
+      "label": "Jupyter Notebook",
+      "sub": "DAG 폴더 볼륨 마운트",
+      "kind": "proc"
+    },
+    {
+      "id": "postgres",
+      "col": 2,
+      "row": 0,
+      "label": "Postgres",
+      "kind": "store"
+    },
+    {
+      "id": "redis",
+      "col": 2,
+      "row": 1,
+      "label": "Redis",
+      "kind": "store"
+    },
+    {
+      "id": "worker",
+      "col": 3,
+      "row": 1,
+      "label": "Airflow Worker",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "author",
+      "to": "jupyter",
+      "label": "편집"
+    },
+    {
+      "from": "web",
+      "to": "postgres",
+      "label": "DB 접속"
+    },
+    {
+      "from": "scheduler",
+      "to": "redis",
+      "label": "큐 접속"
+    },
+    {
+      "from": "worker",
+      "to": "redis",
+      "label": "큐 접속"
+    },
+    {
+      "from": "worker",
+      "to": "postgres",
+      "label": "DB 접속"
+    }
+  ]
+}

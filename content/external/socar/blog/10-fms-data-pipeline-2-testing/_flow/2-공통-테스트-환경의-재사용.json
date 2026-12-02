@@ -1,0 +1,57 @@
+{
+  "caption": "Kafka Sink Connector와 Lambda 등 각 컴포넌트 저장소는 공통 E2E 환경 저장소를 Git Submodule로 포함해 재사용합니다.",
+  "nodes": [
+    {
+      "id": "pipeline",
+      "col": 0,
+      "row": 1,
+      "label": "E2E 환경 저장소",
+      "sub": "Docker Compose",
+      "kind": "store"
+    },
+    {
+      "id": "connector",
+      "col": 1,
+      "row": 0,
+      "label": "Kafka Sink Connector",
+      "sub": "Git Submodule",
+      "kind": "store"
+    },
+    {
+      "id": "lambda",
+      "col": 1,
+      "row": 1,
+      "label": "Lambda 저장소",
+      "sub": "Git Submodule",
+      "kind": "store"
+    },
+    {
+      "id": "other",
+      "col": 1,
+      "row": 2,
+      "label": "기타 컴포넌트 저장소",
+      "sub": "Git Submodule",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pipeline",
+      "to": "connector",
+      "label": "재사용",
+      "dashed": true
+    },
+    {
+      "from": "pipeline",
+      "to": "lambda",
+      "label": "재사용",
+      "dashed": true
+    },
+    {
+      "from": "pipeline",
+      "to": "other",
+      "label": "재사용",
+      "dashed": true
+    }
+  ]
+}

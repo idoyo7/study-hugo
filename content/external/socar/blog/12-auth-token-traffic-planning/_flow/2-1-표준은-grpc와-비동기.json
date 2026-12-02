@@ -1,0 +1,43 @@
+{
+  "caption": "쏘카의 표준 마이크로서비스 구조에서는 메인 서비스가 gRPC로 계정 서비스를 호출하고 계정 서비스는 비동기로 처리합니다.",
+  "groups": [
+    {
+      "id": "main-service",
+      "label": "메인 서비스",
+      "members": [
+        "main"
+      ]
+    },
+    {
+      "id": "account-service",
+      "label": "계정 서비스",
+      "members": [
+        "account"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "main",
+      "col": 0,
+      "row": 0,
+      "label": "gRPC",
+      "kind": "src"
+    },
+    {
+      "id": "account",
+      "col": 1,
+      "row": 0,
+      "label": "gRPC",
+      "sub": "비동기 처리",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "account",
+      "label": "gRPC"
+    }
+  ]
+}

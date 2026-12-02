@@ -1,0 +1,65 @@
+{
+  "caption": "운영 DAG은 GitHub의 main 브랜치에 두고 Webserver와 Scheduler는 주기적으로 pull하며, Worker는 시작할 때 한 번만 clone합니다.",
+  "groups": [
+    {
+      "id": "gke",
+      "label": "GKE · Airflow Namespace",
+      "members": [
+        "web",
+        "scheduler",
+        "worker"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "github",
+      "col": 0,
+      "row": 1,
+      "label": "GitHub",
+      "sub": "DAG · main 브랜치",
+      "kind": "store"
+    },
+    {
+      "id": "web",
+      "col": 1,
+      "row": 0,
+      "label": "Webserver Pod",
+      "sub": "git-sync · 주기적 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "scheduler",
+      "col": 1,
+      "row": 1,
+      "label": "Scheduler Pod",
+      "sub": "git-sync · 주기적 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "worker",
+      "col": 1,
+      "row": 2,
+      "label": "Worker Pod",
+      "sub": "git-sync · 최초 실행",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "web",
+      "to": "github",
+      "label": "pull"
+    },
+    {
+      "from": "scheduler",
+      "to": "github",
+      "label": "pull"
+    },
+    {
+      "from": "worker",
+      "to": "github",
+      "label": "clone"
+    }
+  ]
+}

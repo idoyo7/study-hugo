@@ -1,0 +1,96 @@
+{
+  "caption": "Kafka Connect는 errors.tolerance를 all로 설정해 Converter·Transform에서 실패한 메시지를 Deadletter Queue 토픽으로 보내고 다음 메시지를 계속 처리합니다.",
+  "groups": [
+    {
+      "id": "connect",
+      "label": "Kafka Connect",
+      "members": [
+        "converter",
+        "transform",
+        "connector"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kafka",
+      "col": 0,
+      "row": 0,
+      "label": "MSK",
+      "sub": "토픽 메시지",
+      "kind": "store"
+    },
+    {
+      "id": "converter",
+      "col": 1,
+      "row": 0,
+      "label": "Converter",
+      "sub": "Kafka Connect API",
+      "kind": "proc"
+    },
+    {
+      "id": "transform",
+      "col": 1,
+      "row": 1,
+      "label": "Transform",
+      "kind": "proc"
+    },
+    {
+      "id": "connector",
+      "col": 1,
+      "row": 2,
+      "label": "Sink Connector",
+      "kind": "proc"
+    },
+    {
+      "id": "dlq",
+      "col": 2,
+      "row": 0,
+      "label": "Deadletter Queue",
+      "sub": "실패 메시지 토픽",
+      "kind": "store"
+    },
+    {
+      "id": "storage",
+      "col": 2,
+      "row": 2,
+      "label": "저장소",
+      "sub": "S3 · DynamoDB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kafka",
+      "to": "converter",
+      "label": "소비"
+    },
+    {
+      "from": "converter",
+      "to": "transform",
+      "label": "변환 결과"
+    },
+    {
+      "from": "transform",
+      "to": "connector",
+      "label": "변형 결과"
+    },
+    {
+      "from": "connector",
+      "to": "storage",
+      "label": "적재"
+    },
+    {
+      "from": "converter",
+      "to": "dlq",
+      "label": "실패",
+      "dashed": true
+    },
+    {
+      "from": "transform",
+      "to": "dlq",
+      "label": "실패",
+      "dashed": true
+    }
+  ]
+}

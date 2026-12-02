@@ -1,0 +1,43 @@
+{
+  "caption": "팀은 짧아진 일정에 대응하기 위해 메인 서비스에서 계정 서비스를 호출하는 방식을 익숙한 HTTP와 동기 처리로 구성했습니다.",
+  "groups": [
+    {
+      "id": "main-service",
+      "label": "메인 서비스",
+      "members": [
+        "main"
+      ]
+    },
+    {
+      "id": "account-service",
+      "label": "계정 서비스",
+      "members": [
+        "account"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "main",
+      "col": 0,
+      "row": 0,
+      "label": "HTTP",
+      "kind": "src"
+    },
+    {
+      "id": "account",
+      "col": 1,
+      "row": 0,
+      "label": "HTTP",
+      "sub": "동기 처리",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "account",
+      "label": "HTTP"
+    }
+  ]
+}

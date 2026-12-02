@@ -1,0 +1,69 @@
+{
+  "caption": "신규 펌웨어의 보고를 받는 IoT Core Rule은 SQL로 타임스탬프를 추가하고, 메시지 타입에 따라 MSK의 message-log와 message-boot 토픽으로 나누어 전달합니다.",
+  "groups": [
+    {
+      "id": "iot",
+      "label": "IoT Core",
+      "members": [
+        "rule"
+      ]
+    },
+    {
+      "id": "msk",
+      "label": "MSK",
+      "members": [
+        "log",
+        "boot"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "device",
+      "col": 0,
+      "row": 1,
+      "label": "차량 단말",
+      "sub": "신규 펌웨어",
+      "kind": "src"
+    },
+    {
+      "id": "rule",
+      "col": 1,
+      "row": 1,
+      "label": "Rule",
+      "sub": "SQL 타임스탬프 추가",
+      "kind": "proc"
+    },
+    {
+      "id": "log",
+      "col": 2,
+      "row": 0,
+      "label": "message-log",
+      "kind": "store"
+    },
+    {
+      "id": "boot",
+      "col": 2,
+      "row": 2,
+      "label": "message-boot",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "device",
+      "to": "rule",
+      "label": "MQTT"
+    },
+    {
+      "from": "rule",
+      "to": "log",
+      "label": "log"
+    },
+    {
+      "from": "rule",
+      "to": "boot",
+      "label": "boot"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "caption": "프라이빗 서브넷의 외부 트래픽은 Aviatrix Gateway를 거치며, 화이트리스트에 맞는 트래픽만 Internet Gateway로 전달됩니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "private",
+      "label": "프라이빗 서브넷",
+      "members": [
+        "instance",
+        "route"
+      ]
+    },
+    {
+      "id": "public",
+      "label": "퍼블릭 서브넷",
+      "members": [
+        "controller",
+        "gateway"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "instance",
+      "col": 0,
+      "row": 0,
+      "label": "인스턴스",
+      "kind": "src"
+    },
+    {
+      "id": "route",
+      "col": 0,
+      "row": 1,
+      "label": "라우트 테이블",
+      "sub": "기본 경로: GW ENI",
+      "kind": "store"
+    },
+    {
+      "id": "controller",
+      "col": 1,
+      "row": 0,
+      "label": "Aviatrix Controller",
+      "kind": "src"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "Aviatrix Gateway",
+      "sub": "FQDN 화이트리스트",
+      "kind": "query"
+    },
+    {
+      "id": "igw",
+      "col": 2,
+      "row": 1,
+      "label": "Internet Gateway",
+      "kind": "proc"
+    },
+    {
+      "id": "blocked",
+      "col": 2,
+      "row": 2,
+      "label": "차단",
+      "sub": "NOT_WHITELISTED",
+      "kind": "sink"
+    },
+    {
+      "id": "internet",
+      "col": 3,
+      "row": 1,
+      "label": "인터넷",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "instance",
+      "to": "route",
+      "label": "경로 참조"
+    },
+    {
+      "from": "route",
+      "to": "gateway",
+      "label": "전달"
+    },
+    {
+      "from": "controller",
+      "to": "gateway",
+      "label": "정책 설정",
+      "dashed": true
+    },
+    {
+      "from": "gateway",
+      "to": "igw",
+      "label": "일치"
+    },
+    {
+      "from": "gateway",
+      "to": "blocked",
+      "label": "미등록"
+    },
+    {
+      "from": "igw",
+      "to": "internet",
+      "label": "전달"
+    }
+  ]
+}

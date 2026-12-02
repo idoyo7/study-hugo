@@ -1,0 +1,65 @@
+{
+  "caption": "기존 적재 경로에 Kinesis Analytics와 Lambda 등 Consumer가 불필요하게 늘면서 Kinesis Stream에 Throttling 병목이 발생했습니다.",
+  "nodes": [
+    {
+      "id": "stream",
+      "col": 0,
+      "row": 1,
+      "label": "Kinesis Stream",
+      "sub": "Throttling 병목",
+      "kind": "store"
+    },
+    {
+      "id": "firehose",
+      "col": 1,
+      "row": 0,
+      "label": "Kinesis Firehose",
+      "sub": "기존 적재 경로",
+      "kind": "proc"
+    },
+    {
+      "id": "analytics",
+      "col": 1,
+      "row": 1,
+      "label": "Kinesis Analytics",
+      "kind": "proc"
+    },
+    {
+      "id": "lambda",
+      "col": 1,
+      "row": 2,
+      "label": "Lambda",
+      "kind": "proc"
+    },
+    {
+      "id": "jobs",
+      "col": 2,
+      "row": 1,
+      "label": "처리 작업",
+      "sub": "Job 1 · Job 2 · … · Job N",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "stream",
+      "to": "firehose",
+      "label": "소비"
+    },
+    {
+      "from": "stream",
+      "to": "analytics",
+      "label": "소비"
+    },
+    {
+      "from": "stream",
+      "to": "lambda",
+      "label": "소비"
+    },
+    {
+      "from": "analytics",
+      "to": "jobs",
+      "label": "전달"
+    }
+  ]
+}

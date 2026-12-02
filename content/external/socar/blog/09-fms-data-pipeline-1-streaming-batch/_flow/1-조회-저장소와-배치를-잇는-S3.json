@@ -1,0 +1,115 @@
+{
+  "caption": "EKS의 Kafka Consumer와 Kafka Connect가 수집된 메시지를 조회 저장소와 S3로 나누고, S3가 배치 처리와 RDS 마트를 연결합니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "eks",
+      "label": "EKS",
+      "members": [
+        "consumer",
+        "connect"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ingest",
+      "col": 0,
+      "row": 1,
+      "label": "메시지 수집",
+      "sub": "IoT Core · MSK",
+      "kind": "src"
+    },
+    {
+      "id": "consumer",
+      "col": 1,
+      "row": 0,
+      "label": "Kafka Consumer",
+      "kind": "proc"
+    },
+    {
+      "id": "connect",
+      "col": 1,
+      "row": 2,
+      "label": "Kafka Connect",
+      "kind": "proc"
+    },
+    {
+      "id": "redis",
+      "col": 2,
+      "row": 0,
+      "label": "Redis",
+      "sub": "실시간 조회",
+      "kind": "store"
+    },
+    {
+      "id": "dynamodb",
+      "col": 2,
+      "row": 1,
+      "label": "DynamoDB",
+      "sub": "준 실시간 조회",
+      "kind": "store"
+    },
+    {
+      "id": "s3",
+      "col": 2,
+      "row": 2,
+      "label": "S3",
+      "sub": "원본 JSON",
+      "kind": "store"
+    },
+    {
+      "id": "batch",
+      "col": 3,
+      "row": 2,
+      "label": "배치 처리",
+      "sub": "Lambda · Redshift",
+      "kind": "proc"
+    },
+    {
+      "id": "mart",
+      "col": 3,
+      "row": 3,
+      "label": "RDS (MySQL)",
+      "sub": "데이터 마트",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ingest",
+      "to": "consumer",
+      "label": "소비"
+    },
+    {
+      "from": "ingest",
+      "to": "connect",
+      "label": "소비"
+    },
+    {
+      "from": "consumer",
+      "to": "redis",
+      "label": "적재"
+    },
+    {
+      "from": "connect",
+      "to": "dynamodb",
+      "label": "적재"
+    },
+    {
+      "from": "connect",
+      "to": "s3",
+      "label": "적재"
+    },
+    {
+      "from": "s3",
+      "to": "batch",
+      "label": "원본"
+    },
+    {
+      "from": "batch",
+      "to": "mart",
+      "label": "집계 결과"
+    }
+  ]
+}

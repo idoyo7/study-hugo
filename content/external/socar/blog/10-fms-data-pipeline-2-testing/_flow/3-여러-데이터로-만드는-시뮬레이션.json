@@ -1,0 +1,93 @@
+{
+  "caption": "시뮬레이터는 S3 로그·BigQuery 데이터·가짜 데이터를 파서로 메시지화하고, Producer를 선택해 IoT Core나 Kafka로 전송합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "s3",
+      "col": 0,
+      "row": 0,
+      "label": "S3 로그",
+      "kind": "src"
+    },
+    {
+      "id": "bigquery",
+      "col": 0,
+      "row": 1,
+      "label": "BigQuery 데이터",
+      "sub": "CSV",
+      "kind": "src"
+    },
+    {
+      "id": "fake",
+      "col": 0,
+      "row": 2,
+      "label": "가짜 데이터",
+      "sub": "없는 프로토콜 보완",
+      "kind": "src"
+    },
+    {
+      "id": "parser",
+      "col": 1,
+      "row": 1,
+      "label": "Parser",
+      "sub": "프로토콜별 변환",
+      "kind": "proc"
+    },
+    {
+      "id": "simulator",
+      "col": 2,
+      "row": 1,
+      "label": "Simulator",
+      "sub": "병렬 처리·중간 변형",
+      "kind": "proc"
+    },
+    {
+      "id": "iot",
+      "col": 3,
+      "row": 0,
+      "label": "IoT Core Producer",
+      "sub": "IoT Core 전송",
+      "kind": "sink"
+    },
+    {
+      "id": "kafka",
+      "col": 3,
+      "row": 2,
+      "label": "Kafka Producer",
+      "sub": "Kafka 전송",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s3",
+      "to": "parser",
+      "label": "입력"
+    },
+    {
+      "from": "bigquery",
+      "to": "parser",
+      "label": "입력"
+    },
+    {
+      "from": "fake",
+      "to": "parser",
+      "label": "입력"
+    },
+    {
+      "from": "parser",
+      "to": "simulator",
+      "label": "메시지"
+    },
+    {
+      "from": "simulator",
+      "to": "iot",
+      "label": "선택 전송"
+    },
+    {
+      "from": "simulator",
+      "to": "kafka",
+      "label": "선택 전송"
+    }
+  ]
+}

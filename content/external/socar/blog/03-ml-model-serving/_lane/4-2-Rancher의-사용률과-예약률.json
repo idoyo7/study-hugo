@@ -1,0 +1,78 @@
+{
+  "caption": "Rancher 예시 화면의 CPU 사용률과 예약률은 69%·87%, 메모리는 40%·77%이며, Pod 사용률은 21%입니다.",
+  "note": "예시 화면의 순간 값입니다. 메모리 총량은 사용·예약 항목의 화면 표기를 각각 유지했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "CPU 사용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 69,
+          "label": "69%",
+          "sub": "13.9 / 20코어",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "CPU 예약",
+      "segments": [
+        {
+          "start": 0,
+          "end": 87,
+          "label": "87%",
+          "sub": "17.4 / 20코어",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "메모리 사용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "label": "40%",
+          "sub": "31 / 77.6 GiB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "메모리 예약",
+      "segments": [
+        {
+          "start": 0,
+          "end": 77,
+          "label": "77%",
+          "sub": "59.1 / 77.1 GiB",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "Pod 사용",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "label": "21%",
+          "sub": "60 / 290개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

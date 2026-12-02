@@ -1,0 +1,75 @@
+{
+  "caption": "Kafka Connect 안에서 상속한 S3 Sink와 직접 개발한 DynamoDB Sink를 함께 운영해 MSK 메시지를 두 저장소에 각각 적재합니다.",
+  "groups": [
+    {
+      "id": "connect",
+      "label": "Kafka Connect",
+      "members": [
+        "s3-sink",
+        "dynamodb-sink"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "msk",
+      "col": 0,
+      "row": 1,
+      "label": "MSK",
+      "sub": "토픽 메시지",
+      "kind": "store"
+    },
+    {
+      "id": "s3-sink",
+      "col": 1,
+      "row": 0,
+      "label": "S3 Sink Connector",
+      "sub": "Confluent 구현체 상속",
+      "kind": "proc"
+    },
+    {
+      "id": "dynamodb-sink",
+      "col": 1,
+      "row": 2,
+      "label": "DynamoDB Sink Connector",
+      "sub": "Kotlin 직접 구현",
+      "kind": "proc"
+    },
+    {
+      "id": "s3",
+      "col": 2,
+      "row": 0,
+      "label": "S3",
+      "kind": "store"
+    },
+    {
+      "id": "dynamodb",
+      "col": 2,
+      "row": 2,
+      "label": "DynamoDB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "msk",
+      "to": "s3-sink",
+      "label": "소비"
+    },
+    {
+      "from": "msk",
+      "to": "dynamodb-sink",
+      "label": "소비"
+    },
+    {
+      "from": "s3-sink",
+      "to": "s3",
+      "label": "적재"
+    },
+    {
+      "from": "dynamodb-sink",
+      "to": "dynamodb",
+      "label": "적재"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "caption": "dry-run으로 캐시 상태를 먼저 확인해 미적중 패키지만 병렬 빌드하고, 모두 캐시되어 있으면 빌드 단계를 생략합니다.",
+  "participants": [
+    {
+      "id": "check",
+      "label": "캐시 점검 스크립트"
+    },
+    {
+      "id": "turbo",
+      "label": "Turborepo"
+    },
+    {
+      "id": "matrix",
+      "label": "Matrix 빌드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "check",
+        "turbo"
+      ],
+      "label": "1. 빌드 dry-run"
+    },
+    {
+      "msg": [
+        "turbo",
+        "check"
+      ],
+      "label": "2. 패키지별 캐시 상태",
+      "dashed": true
+    },
+    {
+      "alt": "캐시 미적중 패키지 0개",
+      "steps": [
+        {
+          "note": [
+            "check",
+            "matrix"
+          ],
+          "lines": [
+            "모든 패키지 캐시 적중",
+            "빌드 단계 생략"
+          ]
+        }
+      ],
+      "elseLabel": "캐시 미적중 패키지 있음",
+      "elseSteps": [
+        {
+          "msg": [
+            "check",
+            "matrix"
+          ],
+          "label": "3. 미적중 패키지 목록"
+        },
+        {
+          "note": [
+            "matrix"
+          ],
+          "lines": [
+            "패키지별 병렬 빌드",
+            "빌드 캐시 갱신"
+          ]
+        }
+      ]
+    }
+  ]
+}

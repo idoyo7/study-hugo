@@ -1,0 +1,120 @@
+{
+  "caption": "Mongo 게이트웨이는 원천 데이터를 Mongo에 적재하고, Check-In·Check-Out 큐로 이벤트 발행과 처리 완료 경로를 연결합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 1,
+      "label": "IoT 메시지 큐",
+      "kind": "store"
+    },
+    {
+      "id": "gateway",
+      "col": 1,
+      "row": 1,
+      "label": "Mongo 게이트웨이",
+      "kind": "proc"
+    },
+    {
+      "id": "mongo",
+      "col": 1,
+      "row": 0,
+      "label": "Mongo",
+      "sub": "IoT 시계열 데이터",
+      "kind": "store"
+    },
+    {
+      "id": "checkin",
+      "col": 2,
+      "row": 0,
+      "label": "Check-In",
+      "sub": "Kafka 메시지 큐",
+      "kind": "store"
+    },
+    {
+      "id": "publisher",
+      "col": 3,
+      "row": 0,
+      "label": "이벤트 발행 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "redis",
+      "col": 3,
+      "row": 1,
+      "label": "Redis",
+      "sub": "최근 차량 상태",
+      "kind": "store"
+    },
+    {
+      "id": "checkout",
+      "col": 2,
+      "row": 2,
+      "label": "Check-Out",
+      "sub": "Kafka 메시지 큐",
+      "kind": "store"
+    },
+    {
+      "id": "writer",
+      "col": 3,
+      "row": 2,
+      "label": "이벤트 저장 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "database",
+      "col": 3,
+      "row": 3,
+      "label": "이벤트 DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "gateway",
+      "label": "전달"
+    },
+    {
+      "from": "gateway",
+      "to": "mongo",
+      "label": "적재"
+    },
+    {
+      "from": "gateway",
+      "to": "checkin",
+      "label": "처리 대상"
+    },
+    {
+      "from": "checkin",
+      "to": "publisher",
+      "label": "전달"
+    },
+    {
+      "from": "publisher",
+      "to": "redis",
+      "label": "상태 갱신"
+    },
+    {
+      "from": "publisher",
+      "to": "checkout",
+      "label": "처리 완료"
+    },
+    {
+      "from": "checkout",
+      "to": "gateway",
+      "label": "완료 통지"
+    },
+    {
+      "from": "checkout",
+      "to": "writer",
+      "label": "이벤트"
+    },
+    {
+      "from": "writer",
+      "to": "database",
+      "label": "저장"
+    }
+  ]
+}

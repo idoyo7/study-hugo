@@ -1,0 +1,64 @@
+{
+  "caption": "기존 펌웨어의 보고를 받는 텔레매틱스 서버는 DB 적재를 유지하면서 Kinesis와 MSK에 데이터를 동시에 전달합니다.",
+  "nodes": [
+    {
+      "id": "device",
+      "col": 0,
+      "row": 1,
+      "label": "차량 단말",
+      "sub": "기존 펌웨어",
+      "kind": "src"
+    },
+    {
+      "id": "server",
+      "col": 1,
+      "row": 1,
+      "label": "텔레매틱스 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 2,
+      "row": 0,
+      "label": "SOCAR Database",
+      "kind": "store"
+    },
+    {
+      "id": "kinesis",
+      "col": 2,
+      "row": 1,
+      "label": "Kinesis Stream",
+      "kind": "store"
+    },
+    {
+      "id": "msk",
+      "col": 2,
+      "row": 2,
+      "label": "MSK",
+      "sub": "관심사별 토픽",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "device",
+      "to": "server",
+      "label": "HTTPS"
+    },
+    {
+      "from": "server",
+      "to": "db",
+      "label": "적재"
+    },
+    {
+      "from": "server",
+      "to": "kinesis",
+      "label": "전달"
+    },
+    {
+      "from": "server",
+      "to": "msk",
+      "label": "분류"
+    }
+  ]
+}

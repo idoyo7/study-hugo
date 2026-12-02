@@ -1,0 +1,80 @@
+{
+  "caption": "S3 객체 생성으로 실행된 Lambda가 변환에 실패하면 이벤트를 SQS로 보내고, 원인을 파악한 뒤 별도 Lambda가 이를 소비합니다.",
+  "participants": [
+    {
+      "id": "s3",
+      "label": "S3"
+    },
+    {
+      "id": "lambda",
+      "label": "변환 Lambda"
+    },
+    {
+      "id": "sqs",
+      "label": "SQS"
+    },
+    {
+      "id": "retry",
+      "label": "재처리 Lambda"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "s3",
+        "lambda"
+      ],
+      "label": "원본 객체 생성 이벤트",
+      "dashed": true
+    },
+    {
+      "note": [
+        "lambda"
+      ],
+      "lines": [
+        "프로토콜별 분류",
+        "Glue 스키마 검증"
+      ]
+    },
+    {
+      "alt": "변환 성공",
+      "steps": [
+        {
+          "msg": [
+            "lambda",
+            "s3"
+          ],
+          "label": "Parquet 저장"
+        }
+      ],
+      "elseLabel": "변환 실패",
+      "elseSteps": [
+        {
+          "msg": [
+            "lambda",
+            "sqs"
+          ],
+          "label": "실패 이벤트 전송",
+          "dashed": true
+        },
+        {
+          "note": [
+            "sqs",
+            "retry"
+          ],
+          "lines": [
+            "원인 파악 후 재처리"
+          ]
+        },
+        {
+          "msg": [
+            "sqs",
+            "retry"
+          ],
+          "label": "실패 이벤트 소비",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

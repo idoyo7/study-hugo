@@ -1,0 +1,102 @@
+{
+  "caption": "원문의 MQTT 예시에서 브로커는 지붕 토픽을 구독한 Client A에 보관된 25°C와 이후 발행된 38°C를 전달합니다.",
+  "participants": [
+    {
+      "id": "a",
+      "label": "Client A"
+    },
+    {
+      "id": "broker",
+      "label": "브로커"
+    },
+    {
+      "id": "b",
+      "label": "Client B"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "a",
+        "broker",
+        "b"
+      ],
+      "lines": [
+        "지붕 토픽: temperature/roof",
+        "바닥 토픽: temperature/floor"
+      ]
+    },
+    {
+      "msg": [
+        "a",
+        "broker"
+      ],
+      "label": "CONNECT"
+    },
+    {
+      "msg": [
+        "broker",
+        "a"
+      ],
+      "label": "CONNACK",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "b",
+        "broker"
+      ],
+      "label": "PUBLISH 지붕 25°C · retain"
+    },
+    {
+      "note": [
+        "broker"
+      ],
+      "lines": [
+        "지붕 25°C 메시지 보관"
+      ]
+    },
+    {
+      "msg": [
+        "a",
+        "broker"
+      ],
+      "label": "SUBSCRIBE 지붕"
+    },
+    {
+      "msg": [
+        "broker",
+        "a"
+      ],
+      "label": "PUBLISH 지붕 25°C"
+    },
+    {
+      "msg": [
+        "a",
+        "broker"
+      ],
+      "label": "PUBLISH 바닥 20°C"
+    },
+    {
+      "msg": [
+        "b",
+        "broker"
+      ],
+      "label": "PUBLISH 지붕 38°C"
+    },
+    {
+      "msg": [
+        "broker",
+        "a"
+      ],
+      "label": "PUBLISH 지붕 38°C"
+    },
+    {
+      "msg": [
+        "a",
+        "broker"
+      ],
+      "label": "DISCONNECT"
+    }
+  ]
+}

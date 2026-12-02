@@ -1,0 +1,69 @@
+{
+  "caption": "Kubernetes Executor는 Task마다 Worker Pod를 생성하고 실행 뒤 삭제하므로, 실행할 Task가 없으면 Worker Pod도 남지 않습니다.",
+  "groups": [
+    {
+      "id": "gke",
+      "label": "GKE · Airflow Namespace",
+      "members": [
+        "scheduler",
+        "worker1",
+        "worker2",
+        "worker3"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "scheduler",
+      "col": 0,
+      "row": 1,
+      "label": "Airflow Scheduler",
+      "sub": "Kubernetes Executor",
+      "kind": "proc"
+    },
+    {
+      "id": "worker1",
+      "col": 1,
+      "row": 0,
+      "label": "Worker Pod",
+      "sub": "Task별 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "worker2",
+      "col": 1,
+      "row": 1,
+      "label": "Worker Pod",
+      "sub": "Task별 실행",
+      "kind": "proc"
+    },
+    {
+      "id": "worker3",
+      "col": 1,
+      "row": 2,
+      "label": "Worker Pod",
+      "sub": "Task별 실행",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scheduler",
+      "to": "worker1",
+      "label": "생성",
+      "dashed": true
+    },
+    {
+      "from": "scheduler",
+      "to": "worker2",
+      "label": "생성",
+      "dashed": true
+    },
+    {
+      "from": "scheduler",
+      "to": "worker3",
+      "label": "생성",
+      "dashed": true
+    }
+  ]
+}

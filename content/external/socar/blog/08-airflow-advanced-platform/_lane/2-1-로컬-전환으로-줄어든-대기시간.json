@@ -1,0 +1,70 @@
+{
+  "caption": "로컬 Docker Compose 도입으로 Airflow 서버 기동은 5분에서 1분으로, 개발 피드백 루프는 1분에서 5초로 줄었습니다.",
+  "note": "원문에 보고된 개선 전후 시간을 초 단위로 환산했습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 300,
+    "unit": "초",
+    "ticks": [
+      0,
+      60,
+      120,
+      180,
+      240,
+      300
+    ]
+  },
+  "lanes": [
+    {
+      "label": "서버 기동",
+      "sub": "개선 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 300,
+          "label": "300초",
+          "sub": "5분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서버 기동",
+      "sub": "로컬 전환 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60초",
+          "sub": "1분",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "피드백 루프",
+      "sub": "개선 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "label": "60초",
+          "sub": "커밋 후 동기화",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "피드백 루프",
+      "sub": "로컬 전환 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 5,
+          "label": "5초",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

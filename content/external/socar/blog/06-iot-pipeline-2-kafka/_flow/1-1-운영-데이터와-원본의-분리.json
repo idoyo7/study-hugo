@@ -1,0 +1,99 @@
+{
+  "caption": "기존 파이프라인은 텔레매틱스 서버에서 운영 데이터를 DB로 분리하고, 원본 데이터를 Kinesis Firehose를 거쳐 S3·Elasticsearch와 후속 BigQuery 적재 경로로 보냅니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "device",
+      "col": 0,
+      "row": 0,
+      "label": "차량 단말",
+      "kind": "src"
+    },
+    {
+      "id": "server",
+      "col": 1,
+      "row": 0,
+      "label": "텔레매틱스 서버",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 2,
+      "row": 0,
+      "label": "SOCAR Database",
+      "kind": "store"
+    },
+    {
+      "id": "stream",
+      "col": 1,
+      "row": 1,
+      "label": "Kinesis Stream",
+      "kind": "store"
+    },
+    {
+      "id": "firehose",
+      "col": 2,
+      "row": 1,
+      "label": "Kinesis Firehose",
+      "kind": "proc"
+    },
+    {
+      "id": "s3",
+      "col": 3,
+      "row": 1,
+      "label": "S3",
+      "kind": "store"
+    },
+    {
+      "id": "es",
+      "col": 2,
+      "row": 2,
+      "label": "Elasticsearch",
+      "kind": "store"
+    },
+    {
+      "id": "bq",
+      "col": 3,
+      "row": 2,
+      "label": "BigQuery",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "device",
+      "to": "server",
+      "label": "HTTPS"
+    },
+    {
+      "from": "server",
+      "to": "db",
+      "label": "필터링"
+    },
+    {
+      "from": "server",
+      "to": "stream",
+      "label": "원본 전달"
+    },
+    {
+      "from": "stream",
+      "to": "firehose",
+      "label": "전달"
+    },
+    {
+      "from": "firehose",
+      "to": "s3",
+      "label": "적재"
+    },
+    {
+      "from": "firehose",
+      "to": "es",
+      "label": "적재"
+    },
+    {
+      "from": "s3",
+      "to": "bq",
+      "label": "후속 적재"
+    }
+  ]
+}

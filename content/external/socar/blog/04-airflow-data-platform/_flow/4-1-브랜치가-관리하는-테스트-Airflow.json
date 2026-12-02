@@ -1,0 +1,111 @@
+{
+  "caption": "feature/* 브랜치의 생성·삭제는 BuddyWorks와 Bastion Host의 ArgoCD 클라이언트를 거쳐, 클러스터 내부 DB를 쓰는 테스트 Airflow의 배포·삭제로 이어집니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "bastion",
+      "label": "Bastion Host",
+      "members": [
+        "client"
+      ]
+    },
+    {
+      "id": "gke",
+      "label": "개발 GCP 프로젝트 · GKE",
+      "members": [
+        "server",
+        "airflow",
+        "postgres"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dagrepo",
+      "col": 0,
+      "row": 0,
+      "label": "GitHub",
+      "sub": "DAG · feature/*",
+      "kind": "src"
+    },
+    {
+      "id": "buddy",
+      "col": 1,
+      "row": 0,
+      "label": "BuddyWorks",
+      "sub": "CI/CD 파이프라인",
+      "kind": "proc"
+    },
+    {
+      "id": "client",
+      "col": 2,
+      "row": 0,
+      "label": "ArgoCD Client",
+      "kind": "proc"
+    },
+    {
+      "id": "charts",
+      "col": 2,
+      "row": 2,
+      "label": "GitHub",
+      "sub": "Helm 차트 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "server",
+      "col": 3,
+      "row": 0,
+      "label": "ArgoCD Server",
+      "kind": "proc"
+    },
+    {
+      "id": "airflow",
+      "col": 4,
+      "row": 0,
+      "label": "Airflow",
+      "sub": "브랜치별 테스트 앱",
+      "kind": "proc"
+    },
+    {
+      "id": "postgres",
+      "col": 4,
+      "row": 1,
+      "label": "Postgres",
+      "sub": "클러스터 내부 DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dagrepo",
+      "to": "buddy",
+      "label": "Webhook"
+    },
+    {
+      "from": "buddy",
+      "to": "client",
+      "label": "SSH"
+    },
+    {
+      "from": "client",
+      "to": "server",
+      "label": "앱 관리"
+    },
+    {
+      "from": "client",
+      "to": "charts",
+      "label": "차트 조회"
+    },
+    {
+      "from": "server",
+      "to": "airflow",
+      "label": "앱 관리",
+      "dashed": true
+    },
+    {
+      "from": "airflow",
+      "to": "postgres",
+      "label": "DB 접속"
+    }
+  ]
+}

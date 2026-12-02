@@ -1,0 +1,66 @@
+{
+  "caption": "Discovery 화면에서 기본 게이트웨이의 발견 도메인은 7개로 유지됐고, 추가 요청을 보낸 뒤 HA 게이트웨이의 발견 도메인은 0개에서 1개로 늘었습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 7,
+    "unit": "개",
+    "ticks": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ]
+  },
+  "note": "추가 요청 전후의 두 화면을 비교한 값이며, Discovery 대상 게이트웨이는 FQDN 필터에 연결되지 않은 상태입니다.",
+  "lanes": [
+    {
+      "label": "기본 GW",
+      "sub": "추가 요청 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "7개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "기본 GW",
+      "sub": "추가 요청 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "7개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "HA GW",
+      "sub": "추가 요청 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0개",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "HA GW",
+      "sub": "추가 요청 후",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1개",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

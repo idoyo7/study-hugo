@@ -1,0 +1,127 @@
+{
+  "caption": "BigQuery 스트리밍 적재를 후속 과제로 둔 신규 설계는 IoT Core로 받은 차량 데이터를 MSK에 모아 Websocket Server·DB Consumer·Kafka Connect로 분배합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "device",
+      "col": 0,
+      "row": 1,
+      "label": "차량 단말",
+      "kind": "src"
+    },
+    {
+      "id": "iot",
+      "col": 1,
+      "row": 1,
+      "label": "IoT Core",
+      "kind": "proc"
+    },
+    {
+      "id": "msk",
+      "col": 2,
+      "row": 1,
+      "label": "MSK",
+      "kind": "store"
+    },
+    {
+      "id": "websocket",
+      "col": 2,
+      "row": 0,
+      "label": "Websocket Server",
+      "kind": "sink"
+    },
+    {
+      "id": "consumer",
+      "col": 3,
+      "row": 0,
+      "label": "DB Consumer",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 4,
+      "row": 0,
+      "label": "SOCAR Database",
+      "kind": "store"
+    },
+    {
+      "id": "connect",
+      "col": 3,
+      "row": 2,
+      "label": "Kafka Connect",
+      "sub": "클러스터",
+      "kind": "proc"
+    },
+    {
+      "id": "s3",
+      "col": 4,
+      "row": 1,
+      "label": "S3",
+      "kind": "store"
+    },
+    {
+      "id": "es",
+      "col": 4,
+      "row": 2,
+      "label": "Elasticsearch",
+      "kind": "store"
+    },
+    {
+      "id": "bq",
+      "col": 4,
+      "row": 3,
+      "label": "BigQuery",
+      "sub": "스트리밍 적재 예정",
+      "kind": "store",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "device",
+      "to": "iot",
+      "label": "MQTT"
+    },
+    {
+      "from": "iot",
+      "to": "msk",
+      "label": "전달"
+    },
+    {
+      "from": "msk",
+      "to": "websocket",
+      "label": "소비"
+    },
+    {
+      "from": "msk",
+      "to": "consumer",
+      "label": "소비"
+    },
+    {
+      "from": "consumer",
+      "to": "db",
+      "label": "적재"
+    },
+    {
+      "from": "msk",
+      "to": "connect",
+      "label": "소비"
+    },
+    {
+      "from": "connect",
+      "to": "s3",
+      "label": "적재"
+    },
+    {
+      "from": "connect",
+      "to": "es",
+      "label": "적재"
+    },
+    {
+      "from": "connect",
+      "to": "bq",
+      "label": "적재",
+      "dashed": true
+    }
+  ]
+}

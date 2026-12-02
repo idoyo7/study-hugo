@@ -1,0 +1,81 @@
+{
+  "caption": "여러 서비스가 인증 토큰을 직접 조회하면서, 읽기 DB가 있어도 조회 부하가 쓰기 DB에 집중됐습니다.",
+  "groups": [
+    {
+      "id": "member-db",
+      "label": "MemberDB",
+      "members": [
+        "write-db",
+        "read-db"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "main",
+      "col": 0,
+      "row": 0,
+      "label": "쏘카 메인 서비스",
+      "kind": "src"
+    },
+    {
+      "id": "admin",
+      "col": 0,
+      "row": 1,
+      "label": "어드민 서비스",
+      "kind": "src"
+    },
+    {
+      "id": "legacy",
+      "col": 0,
+      "row": 2,
+      "label": "레거시 서비스",
+      "kind": "src"
+    },
+    {
+      "id": "other",
+      "col": 0,
+      "row": 3,
+      "label": "개별·기타 서비스",
+      "kind": "src"
+    },
+    {
+      "id": "write-db",
+      "col": 1,
+      "row": 1,
+      "label": "쓰기 DB",
+      "sub": "인증 토큰 조회 집중",
+      "kind": "store"
+    },
+    {
+      "id": "read-db",
+      "col": 1,
+      "row": 3,
+      "label": "읽기 DB",
+      "sub": "인증 토큰 조회 없음",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "write-db",
+      "label": "조회"
+    },
+    {
+      "from": "admin",
+      "to": "write-db",
+      "label": "조회"
+    },
+    {
+      "from": "legacy",
+      "to": "write-db",
+      "label": "조회"
+    },
+    {
+      "from": "other",
+      "to": "write-db",
+      "label": "조회"
+    }
+  ]
+}

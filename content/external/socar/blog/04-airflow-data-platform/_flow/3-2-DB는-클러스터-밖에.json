@@ -1,0 +1,76 @@
+{
+  "caption": "운영 Airflow의 Pod들은 GKE 안의 Cloud SQL Proxy를 거쳐 클러스터 밖의 Cloud SQL에 접근하므로, Airflow를 재배포해도 DB 데이터는 남습니다.",
+  "groups": [
+    {
+      "id": "gke",
+      "label": "GKE · Airflow Namespace",
+      "members": [
+        "web",
+        "scheduler",
+        "worker",
+        "proxy"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "col": 0,
+      "row": 0,
+      "label": "Webserver Pod",
+      "kind": "proc"
+    },
+    {
+      "id": "scheduler",
+      "col": 0,
+      "row": 1,
+      "label": "Scheduler Pod",
+      "kind": "proc"
+    },
+    {
+      "id": "worker",
+      "col": 0,
+      "row": 2,
+      "label": "Worker Pod",
+      "kind": "proc"
+    },
+    {
+      "id": "proxy",
+      "col": 1,
+      "row": 1,
+      "label": "Cloud SQL Proxy",
+      "sub": "DaemonSet",
+      "kind": "proc"
+    },
+    {
+      "id": "sql",
+      "col": 2,
+      "row": 1,
+      "label": "Cloud SQL",
+      "sub": "클러스터 외부 DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "web",
+      "to": "proxy",
+      "label": "DB 접속"
+    },
+    {
+      "from": "scheduler",
+      "to": "proxy",
+      "label": "DB 접속"
+    },
+    {
+      "from": "worker",
+      "to": "proxy",
+      "label": "DB 접속"
+    },
+    {
+      "from": "proxy",
+      "to": "sql",
+      "label": "DB 접속"
+    }
+  ]
+}

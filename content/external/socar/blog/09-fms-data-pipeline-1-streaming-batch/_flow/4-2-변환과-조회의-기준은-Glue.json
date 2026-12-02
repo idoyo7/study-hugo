@@ -1,0 +1,88 @@
+{
+  "caption": "Glue Data Catalog의 스키마를 Lambda의 Parquet 변환과 Redshift Spectrum 조회가 함께 사용해 RDS 마트 집계를 뒷받침합니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "lambda",
+      "col": 0,
+      "row": 1,
+      "label": "Lambda",
+      "sub": "분류·스키마 검증",
+      "kind": "proc"
+    },
+    {
+      "id": "glue",
+      "col": 1,
+      "row": 0,
+      "label": "Glue Data Catalog",
+      "sub": "기준 스키마",
+      "kind": "store"
+    },
+    {
+      "id": "parquet",
+      "col": 1,
+      "row": 1,
+      "label": "S3 Parquet",
+      "sub": "ymd · hour 파티션",
+      "kind": "store"
+    },
+    {
+      "id": "redshift",
+      "col": 2,
+      "row": 1,
+      "label": "Redshift",
+      "sub": "Spectrum",
+      "kind": "query"
+    },
+    {
+      "id": "airflow",
+      "col": 2,
+      "row": 2,
+      "label": "MWAA (Airflow)",
+      "sub": "집계 스케줄링",
+      "kind": "proc"
+    },
+    {
+      "id": "mart",
+      "col": 3,
+      "row": 2,
+      "label": "RDS (MySQL)",
+      "sub": "데이터 마트",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "glue",
+      "to": "lambda",
+      "label": "스키마",
+      "dashed": true
+    },
+    {
+      "from": "glue",
+      "to": "redshift",
+      "label": "메타정보",
+      "dashed": true
+    },
+    {
+      "from": "lambda",
+      "to": "parquet",
+      "label": "적재"
+    },
+    {
+      "from": "parquet",
+      "to": "redshift",
+      "label": "조회"
+    },
+    {
+      "from": "redshift",
+      "to": "airflow",
+      "label": "집계 결과"
+    },
+    {
+      "from": "airflow",
+      "to": "mart",
+      "label": "적재"
+    }
+  ]
+}

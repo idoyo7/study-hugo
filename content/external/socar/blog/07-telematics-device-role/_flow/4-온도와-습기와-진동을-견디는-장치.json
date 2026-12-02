@@ -1,0 +1,54 @@
+{
+  "caption": "차량의 관제 장치는 영하 20도에서 영상 90도까지의 온도 변화와 습기, 주행 진동을 견뎌야 합니다.",
+  "nodes": [
+    {
+      "id": "temperature",
+      "col": 0,
+      "row": 0,
+      "label": "온도 변화",
+      "sub": "겨울 −20°C · 여름 90°C",
+      "kind": "src"
+    },
+    {
+      "id": "humidity",
+      "col": 0,
+      "row": 1,
+      "label": "습기",
+      "sub": "비 오는 날",
+      "kind": "src"
+    },
+    {
+      "id": "vibration",
+      "col": 0,
+      "row": 2,
+      "label": "진동",
+      "sub": "차량 주행 중",
+      "kind": "src"
+    },
+    {
+      "id": "device",
+      "col": 1,
+      "row": 1,
+      "label": "관제 장치",
+      "sub": "AEC-Q100 등 인증\n또는 규격 이상 성능",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "temperature",
+      "to": "device",
+      "label": "노출"
+    },
+    {
+      "from": "humidity",
+      "to": "device",
+      "label": "노출"
+    },
+    {
+      "from": "vibration",
+      "to": "device",
+      "label": "전달"
+    }
+  ]
+}

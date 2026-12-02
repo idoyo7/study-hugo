@@ -1,0 +1,92 @@
+{
+  "caption": "각 차량은 Chunk 1의 Check-Out 뒤 Chunk 2를 Check-In하므로, 한 차량에서 한 번에 하나의 Chunk만 순서대로 처리됩니다.",
+  "participants": [
+    {
+      "id": "gateway",
+      "label": "Mongo 게이트웨이"
+    },
+    {
+      "id": "checkin",
+      "label": "Check-In 큐"
+    },
+    {
+      "id": "publisher",
+      "label": "이벤트 발행 서버"
+    },
+    {
+      "id": "checkout",
+      "label": "Check-Out 큐"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "gateway",
+        "checkout"
+      ],
+      "lines": [
+        "원문 Mongo 예시의 차량별 Chunk",
+        "A: 1·2·3 / B: 1·2 / C: 1·2·3·4",
+        "아래는 A 차량의 순차 처리 경로"
+      ]
+    },
+    {
+      "msg": [
+        "gateway",
+        "checkin"
+      ],
+      "label": "A 차량 Chunk 1",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "checkin",
+        "publisher"
+      ],
+      "label": "Chunk 1 처리 대상",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "publisher",
+        "checkout"
+      ],
+      "label": "Chunk 1 처리 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "checkout",
+        "gateway"
+      ],
+      "label": "A 차량 Chunk 1 완료",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "gateway",
+        "checkin"
+      ],
+      "label": "A 차량 Chunk 2",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "checkin",
+        "publisher"
+      ],
+      "label": "Chunk 2 처리 대상",
+      "dashed": true
+    },
+    {
+      "note": [
+        "gateway",
+        "checkout"
+      ],
+      "lines": [
+        "Check-In 만료 정책으로 무한 대기 방지",
+        "애플리케이션의 멱등성 있는 처리"
+      ]
+    }
+  ]
+}

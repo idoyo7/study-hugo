@@ -1,0 +1,67 @@
+{
+  "caption": "정합성 검사에서는 지점 진입 뒤 도착·출발이, 지점 도착 뒤 출발·주행 멈춤·종료가 오는지처럼 선행 이벤트별 허용 조합을 확인합니다.",
+  "nodes": [
+    {
+      "id": "enter",
+      "col": 0,
+      "row": 0,
+      "label": "지점 진입",
+      "kind": "src"
+    },
+    {
+      "id": "arrive",
+      "col": 1,
+      "row": 0,
+      "label": "지점 도착",
+      "kind": "proc"
+    },
+    {
+      "id": "stop",
+      "col": 2,
+      "row": 0,
+      "label": "주행 멈춤",
+      "kind": "proc"
+    },
+    {
+      "id": "leave",
+      "col": 0,
+      "row": 1,
+      "label": "지점 출발",
+      "kind": "proc"
+    },
+    {
+      "id": "end",
+      "col": 1,
+      "row": 1,
+      "label": "주행 종료",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "enter",
+      "to": "arrive",
+      "label": "허용 후행"
+    },
+    {
+      "from": "enter",
+      "to": "leave",
+      "label": "허용 후행"
+    },
+    {
+      "from": "arrive",
+      "to": "leave",
+      "label": "허용 후행"
+    },
+    {
+      "from": "arrive",
+      "to": "stop",
+      "label": "허용 후행"
+    },
+    {
+      "from": "arrive",
+      "to": "end",
+      "label": "허용 후행"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "caption": "신규 차량 단말과 서버는 AWS IoT Core를 중개자로 두고 상태 정보와 차량 제어 명령을 주고받습니다.",
+  "participants": [
+    {
+      "id": "device",
+      "label": "차량 내 서비스 단말"
+    },
+    {
+      "id": "broker",
+      "label": "AWS IoT Core"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "device",
+        "broker",
+        "server"
+      ],
+      "lines": [
+        "상태 보고와 제어의 전달 경로를 표시하며",
+        "두 흐름 사이의 발생 순서를 뜻하지 않음"
+      ]
+    },
+    {
+      "msg": [
+        "device",
+        "broker"
+      ],
+      "label": "상태 정보"
+    },
+    {
+      "msg": [
+        "broker",
+        "server"
+      ],
+      "label": "상태 정보"
+    },
+    {
+      "msg": [
+        "server",
+        "broker"
+      ],
+      "label": "제어 명령"
+    },
+    {
+      "msg": [
+        "broker",
+        "device"
+      ],
+      "label": "제어 명령"
+    }
+  ]
+}

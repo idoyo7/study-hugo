@@ -1,0 +1,54 @@
+{
+  "caption": "조회 부하는 읽기 DB를 늘리는 scale out으로 분산하며, 그림의 읽기 DB 세 개는 원문의 확장 개념을 나타냅니다.",
+  "nodes": [
+    {
+      "id": "master",
+      "col": 0,
+      "row": 1,
+      "label": "쓰기 DB",
+      "sub": "master DB",
+      "kind": "store"
+    },
+    {
+      "id": "read-a",
+      "col": 1,
+      "row": 0,
+      "label": "읽기 DB",
+      "sub": "slave DB",
+      "kind": "store"
+    },
+    {
+      "id": "read-b",
+      "col": 1,
+      "row": 1,
+      "label": "읽기 DB",
+      "sub": "slave DB",
+      "kind": "store"
+    },
+    {
+      "id": "read-c",
+      "col": 1,
+      "row": 2,
+      "label": "읽기 DB",
+      "sub": "slave DB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "master",
+      "to": "read-a",
+      "label": "부하 분산"
+    },
+    {
+      "from": "master",
+      "to": "read-b",
+      "label": "부하 분산"
+    },
+    {
+      "from": "master",
+      "to": "read-c",
+      "label": "부하 분산"
+    }
+  ]
+}

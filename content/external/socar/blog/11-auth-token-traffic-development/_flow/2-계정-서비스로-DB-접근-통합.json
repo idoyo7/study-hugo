@@ -1,0 +1,64 @@
+{
+  "caption": "개별 서비스는 인증 처리를 계정 서비스에 위임하고, 계정 서비스 한 곳에서 DB 접근을 담당합니다.",
+  "nodes": [
+    {
+      "id": "main",
+      "col": 0,
+      "row": 0,
+      "label": "메인 서비스",
+      "kind": "src"
+    },
+    {
+      "id": "php",
+      "col": 0,
+      "row": 1,
+      "label": "PHP 레거시",
+      "sub": "서비스 3개",
+      "kind": "src"
+    },
+    {
+      "id": "other",
+      "col": 0,
+      "row": 2,
+      "label": "기타 레거시",
+      "kind": "src"
+    },
+    {
+      "id": "accounts",
+      "col": 1,
+      "row": 1,
+      "label": "계정 서비스",
+      "sub": "인증 토큰 로직 통합",
+      "kind": "proc"
+    },
+    {
+      "id": "db",
+      "col": 2,
+      "row": 1,
+      "label": "MemberDB",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "accounts",
+      "label": "인증 요청"
+    },
+    {
+      "from": "php",
+      "to": "accounts",
+      "label": "인증 요청"
+    },
+    {
+      "from": "other",
+      "to": "accounts",
+      "label": "인증 요청"
+    },
+    {
+      "from": "accounts",
+      "to": "db",
+      "label": "DB 접근"
+    }
+  ]
+}
