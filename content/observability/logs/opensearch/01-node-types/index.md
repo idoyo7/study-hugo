@@ -124,6 +124,30 @@ OI2 warm은 로컬 NVMe의 80%를 캐시에 할당하며, 캐시 용량의 다�
 | oi2.4xlarge | 16 / 128GiB | 3,750GB | 3,000GB | 15,000GB |
 | oi2.8xlarge | 32 / 256GiB | 7,500GB | 6,000GB | 30,000GB |
 
+## 인스턴스 종합표
+
+노드 한 대를 기준으로 용도, 디스크 종류, 맡을 수 있는 로그 양을 모았습니다. `맡을 수 있는 원본`은 디스크를 가득 채웠을 때의 값이며, hot은 레플리카 1개를 포함해 계산했습니다.
+
+| 용도 | 인스턴스 | 디스크 종류 | vCPU / 메모리 | 최대 저장 용량 | 맡을 수 있는 원본 | 월 요금 | 비고 |
+|---|---|---|---|---|---|---|---|
+| hot | m8g.2xlarge | EBS 볼륨(gp3) | 8 / 32GiB | 3TiB | 1.03TiB | $962 |  |
+| hot | r8g.2xlarge | EBS 볼륨(gp3) | 8 / 64GiB | 6TiB | 2.07TiB | $1,544 |  |
+| hot | om2.2xlarge | EBS 볼륨(gp3) + S3 사본 | 8 / 32GiB | 3TiB | 1.03TiB | $975 | S3 요금 별도 |
+| hot | or2.2xlarge | EBS 볼륨(gp3) + S3 사본 | 8 / 64GiB | 6TiB | 2.07TiB | $1,560 | S3 요금 별도 |
+| hot | r8gd.2xlarge | 로컬 디스크(NVMe) | 8 / 64GiB | 0.43TiB | 0.15TiB | $856 |  |
+| hot | i7i.2xlarge | 로컬 디스크(NVMe) | 8 / 64GiB | 1.71TiB | 0.59TiB | $1,034 |  |
+| hot | i8g.2xlarge | 로컬 디스크(NVMe) | 8 / 64GiB | 1.71TiB | 0.59TiB | $940 |  |
+| hot | i8g.4xlarge | 로컬 디스크(NVMe) | 16 / 128GiB | 3.41TiB | 1.18TiB | $1,881 |  |
+| hot | i8ge.2xlarge | 로컬 디스크(NVMe) | 8 / 64GiB | 4.55TiB | 1.57TiB | $1,305 |  |
+| warm | ultrawarm1.medium | S3 + 로컬 캐시 | 2 / 15.25GiB | 1.5TiB | 1.36TiB | $204 | S3 요금 별도 |
+| warm | ultrawarm1.large | S3 + 로컬 캐시 | 16 / 122GiB | 20TiB | 18.2TiB | $2,295 | S3 요금 별도 |
+| warm | oi2.2xlarge | S3 + 로컬 캐시 | 8 / 64GiB | 6.8TiB | 6.2TiB | $1,001 | S3 요금 별도. 서울 리전 미출시. 도쿄 요금 |
+| warm | oi2.8xlarge | S3 + 로컬 캐시 | 32 / 256GiB | 27.3TiB | 24.8TiB | $4,003 | S3 요금 별도. 서울 리전 미출시. 도쿄 요금 |
+
+EBS 볼륨을 쓰는 인스턴스의 월 요금에는 최대 용량의 gp3 요금이 들어 있습니다. OI2는 hot으로도 쓸 수 있습니다. 하루 로그 양과 저장 기간으로 노드 수를 구하는 과정은 [아키텍처와 용량 계산]({{< relref "/observability/logs/opensearch/03-sizing-architecture/index.md" >}})에 있습니다.
+
+> 참고: 2026년 12월 기준입니다. 리전 출시 여부와 요금은 2026-12-10 AWS 요금표에서 확인했으며, 비고에 따로 적지 않은 인스턴스는 서울 리전 온디맨드 요금입니다.
+
 ## 선택 조건
 
 | 상황 | 먼저 시험할 구성 |
