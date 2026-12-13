@@ -25,7 +25,7 @@ linkTitle: "장기 보관"
 
 > 자매 챕터: [VictoriaMetrics Deep Dive]({{< relref "/observability/metrics/victoriametrics/_index.md" >}}) — 이 챕터의 VM 아카이브안이 쓰는 streamAggr·vmsingle·vmbackup·MetricsQL의 내부 동작은 그쪽에서 다룹니다.
 
-## 전제 (사용자 확정)
+## 보관 조건 {#전제-사용자-확정}
 
 - 목적은 과거 장애 재조사용 400d 보관입니다. 어떤 메트릭이 필요할지 미리 고를 수 없으니 전 메트릭 커버리지가 조건입니다.
 - 5m 해상도는 >90d 구간에서 허용합니다 — 이 한 줄에서 비용이 자릿수로 달라집니다.
@@ -51,9 +51,9 @@ linkTitle: "장기 보관"
 | 시나리오 | 형태 | 비용 규모 |
 |---|---|---|
 | ① | raw 30s × 400d | $1,600+/mo |
-| ② (← 본 건 확정) | raw 90d + 전 메트릭 5m 집계 400d | $400~500/mo |
+| ② 권장 | raw 90d + 전 메트릭 5m 집계 400d | $400~500/mo |
 
-본 건은 ②를 전제로 깔고 들어가므로 남는 질문은 하나입니다. "VM OSS엔 downsampling이 없는데 5m을 누가 만드나" — 후보는 streamAggr(VM 아카이브안) 아니면 Thanos compactor(Thanos안)입니다. Mimir는 downsampling 자체가 없어 탈락입니다.
+90일이 지난 데이터에 5m 해상도를 허용하면 ②를 고를 수 있습니다. 남는 질문은 하나입니다. "VM OSS엔 downsampling이 없는데 5m을 누가 만드나" — 후보는 streamAggr(VM 아카이브안) 아니면 Thanos compactor(Thanos안)입니다. Mimir는 downsampling 자체가 없어 탈락입니다.
 
 **축 2: 어디에 저장하나** — VM은 S3를 쿼리 가능한 primary 스토리지로 지원하지 않습니다. VM 계열은 EBS 위입니다. 서울 단가가 `sc1 < S3 Standard < st1 < gp3` 순이라 "S3라서 싸다"는 전제부터 성립하지 않습니다. 단가는 문제가 아니고 내구성 모델과 운영 컴포넌트 수에서 차이가 납니다.
 

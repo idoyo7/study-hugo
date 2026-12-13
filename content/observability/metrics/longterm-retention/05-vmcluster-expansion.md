@@ -55,7 +55,7 @@ url: "/monitoring/longterm-retention/05-vmcluster-expansion/"
 |---|---|
 | gp3 단가 $0.0912 | **sc1의 5.2배** — 장애 재조사용 아카이브에 SSD 성능은 불필요 |
 | RF2 | 아카이브에 실시간 이중화 불필요 — 백업 사본으로 충분 |
-| raw 30s | >90d 구간은 **5m이면 충분**(사용자 확정) |
+| raw 30s | >90d 구간은 **5m이면 충분** |
 
 비싼 이유는 **gp3 단가 × RF2**의 곱입니다. 이 중 단가 축은 [06 스토리지 단가]({{< relref "/observability/metrics/longterm-retention/06-storage-pricing.md" >}})가, "5m이면 충분한데 왜 raw를 버리는가"라는 해상도 축은 [07 핵심논점]({{< relref "/observability/metrics/longterm-retention/07-streamaggr-vs-downsampling.md" >}})이 각각 정면으로 다룹니다. 세 과잉을 `sc1 × RF1 × 5m 집계`로 한꺼번에 걷어낸 것이 VM 아카이브안이고 확장안 대비 약 70%를 절감합니다([02 VM 아카이브]({{< relref "/observability/metrics/longterm-retention/02-vm-archive.md" >}})).
 

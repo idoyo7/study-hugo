@@ -74,7 +74,7 @@ streamAggr는 output을 1~2개로 제한하면 샘플 볼륨이 raw의 10~30%로
 Q1. >90d 구간에도 raw 30s가 필수인가? (규제·감사 등)
  ├─ 예 → 예산 허용: 단순 확장 ($1,642+) / 비용 우선: VM raw 아카이브 (RF1 sc1/st1 + vmbackup, $485~787)
  │        S3 내구성·사후 재계산이 필수면: Thanos-raw400d (~$680~800 + 컴포넌트 4종)
- └─ 아니오, 5m 허용 (← 본 건 확정)
+ └─ 아니오, 5m 허용
      Q2. 신규 스택(Thanos) 상시 운영 여력이 있는가? (hashring·compactor halt·캐시 계층)
       ├─ 없음/최소화 원함 → VM 아카이브안
       └─ 있음 → Q3. raw의 사후 재계산 보험 + S3 내구성이 집계 확정 리스크보다 중요한가?
@@ -86,7 +86,7 @@ Q1. >90d 구간에도 raw 30s가 필수인가? (규제·감사 등)
                   raw 400d S3 + Kafka 운영을 수용할 때만 별도 검토.
 ```
 
-본 건은 Q1=아니오(5m 허용 확정) → Q2=최소화 원함 → **VM 아카이브안**으로 흐릅니다. MetricsQL 보존까지 VM 아카이브안을 가중합니다([쿼리·운영 컴포넌트]({{< relref "/observability/metrics/victoriametrics/concepts/05-query-and-ops-components/index.md" >}})의 MetricsQL 기능은 Thanos/Mimir의 PromQL 전용 경로에서 상실됩니다).
+5m 해상도를 허용하고 새 스택 운영을 최소화하려면 **VM 아카이브안**이 맞습니다. MetricsQL을 계속 써야 한다면 이 선택의 이유가 더 커집니다([쿼리·운영 컴포넌트]({{< relref "/observability/metrics/victoriametrics/concepts/05-query-and-ops-components/index.md" >}})의 MetricsQL 기능은 Thanos/Mimir의 PromQL 전용 경로에서 상실됩니다).
 
 ## 시나리오 ② 비용 종합 비교표 (VM아카이브/Thanos/Mimir/확장/확장+Ent)
 

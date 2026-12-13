@@ -127,7 +127,7 @@ CUA를 구현할 때 개발자가 만드는 것은 이 반복 과정입니다. �
 
 기존 Anthropic 코드를 옮긴다면 모델 교체보다 도구 형식을 먼저 확인해야 합니다. Opus 5.5와 Sonnet 5.5는 Claude API와 Google Cloud에서 툴셋 형식만 받습니다. `computer_20251124`를 보내면 400 오류가 납니다. 마이그레이션에는 `tools` 항목 교체, 결과마다 `toolset_name` 반환, 스크린샷 직접 리사이즈가 포함됩니다. Bedrock에서 5.5 모델이 이전 형식을 받는지는 자료의 서술이 엇갈려 재확인이 필요합니다.
 
-OpenAI는 API와 제품 설명의 확인 수준이 다릅니다. API 가이드와 모델 문서는 developers.openai.com에서 직접 확인했습니다. ChatGPT agent·Work 관련 1차 페이지 일부는 조사 환경에서 403으로 막혀 제품 설명은 2차 보도에 의존했습니다. 플랜별 사용 한도도 확인하지 못했습니다.
+OpenAI 관련 내용은 출처에 따라 확실한 정도가 다릅니다. API와 모델 설명은 OpenAI 개발자 문서가 근거이고, ChatGPT agent·Work의 제품 설명은 2차 보도가 근거입니다. 플랜별 사용 한도는 확인되지 않았습니다.
 
 가중치가 공개된 모델을 직접 띄우는 선택지도 있습니다. OSWorld-Verified 공식 시트의 오픈 웨이트 최고 점수는 Holo3-35B-A3B의 82.56%입니다. 같은 회사의 모델도 라이선스는 다릅니다. Holo4-27B는 비상업 라이선스인 CC-BY-NC-4.0이고, Holo4-35B-A3B는 Apache-2.0입니다. Microsoft는 Fara1.5를 스크린샷만으로 웹을 조작하는 소형 모델로 소개합니다. 공개 점수는 모델마다 다른 하네스와 스텝 한도에서 나온 결과이므로, 가중치를 내려받는 것만으로 같은 성능이 보장되지는 않습니다.
 
@@ -152,7 +152,7 @@ OpenAI는 API와 제품 설명의 확인 수준이 다릅니다. API 가이드�
 | Browserbase·Browser Use Cloud | Developer $20/월(100시간, 초과 $0.12/h) / 약 $0.02/브라우저-시간 | 각 사 가격 페이지·README | `Ⓥ` |
 | API 마이그레이션 작업 | `tools` 항목 교체, 결과마다 `toolset_name` 반환, 스크린샷 직접 리사이즈 | — | `✓` |
 | 인젝션 탐지 설정 | Gemini API는 `enable_prompt_injection_detection`으로 활성화. Anthropic은 기본 활성화된 분류기를 끄려면 지원팀에 요청 | Gemini API, Anthropic | `✓` |
-| OpenAI 자료 접근 | 제품 관련 1차 문서 일부가 403으로 차단되어 2차 출처로 확인. API 가이드와 모델 문서는 developers.openai.com에서 직접 확인 | 2차 출처, developers.openai.com | `≈ / ✓` |
+| OpenAI 자료 접근 | 제품 설명은 2차 출처, API 가이드와 모델 문서는 developers.openai.com 기준 | 2차 출처, developers.openai.com | `≈ / ✓` |
 | 오픈 웨이트 최고 점수 | OSWorld-Verified 공식 시트에서 Holo3-35B-A3B 82.56%, 활성 파라미터 3B, 오픈 웨이트 1위 | OSWorld-Verified 공식 시트 | `Ⓑ` |
 | Fara1.5 조작 방식 | 스크린샷만으로 웹을 조작하는 소형 모델 | Microsoft | `Ⓥ` |
 | Anthropic API 제공 방식 | 개발자 환경에서 툴셋 사용, 일반 tool use 요금 | — | `✓` |
@@ -228,7 +228,7 @@ Google은 Gemini 2.5 Computer Use를 UI 테스트에 배포했다고 발표했�
 | Copilot Studio 샘플 | 송장 이관, 재고 입력. 문서의 대표 용도는 데이터 입력·송장 처리·데이터 추출 | Computer use in Copilot Studio | `✓` |
 | Nova Act 서비스 카드 | 4대 용도 중 하나가 QA 테스트. 초기 고객 90%+ 종단 신뢰도는 벤더 주장 | AWS Service Card, [AWS 블로그](https://aws.amazon.com/blogs/aws/build-reliable-ai-agents-for-ui-workflow-automation-with-amazon-nova-act-now-generally-available) | `✓ / Ⓥ` |
 | ChatGPT agent 확인 정책 | 권한 편집 100.0%, 고위험 커뮤니케이션 발송 99.9%, 금융 거래 완료 100.0% 확인 요청. 전체 confirmation recall 91.0% | [ChatGPT agent system card](https://deploymentsafety.openai.com/chatgpt-agent) | `✓` |
-| takeover | 로그인·결제·CAPTCHA에서 사용자에게 조작을 넘김. 1차 페이지는 403이라 2차 보도로만 확인 | 2차 보도 | `≈` |
+| takeover | 로그인·결제·CAPTCHA에서 사용자에게 조작을 넘김. 2차 보도 기준 | 2차 보도 | `≈` |
 | SRE 비교 대상 | Azure SRE Agent는 마크다운 런북 기반(블로그), Managed Agents SRE 쿡북은 Skill·bash·사람 승인 PR | Microsoft 블로그, Claude 쿡북 | `Ⓥ / ✓` |
 | HackWorld | 취약 웹앱 36개(11개 프레임워크·7개 언어), 최고 Claude 3.7 Sonnet 평균 10.18%. 실패 원인은 도구 선택·출력 파싱·복구 실패 등 | arXiv 2510.12200 | `Ⓑ` |
 | 반론 근거 | ACM 자동 갱신 등 API·관리형 경로가 있는 작업은 CUA 대상이 아님. InfoQ 보도는 검색 요약으로만 확인 | 검색 요약 | `Σ` |
@@ -424,7 +424,7 @@ CAPTCHA도 우회 대상이 아닙니다. Claude in Chrome과 Gemini는 우회�
 |---|---|---|---|
 | Claude for Chrome 파일럿 | 123 케이스·29 시나리오, 완화책 없는 자율 모드 23.6% → 완화 후 11.2%. 브라우저 특화 공격 4종 35.7% → 0%. 123/29는 2차 요약에서 나옴 | [Claude for Chrome](https://claude.com/blog/claude-for-chrome) | `Ⓥ` |
 | 인젝션 방어 연구 | Opus 4.5, 내부 적응형 Best-of-N 공격자(환경당 100회 시도) 약 1%. 방어 3축: RL 견고성 학습, 비신뢰 콘텐츠 분류기 스캔, 사람 레드팀 | [Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) | `Ⓥ` |
-| Chrome GA | 전문 레드팀 기준, 추가 방어 없이 도달한 공격 성공률 Opus 5 3.8%. probe+분류기 적용 시 Sonnet 5·Opus 5·Mythos 5 0%, Fable 5 0.3%. 성공한 공격은 모두 저심각도 시나리오. Opus 4.5 수치는 17.6%와 16.7%가 엇갈려 본문에서 제외 | Claude in Chrome GA | `Ⓥ` |
+| Chrome GA | 전문 레드팀 기준, 추가 방어 없이 도달한 공격 성공률 Opus 5 3.8%. probe+분류기 적용 시 Sonnet 5·Opus 5·Mythos 5 0%, Fable 5 0.3%. 성공한 공격은 모두 저심각도 시나리오. Opus 4.5 수치는 17.6%와 16.7%로 엇갈림 | Claude in Chrome GA | `Ⓥ` |
 | 지원 문서 수치 | 현재 구성의 내부 테스트 성공률 0.08% 미만. 측정 모델·조건 불명 | [Using Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely) | `✓ ?` |
 | RedTeamCUA | RTC-Bench 864건, 성공률 Claude 3.7 Sonnet 42.9%, Claude 4.5 Sonnet 60%(최고), Operator 7.6%(최저). 시도율 최대 92.5% | [RedTeamCUA](https://arxiv.org/abs/2505.21936) | `Ⓑ` |
 | ChatGPT agent 저항률 | 무관 지시(텍스트 브라우저) 99.5%, 무관 지시(시각 브라우저) 95%, 맥락 내 데이터 유출 78%, 능동 유출 67% | ChatGPT agent system card | `✓` |
@@ -547,8 +547,8 @@ README는 코딩 에이전트라면 Playwright CLI와 스킬 조합이 MCP보다
 
 ## 10. 확인하지 못한 것
 
-- OpenAI 1차 문서(openai.com, help.openai.com)는 이 조사 환경에서 403으로 막혔습니다. ChatGPT agent·Work의 제품 설명, Operator 출시일, takeover·watch mode 원문, 플랜별 사용 한도는 2차 출처로만 확인했습니다. GPT-6 Astra와 GPT-6.1 Sol의 출시일과 OSWorld 2.0 수치도 2차 출처에 의존했습니다.
-- Claude in Chrome GA 글의 Opus 4.5 수치는 조사 중 가져온 결과가 17.6%와 16.7%로 엇갈려 본문에서 제외했습니다.
+- ChatGPT agent·Work의 제품 설명, Operator 출시일, takeover·watch mode, 플랜별 사용 한도는 2차 출처가 근거입니다. GPT-6 Astra와 GPT-6.1 Sol의 출시일과 OSWorld 2.0 수치도 마찬가지입니다. OpenAI 1차 문서와 다를 수 있습니다.
+- Claude in Chrome GA 글의 Opus 4.5 공격 성공률은 17.6%와 16.7% 가운데 어느 값이 맞는지 불명확합니다.
 - 플랫폼·SRE 업무에 CUA를 실제로 쓴 공개 사례와 수치는 찾지 못했습니다. 확인한 SRE 에이전트는 모두 API·CLI 기반이었습니다. 고객지원의 상담원 화면 조작과 QA 전용 SaaS의 정량 사례도 찾지 못했습니다.
 - OSWorld 2.0·2.1에서 신형 모델(Opus 5.5, Fable 5.1, GPT-6 계열)의 이진 완료율은 확인하지 못했습니다. Holo4-27B의 61.7%와 Simular Sai 73%가 부분 점수인지 이진 완료율인지도 불명확합니다. 과제당 출력 토큰 244K가 평균인지 합인지 역시 확인하지 못했습니다.
 - StateAct 논문(arXiv 2607.22798)은 원문을 보지 못했고 요약 기사로만 확인했습니다. Opus 5 시스템 카드의 인젝션 수치도 2차 보도에서만 확인했습니다.
