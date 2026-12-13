@@ -10,7 +10,7 @@ url: "/logging/opensearch/02-ingestion-and-retention/"
 
 # 02 Amazon Data Firehose와 OpenSearch Ingestion의 로그 수집 경로와 보존 설계
 
-로그를 Amazon OpenSearch Service에 넣을 때 고를 수 있는 관리형 경로는 Amazon Data Firehose와 Amazon OpenSearch Ingestion(이하 OSI)입니다. 두 경로의 기능과 과금 방식을 비교하고, AWS 아키텍처 검토에서 자주 제시하는 보존·복제·이전 권고의 적용 조건을 살펴봅니다. 근거는 2026년 12월 13일에 확인한 AWS 문서입니다. S3에서 도메인으로 넣는 intelligent ingestion은 이 시점에 서울 리전을 지원하지 않아 다루지 않습니다. 성능을 직접 측정하지는 않았습니다.
+로그를 Amazon OpenSearch Service에 넣을 때 고를 수 있는 관리형 경로는 Amazon Data Firehose와 Amazon OpenSearch Ingestion(이하 OSI)입니다. 두 경로의 기능과 과금 방식을 비교하고, AWS 아키텍처 검토에서 자주 제시하는 보존·복제·이전 권고의 적용 조건을 살펴봅니다. 근거는 2026년 12월 13일에 확인한 AWS 문서입니다. S3에서 도메인으로 넣는 intelligent ingestion은 서울 리전에서 쓸 수 없습니다.
 
 ## 두 수집 경로의 구조
 
@@ -42,13 +42,13 @@ OCU 하나는 메모리 약 15GiB와 vCPU 2개로 구성됩니다. AWS가 제시
 
 ### Firehose 버퍼 간격과 색인 부하
 
-Firehose 할당량 문서와 일부 자료는 버퍼 간격의 하한을 60초로 설명합니다. 이 글은 OpenSearch 목적지에 0초 설정을 허용하는 버퍼 설정 문서와 API 레퍼런스를 따릅니다. 0초로 설정하면 몇 초 안에 전달하지만, S3 백업에는 이 설정을 쓸 수 없습니다.
+OpenSearch 목적지의 버퍼 간격은 0초부터 설정할 수 있습니다. 0초로 설정하면 몇 초 안에 전달하지만, S3 백업에는 이 설정을 쓸 수 없습니다.
 
 간격이 짧아지면 bulk 요청의 크기는 줄고 횟수는 늘어납니다. OR 계열 데이터 노드의 권장 bulk 크기는 10MB 안팎이고 refresh 간격은 최소 10초입니다. 버퍼를 0초로 낮춘 만큼 로그가 검색에 나타나는 시점도 빨라지지는 않습니다. 검색이 수십 초 늦어도 되는 로그라면 버퍼 크기를 10MB 이상으로 잡고 간격을 조절하는 편이 색인에 유리합니다.
 
 ### OSI 영구 버퍼와 중복 제거
 
-OSI 영구 버퍼는 여러 가용 영역의 디스크에 로그를 보관해 유실을 줄입니다. 재전송된 로그가 같은 로그인지는 판별하지 않습니다. 영구 버퍼가 멱등성을 높인다는 설명은 로그 보관과 중복 제거를 혼동한 것입니다. 중복을 막으려면 수집기가 이벤트마다 고유한 필드를 넣고, OSI 싱크에서 그 필드를 `document_id`로 지정해야 합니다.
+OSI 영구 버퍼는 여러 가용 영역의 디스크에 로그를 보관해 유실을 줄입니다. 재전송된 로그가 같은 로그인지는 판별하지 않습니다. 영구 버퍼만으로는 중복이 제거되지 않습니다. 중복을 막으려면 수집기가 이벤트마다 고유한 필드를 넣고, OSI 싱크에서 그 필드를 `document_id`로 지정해야 합니다.
 
 ```yaml
 sink:
@@ -77,7 +77,7 @@ Firehose에서 AWS가 로그용으로 권장하는 OpenSearch 생성 ID를 쓰�
 | 유입이 간헐적이거나 아주 적음 | Firehose | OSI는 유입이 없어도 최소 OCU만큼 과금 |
 | OpenSearch가 몇 시간 멈춘 뒤에도 자동으로 적재 재개 | OSI 영구 버퍼 또는 앞단의 Kinesis·Kafka | Firehose 재시도는 기본 설정 범위에서 최대 2시간. 이후 S3로 간 문서는 직접 다시 적재해야 함 |
 
-전처리나 여러 목적지가 필요하지 않으면 Firehose를 유지하라는 권고는 기능 면에서 타당합니다. 비용은 레코드 크기에 따라 유리한 경로가 바뀝니다. 하루 1TiB를 가정한 비교는 [아키텍처와 용량 계산]({{< relref "/observability/logs/opensearch/03-sizing-architecture/index.md" >}})에 있습니다.
+전처리나 여러 목적지가 필요하지 않으면 기능 면에서는 Firehose로 충분합니다. 비용은 레코드 크기에 따라 유리한 경로가 바뀝니다. 하루 1TiB를 가정한 비교는 [아키텍처와 용량 계산]({{< relref "/observability/logs/opensearch/03-sizing-architecture/index.md" >}})에 있습니다.
 
 OSI에서 서로 다른 OpenSearch 도메인 두 곳에 쓰려면 파이프라인을 두 개 만들어야 합니다. 파이프라인당 고유 OpenSearch 싱크 할당량은 늘릴 수 없습니다.
 
@@ -110,7 +110,7 @@ OpenSearch Dashboards에서 S3를 직접 조회하는 방식은 가끔 찾아보
 
 ### 샤드 크기와 인덱스 분할 기준
 
-인덱스별 프라이머리 샤드 수는 다음 식으로 계산합니다. AWS 문서의 식을 로그 인덱스에 맞춰 옮겼습니다.
+인덱스별 프라이머리 샤드 수는 다음 식으로 계산합니다. AWS 문서의 샤드 수 계산식과 같습니다.
 
 ```text
 프라이머리 샤드 수 ≈ 인덱스 하나의 원본 크기 × 1.1 ÷ 목표 샤드 크기
@@ -136,7 +136,7 @@ Firehose의 OpenSearch 목적지 업데이트 API에는 VPC 설정 항목이 없
 | 항목 | 확인한 내용 |
 |---|---|
 | 확인 시점 | 2026-12-13 |
-| Firehose 버퍼 | 버퍼 설정 문서와 API 레퍼런스는 0~900초, 할당량 문서는 60~900초. 앞의 두 문서를 기준으로 사용 |
+| Firehose 버퍼 | 버퍼 설정 문서와 API 레퍼런스는 0~900초, 할당량 문서는 60~900초로 서로 다름 |
 | Firehose 재시도 | 설정 범위는 0~7,200초. AWS Support에 요청하면 더 늘릴 수 있다는 안내가 있음. Direct PUT 데이터는 최대 24시간 보관 |
 | Firehose VPC 변경 | `AmazonopensearchserviceDestinationUpdate`에 `VpcConfiguration`이 없다는 점을 근거로 판단. 실제 변경은 시험하지 않음 |
 | OSI 종단 간 확인 응답 | 기능 개요에는 S3 소스만 지원한다고 기재. Kinesis와 MSK 연동 문서에도 같은 설정의 예시가 있으므로 사용할 소스의 문서와 실제 동작을 함께 확인할 것 |
