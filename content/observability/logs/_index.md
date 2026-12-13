@@ -31,7 +31,7 @@ linkTitle: "로그"
 | 결정 | 질문 | 결론 |
 |---|---|---|
 | **D1. istio 로그 부활** | PLG를 살릴까, VictoriaLogs로 갈까 | 즉시·저위험 → **VictoriaLogs** |
-| **D2. OpenSearch 뚱뚱함** | 90d/160TB EFK를 어떻게 다이어트하나 | 강한 YES → **tail 이전 + in-place RI/OR 최적화** |
+| **D2. OpenSearch 뚱뚱함** | 장기 보존 EFK를 어떻게 다이어트하나 | 강한 YES → **tail 이전 + in-place RI/OR 최적화** |
 | **D3. RUM 내재화** | Datadog RUM 2배 인상, 빼올까 | **웹 YES / 모바일 NO** |
 | **D4. 단일 통합 저장소** | ClickHouse로 로그+트레이스+RUM 다 합칠까 | 가능하나 **최후에** ("earn it last") |
 
@@ -44,7 +44,7 @@ linkTitle: "로그"
 | 레이어 | 흔한 현재 모습 | 중복도 | 진단 |
 |---|---|---|---|
 | 수집 에이전트 | Datadog agent + fluent-bit + (방치된) promtail | 3중 | 통합 1순위 |
-| 로그 저장 | Datadog logs(7d) + OpenSearch(90d) + (죽은) Loki | 3중 | 최대 비용처 |
+| 로그 저장 | Datadog logs + OpenSearch + (죽은) Loki | 3중 | 최대 비용처 |
 | 메트릭 | Datadog infra + VictoriaMetrics 클러스터 | 2중 | VM은 잘 운영 중 — 확장 기반 |
 | APM/트레이스 | Datadog 단독 | 1중 | 당분간 유지 |
 | RUM (웹/모바일) | Datadog 단독 | 1중 | RWoL 재요율로 ~2배 인상 |
