@@ -7,7 +7,9 @@
 - `content/observability/logs/opensearch/`(공개 URL `/logging/opensearch/`)를 새로 만들고 로깅 색인에서 잇습니다. 1편은 hot·warm 노드의 저장 방식(EBS, 로컬 NVMe, OR·OM·OI 최적화형)과 UltraWarm·OI2 warm의 스펙을 다룹니다. 2편은 Firehose와 OpenSearch Ingestion을 비교하고 흔한 아키텍처 권고를 공식 문서로 확인합니다.
 - 근거는 2026-12-13에 AWS 개발자 가이드, 발표문, 공개 가격표(OpenSearch Service 2026-12-10 발행본)로 확인했습니다. 서울 리전 가격표에 OI2가 없어 본문 표에 "없음"으로 적었습니다. 비용 예시는 모두 가상 값이고 직접 측정한 성능은 없습니다.
 - 두 편이 길다는 저자 의견에 따라 기능 설명과 계산을 나눴습니다. 요금, 서울 제공 여부, 인스턴스별 커버리지, 용량 계산은 새 3편 `03-sizing-architecture`로 옮기고 하루 원본 1TiB, hot 14일, warm 100일이라는 가정 하나로 다시 계산했습니다.
-- 도식은 flow 다섯 장입니다. Claude 초안 → Astra(`gpt-6-astra`, xhigh, `--sandbox read-only`) 재작성 → 수치·URL·shortcode 기계 대조 순으로 만들었습니다.
+- 3편에는 산정 순서와 공식, 서울 단가, OR2·OM2의 레플리카별 시뮬레이션, i8ge 크기별 비교, gp3 용량별 요금과 성능이 들어 있습니다.
+- 1편 아래에 하위 문서 두 편을 두었습니다. `01-1`은 OR·OM·OI, `01-2`는 UltraWarm이 일반 EC2+EBS보다 나은 이유와 맞지 않는 경우를 다룹니다. 1편은 `_index.md`로 바뀌었고 공개 URL은 같습니다.
+- 도식은 flow 일곱 장과 seq 한 장입니다. Claude 초안 → Astra(`gpt-6-astra`, xhigh, `--sandbox read-only`) 재작성 → 수치·URL·shortcode 기계 대조 순으로 만들었습니다.
 
 ## 2026-12-02 — Meta 엔지니어링 블로그 인프라 글 61편 요약과 도식 추가
 

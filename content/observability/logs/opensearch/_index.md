@@ -13,7 +13,7 @@ cascade:
 
 ## 이 분류에서 찾기 {#section-navigation}
 
-- [01 hot·warm 인스턴스의 저장 방식과 선택 기준]({{< relref "/observability/logs/opensearch/01-node-types/index.md" >}})
+- [01 hot·warm 인스턴스의 저장 방식과 선택 기준]({{< relref "/observability/logs/opensearch/01-node-types/_index.md" >}})
 - [02 Firehose와 OpenSearch Ingestion의 수집 경로와 보존 설계]({{< relref "/observability/logs/opensearch/02-ingestion-and-retention/index.md" >}})
 - [03 하루 1TiB 로그로 계산하는 아키텍처와 인스턴스 커버리지]({{< relref "/observability/logs/opensearch/03-sizing-architecture/index.md" >}})
 

@@ -1,0 +1,17 @@
+{
+  "caption": "일반 인스턴스에서는 프라이머리와 레플리카가 같은 문서를 각각 색인하고, 데이터는 두 노드의 볼륨에만 남습니다.",
+  "font": 1.2,
+  "nodes": [
+    { "id": "C", "col": 0, "row": 0, "label": "bulk 요청", "kind": "src" },
+    { "id": "P", "col": 1, "row": 0, "label": "프라이머리", "sub": "색인 1회", "kind": "proc" },
+    { "id": "R", "col": 1, "row": 1, "label": "레플리카", "sub": "색인 1회 더", "kind": "proc" },
+    { "id": "V1", "col": 2, "row": 0, "label": "EBS 볼륨", "sub": "노드 A", "kind": "store" },
+    { "id": "V2", "col": 2, "row": 1, "label": "EBS 볼륨", "sub": "노드 B", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "C", "to": "P", "label": "문서" },
+    { "from": "P", "to": "R", "label": "문서 전달" },
+    { "from": "P", "to": "V1" },
+    { "from": "R", "to": "V2" }
+  ]
+}

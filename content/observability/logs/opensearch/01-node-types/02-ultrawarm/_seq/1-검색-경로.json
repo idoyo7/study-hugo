@@ -1,0 +1,23 @@
+{
+  "caption": "UltraWarm은 필요한 데이터가 로컬 캐시에 있으면 바로 답하고, 없으면 S3에서 읽어 캐시에 남긴 뒤 답합니다.",
+  "participants": [
+    { "id": "D", "label": "Dashboards" },
+    { "id": "U", "label": "UltraWarm 노드" },
+    { "id": "L", "label": "로컬 캐시" },
+    { "id": "S", "label": "S3" }
+  ],
+  "steps": [
+    { "msg": ["D", "U"], "label": "1. 지난 로그 검색" },
+    { "msg": ["U", "L"], "label": "2. 캐시 확인" },
+    { "alt": "캐시에 있음", "steps": [
+        { "msg": ["L", "U"], "label": "3. 데이터", "dashed": true }
+      ],
+      "elseLabel": "캐시에 없음",
+      "elseSteps": [
+        { "msg": ["U", "S"], "label": "3. 필요한 데이터 읽기" },
+        { "msg": ["S", "L"], "label": "4. 캐시에 저장", "dashed": true },
+        { "msg": ["L", "U"], "label": "5. 데이터", "dashed": true }
+      ] },
+    { "msg": ["U", "D"], "label": "6. 검색 결과", "dashed": true }
+  ]
+}

@@ -96,7 +96,7 @@ OSI에서 서로 다른 OpenSearch 도메인 두 곳에 쓰려면 파이프라�
 
 ### OR 계열의 레플리카 수
 
-OR1·OR2 같은 OpenSearch 최적화 인스턴스는 데이터를 S3에 동기 복사하며, AWS는 이 구조의 내구성을 11 9s로 설명합니다. 인스턴스별 저장 구조와 스펙은 [hot·warm 인스턴스 선택]({{< relref "/observability/logs/opensearch/01-node-types/index.md" >}})에서 다룹니다.
+OR1·OR2 같은 OpenSearch 최적화 인스턴스는 데이터를 S3에 동기 복사하며, AWS는 이 구조의 내구성을 11 9s로 설명합니다. 인스턴스별 저장 구조와 스펙은 [hot·warm 인스턴스 선택]({{< relref "/observability/logs/opensearch/01-node-types/_index.md" >}})에서 다룹니다.
 
 노드를 잃으면 S3 사본으로 데이터를 복구할 수 있습니다. 그러나 레플리카가 없는 샤드는 복구가 끝날 때까지 검색과 색인을 받지 못하고, 인덱스는 red가 됩니다. 문서는 복구 시간이 데이터양에 따라 달라진다고 설명합니다. AWS 모범 사례에서는 인덱스마다 레플리카를 하나 이상 권장하며, Multi-AZ with Standby 구성에는 둘 이상이 필요합니다.
 

@@ -1,0 +1,17 @@
+{
+  "caption": "최적화 인스턴스에서는 프라이머리만 색인해 S3에 올리고, 레플리카는 완성된 세그먼트를 S3에서 내려받습니다.",
+  "font": 1.2,
+  "nodes": [
+    { "id": "C", "col": 0, "row": 0, "label": "bulk 요청", "kind": "src" },
+    { "id": "P", "col": 1, "row": 0, "label": "프라이머리", "sub": "색인 1회", "kind": "proc" },
+    { "id": "R", "col": 1, "row": 1, "label": "레플리카", "sub": "색인 없음", "kind": "proc" },
+    { "id": "V1", "col": 2, "row": 0, "label": "로컬 저장소", "sub": "EBS 또는 NVMe", "kind": "store" },
+    { "id": "S", "col": 2, "row": 1, "label": "S3", "sub": "세그먼트 · translog", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "C", "to": "P", "label": "문서" },
+    { "from": "P", "to": "V1" },
+    { "from": "P", "to": "S", "label": "동기 복사" },
+    { "from": "S", "to": "R", "label": "세그먼트" }
+  ]
+}

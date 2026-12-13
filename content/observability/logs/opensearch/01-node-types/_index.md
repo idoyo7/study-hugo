@@ -14,6 +14,11 @@ url: "/logging/opensearch/01-node-types/"
 
 2026-12-10 요금표 기준으로 서울 리전에는 OI2가 없어 warm 노드로 UltraWarm만 고를 수 있습니다.
 
+## 하위 문서
+
+- [01-1 OR·OM·OI 인스턴스와 일반 EC2+EBS의 차이]({{< relref "/observability/logs/opensearch/01-node-types/01-optimized-instances/index.md" >}})
+- [01-2 UltraWarm 인스턴스와 일반 EC2+EBS의 차이]({{< relref "/observability/logs/opensearch/01-node-types/02-ultrawarm/index.md" >}})
+
 ## 계층별 노드 역할
 
 | 노드 | 하는 일 | 데이터 위치 | 고를 수 있는 인스턴스 |
@@ -139,6 +144,7 @@ OI2 warm은 로컬 NVMe의 80%를 캐시에 할당하며, 캐시 용량의 다�
 | hot | i8g.2xlarge | 로컬 디스크(NVMe) | 8 / 64GiB | 1.71TiB | 0.59TiB | $940 |  |
 | hot | i8g.4xlarge | 로컬 디스크(NVMe) | 16 / 128GiB | 3.41TiB | 1.18TiB | $1,881 |  |
 | hot | i8ge.2xlarge | 로컬 디스크(NVMe) | 8 / 64GiB | 4.55TiB | 1.57TiB | $1,305 |  |
+| hot | i8ge.3xlarge | 로컬 디스크(NVMe) | 12 / 96GiB | 6.82TiB | 2.35TiB | $1,957 |  |
 | warm | ultrawarm1.medium | S3 + 로컬 캐시 | 2 / 15.25GiB | 1.5TiB | 1.36TiB | $204 | S3 요금 별도 |
 | warm | ultrawarm1.large | S3 + 로컬 캐시 | 16 / 122GiB | 20TiB | 18.2TiB | $2,295 | S3 요금 별도 |
 | warm | oi2.2xlarge | S3 + 로컬 캐시 | 8 / 64GiB | 6.8TiB | 6.2TiB | $1,001 | S3 요금 별도. 서울 리전 미출시. 도쿄 요금 |
