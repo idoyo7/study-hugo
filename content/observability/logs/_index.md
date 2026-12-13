@@ -74,6 +74,6 @@ linkTitle: "로그"
 | [Vector · ClickHouse 파이프라인]({{< relref "/observability/logs/09-vector-clickhouse-pipeline/index.md" >}}) | 수집 경로(Fluent Bit·Firehose)를 Vector로 바꾸는 네 가지 방법, ClickHouse 적재 구성과 이중 적재 이행 |
 | [로그 스택 통합 비교]({{< relref "/observability/logs/10-log-stack-comparison/index.md" >}}) | OpenSearch·Loki·VictoriaLogs·ClickHouse를 앱 로그와 Istio 액세스 로그 기준으로 같은 축에 놓고 조건별 선택 기준을 정리(2026-10-22 기준) |
 | [로그 스택 수집 벤치마크]({{< relref "/observability/logs/11-log-ingestion-benchmark/index.md" >}}) | VictoriaMetrics가 2026년 10월 공개한 VictoriaLogs·Loki·Elasticsearch·OpenSearch·SigNoz·ClickStack 단일 노드 수집 벤치마크 요약. 최대 수집량·CPU·메모리·디스크 수치, 결과가 달라진 이유, 수치를 읽을 때 감안할 조건 |
-| [OpenSearch 로그 클러스터]({{< relref "/observability/logs/opensearch/_index.md" >}}) | Amazon OpenSearch Service의 hot·warm 노드와 인스턴스 선택, Firehose·OpenSearch Ingestion 수집 경로(2026-12-13 기준) |
+| [OpenSearch 로그 클러스터]({{< relref "/observability/logs/opensearch/_index.md" >}}) | Amazon OpenSearch Service의 hot·warm 노드와 인스턴스 선택, Firehose·OpenSearch Ingestion 수집 경로, 하루 1TiB를 가정한 용량·비용 계산(2026-12-13 기준) |
 
 > **근거 표기 범례**: `✓` 확인됨(1차 출처 검증) · `≈` 추정 · `Ⓥ` 벤더 주장 · `?` 미확인 · `Ⓑ` 퍼블릭 벤치마크 · `Σ` 종합 판단. `⁽ ⁾`는 부가 설명, `✓/≈`처럼 병기하면 혼재를 뜻합니다.

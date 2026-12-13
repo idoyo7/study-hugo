@@ -1,16 +1,16 @@
 ---
-title: "Amazon Data Firehose와 OpenSearch Ingestion의 로그 수집 경로와 보존 설계"
-linkTitle: "수집 경로와 보존 설계"
-description: "Firehose와 OpenSearch Ingestion의 기능·한도·과금을 비교하고 수집 경로를 고르는 조건을 살핀다. 보존·복제·이전 권고를 AWS 문서와 대조하고 서울 리전 단가로 가상 비용을 계산한다."
+title: "02 Amazon Data Firehose와 OpenSearch Ingestion의 로그 수집 경로와 보존 설계"
+linkTitle: "02 수집 경로와 보존 설계"
+description: "Firehose와 OpenSearch Ingestion의 기능·한도·과금 방식을 비교하고 수집 경로를 고르는 조건을 살핀다. 보존·복제·이전 권고를 AWS 문서와 대조한다."
 date: 2026-12-13
 lastmod: 2026-12-13
 weight: 2
 url: "/logging/opensearch/02-ingestion-and-retention/"
 ---
 
-# Amazon Data Firehose와 OpenSearch Ingestion의 로그 수집 경로와 보존 설계
+# 02 Amazon Data Firehose와 OpenSearch Ingestion의 로그 수집 경로와 보존 설계
 
-로그를 Amazon OpenSearch Service에 넣을 때 고를 수 있는 관리형 경로는 Amazon Data Firehose와 Amazon OpenSearch Ingestion(이하 OSI)입니다. 두 경로의 기능과 비용을 비교하고, AWS 아키텍처 검토에서 자주 제시하는 보존·복제·이전 권고의 적용 조건을 살펴봅니다. 근거는 2026년 12월 13일에 확인한 AWS 문서와 서울 리전 가격표입니다. 성능을 직접 측정하지는 않았습니다.
+로그를 Amazon OpenSearch Service에 넣을 때 고를 수 있는 관리형 경로는 Amazon Data Firehose와 Amazon OpenSearch Ingestion(이하 OSI)입니다. 두 경로의 기능과 과금 방식을 비교하고, AWS 아키텍처 검토에서 자주 제시하는 보존·복제·이전 권고의 적용 조건을 살펴봅니다. 근거는 2026년 12월 13일에 확인한 AWS 문서입니다. S3에서 도메인으로 넣는 intelligent ingestion은 이 시점에 서울 리전을 지원하지 않아 다루지 않습니다. 성능을 직접 측정하지는 않았습니다.
 
 ## 두 수집 경로의 구조
 
@@ -77,7 +77,7 @@ Firehose에서 AWS가 로그용으로 권장하는 OpenSearch 생성 ID를 쓰�
 | 유입이 간헐적이거나 아주 적음 | Firehose | OSI는 유입이 없어도 최소 OCU만큼 과금 |
 | OpenSearch가 몇 시간 멈춘 뒤에도 자동으로 적재 재개 | OSI 영구 버퍼 또는 앞단의 Kinesis·Kafka | Firehose 재시도는 기본 설정 범위에서 최대 2시간. 이후 S3로 간 문서는 직접 다시 적재해야 함 |
 
-전처리나 여러 목적지가 필요하지 않으면 Firehose를 유지하라는 권고는 기능 면에서 타당합니다. 비용 차이도 작을지는 레코드 크기를 따져야 합니다. 뒤의 가상 계산에서는 유입량이 같아도 레코드가 1KB일 때와 5KB일 때 유리한 경로가 바뀝니다.
+전처리나 여러 목적지가 필요하지 않으면 Firehose를 유지하라는 권고는 기능 면에서 타당합니다. 비용은 레코드 크기에 따라 유리한 경로가 바뀝니다. 하루 1TiB를 가정한 비교는 [아키텍처와 용량 계산]({{< relref "/observability/logs/opensearch/03-sizing-architecture/index.md" >}})에 있습니다.
 
 OSI에서 서로 다른 OpenSearch 도메인 두 곳에 쓰려면 파이프라인을 두 개 만들어야 합니다. 파이프라인당 고유 OpenSearch 싱크 할당량은 늘릴 수 없습니다.
 
@@ -131,46 +131,12 @@ Firehose의 OpenSearch 목적지 업데이트 API에는 VPC 설정 항목이 없
 
 자동 스냅샷은 시간마다 생성됩니다. 이전이나 장기 보관용 스냅샷은 자신의 S3 버킷을 수동 스냅샷 리포지터리로 등록해 관리합니다. 리포지터리 하나에 쓰기 권한을 가진 도메인은 하나여야 하며, 버킷에 Glacier 수명 주기 규칙을 설정하면 안 됩니다. 스냅샷 실행은 ISM이나 Snapshot Management로 자동화합니다.
 
-## 서울 리전 제공 여부와 단가
-
-| 기능 | 서울 리전(2026-12-13 확인) | 온디맨드 단가 |
-|---|---|---|
-| Firehose, Direct PUT·Kinesis 소스 | 제공 | 첫 500TB $0.036/GB |
-| Firehose VPC 전달 | 제공 | $0.01/GB, AZ마다 $0.013/시간 |
-| Firehose Parquet·ORC 변환 | 제공 | $0.022/GB |
-| OpenSearch Ingestion | 제공 | $0.266/OCU-시간 |
-| S3 직접 쿼리 | 제공 | $0.293/OCU-시간 |
-| UltraWarm | 제공 | medium $0.279/시간, large $3.144/시간, 저장 $0.026/GB-월 |
-| OR1·OR2·OM2 데이터 노드 | 제공 | [hot·warm 인스턴스 선택]({{< relref "/observability/logs/opensearch/01-node-types/index.md" >}}) 참고 |
-| OI2 데이터 노드 | 서울 리전 없음(가격표에 항목 없음) | — |
-| OpenSearch 3.3 이상의 쓰기 가능한 warm 계층 | 서울 리전 없음(warm 노드가 OI2 전용) | — |
-| S3에서 도메인으로 넣는 intelligent ingestion | 서울 리전 없음(지원 목록에 없음) | — |
-
-### 수집 비용의 가상 계산
-
-아래 값은 실제 사용량과 무관한 가상 계산입니다. 하루 100GB, 한 달 30일(720시간), 변환 없음, VPC 도메인 전달, AZ 세 곳을 가정했습니다.
-
-| 구성 | 계산 | 월 비용 |
-|---|---|---|
-| Firehose, 레코드 5KB | 3,000GB × $0.036 + VPC $58.08 | $166.08 |
-| Firehose, 레코드 1KB | 15,000GB × $0.036 + VPC $58.08 | $598.08 |
-| OSI 2 OCU | 2 × 720시간 × $0.266 | $383.04 |
-| OSI 4 OCU, 영구 버퍼 사용 | 4 × 720시간 × $0.266 | $766.08 |
-
-하루 100GB는 평균 초당 1.1MiB에 해당하므로, 간단한 파이프라인이라면 2 OCU의 처리 범위 안입니다. 영구 버퍼를 쓰면 OCU를 연산과 버퍼에 1:1로 나눠 쓰므로 같은 연산 용량을 확보하는 데 두 배를 잡았습니다. 유입이 몰릴 때의 최대치와 프로세서 부하에 따라 필요한 OCU는 더 늘어납니다.
-
-Firehose는 OpenSearch로 보낼 레코드가 한 줄짜리 JSON 객체여야 합니다. 여러 로그를 한 레코드로 묶어 5KB 올림 과금을 피하기도 어렵습니다.
-
-UltraWarm 노드 수와 월 요금 계산은 [warm 110TiB 가정의 hot·warm 기간 설계]({{< relref "/observability/logs/opensearch/01-node-types/index.md#warm-110tib" >}})에 있습니다.
-
 {{< details title="근거와 확인 조건" closed="true" >}}
 
 | 항목 | 확인한 내용 |
 |---|---|
-| 확인 시점 | 2026-12-13. 가격표 게시 시각은 OpenSearch Service·Firehose 2026-12-10 |
-| 가격 | 서울(ap-northeast-2) 온디맨드. 세금, 데이터 전송, S3 요청, Lambda, OpenSearch 데이터 노드 비용은 계산에서 제외. 1TB는 1,000GB로 계산 |
+| 확인 시점 | 2026-12-13 |
 | Firehose 버퍼 | 버퍼 설정 문서와 API 레퍼런스는 0~900초, 할당량 문서는 60~900초. 앞의 두 문서를 기준으로 사용 |
-| Firehose VPC 비용 | 3,000GB × $0.01 + AZ 3곳 × 720시간 × $0.013 = $58.08 |
 | Firehose 재시도 | 설정 범위는 0~7,200초. AWS Support에 요청하면 더 늘릴 수 있다는 안내가 있음. Direct PUT 데이터는 최대 24시간 보관 |
 | Firehose VPC 변경 | `AmazonopensearchserviceDestinationUpdate`에 `VpcConfiguration`이 없다는 점을 근거로 판단. 실제 변경은 시험하지 않음 |
 | OSI 종단 간 확인 응답 | 기능 개요에는 S3 소스만 지원한다고 기재. Kinesis와 MSK 연동 문서에도 같은 설정의 예시가 있으므로 사용할 소스의 문서와 실제 동작을 함께 확인할 것 |
@@ -178,7 +144,6 @@ UltraWarm 노드 수와 월 요금 계산은 [warm 110TiB 가정의 hot·warm �
 | 날짜 경계의 중복 | 문서 ID가 인덱스 안에서만 유일하다는 동작에 근거한 추론. 별도 재현 시험은 하지 않음 |
 | 레플리카 0의 영향 | OR 문서의 red 인덱스 자동 복구 설명과 OpenSearch Service 모범 사례를 종합. 복구 시간은 측정하지 않음 |
 | OR2 전환 | 기존 도메인은 OpenSearch 2.15 이상, 새 도메인은 2.11 이상. 전환 뒤 일반 인스턴스로 되돌릴 수 없다고 문서에 명시 |
-| OI2 | 서울 가격표에 OI2 인스턴스 항목이 없는 것을 근거로 판단 |
 
 {{< /details >}}
 

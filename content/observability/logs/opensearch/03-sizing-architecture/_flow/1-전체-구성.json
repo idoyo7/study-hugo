@@ -1,0 +1,25 @@
+{
+  "caption": "로그는 Firehose를 거쳐 hot에 14일 머문 뒤 warm으로 옮겨져 100일 동안 같은 Dashboards에서 검색되고, 색인에 실패한 로그만 S3 백업에 남습니다.",
+  "font": 1.2,
+  "nodes": [
+    { "id": "C", "col": 0, "row": 0, "label": "로그 수집기", "sub": "하루 1TiB", "kind": "src" },
+    { "id": "F", "col": 1, "row": 0, "label": "Firehose", "sub": "평균 12MiB/s", "kind": "proc" },
+    { "id": "B", "col": 1, "row": 1, "label": "S3 백업", "sub": "색인 실패분", "kind": "store" },
+    { "id": "H", "col": 2, "row": 0, "label": "hot 10대", "sub": "저장 14일", "kind": "store" },
+    { "id": "W", "col": 2, "row": 1, "label": "warm 6대", "sub": "저장 100일", "kind": "store" },
+    { "id": "D", "col": 3, "row": 0, "label": "Dashboards", "sub": "최근 114일 검색", "kind": "sink" },
+    { "id": "S", "col": 3, "row": 1, "label": "S3", "sub": "warm 원본 110TiB", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "C", "to": "F", "label": "PUT" },
+    { "from": "F", "to": "H", "label": "bulk" },
+    { "from": "F", "to": "B", "label": "실패분", "dashed": true },
+    { "from": "H", "to": "W", "label": "ISM" },
+    { "from": "H", "to": "D", "label": "조회" },
+    { "from": "W", "to": "D", "label": "조회" },
+    { "from": "W", "to": "S", "label": "읽기" }
+  ],
+  "groups": [
+    { "id": "dom", "label": "OpenSearch 도메인", "members": ["H", "W"] }
+  ]
+}

@@ -1,16 +1,18 @@
 ---
-title: "Amazon OpenSearch Service hot·warm 인스턴스의 저장 방식과 선택 기준"
-linkTitle: "hot·warm 인스턴스 선택"
-description: "Amazon OpenSearch Service hot·warm 노드의 역할과 저장 방식, UltraWarm·OI2 스펙, 2026년 12월 서울 리전의 인스턴스 제공 여부와 요금 비교"
+title: "01 Amazon OpenSearch Service hot·warm 인스턴스의 저장 방식과 선택 기준"
+linkTitle: "01 hot·warm 인스턴스 선택"
+description: "Amazon OpenSearch Service hot·warm 노드의 역할과 저장 방식, OR·OM·OI 최적화 인스턴스의 특징, UltraWarm과 쓰기 가능한 OI2 warm의 차이"
 date: 2026-12-13
 lastmod: 2026-12-13
 weight: 1
 url: "/logging/opensearch/01-node-types/"
 ---
 
-# Amazon OpenSearch Service hot·warm 인스턴스의 저장 방식과 선택 기준
+# 01 Amazon OpenSearch Service hot·warm 인스턴스의 저장 방식과 선택 기준
 
-로그는 적재 직후에 쓰기와 검색이 집중되고, 시간이 지나면 가끔 조회하는 데이터가 됩니다. Amazon OpenSearch Service는 이런 사용 패턴에 맞춰 데이터 노드를 hot과 warm으로 나눕니다. 이 글의 인스턴스 제공 여부와 요금은 2026-12-10 요금표를 기준으로 합니다. 이 시점에 서울 리전에는 OI2가 없어 warm 노드로 UltraWarm만 고를 수 있습니다.
+로그는 적재 직후에 쓰기와 검색이 집중되고, 시간이 지나면 가끔 조회하는 데이터가 됩니다. Amazon OpenSearch Service는 이런 사용 패턴에 맞춰 데이터 노드를 hot과 warm으로 나눕니다. 이 글은 노드별 저장 방식과 기능을 비교합니다. 인스턴스별로 맡을 수 있는 로그 양과 요금은 [아키텍처와 용량 계산]({{< relref "/observability/logs/opensearch/03-sizing-architecture/index.md" >}})에서 다룹니다.
+
+2026-12-10 요금표 기준으로 서울 리전에는 OI2가 없어 warm 노드로 UltraWarm만 고를 수 있습니다.
 
 ## 계층별 노드 역할
 
@@ -23,7 +25,7 @@ url: "/logging/opensearch/01-node-types/"
 
 UltraWarm을 사용하려면 전용 마스터가 필요합니다. cold는 UltraWarm을 켠 도메인에서만 사용할 수 있습니다.
 
-## hot 노드의 저장 방식과 용량 계산
+## hot 노드의 저장 방식
 
 {{< flow src="_flow/1-hot-저장-위치.json" />}}
 
@@ -44,16 +46,6 @@ Graviton 3·4의 EBS형과 C7i·M7i·R7i는 gp3만 지원합니다. r8g의 2xlar
 적재와 병합으로 디스크를 계속 읽고 쓰는 도메인에는 I 계열이 맞습니다. 같은 8 vCPU·64GiB라도 i8g의 저장 용량은 1,875GB, i8ge는 5,000GB입니다. r8gd는 474GB로, 용량보다 메모리가 중요한 작업에 가깝습니다.
 
 노드가 사라지면 로컬 디스크의 데이터도 사라집니다. 다른 노드에 사본을 남기도록 레플리카를 1개 이상 둡니다.
-
-### 최소 저장 용량 계산
-
-EBS형과 NVMe형의 최소 저장 용량은 AWS의 간이 공식으로 계산합니다.
-
-```text
-원본 크기 × (1 + 레플리카 수) × 1.45
-```
-
-원본이 1TB이고 레플리카가 1개라면 hot 스토리지는 2.9TB가 필요합니다. 계수 1.45에는 색인 오버헤드 10%, Linux 예약 공간 5%, 서비스 예약 공간 20%가 들어 있습니다.
 
 ## OR·OM·OI 최적화 인스턴스
 
@@ -89,12 +81,9 @@ UltraWarm은 S3의 인덱스를 로컬 캐시로 읽는 노드입니다. 인덱�
 | vCPU | 2 | 16 |
 | 메모리 | 15.25GiB | 122GiB |
 | 다룰 수 있는 S3 용량 | 1.5TiB | 20TiB |
-| vCPU당 S3 용량 | 0.75TiB | 1.25TiB |
-| 서울 온디맨드 | $0.279/시간 | $3.144/시간 |
-| 730시간 요금 | 약 $204 | 약 $2,295 |
 | 예약 인스턴스 | 없음 | 없음 |
 
-노드 요금 외에 실제 S3 저장량에 따른 관리형 스토리지 요금이 붙습니다. 서울 요금은 GB당 월 $0.026입니다. 로컬 캐시 크기는 AWS 문서에서 확인하지 못했습니다.
+노드 요금 외에 실제 S3 저장량에 따른 관리형 스토리지 요금이 붙습니다. 로컬 캐시 크기는 AWS 문서에서 확인하지 못했습니다.
 
 S3가 내구성을 맡으므로 저장 용량은 프라이머리 크기만 계산합니다. AWS 예시에서는 프라이머리가 20GiB이고 레플리카가 1개인 인덱스가 hot에서 약 58GiB, UltraWarm에서 20GiB를 씁니다.
 
@@ -135,86 +124,6 @@ OI2 warm은 로컬 NVMe의 80%를 캐시에 할당하며, 캐시 용량의 다�
 | oi2.4xlarge | 16 / 128GiB | 3,750GB | 3,000GB | 15,000GB |
 | oi2.8xlarge | 32 / 256GiB | 7,500GB | 6,000GB | 30,000GB |
 
-## 서울 리전 제공 여부와 요금
-
-| 인스턴스 | 쓰임 | 서울 | 도쿄 |
-|---|---|---|---|
-| m8g, r8g, r7g | hot, EBS | 있음 | 있음 |
-| i8g, i8ge | hot, 로컬 NVMe | 있음 | 있음 |
-| OR1, OR2, OM2 | hot, 최적화형 | 있음 | 있음 |
-| OI2 | hot과 쓰기 가능한 warm | **없음** | 있음 |
-| ultrawarm1 | warm | 있음 | 있음 |
-
-2025년 12월 OI2 발표문에 나온 12개 리전에도 서울은 포함되지 않았습니다. 지원 리전은 추가될 수 있으므로 도입 시점에 요금표를 다시 확인합니다.
-
-### hot 노드 한 대의 월 요금
-
-서울 온디맨드 기준입니다. EBS형에는 i8g의 로컬 용량에 맞춰 1,875GB gp3를 붙였습니다.
-
-| 인스턴스 | vCPU / 메모리 | 저장 용량 | 인스턴스 | gp3 | 합계 |
-|---|---|---|---|---|---|
-| m8g.2xlarge | 8 / 32GiB | EBS 1,875GB | $535 | $261 | $796 |
-| om2.2xlarge | 8 / 32GiB | EBS 1,875GB | $548 | $261 | $809 + S3 |
-| r8g.2xlarge | 8 / 64GiB | EBS 1,875GB | $689 | $261 | $950 |
-| or2.2xlarge | 8 / 64GiB | EBS 1,875GB | $705 | $261 | $966 + S3 |
-| i8g.2xlarge | 8 / 64GiB | NVMe 1,875GB | $940 | 포함 | $940 |
-| i8ge.2xlarge | 8 / 64GiB | NVMe 5,000GB | $1,305 | 포함 | $1,305 |
-
-필요한 용량이 1,875GB보다 작으면 EBS형이 저렴합니다. 노드마다 이 용량을 채워 쓴다면 NVMe형도 비교할 만합니다. OR2와 OM2의 S3 요금은 GB당 월 $0.026입니다.
-
-### warm 1TB를 맡기는 노드 요금
-
-각 노드가 다룰 수 있는 최대 용량을 모두 쓴 조건입니다. 두 방식에 공통으로 붙는 S3 저장 요금은 제외했습니다.
-
-| 노드 | 리전 | 온디맨드 | 1년 예약 | 3년 예약 |
-|---|---|---|---|---|
-| ultrawarm1.medium | 서울 | $123.5 | 없음 | 없음 |
-| ultrawarm1.large | 서울 | $104.4 | 없음 | 없음 |
-| oi2.2xlarge | 서울 | **없음** | **없음** | **없음** |
-| ultrawarm1.large | 도쿄 | $104.4 | 없음 | 없음 |
-| oi2.2xlarge | 도쿄 | $133.4 | $92.1 | $69.4 |
-
-저장 용량을 절반만 쓰면 TB당 노드 요금은 두 배로 늘어납니다.
-
-## warm 110TiB 가정의 hot·warm 기간 설계 {#warm-110tib}
-
-기간을 어떻게 나누느냐에 따라 노드 수가 정해집니다. 계산을 위해 하루에 쌓이는 프라이머리 인덱스를 1TiB, warm에 두는 양을 110TiB로 가정했습니다. 실제 환경의 사용량이 아닌 가상 값입니다.
-
-| 하루 프라이머리 인덱스 | warm 110TiB에 담기는 기간 |
-|---|---|
-| 0.5TiB | 220일 |
-| 1TiB | 110일 |
-| 2TiB | 55일 |
-
-### hot 기간별 노드 수
-
-hot에는 레플리카 1개를 두고 Linux 예약 공간 5%와 서비스 예약 공간 20%를 더합니다. 하루 1TiB가 디스크에서는 약 2.6TiB를 차지합니다.
-
-| hot 기간 | warm 기간 | 필요한 hot 디스크 | i8ge.2xlarge | r8g.2xlarge + gp3 |
-|---|---|---|---|---|
-| 3일 | 110일 | 7.9TiB | 3대, $3,915 | 3대, $3,192 |
-| 7일 | 110일 | 18.4TiB | 5대, $6,524 | 7대, $7,448 |
-| 14일 | 110일 | 36.8TiB | 9대, $11,744 | 13대, $14,206 |
-
-서울 온디맨드 월 요금이며, r8g는 노드마다 gp3를 3TiB까지 붙인다고 잡았습니다. 용량만으로 구한 최소 대수라 적재와 검색에 필요한 CPU는 따로 시험해야 합니다. 노드 장애에 대비한 여유도 들어 있지 않습니다.
-
-hot을 7일에서 14일로 늘리면 hot 요금이 두 배 가까이 됩니다. 최근 며칠만 자주 검색한다면 hot을 줄이고 나머지를 warm에 맡기는 편이 쌉니다. 늦게 들어오는 로그가 있다면 그 기간까지는 hot에 남깁니다.
-
-### warm 110TiB의 노드 구성
-
-UltraWarm에는 레플리카를 따로 계산하지 않습니다. 110TiB를 large의 노드당 용량 20TiB로 나누면 5.5대이므로 6대를 씁니다. 총 120TiB까지 다룰 수 있어 10TiB가 여유로 남습니다.
-
-| 구성 | 리전 | 다룰 수 있는 용량 | 사용률 | vCPU 합계 | 노드 월 요금 |
-|---|---|---|---|---|---|
-| ultrawarm1.large 6대 | 서울 | 120TiB | 92% | 96 | $13,771 |
-| ultrawarm1.medium 74대 | 서울 | 111TiB | 99% | 148 | $15,072 |
-| oi2.8xlarge 5대 | 서울 | **없음** | **없음** | **없음** | **없음** |
-| oi2.8xlarge 5대 | 도쿄 | 136TiB | 81% | 160 | $20,015, 1년 예약 $13,812, 3년 예약 $10,406 |
-
-S3 저장 요금은 서울에서 월 $2,929이 더 붙습니다. 하루 1TiB가 쌓인다면 여유 10TiB는 열흘 치입니다. 유입이 늘거나 보존 기간을 늘릴 계획이 있으면 노드를 더합니다.
-
-hot 7일을 i8ge 5대로, warm을 large 6대로 잡으면 노드와 저장 요금은 월 $23,224입니다. 전용 마스터와 데이터 전송 요금은 빠져 있습니다.
-
 ## 선택 조건
 
 | 상황 | 먼저 시험할 구성 |
@@ -233,9 +142,6 @@ hot 7일을 i8ge 5대로, warm을 large 6대로 잡으면 노드와 저장 요�
 | 항목 | 확인한 내용 |
 |---|---|
 | 요금과 제공 여부 | AWS 공개 가격표 `AmazonES`의 2026-12-10 발행본. 서울 `ap-northeast-2`에는 `oi2.*.search` 항목이 없고 도쿄 `ap-northeast-1`에는 있음 |
-| 월 요금 | 시간당 요금 × 730. gp3는 서울 GB당 월 $0.1391. IOPS·처리량 추가분, 전송, 세금 제외 |
-| TB당 노드 요금 | 월 요금을 다룰 수 있는 최대 용량으로 나눈 값. 1TiB는 1.0995TB로 환산. 예약은 선결제 없음 기준 |
-| 110TiB 가정 | hot 디스크 = 하루 1TiB × 일수 × 2 ÷ 0.95 ÷ 0.8. 1TiB는 프라이머리 인덱스 크기라 색인 오버헤드를 다시 더하지 않음. gp3와 S3는 GiB로 환산해 계산. hot은 최소 3대. OI2 1대는 30,000GB(약 27.3TiB) |
 | OI2 크기 | 지원 인스턴스 문서에는 32xlarge도 있으나 발표문과 가격표는 24xlarge까지 표기. 본문은 발표문과 가격표 기준 |
 | 새로 고침 간격 | 개발자 가이드는 최적화형에서 10초 이상으로 명시. AWS 블로그는 쓰기 가능한 warm의 조건을 5초 이상으로 명시. 본문은 개발자 가이드 기준 |
 | 성능 수치 | AWS 발표문에 실린 내부 벤치마크. 직접 시험한 값은 없음 |
@@ -249,7 +155,6 @@ hot 7일을 i8ge 5대로, warm을 large 6대로 잡으면 노드와 저장 요�
 - [UltraWarm 스토리지](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ultrawarm.html)
 - [멀티 티어 스토리지](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/multi-tier-storage.html)
 - [cold 스토리지](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cold-storage.html)
-- [스토리지 용량 계산](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/bp-storage.html)
 - [할당량과 노드별 최대 용량](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/limits.html)
 - [OR2·OM2 발표](https://aws.amazon.com/about-aws/whats-new/2025/03/aws-or2-om2-instances-opensearch-service/)
 - [OI2 발표](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-opensearch-service-oi2-instances/)
