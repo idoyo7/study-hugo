@@ -1,0 +1,23 @@
+{
+  "caption": "hot 노드는 세 방식 모두 로컬 쪽 디스크에 인덱스를 두지만, OpenSearch 최적화 인스턴스만 같은 데이터를 S3에도 동기로 남깁니다.",
+  "font": 1.2,
+  "nodes": [
+    { "id": "IN", "col": 0, "row": 1, "label": "로그 적재", "sub": "_bulk", "kind": "src" },
+    { "id": "E", "col": 1, "row": 0, "label": "EBS형", "sub": "m8g · r8g", "kind": "proc" },
+    { "id": "N", "col": 1, "row": 1, "label": "NVMe형", "sub": "i8g · i7i", "kind": "proc" },
+    { "id": "O", "col": 1, "row": 2, "label": "최적화형", "sub": "OR2 · OM2 · OI2", "kind": "proc" },
+    { "id": "G", "col": 2, "row": 0, "label": "EBS 볼륨", "sub": "gp3", "kind": "store" },
+    { "id": "D", "col": 2, "row": 1, "label": "로컬 NVMe", "sub": "인스턴스에 포함", "kind": "store" },
+    { "id": "L", "col": 2, "row": 2, "label": "EBS 또는 NVMe", "sub": "OI2만 NVMe", "kind": "store" },
+    { "id": "S", "col": 2, "row": 3, "label": "S3", "sub": "관리형 스토리지", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "IN", "to": "E" },
+    { "from": "IN", "to": "N" },
+    { "from": "IN", "to": "O" },
+    { "from": "E", "to": "G" },
+    { "from": "N", "to": "D" },
+    { "from": "O", "to": "L" },
+    { "from": "O", "to": "S", "label": "동기" }
+  ]
+}

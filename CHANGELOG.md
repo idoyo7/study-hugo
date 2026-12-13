@@ -2,6 +2,12 @@
 
 문서 구조와 공통 동작이 바뀐 작업을 기록합니다. 개별 글의 수정 내역은 Git 이력을 확인합니다.
 
+## 2026-12-13 — 로깅에 OpenSearch 분류 추가
+
+- `content/observability/logs/opensearch/`(공개 URL `/logging/opensearch/`)를 새로 만들고 로깅 색인에서 잇습니다. 1편은 hot·warm 노드의 저장 방식(EBS, 로컬 NVMe, OR·OM·OI 최적화형)과 UltraWarm·OI2 warm의 스펙, warm 110TiB를 가정한 기간·노드 계산을 다룹니다. 2편은 Firehose와 OpenSearch Ingestion을 비교하고 흔한 아키텍처 권고를 공식 문서로 확인합니다.
+- 근거는 2026-12-13에 AWS 개발자 가이드, 발표문, 공개 가격표(OpenSearch Service 2026-12-10 발행본)로 확인했습니다. 서울 리전 가격표에 OI2가 없어 본문 표에 "없음"으로 적었습니다. 비용 예시는 모두 가상 값이고 직접 측정한 성능은 없습니다.
+- 도식은 flow 네 장입니다. Claude 초안 → Astra(`gpt-6-astra`, xhigh, `--sandbox read-only`) 재작성 → 수치·URL·shortcode 기계 대조 순으로 만들었고, 1편의 110TiB 절은 재작성 뒤에 직접 더했습니다.
+
 ## 2026-12-02 — Meta 엔지니어링 블로그 인프라 글 61편 요약과 도식 추가
 
 - Engineering at Meta(engineering.fb.com) 1150편 가운데 2022년 이후 인프라 글 63편을 골라 `content/external/meta/` 아래 여섯 분류(스토리지·데이터베이스, AI 클러스터·하드웨어, 네트워크·시간 동기화, 컴퓨트·용량·런타임, 신뢰성·관측성, 사내 AI 에이전트)로 정리했습니다. 본문이 영상·팟캐스트뿐인 2편(MTIA 발표, Trust But Canary)은 분류 색인에 원문 링크만 둡니다. 광고·추천 모델링과 ML 학습·서빙 플랫폼, 보안·프라이버시, 모바일·웹·영상, 개발 도구, 문화·지속가능성 글은 저자 요청으로 뺐습니다. 기존 `ai-storage-blueprint` 글은 위치와 URL을 그대로 두고 스토리지 색인에서 잇습니다.

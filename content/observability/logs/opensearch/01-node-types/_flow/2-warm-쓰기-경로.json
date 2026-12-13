@@ -1,0 +1,18 @@
+{
+  "caption": "늦게 도착한 로그를 OI2 warm에는 바로 쓸 수 있지만, UltraWarm에 있는 인덱스는 hot으로 되돌린 뒤에 써야 합니다.",
+  "font": 1.2,
+  "nodes": [
+    { "id": "W", "col": 0, "row": 0, "label": "늦게 온 로그", "kind": "src" },
+    { "id": "H", "col": 1, "row": 0, "label": "hot 노드", "sub": "읽기 · 쓰기", "kind": "proc" },
+    { "id": "U", "col": 2, "row": 0, "label": "UltraWarm", "sub": "읽기 전용", "kind": "query" },
+    { "id": "O", "col": 1, "row": 1, "label": "OI2 warm", "sub": "읽기 · 쓰기", "kind": "proc" },
+    { "id": "S", "col": 2, "row": 1, "label": "S3", "sub": "warm 원본", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "W", "to": "H", "label": "되돌린 뒤" },
+    { "from": "W", "to": "O", "label": "바로" },
+    { "from": "H", "to": "U", "label": "이동" },
+    { "from": "U", "to": "S" },
+    { "from": "O", "to": "S" }
+  ]
+}

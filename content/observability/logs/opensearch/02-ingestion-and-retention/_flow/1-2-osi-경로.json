@@ -1,0 +1,18 @@
+{
+  "caption": "OpenSearch Ingestion 파이프라인은 받은 로그를 안에서 가공하고 조건별로 나눠 OpenSearch와 S3에 각각 다른 형식으로 씁니다.",
+  "nodes": [
+    { "id": "push", "col": 0, "row": 0, "label": "로그 수집기", "sub": "HTTP, OTel", "kind": "src" },
+    { "id": "pull", "col": 0, "row": 2, "label": "S3·Kinesis·Kafka", "sub": "pull 소스", "kind": "src" },
+    { "id": "osi", "col": 1, "row": 1, "label": "OSI 파이프라인", "sub": "프로세서, 라우팅", "kind": "proc" },
+    { "id": "os", "col": 2, "row": 0, "label": "OpenSearch 도메인", "sub": "파이프라인당 하나", "kind": "sink" },
+    { "id": "s3", "col": 2, "row": 1, "label": "S3 싱크", "sub": "Parquet, NDJSON", "kind": "store" },
+    { "id": "dlq", "col": 2, "row": 2, "label": "S3 DLQ", "sub": "쓰기 실패 문서", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "push", "to": "osi", "label": "push" },
+    { "from": "pull", "to": "osi", "label": "pull" },
+    { "from": "osi", "to": "os", "label": "bulk" },
+    { "from": "osi", "to": "s3", "label": "파일" },
+    { "from": "osi", "to": "dlq", "label": "실패분", "dashed": true }
+  ]
+}
