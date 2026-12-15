@@ -10,7 +10,7 @@ url: "/study/consensus/03-meerkat/"
 
 # 03 · Cloudflare의 합의 서비스 Meerkat — QuePaxa로 정하는 읽기와 쓰기의 순서
 
-> 근거 자료는 Cloudflare 블로그의 [Introducing Meerkat: an experiment in global consensus](https://blog.cloudflare.com/meerkat-introduction/)(2026-07-08)와 [Choosing QuePaxa, an unusual consensus algorithm](https://blog.cloudflare.com/choosing-quepaxa/)(2026-11-11)입니다. 자료 확인 시점은 2026-12-15이며, 직접 실험한 결과는 없습니다. 리더 선출은 1편 [Raft의 합의 과정 — 리더 선출과 로그 복제, 쓰기가 멈추는 조건]({{< relref "/study/consensus/01-raft/index.md" >}})에서, QuePaxa의 라운드와 각 단계(phase), hedging은 2편 [QuePaxa와 Raft의 차이 — 선거 타임아웃과 hedging]({{< relref "/study/consensus/02-quepaxa/index.md" >}})에서 설명합니다.
+> 근거 자료는 Cloudflare 블로그의 [Introducing Meerkat: an experiment in global consensus](https://blog.cloudflare.com/meerkat-introduction/)(2026-07-08)와 [Choosing QuePaxa, an unusual consensus algorithm](https://blog.cloudflare.com/choosing-quepaxa/)(2026-11-11)입니다. 자료 확인 시점은 2026-12-15이며, 직접 실험한 결과는 없습니다. 리더 선출은 1편 [Raft의 합의 과정 — 리더 선출과 로그 복제, 쓰기가 멈추는 조건]({{< relref "/study/consensus/01-raft/index.md" >}})에서, QuePaxa의 라운드와 각 단계(phase), hedging은 2편 [QuePaxa와 Raft의 차이 — 리더의 역할과 슬롯별 합의]({{< relref "/study/consensus/02-quepaxa/index.md" >}})에서 설명합니다.
 
 2020년 Cloudflare의 코어 스위치 한 대에 부분 장애가 생겼습니다. Cloudflare에 따르면 당시 합의 기반 시스템은 데이터를 잃지 않았지만, 장애를 해결할 때까지 쓰기를 처리하지 못했습니다. 대시보드는 6시간 동안 평소보다 80배 느려졌습니다.
 

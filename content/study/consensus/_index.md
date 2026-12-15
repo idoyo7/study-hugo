@@ -17,7 +17,7 @@ url: "/study/consensus/"
 ## 이 분류에서 찾기 {#section-navigation}
 
 1. [Raft의 합의 과정 — 리더 선출과 로그 복제, 쓰기가 멈추는 조건]({{< relref "/study/consensus/01-raft/index.md" >}}) — term과 RPC, 리더 선출, 로그 복제, 타임아웃과 부분 네트워크 장애
-2. [QuePaxa와 Raft의 차이 — 선거 타임아웃과 hedging]({{< relref "/study/consensus/02-quepaxa/index.md" >}}) — 제안의 우선순위, 라운드의 네 단계, hedging, 비교 표와 보고된 수치
+2. [QuePaxa와 Raft의 차이 — 리더의 역할과 슬롯별 합의]({{< relref "/study/consensus/02-quepaxa/index.md" >}}) — 리더를 먼저 정하는 Raft와 슬롯마다 값을 정하는 QuePaxa, 라운드의 네 phase와 예시, 장애 시간축, hedging, 비교 표
 3. [Cloudflare의 합의 서비스 Meerkat — QuePaxa로 정하는 읽기와 쓰기의 순서]({{< relref "/study/consensus/03-meerkat/index.md" >}}) — 제어 평면 상태의 요구, 로그 슬롯과 읽기의 선형화, 왕복 비용과 완화, 보고된 시험 결과
 4. [Meerkat과 Corrosion — 광역망의 리더 장애와 상태 동기화]({{< relref "/study/consensus/04-wan-failover/index.md" >}}) — 광역망의 Raft 문제, 합의를 지킨 선택과 gossip·CRDT로 간 선택, Corrosion의 장애와 리전 분할
 

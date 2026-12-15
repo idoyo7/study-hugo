@@ -1,0 +1,26 @@
+{
+  "caption": "리더 L과 제안자 P가 기록자 3대에 동시에 제안한 라운드입니다. L은 fast path를 놓치지만 phase 2에서 결정하고, P는 결정하지 못한 채 phase 3에서 L의 제안을 채택합니다.",
+  "participants": [
+    { "id": "L", "label": "리더 L (최고 우선순위)" },
+    { "id": "R1", "label": "기록자 R1" },
+    { "id": "R2", "label": "기록자 R2" },
+    { "id": "R3", "label": "기록자 R3" },
+    { "id": "P", "label": "제안자 P" }
+  ],
+  "steps": [
+    { "msg": ["L", "R1"], "label": "phase 0: 제안 L" },
+    { "msg": ["P", "R2"], "label": "phase 0: 제안 P" },
+    { "msg": ["P", "R3"], "label": "phase 0: 제안 P" },
+    { "msg": ["L", "R2"], "label": "제안 L (P보다 늦게 도착)" },
+    { "msg": ["R2", "L"], "label": "처음 받은 제안은 P", "dashed": true },
+    { "note": ["L"], "lines": ["fast path 불가", "응답 중 최고인 L 채택"] },
+    { "note": ["P"], "lines": ["R2·R3가 처음 받은 P", "P 채택"] },
+    { "msg": ["L", "R2"], "label": "phase 1: L 전파(R1·R2)" },
+    { "msg": ["P", "R3"], "label": "phase 1: P 전파(R2·R3)" },
+    { "note": ["R1", "R3"], "lines": ["보관한 최고 제안", "R1·R2는 L, R3는 P"] },
+    { "msg": ["R2", "L"], "label": "phase 2: 최고는 L", "dashed": true },
+    { "note": ["L"], "lines": ["R1·R2 모두 L", "L로 결정"] },
+    { "msg": ["R2", "P"], "label": "phase 2: 최고는 L", "dashed": true },
+    { "note": ["P"], "lines": ["L ≠ P, 결정 못 함", "phase 3에서 L 채택"] }
+  ]
+}

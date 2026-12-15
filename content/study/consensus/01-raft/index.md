@@ -10,7 +10,7 @@ url: "/study/consensus/01-raft/"
 
 # 01 · Raft의 합의 과정 — 리더 선출과 로그 복제, 쓰기가 멈추는 조건
 
-> 「합의 알고리즘」 1편입니다. Raft 논문 확장판(Ongaro·Ousterhout, 2014)과 Ongaro의 박사논문, 2026-11-22에 확인한 etcd v3.7·Consul v2.1 문서를 바탕으로 합니다. 실험 수치는 논문에서 인용했으며 직접 실험하지 않았습니다. 다음 편은 [QuePaxa와 Raft의 차이 — 선거 타임아웃과 hedging]({{< relref "/study/consensus/02-quepaxa/index.md" >}})입니다.
+> 「합의 알고리즘」 1편입니다. Raft 논문 확장판(Ongaro·Ousterhout, 2014)과 Ongaro의 박사논문, 2026-11-22에 확인한 etcd v3.7·Consul v2.1 문서를 바탕으로 합니다. 실험 수치는 논문에서 인용했으며 직접 실험하지 않았습니다. 다음 편은 [QuePaxa와 Raft의 차이 — 리더의 역할과 슬롯별 합의]({{< relref "/study/consensus/02-quepaxa/index.md" >}})입니다.
 
 ## 명령의 순서를 기록하는 복제 로그
 
@@ -144,7 +144,7 @@ PreVote만으로는 진행이 막히는 경우가 남습니다. 두 사람이 �
 
 Howard와 Abraham은 PreVote와 CheckQuorum을 함께 쓰면 자신들이 다룬 링크 단절 모델에서 liveness가 보장된다고 결론 내립니다. 이때의 보장은 타이밍 가정이 성립하는 구간에서 안정된 리더가 생긴다는 뜻으로 해석할 수 있습니다.
 
-리더가 실제로 멈췄을 때도, 팔로워가 지연을 장애로 오인했을 때도 쓰기가 멈출 수 있다는 점이 2편 [QuePaxa와 Raft의 차이 — 선거 타임아웃과 hedging]({{< relref "/study/consensus/02-quepaxa/index.md" >}})의 출발점입니다.
+리더가 실제로 멈췄을 때도, 팔로워가 지연을 장애로 오인했을 때도 쓰기가 멈출 수 있다는 점이 2편 [QuePaxa와 Raft의 차이 — 리더의 역할과 슬롯별 합의]({{< relref "/study/consensus/02-quepaxa/index.md" >}})의 출발점입니다.
 
 ## 참고 자료
 

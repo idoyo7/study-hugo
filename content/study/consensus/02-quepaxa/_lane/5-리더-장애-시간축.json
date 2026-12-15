@@ -1,0 +1,19 @@
+{
+  "caption": "같은 리더 장애에서 Raft는 선거가 끝날 때까지 쓰기가 멈추고, QuePaxa는 hedging 지연 뒤 다른 제안자가 왕복을 더 써서 쓰기를 이어 갑니다.",
+  "note": "칸은 사건의 순서이며 길이는 실제 시간 비율이 아니다",
+  "axis": { "kind": "category", "cols": ["리더 정상", "리더 멈춤 직후", "대기가 끝난 뒤", "리더가 다시 정해진 뒤"] },
+  "lanes": [
+    { "label": "Raft", "sub": "리더 필수", "segments": [
+      { "col": 0, "label": "쓰기 진행", "sub": "왕복 1번", "kind": "proc" },
+      { "col": 1, "label": "쓰기 중단", "sub": "선거 타임아웃 대기", "kind": "query", "style": "hatch" },
+      { "col": 2, "label": "쓰기 중단", "sub": "선거, 표가 갈리면 반복", "kind": "query", "style": "hatch" },
+      { "col": 3, "label": "쓰기 재개", "sub": "새 리더, 왕복 1번", "kind": "proc" }
+    ] },
+    { "label": "QuePaxa", "sub": "리더 선택", "segments": [
+      { "col": 0, "label": "쓰기 진행", "sub": "리더 fast path, 왕복 1번", "kind": "proc" },
+      { "col": 1, "label": "요청 보류", "sub": "hedging 지연", "kind": "query", "w": 0.4, "style": "hatch" },
+      { "col": 2, "label": "쓰기 진행", "sub": "다른 제안자, 왕복 3번 이상", "kind": "store" },
+      { "col": 3, "label": "쓰기 진행", "sub": "새 리더 fast path, 왕복 1번", "kind": "proc" }
+    ] }
+  ]
+}
