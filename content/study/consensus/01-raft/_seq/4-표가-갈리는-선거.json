@@ -1,0 +1,20 @@
+{
+  "caption": "5대 중 S2와 S4가 같은 term에 동시에 후보가 되면 표가 2대 2로 나뉘어 아무도 과반 3표를 얻지 못하고, 다음 선거 타임아웃 뒤 term을 올려 다시 선거합니다.",
+  "participants": [
+    { "id": "S2", "label": "S2 (후보)" },
+    { "id": "S3", "label": "S3" },
+    { "id": "S4", "label": "S4 (후보)" },
+    { "id": "S5", "label": "S5" }
+  ],
+  "steps": [
+    { "note": ["S2", "S4"], "lines": ["리더 장애 뒤 거의 동시에 타임아웃", "둘 다 term 2 후보, 자기에게 1표"] },
+    { "msg": ["S2", "S3"], "label": "1. RequestVote(term 2)" },
+    { "msg": ["S4", "S5"], "label": "1. RequestVote(term 2)" },
+    { "msg": ["S3", "S2"], "label": "2. 투표", "dashed": true },
+    { "msg": ["S5", "S4"], "label": "2. 투표", "dashed": true },
+    { "msg": ["S2", "S5"], "label": "3. RequestVote(term 2)" },
+    { "msg": ["S5", "S2"], "label": "4. 거절(이미 투표)", "dashed": true },
+    { "note": ["S2", "S4"], "lines": ["각자 2표, 과반 3표 미달", "그동안 쓰기 중단"] },
+    { "msg": ["S4", "S3"], "label": "5. RequestVote(term 3)" }
+  ]
+}

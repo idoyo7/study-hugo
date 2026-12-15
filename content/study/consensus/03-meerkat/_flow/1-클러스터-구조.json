@@ -1,0 +1,23 @@
+{
+  "caption": "클라이언트는 어느 replica에나 요청하고, replica는 요청을 로그 이벤트로 바꿔 합의한 뒤 같은 로그를 읽는 애플리케이션이 각자의 상태를 만듭니다.",
+  "groups": [
+    { "id": "cl", "label": "Meerkat 클러스터", "members": ["ra", "rb", "log"] }
+  ],
+  "nodes": [
+    { "id": "c1", "col": 0, "row": 0, "label": "클라이언트", "sub": "데이터센터 A", "kind": "src" },
+    { "id": "c2", "col": 0, "row": 2, "label": "클라이언트", "sub": "데이터센터 B", "kind": "src" },
+    { "id": "ra", "col": 1, "row": 0, "label": "replica", "sub": "읽기·쓰기 수신", "kind": "proc" },
+    { "id": "rb", "col": 1, "row": 2, "label": "replica", "sub": "읽기·쓰기 수신", "kind": "proc" },
+    { "id": "log", "col": 2, "row": 1, "label": "합의 로그", "sub": "슬롯마다 QuePaxa", "kind": "store" },
+    { "id": "kv", "col": 3, "row": 0, "label": "KV 저장소", "sub": "get·put·트랜잭션", "kind": "sink" },
+    { "id": "ls", "col": 3, "row": 2, "label": "리스", "sub": "잠금·리더 정보", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "c1", "to": "ra", "label": "요청" },
+    { "from": "c2", "to": "rb", "label": "요청" },
+    { "from": "ra", "to": "log", "label": "이벤트 제안" },
+    { "from": "rb", "to": "log", "label": "이벤트 제안" },
+    { "from": "log", "to": "kv", "label": "순서대로 적용" },
+    { "from": "log", "to": "ls", "label": "순서대로 적용" }
+  ]
+}

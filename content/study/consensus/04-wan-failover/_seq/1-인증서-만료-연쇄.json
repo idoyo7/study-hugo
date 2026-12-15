@@ -1,0 +1,18 @@
+{
+  "caption": "Consul 인증서가 만료되자 모든 워커의 재연결 백오프 루프가 매번 Corrosion 쓰기를 일으켰고, 그 쓰기가 gossip으로 퍼지며 업링크를 거의 모든 곳에서 채웠습니다.",
+  "participants": [
+    { "id": "W", "label": "워커 (전체)" },
+    { "id": "CS", "label": "Consul" },
+    { "id": "CR", "label": "Corrosion 노드" },
+    { "id": "N", "label": "다른 노드들" }
+  ],
+  "steps": [
+    { "note": ["CS"], "lines": ["mTLS 인증서 만료"] },
+    { "msg": ["W", "CS"], "label": "1. 재연결 시도" },
+    { "msg": ["CS", "W"], "label": "2. 연결 실패", "dashed": true },
+    { "msg": ["W", "CR"], "label": "3. 머신 상태 갱신 경로 → 쓰기" },
+    { "msg": ["CR", "N"], "label": "4. gossip" },
+    { "note": ["W"], "lines": ["백오프 뒤 1로 돌아감", "워커마다 반복"] },
+    { "note": ["CR", "N"], "lines": ["업링크 포화"] }
+  ]
+}

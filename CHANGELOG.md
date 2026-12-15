@@ -2,6 +2,13 @@
 
 문서 구조와 공통 동작이 바뀐 작업을 기록합니다. 개별 글의 수정 내역은 Git 이력을 확인합니다.
 
+## 2026-12-15 — 합의 알고리즘 스터디를 4부작으로 확장(Meerkat, Corrosion)
+
+- `content/study/consensus/`에 3편 「Cloudflare의 합의 서비스 Meerkat」(`/study/consensus/03-meerkat/`)과 4편 「Meerkat과 Corrosion」(`/study/consensus/04-wan-failover/`)을 더하고 시리즈 색인과 스터디 색인의 제목을 고쳤습니다. 3편은 Meerkat의 요구사항(선형성, 2f+1 가용성), 클러스터와 로그, 읽기까지 로그에 넣는 선형화, 왕복 비용과 완화책, Cloudflare가 보고한 시험 결과와 남은 과제를 다룹니다. 4편은 광역망에서 Raft를 내려놓은 두 사례를 비교합니다. 합의를 유지하고 필수 리더를 없앤 Cloudflare Meerkat, 합의를 버리고 SWIM gossip과 cr-sqlite CRDT로 간 Fly.io Corrosion, Corrosion의 장애 사례와 regionalization입니다.
+- 출발점은 "리전 페일오버에 Raft를 쓰면 응답 지연 때문에 다른 방식을 택한 사례"를 물은 대화입니다. 근거는 2026-12-15에 Cloudflare 블로그 「Introducing Meerkat」(2026-07-08)·「Choosing QuePaxa」(2026-11-11)와 Fly.io 블로그 「Corrosion」(2025-10-22) 전문으로 확인했습니다. 수치는 모두 각 회사의 자체 보고이고 직접 실험한 결과는 없습니다.
+- 도식을 여섯 장 더했습니다. 1편 표가 갈리는 선거(seq), 2편 우선순위 채택(seq), 3편 클러스터 구조(flow)와 읽기의 선형화(seq), 4편 Consul 인증서 만료 연쇄(seq)와 리전 분할(flow)입니다. 시리즈 전체 도식은 14장입니다.
+- 네 편 모두 Claude 초안(1·2편은 기존 본문) → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`, 원문 전문과 조사 보고서 첨부) 전면 재작성 → frontmatter·수치·URL·relref·shortcode·표 행 기계 대조와 문장 대조 순으로 만들었습니다. 1·2편의 제목이 바뀌었고 URL은 그대로입니다. 새로 들어온 수치(etcd 문서의 미국–일본 RTT 350~400ms, 과반 교차 예시)는 조사 보고서에서 확인했습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-15-consensus-meerkat-wan/`에 있습니다.
+
 ## 2026-12-13 — 로깅에 OpenSearch 분류 추가
 
 - `content/observability/logs/opensearch/`(공개 URL `/logging/opensearch/`)를 새로 만들고 로깅 색인에서 잇습니다. 1편은 hot·warm 노드의 저장 방식(EBS, 로컬 NVMe, OR·OM·OI 최적화형)과 UltraWarm·OI2 warm의 스펙을 다룹니다. 2편은 Firehose와 OpenSearch Ingestion을 비교하고 흔한 아키텍처 권고를 공식 문서로 확인합니다.

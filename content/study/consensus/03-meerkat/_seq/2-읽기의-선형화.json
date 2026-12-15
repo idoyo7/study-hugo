@@ -1,0 +1,18 @@
+{
+  "caption": "슬롯 3이 이미 결정된 줄 모르는 replica Y가 읽기를 그 슬롯에 제안하면, 과반이 앞선 결정을 돌려줘 읽기를 슬롯 4로 밀어냅니다.",
+  "participants": [
+    { "id": "C", "label": "클라이언트" },
+    { "id": "Y", "label": "replica Y (뒤처짐)" },
+    { "id": "M", "label": "replica 과반" }
+  ],
+  "steps": [
+    { "note": ["M"], "lines": ["슬롯 3 = put k1 v11", "이미 결정됨"] },
+    { "msg": ["C", "Y"], "label": "1. get k1" },
+    { "msg": ["Y", "M"], "label": "2. 슬롯 3에 get 제안" },
+    { "msg": ["M", "Y"], "label": "3. 슬롯 3의 결정 전달", "dashed": true },
+    { "note": ["Y"], "lines": ["슬롯 3에 put 기록"] },
+    { "msg": ["Y", "M"], "label": "4. 슬롯 4에 get 제안" },
+    { "msg": ["M", "Y"], "label": "5. 과반 결정", "dashed": true },
+    { "msg": ["Y", "C"], "label": "6. v11", "dashed": true }
+  ]
+}

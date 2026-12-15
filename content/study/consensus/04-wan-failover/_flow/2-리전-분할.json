@@ -1,0 +1,22 @@
+{
+  "caption": "Fly.io의 regionalization에서 전역 Corrosion 클러스터는 앱이 있는 리전만 알고, 머신 단위의 세부 상태는 리전 클러스터 안에서만 퍼집니다.",
+  "groups": [
+    { "id": "ra", "label": "리전 A", "members": ["ca", "wa1"] },
+    { "id": "rb", "label": "리전 B", "members": ["cb", "wb1"] }
+  ],
+  "nodes": [
+    { "id": "px", "col": 0, "row": 1, "label": "엣지 프록시", "sub": "전달 결정", "kind": "src" },
+    { "id": "g", "col": 1, "row": 1, "label": "전역 Corrosion", "sub": "앱 → 리전", "kind": "store" },
+    { "id": "ca", "col": 2, "row": 0, "label": "리전 Corrosion", "sub": "머신 세부 상태", "kind": "store" },
+    { "id": "cb", "col": 2, "row": 2, "label": "리전 Corrosion", "sub": "머신 세부 상태", "kind": "store" },
+    { "id": "wa1", "col": 3, "row": 0, "label": "워커", "sub": "자기 상태의 원본", "kind": "proc" },
+    { "id": "wb1", "col": 3, "row": 2, "label": "워커", "sub": "자기 상태의 원본", "kind": "proc" }
+  ],
+  "edges": [
+    { "from": "px", "to": "g", "label": "앱 위치 조회" },
+    { "from": "g", "to": "ca", "label": "리전 매핑", "dashed": true },
+    { "from": "g", "to": "cb", "label": "리전 매핑", "dashed": true },
+    { "from": "wa1", "to": "ca", "label": "gossip" },
+    { "from": "wb1", "to": "cb", "label": "gossip" }
+  ]
+}
