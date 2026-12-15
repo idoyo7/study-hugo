@@ -1,19 +1,18 @@
 {
-  "caption": "같은 리더 장애에서 Raft는 선거가 끝날 때까지 쓰기가 멈추고, QuePaxa는 hedging 지연 뒤 다른 제안자가 왕복을 더 써서 쓰기를 이어 갑니다.",
-  "note": "칸은 사건의 순서이며 길이는 실제 시간 비율이 아니다",
-  "axis": { "kind": "category", "cols": ["리더 정상", "리더 멈춤 직후", "대기가 끝난 뒤", "리더가 다시 정해진 뒤"] },
+  "caption": "리더가 멈춘 순간(0)부터 Raft는 선거가 끝날 때까지 쓰기가 멈추고, QuePaxa는 hedging 지연 뒤 다른 제안자가 왕복 세 번으로 쓰기를 이어 갑니다.",
+  "note": "왕복 시간(RTT) 단위의 예시. 선거 타임아웃은 흔한 설정인 RTT 5~10배의 하한, 표가 갈리지 않은 경우. hedging 지연 0.5 RTT는 가정값",
+  "axis": { "kind": "linear", "max": 8, "unit": " RTT", "ticks": [0, 1, 2, 3, 4, 5, 6, 7, 8] },
   "lanes": [
     { "label": "Raft", "sub": "리더 필수", "segments": [
-      { "col": 0, "label": "쓰기 진행", "sub": "왕복 1번", "kind": "proc" },
-      { "col": 1, "label": "쓰기 중단", "sub": "선거 타임아웃 대기", "kind": "query", "style": "hatch" },
-      { "col": 2, "label": "쓰기 중단", "sub": "선거, 표가 갈리면 반복", "kind": "query", "style": "hatch" },
-      { "col": 3, "label": "쓰기 재개", "sub": "새 리더, 왕복 1번", "kind": "proc" }
+      { "start": 0, "end": 5, "label": "쓰기 중단", "sub": "선거 타임아웃 5 RTT 대기", "kind": "query", "style": "hatch" },
+      { "start": 5, "end": 6, "label": "선거", "sub": "RequestVote", "kind": "query", "style": "hatch" },
+      { "start": 6, "end": 7, "label": "첫 쓰기", "sub": "새 리더 복제", "kind": "proc" },
+      { "start": 7, "end": 8, "label": "정상", "sub": "왕복 1번", "kind": "proc" }
     ] },
     { "label": "QuePaxa", "sub": "리더 선택", "segments": [
-      { "col": 0, "label": "쓰기 진행", "sub": "리더 fast path, 왕복 1번", "kind": "proc" },
-      { "col": 1, "label": "요청 보류", "sub": "hedging 지연", "kind": "query", "w": 0.4, "style": "hatch" },
-      { "col": 2, "label": "쓰기 진행", "sub": "다른 제안자, 왕복 3번 이상", "kind": "store" },
-      { "col": 3, "label": "쓰기 진행", "sub": "새 리더 fast path, 왕복 1번", "kind": "proc" }
+      { "start": 0, "end": 0.5, "label": "", "kind": "query", "style": "hatch" },
+      { "start": 0.5, "end": 3.5, "label": "첫 쓰기", "sub": "hedging 뒤 다른 제안자, 왕복 3번", "kind": "store" },
+      { "start": 3.5, "end": 8, "label": "쓰기 계속", "sub": "리더 교체 전까지 결정마다 왕복 3번", "kind": "store" }
     ] }
   ]
 }
