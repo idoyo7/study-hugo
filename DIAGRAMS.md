@@ -316,6 +316,7 @@ PBOX_W: 142,  PGAP: 182,  STEP_H: 46,  M: 20
 | `kind` | | 색 계열. `src`·`proc`·`store`·`query`·`sink` 다섯 개뿐. 기본 `proc` |
 | `empty` | | `true`면 "이 시점엔 할 일 없음". 점선 테두리·채움 없음·라벨 흐리게. `label` 생략 시 `없음` |
 | `style` | | `"hatch"`면 대각 빗금 채움 — 실제로 쓰는 게 아니라 순간적으로 부푸는 몫 같은 것 |
+| `tip` | | 막대에 커서를 올렸을 때 상자에 나오는 이 구간의 한 줄. 생략하면 자동으로 만든다: linear는 `라벨 · sub · 값`(스펙에 적힌 숫자 그대로, 시작이 0이면 `끝단위`, 아니면 `시작~끝단위 (+폭단위)`), category는 `열 이름 · 라벨 · sub`(`empty`이고 라벨이 없으면 `없음`). 라벨·sub에 이미 적힌 숫자(1000배 단위 차이 포함)는 값에서 뺀다. 상자 첫 줄은 레인 이름이고, 레인에 구간이 2~8개면 모든 구간의 줄을 나열해 올린 구간에 `▸`를 붙인다. 상자가 그림에 안 들어가면 올린 구간만 보여 주고(필요하면 제목도 생략) 그래도 안 되면 글자를 줄인다 |
 
 **linear 축**
 
@@ -375,7 +376,7 @@ HEAD_H: 28,  FOOT_H: 22,  MARGIN: 16,  SEG_R: 5,  BAR_H: 18
 node tools/lane_smoke.js content/engineering/runtime/01-jvm-graalvm/_lane/*.json
 ```
 
-브라우저 없이 최소 DOM 스텁 위에서 엔진을 돌려 여섯 가지를 본다: ①`NaN`·음수 폭 없음 ②모든 요소가 viewBox 안 ③`<pattern>` id 유일성 ④category 칸 구분선 수와 `cols.length` 일치 ⑤linear `end > max` 세그먼트가 잘리지 않고 경고가 나는지 ⑥**세그먼트 텍스트가 자기 칸(category) 또는 다음 세그먼트 시작점(linear)을 넘지 않는지** — `lane.js`와 같은 텍스트 폭 추정 공식을 스크립트 안에 복제해서 잰다. 합성(synthetic) 케이스로 축 불일치 skip 경고와 linear 초과 경고도 같이 검증한다.
+브라우저 없이 최소 DOM 스텁 위에서 엔진을 돌려 일곱 가지를 본다: ①`NaN`·음수 폭 없음 ②모든 요소가 viewBox 안 ③`<pattern>` id 유일성 ④category 칸 구분선 수와 `cols.length` 일치 ⑤linear `end > max` 세그먼트가 잘리지 않고 경고가 나는지 ⑥**세그먼트 텍스트가 자기 칸(category) 또는 다음 세그먼트 시작점(linear)을 넘지 않는지** — `lane.js`와 같은 텍스트 폭 추정 공식을 스크립트 안에 복제해서 잰다. ⑦**hover 툴팁** — 모든 구간의 `mouseenter` 리스너를 직접 불러 상자가 뜨는지, 좌표가 유한하고 viewBox 안인지, 글자에 `NaN`·`undefined`가 없는지, 구간이 2~8개인 레인은 항목 줄 수가 구간 수와 같고(상자가 그림에 안 들어가 올린 구간 한 줄로 줄어든 경우만 예외) `is-on`이 올린 구간의 문구인지 보고 `mouseleave`로 숨는지 확인한다(스텁에 `getBBox`가 없어 엔진의 추정 폭 경로가 검사된다). 합성(synthetic) 케이스로 축 불일치 skip 경고와 linear 초과 경고도 같이 검증한다. 다른 엔진 사본으로 돌려 볼 때는 `LANE_JS=/경로/lane.js`를 준다.
 
 ---
 

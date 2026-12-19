@@ -54,6 +54,64 @@
     if (lines.length > 2) { console.warn(warnMsg, str); lines = lines.slice(0, 2); }
     return lines;
   }
+  // 툴팁용 숫자 표기: 스펙에 적힌 값은 그대로(반올림 없음), 정수부에만 천 단위 쉼표. 지수 표기는 그대로 둔다.
+  function fmt(n) {
+    var str = String(n);
+    if (/e/i.test(str)) return str;
+    var p = str.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.join('.');
+  }
+  // 소수 자릿수(지수 표기 반영): 1e-12 → 12, 2.5e-7 → 8, 1e+21 → 0
+  function dec(n) {
+    var m = /^-?\d+(?:\.(\d+))?(?:e([+-]?\d+))?$/i.exec(String(n));
+    if (!m) return 10;
+    return Math.max(0, (m[1] || '').length - (+m[2] || 0));
+  }
+  // 라벨·sub 글자에 든 수 목록. 쉼표는 천 단위일 때만 묶고 지수 표기는 한 수로 읽는다.
+  // 부호는 일부러 보지 않는다: 막대 길이는 크기라서 라벨의 "-5%" 와 값 5 는 같은 수로 본다.
+  function numsOf(text) {
+    // 글자 바로 뒤의 점은 소수점이 아니다(예 mig-1g.10gb). lookbehind 는 구형 Safari 에서 구문 오류라 쓰지 않는다.
+    text = text.replace(/([A-Za-z\u3131-\uD79D_])\.(?=\d)/g, '$1 ');
+    return (text.match(/(?:(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/g) || []).map(function (x) { return Number(x.replace(/,/g, '')); });
+  }
+  // v 가 목록의 수와 1000 배 단위 차이(k = -2..2)까지 같은가(부동소수 표현 오차만 허용)
+  function hasNum(nums, v) {
+    return nums.some(function (t) {
+      if (v === 0) return t === 0;
+      for (var k = -2; k <= 2; k++) { var want = v * Math.pow(1000, k); if (Math.abs(t - want) <= 4 * 2.220446049250313e-16 * Math.abs(want)) return true; }
+      return false;
+    });
+  }
+  // 구간 한 줄 문구: tip 이 있으면 그대로, 없으면 축 종류에 따라 자동 생성
+  function tipLine(seg, prev, idx, kind, axis, cols) {
+    if (typeof seg.tip === 'string' && seg.tip) return seg.tip;
+    var parts = [];
+    if (kind === 'category') {
+      var n = cols.length, c0 = Math.max(0, Math.min(n - 1, seg.col));
+      var c1 = Math.max(c0, Math.min(n - 1, seg.col + Math.ceil((typeof seg.w === 'number') ? seg.w : 1) - 1));
+      parts.push(String(cols[c0] != null ? cols[c0] : '') + (c1 > c0 ? ' ~ ' + cols[c1] : ''), seg.label || (seg.empty ? '없음' : ''), seg.sub || '');
+      if (!parts.join('')) parts = [(c0 + 1) + '번 열'];
+    } else {
+      var u = axis.unit || '', lab = seg.label || (seg.empty ? '없음' : ''), val = '';
+      if (isFinite(seg.start) && isFinite(seg.end)) {
+        // 라벨·sub 에 이미 적힌 숫자는 값에서 뺀다. 알려진 한계: 라벨이 순번이고 값과 우연히 같으면("3단계", 0~3) 값도 빠진다.
+        var nums = numsOf(lab + ' ' + (seg.sub || ''));
+        if (seg.start === 0) val = hasNum(nums, seg.end) ? '' : fmt(seg.end) + u;
+        else {
+          var d = Math.max(dec(seg.start), dec(seg.end)), w = seg.end - seg.start;
+          if (d <= 100) w = Number(w.toFixed(d));   // 자릿수가 100을 넘으면 반올림하지 않는다
+          var follow = prev && isFinite(prev.end) && prev.end === seg.start;
+          var range = (hasNum(nums, seg.start) && hasNum(nums, seg.end)) ? '' : fmt(seg.start) + '~' + fmt(seg.end) + u;
+          var wp = hasNum(nums, w) ? '' : (follow ? '+' : '폭 ') + fmt(w) + u;
+          val = range && wp ? range + ' (' + wp + ')' : (range || wp);
+        }
+      }
+      parts.push(lab, seg.sub || '', val);
+    }
+    var line = parts.filter(Boolean).join(' · ');
+    return line || (kind === 'category' ? line : '구간 ' + (idx + 1));
+  }
   function fs(px) { return 'font-size:' + (Math.round(px * 10) / 10) + 'px'; }
 
   function build(container) {
@@ -114,6 +172,7 @@
         }
         var isEmpty = !!seg.empty;
         raw.push({
+          seg: seg,
           segX: segX, segW: segW,
           isEmpty: isEmpty, isHatch: !isEmpty && seg.style === 'hatch',
           kind: seg.kind || 'proc',
@@ -123,6 +182,7 @@
         maxRight = Math.max(maxRight, segX + segW + L.MARGIN); // linear 초과분은 여기서 반영된다
       });
       raw.sort(function (a, b) { return a.segX - b.segX; });
+      raw.forEach(function (sg, idx) { sg.tipLine = tipLine(sg.seg, idx ? raw[idx - 1].seg : null, idx, kind, axis, cols); });
 
       // 텍스트 줄바꿈 — category는 자기 칸 폭 고정, linear는 다음 세그먼트 시작점(또는 트랙 오른쪽 끝)을 넘지 않게
       raw.forEach(function (sg, idx) {
@@ -142,7 +202,7 @@
       var laneH = Math.max(L.MIN_LANE_H, maxLabelLines * LH_LAB + maxSubLines * LH_SUB + L.TEXT_GAP + L.BAR_H + L.BOT_PAD);
       var barOffset = maxLabelLines * LH_LAB + maxSubLines * LH_SUB + L.TEXT_GAP;
 
-      laneGeo.push({ segs: raw, lab: ln._lab, sub: ln._sub, h: laneH, barOffset: barOffset });
+      laneGeo.push({ title: ln.label ? String(ln.label) : '', segs: raw, lab: ln._lab, sub: ln._sub, h: laneH, barOffset: barOffset });
     });
 
     // 레인 누적 y
@@ -155,6 +215,98 @@
     var svg = el('svg', { viewBox: '0 0 ' + vbW + ' ' + vbH, class: 'lane-svg', role: 'img', 'aria-label': spec.caption || 'lane diagram' });
     var defs = el('defs', {});
     var gAxis = el('g', {}), gLanes = el('g', {}), gMarkers = el('g', {});
+
+    // ── hover 툴팁(공용 하나) ──
+    var TIPF = 12 * F, TIPLH = TIPF * 1.32, TIPPX = 8, TIPPY = 6, IND = TIPF * 0.95;
+    var gTip = el('g', { class: 'lane-tip', 'pointer-events': 'none' });
+    gTip.style.display = 'none';
+    var tipBg = el('rect', { x: 0, y: 0, width: 0, height: 0, rx: 4, class: 'lane-tip-bg', fill: '#1f1f1f' });
+    var tipText = el('text', { x: 0, y: 0, class: 'lane-tip-text', style: fs(TIPF), fill: '#ffffff' });
+    gTip.appendChild(tipBg); gTip.appendChild(tipText);
+    // 코드 포인트 단위로 자르고 …를 붙인다(추정 폭 기준)
+    function estFit(str, maxW, f) {
+      if (estw(str, f) <= maxW) return str;
+      var arr = Array.from(str), k = arr.length;
+      while (k > 0 && estw(arr.slice(0, k).join('') + '…', f) > maxW) k--;
+      return arr.slice(0, k).join('') + '…';
+    }
+    function realLen(e) { try { var w = e.getComputedTextLength(); return (isFinite(w) && w > 0) ? w : 0; } catch (err) { return 0; } }
+    // 배율 sc 로 줄을 만들어 tipText 에 달고 상자 크기를 잰다. 줄은 실측 폭으로도 한 번 더 자른다.
+    function layout(rows, sc, vw) {
+      var f = TIPF * sc, lh = TIPLH * sc, ind = IND * sc, px = TIPPX * sc, py = TIPPY * sc;
+      tipText.textContent = '';
+      tipText.setAttribute('style', fs(f));
+      var spans = [], tw = 0;
+      rows.forEach(function (r, i) {
+        var dy = i ? lh : 0, maxW = vw - px * 2 - (r.indent ? ind : 0);
+        if (r.mark) { var m = el('tspan', { x: 0, dy: dy, class: 'lane-tip-mark', 'font-weight': 700 }); m.textContent = '▸'; tipText.appendChild(m); spans.push({ e: m, ind: 0 }); dy = 0; }
+        var ts = el('tspan', { x: r.indent ? ind : 0, dy: dy, class: r.cls });
+        if (/title|is-on/.test(r.cls)) ts.setAttribute('font-weight', 700);   // CSS 가 옛 판이어도 강조가 보이게
+        var text = estFit(r.text, maxW, f);
+        ts.textContent = text; tipText.appendChild(ts); spans.push({ e: ts, ind: r.indent ? ind : 0 });
+        // 실측 폭이 허용 폭을 넘으면 비율로 줄이고(최대 12번, 매번 1자 이상), 그래도 넘으면 이분 탐색으로 맞춘다
+        var base = Array.from(text.replace(/…$/, '')), w = realLen(ts);
+        for (var n = 0; n < 12 && w > maxW; n++) {
+          base = base.slice(0, Math.max(0, Math.min(base.length - 1, Math.floor(base.length * maxW / w) - 1)));
+          ts.textContent = base.join('') + '…'; w = realLen(ts);
+        }
+        if (w > maxW) {
+          var lo = 0, hi = base.length;
+          while (lo < hi) { var mid = (lo + hi + 1) >> 1; ts.textContent = base.slice(0, mid).join('') + '…'; if (realLen(ts) <= maxW) lo = mid; else hi = mid - 1; }
+          ts.textContent = base.slice(0, lo).join('') + '…';
+        }
+        text = ts.textContent;
+        tw = Math.max(tw, (r.indent ? ind : 0) + (realLen(ts) || estw(text, f)));
+      });
+      // getBBox 만 있고 줄별 실측이 없을 때: 전체 폭이 넘으면 가장 긴 줄을 비율로 줄인다(최대 12번)
+      for (var q = 0; q < 12; q++) {
+        var bb = null; try { bb = tipText.getBBox(); } catch (err) { /* getBBox 없음 */ }
+        if (!bb || !(bb.width > 0) || !isFinite(bb.width)) break;
+        tw = bb.width;
+        if (tw + px * 2 <= vw) break;
+        var ratio = (vw - px * 2) / tw, longest = 0;
+        spans.forEach(function (sp) { if (sp.e.getAttribute('class') !== 'lane-tip-mark') longest = Math.max(longest, estw(sp.e.textContent, f) + sp.ind); });
+        spans.forEach(function (sp) {
+          if (sp.e.getAttribute('class') === 'lane-tip-mark' || estw(sp.e.textContent, f) + sp.ind < longest - 1e-6) return;
+          var a = Array.from(sp.e.textContent.replace(/…$/, ''));
+          sp.e.textContent = a.slice(0, Math.max(0, Math.min(a.length - 1, Math.floor(a.length * ratio) - 1))).join('') + '…';
+        });
+      }
+      return { spans: spans, bw: tw + px * 2, bh: rows.length * lh + py * 2, sc: sc };
+    }
+    function showTip(lg, on, barY) {
+      var vb = svg.getAttribute('viewBox').split(/\s+/).map(Number), vw = vb[2], vh = vb[3];
+      var multi = lg.segs.length >= 2 && lg.segs.length <= 8;
+      function rowsOf(mode) {   // 0: 제목 + 모든 구간, 1: 제목 + 올린 구간, 2: 올린 구간만
+        var rows = [];
+        if (mode < 2 && lg.title) rows.push({ cls: 'lane-tip-title', text: lg.title });
+        (mode === 0 ? lg.segs : [on]).forEach(function (sg) {
+          if (!sg.tipLine) return;
+          rows.push({ cls: 'lane-tip-item' + (sg === on ? ' is-on' : ''), text: sg.tipLine, mark: mode === 0 && sg === on, indent: mode === 0 });
+        });
+        return rows;
+      }
+      gTip.style.display = '';
+      var lay = null, rows;
+      for (var mode = multi ? 0 : 1; mode <= 2 && !lay; mode++) {
+        rows = rowsOf(mode);
+        if (!rows.length) continue;
+        var t = layout(rows, 1, vw);
+        if (t.bw <= vw && t.bh <= vh) lay = t;
+        else if (mode === 2) lay = layout(rows, Math.min(vw / t.bw, vh / t.bh) * 0.98, vw);   // 글자를 줄여서라도 넣는다
+      }
+      if (!lay) { hideTip(); return; }
+      var bw = Math.min(lay.bw, vw), bh = Math.min(lay.bh, vh), sc = lay.sc;
+      var bx = Math.max(0, Math.min(on.segX + on.segW / 2 - bw / 2, vw - bw));
+      var by = barY - 6 - bh;
+      if (by < 0) { by = barY + L.BAR_H + 6; if (by + bh > vh) by = Math.max(0, Math.min(by, vh - bh)); }
+      tipBg.setAttribute('x', bx); tipBg.setAttribute('y', by);
+      tipBg.setAttribute('width', bw); tipBg.setAttribute('height', bh);
+      var tx = bx + TIPPX * sc, ty = by + TIPPY * sc + TIPLH * sc / 2 + TIPF * sc * 0.35;
+      tipText.setAttribute('x', tx); tipText.setAttribute('y', ty);
+      lay.spans.forEach(function (sp) { sp.e.setAttribute('x', tx + sp.ind); });
+    }
+    function hideTip() { gTip.style.display = 'none'; }
 
     // ── 축 헤더 ──
     if (kind === 'category') {
@@ -221,6 +373,7 @@
         var g = el('g', { class: 'lane-seg seg-' + sg.kind + (sg.isEmpty ? ' seg-empty' : '') });
         var rectAttrs = { x: sg.segX, y: barY, width: REDUCE ? sg.segW : 0, height: L.BAR_H, rx: L.SEG_R, class: rectClass };
         if (fillAttr) rectAttrs.fill = fillAttr;
+        if (sg.isEmpty) rectAttrs['pointer-events'] = 'all';   // fill:none 이라도 안쪽 hover 를 받는다(CSS 없이도)
         var rect = el('rect', rectAttrs);
         g.appendChild(rect);
 
@@ -235,6 +388,10 @@
           var t = el('text', { x: sg.segX, y: subCy + i * LH_SUB, class: 'lane-ssub', 'text-anchor': 'start', style: fs(SSF) });
           t.textContent = line; g.appendChild(t);
         });
+
+        g.setAttribute('aria-label', [lg.title, sg.tipLine].filter(Boolean).join(', '));
+        g.addEventListener('mouseenter', function () { showTip(lg, sg, barY); });
+        g.addEventListener('mouseleave', hideTip);
 
         gLanes.appendChild(g);
         if (!REDUCE) animItems.push({ rect: rect, w: sg.segW, delay: li * 80 });
@@ -264,7 +421,7 @@
       nt.textContent = spec.note; gAxis.appendChild(nt);
     }
 
-    svg.appendChild(defs); svg.appendChild(gAxis); svg.appendChild(gMarkers); svg.appendChild(gLanes);
+    svg.appendChild(defs); svg.appendChild(gAxis); svg.appendChild(gMarkers); svg.appendChild(gLanes); svg.appendChild(gTip);
     svg.style.maxWidth = Math.round(vbW) + 'px';
     container.insertBefore(svg, container.firstChild);
 

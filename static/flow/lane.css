@@ -86,3 +86,11 @@ html.dark .vm-lane {
 /* marker (linear 전용) */
 .vm-lane .lane-marker-line { stroke: var(--lane-query); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .vm-lane .lane-marker-label { font-size: 10px; font-weight: 650; fill: var(--lane-query); text-anchor: middle; }
+
+/* hover 툴팁 — 본문 글자색을 배경으로, 표면색을 글자로 뒤집어 테마마다 대비를 얻는다 */
+.vm-lane .lane-tip-bg { fill: var(--lane-ink); opacity: .94; }
+.vm-lane .lane-tip-text { fill: var(--lane-surface); font-weight: 500; }
+.vm-lane .lane-tip-title { font-weight: 700; }
+.vm-lane .lane-tip-item { opacity: .74; }
+.vm-lane .lane-tip-item.is-on, .vm-lane .lane-tip-mark { opacity: 1; font-weight: 700; }
+.vm-lane .lane-seg:hover .lane-rect { stroke-width: 2.25; }

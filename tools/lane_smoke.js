@@ -1,7 +1,8 @@
 /* lane.js 렌더 스모크 — 브라우저 없이 최소 DOM 스텁 위에서 엔진을 돌려
    ①NaN·음수 폭 ②viewBox 이탈 ③pattern id 유일성 ④category 칸 구분선 수
    ⑤linear 초과 세그먼트 경고 ⑥텍스트가 칸/다음 세그먼트 경계를 넘지 않음
-   여섯 항목을 검사한다(DIAGRAMS.md §검증 규약).
+   ⑦hover 툴팁(mouseenter 리스너를 직접 불러 표시·좌표·문구·항목 줄을 보고 mouseleave 로 숨김 확인)
+   일곱 항목을 검사한다(DIAGRAMS.md §검증 규약).
    사용: node tools/lane_smoke.js content/engineering/runtime/01-jvm-graalvm/_lane/*.json */
 'use strict';
 const fs = require('fs');
@@ -14,15 +15,19 @@ function estw(s, fpx) { let w = 0; for (const ch of s) w += chw(ch) * fpx; retur
 let ALL = [];
 function mkEl(ns, tag) {
   const e = {
-    ns, tag, attrs: {}, children: [], _text: '',
+    ns, tag, attrs: {}, children: [], _text: '', _ls: {},
     setAttribute(k, v) { this.attrs[k] = v; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    addEventListener(t, fn) { (this._ls[t] = this._ls[t] || []).push(fn); },
+    removeEventListener(t, fn) { this._ls[t] = (this._ls[t] || []).filter((f) => f !== fn); },
+    get childNodes() { return this.children; },
     getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
     appendChild(c) { this.children.push(c); c.parent = this; return c; },
     insertBefore(c) { this.children.unshift(c); c.parent = this; return c; },
     querySelector(sel) { return findOne(this, sel); },
     querySelectorAll(sel) { return findAll(this, sel); },
     get textContent() { return this._text; },
-    set textContent(v) { this._text = v; },
+    set textContent(v) { this._text = v; this.children.length = 0; },
     get firstChild() { return this.children[0] || null; },
     dataset: {},
     classList: { add() {}, remove() {} },
@@ -96,10 +101,19 @@ const synthCategoryMismatch = {
   ] }]
 };
 
+// 합성 ⑦ 전용 — 레인 1개×구간 8개(상자가 viewBox 높이에 안 들어가는 경계), font 3×구간 2개, 작성자 문구에 'undefined'
+const synthEight = { caption: '합성: 한 레인 8구간', axis: { kind: 'linear', max: 100, unit: 'ms' }, lanes: [{ label: 'R', segments: Array.from({ length: 8 }, (_, i) => ({ start: i * 12, end: i * 12 + 10, label: '구간' + (i + 1) })) }] };
+const synthBigFont = { caption: '합성: font 3', font: 3, axis: { kind: 'linear', max: 10, unit: 's' }, lanes: [{ label: '큰 글자', segments: [{ start: 0, end: 4, label: 'a' }, { start: 4, end: 9, label: 'b' }] }] };
+const synthUndefined = { caption: '합성: 작성자 undefined', axis: { kind: 'linear', max: 10 }, lanes: [{ label: 'L', segments: [{ start: 0, end: 4, tip: 'undefined 처리 시간' }, { start: 4, end: 9 }] }] };
+const synthLongUndef = { caption: '합성: 긴 작성자 undefined', axis: { kind: 'linear', max: 10 }, lanes: [{ label: 'L', segments: [{ start: 0, end: 4, tip: 'undefined '.repeat(60) }, { start: 4, end: 9 }] }] };
+const synthUnitUndef = { caption: '합성: 단위 undefined', axis: { kind: 'linear', max: 10, unit: 'undefined' }, lanes: [{ label: 'L', segments: [{ start: 0, end: 4 }, { start: 4, end: 9 }] }] };
+const synthThreeLanes = { caption: '합성: 레인 3×구간 2', _smokeLines: 3, axis: { kind: 'linear', max: 10, unit: 'k' }, lanes: ['A', 'B', 'C'].map((n) => ({ label: n, segments: [{ start: 0, end: 4 }, { start: 4, end: 9 }] })) };
+const SYNTH_TIP = [synthEight, synthBigFont, synthUndefined, synthLongUndef, synthUnitUndef, synthThreeLanes];
 CONTAINERS = fileSpecs.map((fs_) => makeContainer(fs_.spec))
+  .concat(SYNTH_TIP.map(makeContainer))
   .concat([makeContainer(synthLinearOverflow), makeContainer(synthCategoryMismatch)]);
 
-const src = fs.readFileSync(require('path').join(__dirname, '..', 'static', 'flow', 'lane.js'), 'utf8');
+const src = fs.readFileSync(process.env.LANE_JS || require('path').join(__dirname, '..', 'static', 'flow', 'lane.js'), 'utf8');   // LANE_JS: 다른 엔진 사본으로 돌려 볼 때
 eval(src);
 // 엔진은 readyState complete 이므로 init() 즉시 실행 → 각 컨테이너에 svg 삽입 + rAF 큐잉
 
@@ -246,10 +260,93 @@ for (const item of fileSpecs.concat([{ file: '(합성: linear 초과)', spec: sy
   });
 }
 
+// ⑦ hover 툴팁 — 모든 구간의 mouseenter 리스너를 불러 표시·좌표·문구·항목 줄을 보고, mouseleave 로 숨는지 본다.
+//    스텁에는 getBBox 가 없어 엔진의 추정 폭(estw) 경로가 검사된다.
+const hasFinite = (a, b) => typeof a === 'number' && typeof b === 'number' && Number.isFinite(a) && Number.isFinite(b);
+let tipChecks = 0;
+// 작성자 문자열에 NaN/undefined 단어가 있으면 그 스펙은 이 글자 검사를 건너뛴다(엔진이 낸 것인지 가를 수 없다)
+const authorHasWord = (spec) => {
+  const out = [spec.caption, spec.note, spec.axis && spec.axis.unit];
+  (spec.axis && spec.axis.cols || []).forEach((c) => out.push(c));
+  (spec.lanes || []).forEach((ln) => {
+    out.push(ln.label, ln.sub);
+    (ln.segments || []).forEach((g) => out.push(g.label, g.sub, g.tip));
+  });
+  return out.some((x) => typeof x === 'string' && /\b(NaN|undefined)\b/.test(x));
+};
+for (const item of fileSpecs.concat(SYNTH_TIP.map((sp) => ({ file: '(합성: ' + sp.caption.replace('합성: ', '') + ')', spec: sp }))).concat([{ file: '(합성: linear 초과)', spec: synthLinearOverflow }])) {
+  const c = CONTAINERS.find((x) => x._spec === item.spec);
+  const svg = c.children.find((e) => e.tag === 'svg');
+  if (!svg) continue;
+  const linear = item.spec.axis && item.spec.axis.kind === 'linear';
+  const [, , VW, VH] = svg.attrs.viewBox.split(/\s+/).map(Number);
+  const flat = []; walk(svg, flat);
+  const tip = flat.find((e) => e.tag === 'g' && cls(e).indexOf('lane-tip') >= 0);
+  if (!tip) { problems.push(`${item.file}: ⑦ .lane-tip 그룹이 없음`); continue; }
+  const bg = tip.children.find((e) => e.tag === 'rect');
+  if (tip.style.display !== 'none') problems.push(`${item.file}: ⑦ 툴팁이 처음부터 보임`);
+  const skipWords = authorHasWord(item.spec);
+  const SF = 12 * ((+item.spec.font > 0) ? +item.spec.font : 1);   // 엔진의 TIPF
+  // 그려져야 할 구간 — 엔진의 건너뛰기 규칙(축에 맞는 필드가 숫자가 아니면 건너뜀)과 같게 입력에서 센다
+  const drawable = (item.spec.lanes || []).map((ln) => ({ ln, n: (ln.segments || []).filter((g) => linear ? (typeof g.start === 'number' && typeof g.end === 'number') : typeof g.col === 'number').length })).filter((o) => o.n);
+  const segGs = flat.filter((e) => e.tag === 'g' && cls(e).indexOf('lane-seg') >= 0);
+  const wantTotal = drawable.reduce((a, o) => a + o.n, 0);
+  if (segGs.length !== wantTotal) { problems.push(`${item.file}: ⑦ .lane-seg ${segGs.length}개, 입력에서 센 기대 ${wantTotal}개`); continue; }
+  let at = 0;
+  drawable.forEach((o) => {
+    const group = segGs.slice(at, at + o.n); at += o.n;
+    const title = o.ln.label ? String(o.ln.label) : '';
+    group.forEach((g, gi) => {
+      const where = `${item.file}: ⑦ 레인 "${title}" 구간 ${gi}`;
+      const enter = (g._ls.mouseenter || [])[0], leave = (g._ls.mouseleave || [])[0];
+      if (!enter || !leave) { problems.push(`${where}: mouseenter/mouseleave 리스너 없음`); return; }
+      if (g._ls.mouseenter.length !== 1 || g._ls.mouseleave.length !== 1) problems.push(`${where}: 리스너가 중복 등록됨`);
+      const aria = g.attrs['aria-label'] || '';
+      if (aria.length <= (title ? title.length + 2 : 0)) problems.push(`${where}: aria-label 에 구간 문구가 없음 "${aria}"`);
+      tipChecks++;
+      enter();
+      if (tip.style.display === 'none') { problems.push(`${where}: 툴팁이 표시되지 않음`); return; }
+      const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => Number(bg.attrs[k]));
+      if (![x, y, w, h].every(Number.isFinite)) problems.push(`${where}: 상자 좌표가 유한하지 않음 x=${bg.attrs.x} y=${bg.attrs.y} w=${bg.attrs.width} h=${bg.attrs.height}`);
+      else if (x < 0 || x + w > VW + 1e-6 || y < 0 || y + h > VH + 1e-6) problems.push(`${where}: 상자가 viewBox 밖 x=${x.toFixed(1)} y=${y.toFixed(1)} w=${w.toFixed(1)} h=${h.toFixed(1)} / ${VW}x${VH}`);
+      const rows = []; walk(tip, rows);
+      const spans = rows.filter((e) => e.tag === 'tspan');
+      const lines = spans.filter((e) => /lane-tip-(title|item)/.test(e.attrs.class || ''));
+      if (!lines.length) problems.push(`${where}: 글자 줄이 없음`);
+      if (!skipWords) spans.concat(rows.filter((e) => e.tag === 'text')).forEach((e) => {
+        if (/\b(NaN|undefined)\b/.test(e._text)) problems.push(`${where}: 엔진이 만든 글자에 NaN/undefined "${e._text}"`);
+      });
+      spans.forEach((e) => { const xv = Number(e.attrs.x); if (!Number.isFinite(xv) || xv < 0 || xv > VW) problems.push(`${where}: tspan x=${e.attrs.x} (0~${VW} 밖)`); });
+      spans.filter((e) => cls(e).indexOf('lane-tip-mark') >= 0).forEach((e) => { if (e._text !== '▸') problems.push(`${where}: 표식 글자가 "${e._text}"`); });
+      lines.forEach((e) => { if (!e._text) problems.push(`${where}: 빈 글자 줄`); });
+      if (item.spec._smokeLines && lines.length !== item.spec._smokeLines) problems.push(`${where}: 글자 줄 ${lines.length}개, 기대 ${item.spec._smokeLines}개`);
+      const items = lines.filter((e) => cls(e).indexOf('lane-tip-item') >= 0), onIdx = items.map((e, k) => cls(e).indexOf('is-on') >= 0 ? k : -1).filter((k) => k >= 0);
+      if (onIdx.length !== 1) problems.push(`${where}: is-on ${onIdx.length}개, 기대 1개`);
+      const multi = o.n >= 2 && o.n <= 8;
+      const tail = title ? aria.slice(title.length + 2) : aria;
+      const onSpan0 = items[onIdx[0]];
+      if (onSpan0 && onSpan0._text !== tail && !(onSpan0._text.endsWith('…') && tail.startsWith(onSpan0._text.slice(0, -1)))) problems.push(`${where}: is-on 줄 "${onSpan0._text}" 이 올린 구간 문구 "${tail}" 와 다름`);
+      // 2~8구간 레인은 전부 나열하거나(공간이 모자라면) 올린 구간 하나만 보인다
+      if (multi && items.length === o.n) {
+        if (onIdx[0] !== gi) problems.push(`${where}: is-on 이 ${onIdx[0]}번째 줄, 기대 ${gi}번째`);
+        const mark = spans.find((e) => cls(e).indexOf('lane-tip-mark') >= 0), onSpan = items[gi];
+        if (!mark || spans.indexOf(mark) + 1 !== spans.indexOf(onSpan)) problems.push(`${where}: ▸ 표식이 올린 구간 줄 바로 앞에 없음`);
+      } else if (multi && items.length === 1) {
+        // 한 줄로 줄어든 것이 정당한지: 전부 나열했을 때 높이·폭이 (추정으로) 확실히 들어가면 퇴화다
+        const tails = group.map((x) => { const a = x.attrs['aria-label'] || ''; return title ? a.slice(title.length + 2) : a; });
+        const fullH = ((title ? 1 : 0) + o.n) * SF * 1.32 + 12, fullW = Math.max(...tails.map((t) => estw(t, SF)), estw(title, SF)) + SF * 0.95 + 16;
+        if (fullH <= VH - 2 && fullW <= VW - 4) problems.push(`${where}: 전부 들어갈 공간인데 올린 구간 한 줄만 보임`);
+      } else if (items.length !== 1) problems.push(`${where}: 항목 줄 ${items.length}개, 기대 ${multi ? o.n + ' 또는 1' : 1}개`);
+      leave();
+      if (tip.style.display !== 'none') problems.push(`${where}: mouseleave 뒤에도 툴팁이 보임`);
+    });
+  });
+}
+
 console.warn = origWarn;
 
 const uniq = [...new Set(problems)];
-console.log(`검사한 컨테이너: 입력 ${fileSpecs.length}개 + 합성 2개, 총 요소 ${ALL.length}개`);
+console.log(`검사한 컨테이너: 입력 ${fileSpecs.length}개 + 합성 ${SYNTH_TIP.length + 2}개, 총 요소 ${ALL.length}개`);
 console.log(`캡처된 console.warn: ${warnings.length}건`);
 warnings.forEach((w) => console.log('  warn: ' + w));
 console.log(`2줄로 접힌 세그먼트 텍스트: ${overflowLabels.length}건`);
@@ -264,4 +361,5 @@ if (uniq.length) {
   uniq.forEach((p) => console.log('  ' + p));
   process.exit(1);
 }
-console.log('OK — NaN·이탈·음수 없음, pattern id 유일, 칸 구분선 수 일치, 초과 세그먼트 비클리핑+경고, 텍스트 경계 침범 없음 확인');
+console.log(`hover 툴팁 검사: 구간 ${tipChecks}개`);
+console.log('OK — NaN·이탈·음수 없음, pattern id 유일, 칸 구분선 수 일치, 초과 세그먼트 비클리핑+경고, 텍스트 경계 침범 없음, hover 툴팁 표시·좌표·줄 수 확인');
