@@ -44,8 +44,8 @@ hugo server            # http://localhost:1313
 hugo --gc --minify     # 결과: public/  (Dockerfile 과 같은 명령)
 ```
 
-Hugo **extended** 0.166.0 이 필요하다. 이미지 처리(WebP)가 extended 빌드에만
-있고, `Dockerfile` 도 같은 버전을 고정한다.
+Hugo 0.172.4 가 필요하다. 0.170.0 부터 extended 에디션이 일반판에 합쳐져
+일반판으로도 이미지 처리(WebP)가 된다. `Dockerfile` 도 같은 버전을 고정한다.
 
 ## 검증
 

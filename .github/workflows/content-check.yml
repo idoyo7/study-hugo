@@ -18,7 +18,7 @@ jobs:
 
       - name: Install pinned Hugo extended
         env:
-          HUGO_VERSION: '0.166.0'
+          HUGO_VERSION: '0.172.4'
         run: |
           mkdir -p "$RUNNER_TEMP/hugo-bin"
           curl --fail --silent --show-error --location \
