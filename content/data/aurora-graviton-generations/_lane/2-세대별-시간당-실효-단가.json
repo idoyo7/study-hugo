@@ -1,0 +1,19 @@
+{
+  "caption": "버지니아 2xlarge의 시간당 실효 단가입니다. 9세대는 RI가 없어 20% 할인되는 DB Savings Plans가 가장 싼 약정입니다.",
+  "note": "진한 막대는 1년 약정 뒤 단가, 빗금은 온디맨드와의 차이",
+  "axis": { "kind": "linear", "max": 1.2, "unit": "달러", "ticks": [0, 0.3, 0.6, 0.9, 1.2] },
+  "lanes": [
+    { "label": "r6g", "sub": "RI 전액 선납", "segments": [
+      { "start": 0, "end": 0.566, "label": "0.566달러", "kind": "store" },
+      { "start": 0.566, "end": 1.038, "label": "45% 할인", "kind": "store", "style": "hatch" } ] },
+    { "label": "r7g", "sub": "RI 전액 선납", "segments": [
+      { "start": 0, "end": 0.807, "label": "0.807달러", "kind": "store" },
+      { "start": 0.807, "end": 1.106, "label": "27% 할인", "kind": "store", "style": "hatch" } ] },
+    { "label": "r8g", "sub": "RI 전액 선납", "segments": [
+      { "start": 0, "end": 0.696, "label": "0.696달러", "kind": "store" },
+      { "start": 0.696, "end": 1.104, "label": "37% 할인", "kind": "store", "style": "hatch" } ] },
+    { "label": "r9g", "sub": "DB SP, 선납 없음", "segments": [
+      { "start": 0, "end": 0.888, "label": "0.888달러", "kind": "query" },
+      { "start": 0.888, "end": 1.11, "label": "20% 할인", "kind": "query", "style": "hatch" } ] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "caption": "6세대를 100으로 놓으면 메모리 읽기 대역폭과 데이터베이스 처리량은 세대마다 다르게 움직입니다.",
+  "note": "대역폭은 r 계열 2xlarge 실측, 처리량은 RDS PostgreSQL m 계열 xlarge 실측",
+  "axis": { "kind": "linear", "max": 240, "unit": "", "ticks": [0, 50, 100, 150, 200] },
+  "lanes": [
+    { "label": "7세대 대역폭", "segments": [ { "start": 0, "end": 146, "label": "146", "kind": "store" } ] },
+    { "label": "7세대 처리량", "segments": [ { "start": 0, "end": 117, "label": "117", "kind": "proc" } ] },
+    { "label": "8세대 대역폭", "segments": [ { "start": 0, "end": 151, "label": "151", "kind": "store" } ] },
+    { "label": "8세대 처리량", "segments": [ { "start": 0, "end": 170, "label": "170", "kind": "proc" } ] },
+    { "label": "9세대 대역폭", "segments": [ { "start": 0, "end": 131, "label": "131", "kind": "store" } ] },
+    { "label": "9세대 처리량", "segments": [ { "start": 0, "end": 221, "label": "221", "kind": "proc" } ] }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "caption": "인스턴스가 30% 빨라져도 스토리지를 기다리는 시간은 그대로라, 대기 비중이 클수록 전체 응답 시간은 조금만 줄어듭니다.",
+  "note": "8세대 응답 시간을 100으로 놓은 계산값. 빗금은 9세대에서 줄어드는 시간",
+  "axis": { "kind": "linear", "max": 100, "unit": "", "ticks": [0, 25, 50, 75, 100] },
+  "lanes": [
+    { "label": "대기 0%", "sub": "처리량 +30%", "segments": [
+      { "start": 0, "end": 76.9, "label": "인스턴스 안의 시간", "kind": "proc" },
+      { "start": 76.9, "end": 100, "kind": "proc", "style": "hatch" } ] },
+    { "label": "대기 25%", "sub": "처리량 +21%", "segments": [
+      { "start": 0, "end": 25, "label": "스토리지 대기", "kind": "sink" },
+      { "start": 25, "end": 82.7, "label": "인스턴스 안의 시간", "kind": "proc" },
+      { "start": 82.7, "end": 100, "kind": "proc", "style": "hatch" } ] },
+    { "label": "대기 50%", "sub": "처리량 +13%", "segments": [
+      { "start": 0, "end": 50, "label": "스토리지 대기", "kind": "sink" },
+      { "start": 50, "end": 88.5, "label": "인스턴스 안의 시간", "kind": "proc" },
+      { "start": 88.5, "end": 100, "kind": "proc", "style": "hatch" } ] },
+    { "label": "대기 75%", "sub": "처리량 +6%", "segments": [
+      { "start": 0, "end": 75, "label": "스토리지 대기", "kind": "sink" },
+      { "start": 75, "end": 94.2, "label": "인스턴스 안의 시간", "kind": "proc" },
+      { "start": 94.2, "end": 100, "kind": "proc", "style": "hatch" } ] }
+  ]
+}

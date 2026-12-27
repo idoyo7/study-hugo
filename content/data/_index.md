@@ -17,5 +17,6 @@ cascade:
 - [GPU 클러스터 스토리지]({{< relref "/data/gpu-storage/_index.md" >}})
 - [ZFS 미디어 NAS]({{< relref "/data/media-nas/_index.md" >}})
 - [S3 데이터 이관]({{< relref "/data/s3-transfer.md" >}})
+- [Aurora Graviton 세대 비교]({{< relref "/data/aurora-graviton-generations/index.md" >}})
 
-분석 데이터베이스와 인메모리 저장소를 선택·운영하고, 블록 스토리지, GPU 클러스터 스토리지, S3 데이터 이동을 살펴봅니다.
+분석 데이터베이스와 인메모리 저장소를 선택·운영하고, 블록 스토리지, GPU 클러스터 스토리지, S3 데이터 이동, Aurora 인스턴스 세대별 비용을 살펴봅니다.

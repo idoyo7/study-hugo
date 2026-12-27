@@ -1,0 +1,20 @@
+{
+  "caption": "DB 부하에서 가장 큰 대기 이벤트가 무엇인지에 따라 효과를 볼 대응이 달라집니다.",
+  "nodes": [
+    { "id": "load", "col": 0, "row": 1, "label": "DB 부하", "sub": "Performance Insights", "kind": "src" },
+    { "id": "cpu", "col": 1, "row": 0, "label": "CPU", "kind": "proc" },
+    { "id": "read", "col": 1, "row": 1, "label": "IO:DataFileRead", "kind": "store" },
+    { "id": "sync", "col": 1, "row": 2, "label": "IO:XactSync", "kind": "query" },
+    { "id": "gen", "col": 2, "row": 0, "label": "세대 교체", "sub": "8세대, 9세대", "kind": "proc" },
+    { "id": "mem", "col": 2, "row": 1, "label": "캐시 확대", "sub": "더 큰 메모리, r8gd Optimized Reads", "kind": "store" },
+    { "id": "eng", "col": 2, "row": 2, "label": "커밋 경로 개선", "sub": "커밋 묶기, 엔진 버전 올리기", "kind": "query" }
+  ],
+  "edges": [
+    { "from": "load", "to": "cpu" },
+    { "from": "load", "to": "read" },
+    { "from": "load", "to": "sync" },
+    { "from": "cpu", "to": "gen" },
+    { "from": "read", "to": "mem" },
+    { "from": "sync", "to": "eng" }
+  ]
+}

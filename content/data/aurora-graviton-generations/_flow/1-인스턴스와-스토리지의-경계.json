@@ -1,0 +1,23 @@
+{
+  "caption": "세대를 바꾸면 왼쪽 상자의 하드웨어만 바뀌고, 캐시에 없는 페이지와 커밋 로그는 여전히 같은 Aurora 스토리지를 오갑니다.",
+  "groups": [
+    { "id": "inst", "label": "DB 인스턴스 (세대마다 바뀜)", "members": ["sql", "buf", "log"] },
+    { "id": "stor", "label": "Aurora 스토리지", "members": ["a", "b", "c"] }
+  ],
+  "nodes": [
+    { "id": "sql", "col": 0, "row": 0, "label": "SQL 실행", "sub": "코어 · L1 · L2 · L3", "kind": "proc" },
+    { "id": "buf", "col": 1, "row": 0, "label": "버퍼 캐시", "sub": "DRAM", "kind": "store" },
+    { "id": "log", "col": 1, "row": 1, "label": "로그 전송", "sub": "6곳 중 4곳 응답 대기", "kind": "query" },
+    { "id": "a", "col": 2, "row": 0, "label": "스토리지 노드", "sub": "AZ 1 · 사본 2개", "kind": "sink" },
+    { "id": "b", "col": 2, "row": 1, "label": "스토리지 노드", "sub": "AZ 2 · 사본 2개", "kind": "sink" },
+    { "id": "c", "col": 2, "row": 2, "label": "스토리지 노드", "sub": "AZ 3 · 사본 2개", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "sql", "to": "buf", "label": "읽기", "rate": 360, "speed": "fast" },
+    { "from": "sql", "to": "log", "label": "커밋" },
+    { "from": "buf", "to": "a", "label": "미스", "rate": 1400, "speed": "slow" },
+    { "from": "log", "to": "a" },
+    { "from": "log", "to": "b", "label": "로그" },
+    { "from": "log", "to": "c" }
+  ]
+}
