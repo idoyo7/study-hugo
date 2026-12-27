@@ -1,0 +1,16 @@
+{
+  "caption": "Aurora PostgreSQL에서 r8g를 r9g로 바꿨을 때의 처리량 증가율입니다. 오른쪽 점선을 넘은 워크로드는 DB Savings Plans 요금으로도 건당 비용이 r8g 선납 RI보다 낮습니다.",
+  "note": "Qiita 공개 실측, xlarge, I/O-Optimized. 점선은 버지니아의 r8g 1년 RI 대비 손익분기",
+  "axis": { "kind": "linear", "max": 50, "unit": "%", "ticks": [0, 10, 40, 50] },
+  "lanes": [
+    { "label": "쓰기 혼합", "sub": "동시 접속 32", "segments": [ { "start": 0, "end": 41, "label": "+41%", "kind": "proc" } ] },
+    { "label": "메모리 내 읽기", "sub": "동시 접속 8~32", "segments": [ { "start": 0, "end": 36, "label": "+34~38%", "kind": "proc" } ] },
+    { "label": "메모리 초과 읽기", "sub": "동시 접속 32", "segments": [ { "start": 0, "end": 29, "label": "+29%", "kind": "proc" } ] },
+    { "label": "메모리 내 읽기", "sub": "동시 접속 4", "segments": [ { "start": 0, "end": 25, "label": "+25%", "kind": "store" } ] },
+    { "label": "분석 쿼리", "sub": "한 건씩 실행", "segments": [ { "start": 0, "end": 25, "label": "+23~27%", "kind": "store" } ] }
+  ],
+  "markers": [
+    { "at": 20, "label": "무선납 RI 20%", "kind": "query" },
+    { "at": 27.5, "label": "선납 RI 28%", "kind": "query" }
+  ]
+}

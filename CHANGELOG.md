@@ -8,7 +8,8 @@
 - 가격은 AWS 공개 가격표(RDS 2026-12-18, Database Savings Plans 2026-12-23 발행본)에서 계산했습니다. 이 시점에 r9g는 서울에 없고, 제공되는 네 리전에도 RI 항목이 없습니다. RI가 나오면 1년 약정 비교를 고쳐야 합니다. 과거 가격표에서 추정한 r9g RI의 시기와 가격은 접힌 블록에 추정으로 표시했습니다.
 - 성능은 AWS 블로그와 Spare Cores 원자료, Franck Pachot의 공개 측정값입니다. 세대별 처리량은 RDS PostgreSQL 측정이고 Aurora 실측이 아닙니다. 직접 실험한 결과는 없습니다.
 - 같은 날 r9g의 강점, 블록 크기별 메모리 대역폭, r8g RI 대비 손익분기 단가와 RI 갱신 기준을 더하고 Astra(xhigh)로 다시 전면 재작성했습니다.
-- 도식은 lane 여섯 장과 flow 두 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`) 전면 재작성 → 수치·URL·shortcode 대조 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-28-aurora-graviton/`에 있습니다.
+- 같은 날 Aurora PostgreSQL에서 r8g와 r9g를 직접 비교한 공개 실측(Qiita, 2026-11-16)을 주 근거로 바꾸고 결론을 고쳤습니다. 건당 비용, 처리량 증가가 청구액을 줄이는 조건, 네트워크 기본·버스트 대역폭, r8g 전례로 본 서울 출시 추정을 더했습니다. 약정 옵션별 단가와 RDS m 계열의 6~9세대 추세는 접힌 블록으로 내렸습니다. Astra(xhigh)로 다시 전면 재작성했습니다.
+- 도식은 lane 일곱 장과 flow 두 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`) 전면 재작성 → 수치·URL·shortcode 대조 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-28-aurora-graviton/`에 있습니다.
 
 ## 2026-12-15 — 합의 알고리즘 스터디를 4부작으로 확장(Meerkat, Corrosion)
 
