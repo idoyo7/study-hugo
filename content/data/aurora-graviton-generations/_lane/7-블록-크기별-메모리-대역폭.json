@@ -1,0 +1,12 @@
+{
+  "caption": "8세대를 100으로 놓은 9세대의 읽기 대역폭입니다. 캐시에 들어가는 크기에서는 앞서고, 캐시를 넘어 DRAM에서 읽으면 이점이 사라집니다.",
+  "note": "Spare Cores의 r8g·r9g 2xlarge 측정, LMbench bw_mem 읽기",
+  "axis": { "kind": "linear", "max": 160, "unit": "", "ticks": [0, 50, 100, 150] },
+  "lanes": [
+    { "label": "2MB 블록", "segments": [ { "start": 0, "end": 143, "label": "143", "kind": "proc" } ] },
+    { "label": "8MB 블록", "segments": [ { "start": 0, "end": 121, "label": "121", "kind": "proc" } ] },
+    { "label": "16MB 블록", "segments": [ { "start": 0, "end": 109, "label": "109", "kind": "proc" } ] },
+    { "label": "32MB 블록", "segments": [ { "start": 0, "end": 93, "label": "93", "kind": "store" } ] },
+    { "label": "256MB 블록", "segments": [ { "start": 0, "end": 87, "label": "87", "kind": "store" } ] }
+  ]
+}
