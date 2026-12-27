@@ -5,7 +5,7 @@
 ## 2026-12-28 — 데이터에 Aurora Graviton 세대 비교 추가
 
 - `content/data/aurora-graviton-generations/`(공개 URL `/aurora/01-graviton-generations/`)를 더하고 데이터·스토리지 색인에서 잇습니다. r6g~r9g의 온디맨드·1년 RI·Database Savings Plans 단가, 메모리 대역폭과 DB 처리량의 관계, 스토리지 대기 비중에 따른 이득, 커밋 지연을 다룹니다.
-- 가격은 AWS 공개 가격표(RDS 2026-12-18, Database Savings Plans 2026-12-23 발행본)에서 계산했습니다. 이 시점에 r9g는 서울에 없고, 제공되는 네 리전에도 RI 항목이 없습니다. RI가 나오면 1년 약정 비교를 고쳐야 합니다.
+- 가격은 AWS 공개 가격표(RDS 2026-12-18, Database Savings Plans 2026-12-23 발행본)에서 계산했습니다. 이 시점에 r9g는 서울에 없고, 제공되는 네 리전에도 RI 항목이 없습니다. RI가 나오면 1년 약정 비교를 고쳐야 합니다. 과거 가격표에서 추정한 r9g RI의 시기와 가격은 접힌 블록에 추정으로 표시했습니다.
 - 성능은 AWS 블로그와 Spare Cores 원자료, Franck Pachot의 공개 측정값입니다. 세대별 처리량은 RDS PostgreSQL 측정이고 Aurora 실측이 아닙니다. 직접 실험한 결과는 없습니다.
 - 도식은 lane 네 장과 flow 두 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`) 전면 재작성 → 수치·URL·shortcode 대조 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-28-aurora-graviton/`에 있습니다.
 
