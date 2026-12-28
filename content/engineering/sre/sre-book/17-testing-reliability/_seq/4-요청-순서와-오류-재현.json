@@ -1,0 +1,80 @@
+{
+  "caption": "앞선 요청이 데이터를 망가뜨린 경우에는 오류를 만난 조회 요청만 다시 보내면 정상 응답이 돌아올 수 있어 두 요청을 원래 순서대로 실행해야 합니다.",
+  "participants": [
+    {
+      "id": "first",
+      "label": "첫 번째 사용자"
+    },
+    {
+      "id": "service",
+      "label": "서비스"
+    },
+    {
+      "id": "second",
+      "label": "두 번째 사용자"
+    }
+  ],
+  "steps": [
+    {
+      "alt": "조회 요청만 재실행",
+      "steps": [
+        {
+          "note": [
+            "service"
+          ],
+          "lines": [
+            "손상되지 않은 데이터"
+          ]
+        },
+        {
+          "msg": [
+            "second",
+            "service"
+          ],
+          "label": "1. 데이터 조회"
+        },
+        {
+          "msg": [
+            "service",
+            "second"
+          ],
+          "label": "2. 정상 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "원래 순서",
+      "elseSteps": [
+        {
+          "msg": [
+            "first",
+            "service"
+          ],
+          "label": "1. 앞선 요청"
+        },
+        {
+          "note": [
+            "service"
+          ],
+          "lines": [
+            "데이터 손상"
+          ]
+        },
+        {
+          "msg": [
+            "second",
+            "service"
+          ],
+          "label": "2. 같은 데이터 조회"
+        },
+        {
+          "msg": [
+            "service",
+            "second"
+          ],
+          "label": "3. 오류 응답",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

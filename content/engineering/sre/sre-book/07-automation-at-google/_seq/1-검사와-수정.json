@@ -1,0 +1,117 @@
+{
+  "caption": "Prodtest는 DNS 모니터링 설정 파일이 없으면 파일만 만들고, 재검사를 통과한 뒤 배포가 빠졌을 때만 배포 코드를 실행합니다.",
+  "participants": [
+    {
+      "id": "test",
+      "label": "Prodtest"
+    },
+    {
+      "id": "check",
+      "label": "검사 코드"
+    },
+    {
+      "id": "fix",
+      "label": "수정 코드"
+    },
+    {
+      "id": "owner",
+      "label": "담당자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "test",
+        "check"
+      ],
+      "label": "1. 설정 파일 검사"
+    },
+    {
+      "msg": [
+        "check",
+        "test"
+      ],
+      "label": "2. 파일 없음",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "test",
+        "fix"
+      ],
+      "label": "3. 설정 파일 생성 요청"
+    },
+    {
+      "note": [
+        "check",
+        "fix"
+      ],
+      "lines": [
+        "데이터베이스에서 설정값 조회",
+        "파일 생성 후 버전 관리 시스템에 등록"
+      ]
+    },
+    {
+      "alt": "생성 성공",
+      "steps": [
+        {
+          "msg": [
+            "test",
+            "check"
+          ],
+          "label": "4. 설정 파일 재검사"
+        },
+        {
+          "msg": [
+            "check",
+            "test"
+          ],
+          "label": "5. 파일 확인",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "test",
+            "check"
+          ],
+          "label": "6. 배포 여부 검사"
+        },
+        {
+          "msg": [
+            "check",
+            "test"
+          ],
+          "label": "7. 미배포",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "test",
+            "fix"
+          ],
+          "label": "8. 설정 배포 요청"
+        }
+      ],
+      "elseLabel": "파일 생성 반복 실패",
+      "elseSteps": [
+        {
+          "note": [
+            "test",
+            "fix"
+          ],
+          "lines": [
+            "자동 수정 중단"
+          ]
+        },
+        {
+          "msg": [
+            "test",
+            "owner"
+          ],
+          "label": "4. 수정 실패 알림",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

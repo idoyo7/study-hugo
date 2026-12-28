@@ -1,0 +1,75 @@
+{
+  "caption": "새 색인이 도착한 뒤 운영팀은 오류율과 프로세스 종료 빈도를 살피며 여러 클러스터에 나눠 보내는 요청을 전체의 1%에서 100%까지 단계적으로 늘렸습니다.",
+  "font": 1.15,
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "15:41",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "1%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:45",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:50",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "30%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "15:55",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "50%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "16:00",
+      "sub": "장애 종료",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100% · 전체 요청",
+          "kind": "sink"
+        }
+      ]
+    }
+  ],
+  "note": "각 시각의 전체 검색 요청 중 여러 클러스터에 분산한 비율입니다."
+}

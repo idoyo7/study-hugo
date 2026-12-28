@@ -1,0 +1,86 @@
+{
+  "caption": "책의 가상 예시에서는 SRE 팀이 셰익스피어 서비스의 장애 호출을 넘겨받은 뒤에도 개발자 두 명이 온콜에 남아 매주 지난 문제와 앞으로의 작업을 함께 논의합니다.",
+  "groups": [
+    {
+      "id": "oncall",
+      "label": "셰익스피어 온콜",
+      "members": [
+        "sre",
+        "dev"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sre",
+      "col": 0,
+      "row": 0,
+      "label": "SRE 팀",
+      "sub": "장애 호출 인수",
+      "kind": "src"
+    },
+    {
+      "id": "dev",
+      "col": 0,
+      "row": 2,
+      "label": "개발자 2명",
+      "sub": "온콜 순번 유지",
+      "kind": "src"
+    },
+    {
+      "id": "meeting",
+      "col": 1,
+      "row": 1,
+      "label": "주간 온콜 회의",
+      "kind": "proc"
+    },
+    {
+      "id": "incidents",
+      "col": 2,
+      "row": 0,
+      "label": "지난주 문제",
+      "kind": "sink"
+    },
+    {
+      "id": "maintenance",
+      "col": 2,
+      "row": 1,
+      "label": "대규모 유지보수",
+      "kind": "sink"
+    },
+    {
+      "id": "shutdown",
+      "col": 2,
+      "row": 2,
+      "label": "클러스터 가동 중단",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sre",
+      "to": "meeting",
+      "label": "참석"
+    },
+    {
+      "from": "dev",
+      "to": "meeting",
+      "label": "참석"
+    },
+    {
+      "from": "meeting",
+      "to": "incidents",
+      "label": "검토"
+    },
+    {
+      "from": "meeting",
+      "to": "maintenance",
+      "label": "대응 논의"
+    },
+    {
+      "from": "meeting",
+      "to": "shutdown",
+      "label": "대응 논의"
+    }
+  ]
+}

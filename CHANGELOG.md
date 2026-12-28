@@ -2,6 +2,13 @@
 
 문서 구조와 공통 동작이 바뀐 작업을 기록합니다. 개별 글의 수정 내역은 Git 이력을 확인합니다.
 
+## 2026-12-28 — SRE에 Google SRE Book 장별 요약 추가
+
+- `content/engineering/sre/sre-book/`(공개 URL `/sre/sre-book/`)를 새로 만들고 SRE 색인에서 잇습니다. 『Site Reliability Engineering』(O'Reilly, 2016) 34개 장을 장마다 한 편, 부록 A~F를 한 편으로 묶어 모두 35편입니다. 서문과 추천사, 참고 문헌은 뺐습니다.
+- 편당 2,500~3,400자의 중급 난도입니다. 원서가 CC BY-NC-ND 4.0이라 번역하지 않고 재구성했으며, 원서 그림을 싣거나 배치를 옮기지 않았습니다.
+- 도식은 flow 49장, seq 24장, lane 23장으로 모두 96장입니다. 본문이 다루는 개념과 수치로 새로 그렸습니다. headless 브라우저로 렌더링해 글자 겹침과 잘림을 검사했습니다.
+- 원문 전문으로 Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`) 초안 → 초안과 원문을 함께 넘긴 Astra xhigh 전면 재개편(한 편씩) → 도식 생성 → 원문 대조와 보정 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-28-sre-book/`에 있습니다.
+
 ## 2026-12-28 — 데이터에 Aurora Graviton 세대 비교 추가
 
 - `content/data/aurora-graviton-generations/`(공개 URL `/aurora/01-graviton-generations/`)를 더하고 데이터·스토리지 색인에서 잇습니다. r6g~r9g의 온디맨드·1년 RI·Database Savings Plans 단가, 메모리 대역폭과 DB 처리량의 관계, 스토리지 대기 비중에 따른 이득, 커밋 지연을 다룹니다.

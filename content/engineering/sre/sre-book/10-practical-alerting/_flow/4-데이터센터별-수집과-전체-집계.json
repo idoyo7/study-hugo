@@ -1,0 +1,85 @@
+{
+  "caption": "데이터센터마다 Borgmon이 서버별 기록을 보관하고, 전 세계 수치를 집계하는 두 대 이상의 Borgmon은 필요한 시계열만 골라 받습니다.",
+  "groups": [
+    {
+      "id": "dc-a",
+      "label": "데이터센터 A",
+      "members": [
+        "servers-a",
+        "local-a"
+      ]
+    },
+    {
+      "id": "dc-b",
+      "label": "데이터센터 B",
+      "members": [
+        "servers-b",
+        "local-b"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "servers-a",
+      "col": 0,
+      "row": 0,
+      "label": "웹 서버",
+      "sub": "요청·응답 카운터",
+      "kind": "src"
+    },
+    {
+      "id": "local-a",
+      "col": 1,
+      "row": 0,
+      "label": "Borgmon",
+      "sub": "서버별 기록 보관",
+      "kind": "store"
+    },
+    {
+      "id": "servers-b",
+      "col": 0,
+      "row": 2,
+      "label": "웹 서버",
+      "sub": "요청·응답 카운터",
+      "kind": "src"
+    },
+    {
+      "id": "local-b",
+      "col": 1,
+      "row": 2,
+      "label": "Borgmon",
+      "sub": "서버별 기록 보관",
+      "kind": "store"
+    },
+    {
+      "id": "global",
+      "col": 2,
+      "row": 1,
+      "label": "전 세계 Borgmon",
+      "sub": "2대 이상 · 전체 집계",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "servers-a",
+      "to": "local-a",
+      "label": "지표 수집"
+    },
+    {
+      "from": "servers-b",
+      "to": "local-b",
+      "label": "지표 수집"
+    },
+    {
+      "from": "local-a",
+      "to": "global",
+      "label": "선별 수집"
+    },
+    {
+      "from": "local-b",
+      "to": "global",
+      "label": "선별 수집"
+    }
+  ]
+}

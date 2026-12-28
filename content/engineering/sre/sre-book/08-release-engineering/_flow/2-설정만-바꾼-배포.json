@@ -1,0 +1,67 @@
+{
+  "caption": "실행 파일과 설정을 따로 패키지로 만들면 플래그를 first_folio에서 bad_quarto로 바꿀 때 기존 실행 파일을 그대로 쓰고 설정 패키지만 교체할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "old-config",
+      "col": 0,
+      "row": 0,
+      "label": "기존 설정 패키지",
+      "sub": "first_folio",
+      "kind": "src"
+    },
+    {
+      "id": "binary",
+      "col": 0,
+      "row": 1,
+      "label": "실행 파일 패키지",
+      "sub": "두 배포에 같은 버전",
+      "kind": "src"
+    },
+    {
+      "id": "new-config",
+      "col": 0,
+      "row": 2,
+      "label": "새 설정 패키지",
+      "sub": "bad_quarto",
+      "kind": "src"
+    },
+    {
+      "id": "before",
+      "col": 1,
+      "row": 0,
+      "label": "변경 전 서비스",
+      "sub": "기존 실행 파일과 설정",
+      "kind": "sink"
+    },
+    {
+      "id": "after",
+      "col": 1,
+      "row": 2,
+      "label": "변경 후 서비스",
+      "sub": "기존 실행 파일과 새 설정",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "old-config",
+      "to": "before",
+      "label": "설치"
+    },
+    {
+      "from": "binary",
+      "to": "before",
+      "label": "설치"
+    },
+    {
+      "from": "binary",
+      "to": "after",
+      "label": "유지"
+    },
+    {
+      "from": "new-config",
+      "to": "after",
+      "label": "교체"
+    }
+  ]
+}

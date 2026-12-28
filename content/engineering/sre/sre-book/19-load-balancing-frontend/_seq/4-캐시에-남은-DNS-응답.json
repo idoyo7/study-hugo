@@ -1,0 +1,93 @@
+{
+  "caption": "권한 DNS 서버가 장애가 난 데이터센터의 주소를 응답에서 빼도 재귀 DNS 서버에 남은 주소를 받은 사용자는 한동안 그곳으로 새 연결을 시도할 수 있습니다.",
+  "participants": [
+    {
+      "id": "users",
+      "label": "사용자들"
+    },
+    {
+      "id": "resolver",
+      "label": "재귀 DNS 서버"
+    },
+    {
+      "id": "authority",
+      "label": "권한 DNS 서버"
+    },
+    {
+      "id": "dc",
+      "label": "데이터센터"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "users",
+        "resolver"
+      ],
+      "label": "1. 첫 사용자의 주소 질의"
+    },
+    {
+      "msg": [
+        "resolver",
+        "authority"
+      ],
+      "label": "2. 주소 질의"
+    },
+    {
+      "msg": [
+        "authority",
+        "resolver"
+      ],
+      "label": "3. 데이터센터 IP 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "resolver"
+      ],
+      "lines": [
+        "응답을 캐시에 저장"
+      ]
+    },
+    {
+      "msg": [
+        "resolver",
+        "users"
+      ],
+      "label": "4. IP 주소 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "authority",
+        "dc"
+      ],
+      "lines": [
+        "데이터센터 장애 발생",
+        "권한 DNS 서버의 응답에서 해당 주소 제외"
+      ]
+    },
+    {
+      "msg": [
+        "users",
+        "resolver"
+      ],
+      "label": "5. 다른 사용자의 주소 질의"
+    },
+    {
+      "msg": [
+        "resolver",
+        "users"
+      ],
+      "label": "6. 캐시의 예전 주소 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "users",
+        "dc"
+      ],
+      "label": "7. 예전 주소로 새 연결 시도"
+    }
+  ]
+}

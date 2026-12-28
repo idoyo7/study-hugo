@@ -1,0 +1,81 @@
+{
+  "caption": "개발팀과 SRE 팀은 남은 오류 예산을 보고 배포를 이어 가되, 예산이 바닥나기 직전에는 배포를 늦추고 다 쓰면 잠시 멈춥니다.",
+  "nodes": [
+    {
+      "id": "budget",
+      "col": 0,
+      "row": 0,
+      "label": "분기 오류 예산",
+      "sub": "SLO로 정한 실패량",
+      "kind": "store"
+    },
+    {
+      "id": "failures",
+      "col": 0,
+      "row": 2,
+      "label": "모니터링 결과",
+      "sub": "네트워크 장애도 포함",
+      "kind": "src"
+    },
+    {
+      "id": "remaining",
+      "col": 1,
+      "row": 1,
+      "label": "남은 오류 예산",
+      "sub": "개발팀과 SRE 팀",
+      "kind": "query"
+    },
+    {
+      "id": "continue",
+      "col": 2,
+      "row": 0,
+      "label": "배포 계속",
+      "kind": "sink"
+    },
+    {
+      "id": "slow",
+      "col": 2,
+      "row": 1,
+      "label": "배포 간격 확대",
+      "sub": "테스트 시간 늘리기",
+      "kind": "sink"
+    },
+    {
+      "id": "halt",
+      "col": 2,
+      "row": 2,
+      "label": "배포 일시 중단",
+      "sub": "테스트와 장애 대응 보강",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "budget",
+      "to": "remaining",
+      "label": "한도 확인"
+    },
+    {
+      "from": "failures",
+      "to": "remaining",
+      "label": "실패 차감"
+    },
+    {
+      "from": "remaining",
+      "to": "continue",
+      "label": "여유 있음"
+    },
+    {
+      "from": "remaining",
+      "to": "slow",
+      "label": "소진 직전",
+      "dashed": true
+    },
+    {
+      "from": "remaining",
+      "to": "halt",
+      "label": "전부 소진",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "caption": "검색 비용을 줄여도 처리 용량이 부족하면 새 요청과 재시도 요청을 함께 걸러 일부만 검색 서버에 보냅니다.",
+  "nodes": [
+    {
+      "id": "new",
+      "col": 0,
+      "row": 0,
+      "label": "새 검색 요청",
+      "kind": "src"
+    },
+    {
+      "id": "retry",
+      "col": 0,
+      "row": 2,
+      "label": "재시도 요청",
+      "sub": "앞서 실패한 검색",
+      "kind": "src"
+    },
+    {
+      "id": "filter",
+      "col": 1,
+      "row": 1,
+      "label": "요청 선별",
+      "sub": "검색 서버 도착 전",
+      "kind": "query"
+    },
+    {
+      "id": "server",
+      "col": 2,
+      "row": 0,
+      "label": "검색 서버",
+      "sub": "남은 요청 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "rejected",
+      "col": 2,
+      "row": 2,
+      "label": "요청 거절",
+      "sub": "서버에 전달하지 않음",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "new",
+      "to": "filter",
+      "label": "유입"
+    },
+    {
+      "from": "retry",
+      "to": "filter",
+      "label": "재유입"
+    },
+    {
+      "from": "filter",
+      "to": "server",
+      "label": "통과"
+    },
+    {
+      "from": "filter",
+      "to": "rejected",
+      "label": "일부 차단"
+    }
+  ]
+}

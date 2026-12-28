@@ -1,0 +1,55 @@
+{
+  "caption": "다크 론치에서는 실제 요청 일부를 복사해 새 서비스에도 보내되 새 서비스의 응답은 버리고 사용자에게는 기존 서비스의 응답만 돌려줍니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "existing",
+      "label": "기존 서비스"
+    },
+    {
+      "id": "new",
+      "label": "새 서비스"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "existing"
+      ],
+      "label": "사용자 요청"
+    },
+    {
+      "alt": "복사 대상으로 고른 요청",
+      "steps": [
+        {
+          "msg": [
+            "existing",
+            "new"
+          ],
+          "label": "요청 복사본 전달"
+        }
+      ]
+    },
+    {
+      "msg": [
+        "existing",
+        "user"
+      ],
+      "label": "기존 서비스 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "new"
+      ],
+      "lines": [
+        "새 서비스의 응답 폐기",
+        "사용자에게 전달하지 않음"
+      ]
+    }
+  ]
+}

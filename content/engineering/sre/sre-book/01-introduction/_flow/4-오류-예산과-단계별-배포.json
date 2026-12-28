@@ -1,0 +1,82 @@
+{
+  "caption": "오류 예산이 남아 있으면 트래픽의 1%부터 새 기능을 적용해 문제가 없을 때만 범위를 넓히고, 이상이 생기면 변경을 되돌려 다음 출시를 위한 예산을 아낍니다.",
+  "nodes": [
+    {
+      "id": "budget",
+      "col": 0,
+      "row": 0,
+      "label": "분기 오류 예산",
+      "sub": "가용성 목표 99.99% 예시",
+      "kind": "query"
+    },
+    {
+      "id": "trial",
+      "col": 1,
+      "row": 0,
+      "label": "새 기능 적용",
+      "sub": "트래픽의 1%",
+      "kind": "proc"
+    },
+    {
+      "id": "check",
+      "col": 2,
+      "row": 0,
+      "label": "이상 여부",
+      "sub": "자동 감지",
+      "kind": "query"
+    },
+    {
+      "id": "pause",
+      "col": 0,
+      "row": 1,
+      "label": "출시 중단 가능",
+      "sub": "남은 분기 동안",
+      "kind": "sink"
+    },
+    {
+      "id": "expand",
+      "col": 1,
+      "row": 1,
+      "label": "적용 범위 확대",
+      "sub": "단계별 배포",
+      "kind": "sink"
+    },
+    {
+      "id": "rollback",
+      "col": 2,
+      "row": 1,
+      "label": "변경 되돌리기",
+      "sub": "자동 복구",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "budget",
+      "to": "trial",
+      "label": "잔여 예산"
+    },
+    {
+      "from": "budget",
+      "to": "pause",
+      "label": "예산 소진",
+      "dashed": true
+    },
+    {
+      "from": "trial",
+      "to": "check",
+      "label": "확인"
+    },
+    {
+      "from": "check",
+      "to": "expand",
+      "label": "이상 없음"
+    },
+    {
+      "from": "check",
+      "to": "rollback",
+      "label": "이상 감지",
+      "dashed": true
+    }
+  ]
+}

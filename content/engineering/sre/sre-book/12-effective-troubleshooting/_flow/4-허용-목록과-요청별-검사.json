@@ -1,0 +1,80 @@
+{
+  "caption": "자동 보안 검사가 30분 동안 남긴 허용 목록 항목 수천 개를 앱은 검사가 끝난 뒤에도 이미지 요청마다 메모리에서 하나씩 확인했습니다.",
+  "nodes": [
+    {
+      "id": "scanner",
+      "col": 0,
+      "row": 0,
+      "label": "자동 보안 검사",
+      "sub": "30분간 실행",
+      "kind": "src"
+    },
+    {
+      "id": "bug",
+      "col": 1,
+      "row": 0,
+      "label": "특정 경로",
+      "sub": "접근마다 항목 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "datastore",
+      "col": 2,
+      "row": 0,
+      "label": "데이터 저장소",
+      "sub": "불필요한 항목 수천 개",
+      "kind": "store"
+    },
+    {
+      "id": "image",
+      "col": 0,
+      "row": 1,
+      "label": "이미지 요청",
+      "sub": "보안 검사 종료 뒤",
+      "kind": "src"
+    },
+    {
+      "id": "access",
+      "col": 1,
+      "row": 1,
+      "label": "접근 권한 검사",
+      "sub": "요청마다 실행",
+      "kind": "query"
+    },
+    {
+      "id": "memory",
+      "col": 2,
+      "row": 1,
+      "label": "허용 목록",
+      "sub": "인스턴스 메모리",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scanner",
+      "to": "bug",
+      "label": "반복 접근"
+    },
+    {
+      "from": "bug",
+      "to": "datastore",
+      "label": "항목 추가"
+    },
+    {
+      "from": "datastore",
+      "to": "memory",
+      "label": "메모리에 보관"
+    },
+    {
+      "from": "image",
+      "to": "access",
+      "label": "검사 요청"
+    },
+    {
+      "from": "access",
+      "to": "memory",
+      "label": "전부 대조"
+    }
+  ]
+}

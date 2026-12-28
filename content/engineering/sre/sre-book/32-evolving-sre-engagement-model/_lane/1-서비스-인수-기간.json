@@ -1,0 +1,48 @@
+{
+  "caption": "서비스 하나를 인수하는 데 보통 SRE 두세 명이 두세 분기를 들였지만, 프레임워크로 만든 서비스는 한 명이 한 분기 안에 인수를 마쳤습니다.",
+  "font": 1.15,
+  "note": "빗금은 인수가 3분기까지 걸리는 경우입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 3,
+    "unit": "분기",
+    "ticks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "lanes": [
+    {
+      "label": "기존 방식",
+      "sub": "SRE 2~3명",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "보통 2~3분기",
+          "kind": "src"
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "style": "hatch",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "프레임워크 사용",
+      "sub": "SRE 1명",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "보통 1분기 이내",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "caption": "검색 한 건을 처리할 때 GSLB는 브라우저가 접속할 IP 주소, 요청을 받을 검색 프런트엔드, 검색어를 처리할 백엔드의 BNS 주소를 차례로 고릅니다.",
+  "participants": [
+    {
+      "id": "browser",
+      "label": "브라우저"
+    },
+    {
+      "id": "dns",
+      "label": "Google DNS 서버"
+    },
+    {
+      "id": "gslb",
+      "label": "GSLB"
+    },
+    {
+      "id": "gfe",
+      "label": "GFE"
+    },
+    {
+      "id": "frontend",
+      "label": "검색 프런트엔드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "browser",
+        "dns"
+      ],
+      "label": "DNS 조회"
+    },
+    {
+      "msg": [
+        "dns",
+        "gslb"
+      ],
+      "label": "① 접속할 IP 문의"
+    },
+    {
+      "msg": [
+        "gslb",
+        "dns"
+      ],
+      "label": "지역별 부하에 따른 IP",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "dns",
+        "browser"
+      ],
+      "label": "GFE의 IP 주소",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "browser",
+        "gfe"
+      ],
+      "label": "HTTP 검색 요청"
+    },
+    {
+      "msg": [
+        "gfe",
+        "gslb"
+      ],
+      "label": "② 검색 프런트엔드 문의"
+    },
+    {
+      "msg": [
+        "gslb",
+        "gfe"
+      ],
+      "label": "여유 있는 프런트엔드",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "gfe",
+        "frontend"
+      ],
+      "label": "검색 요청 전달"
+    },
+    {
+      "msg": [
+        "frontend",
+        "gslb"
+      ],
+      "label": "③ 검색 백엔드 문의"
+    },
+    {
+      "msg": [
+        "gslb",
+        "frontend"
+      ],
+      "label": "백엔드의 BNS 주소",
+      "dashed": true
+    }
+  ]
+}

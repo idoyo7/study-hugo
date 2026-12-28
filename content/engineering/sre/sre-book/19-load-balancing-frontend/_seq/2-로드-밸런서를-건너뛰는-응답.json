@@ -1,0 +1,59 @@
+{
+  "caption": "로드 밸런서가 GRE로 원래 IP 주소를 보존해 요청을 전달하면 담당 서버는 큰 HTTP 응답을 사용자에게 직접 보낼 수 있습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "lb",
+      "label": "로드 밸런서"
+    },
+    {
+      "id": "server",
+      "label": "담당 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "lb"
+      ],
+      "label": "1. 작은 HTTP 요청"
+    },
+    {
+      "note": [
+        "lb"
+      ],
+      "lines": [
+        "원래 패킷을 GRE로 포장",
+        "바깥 목적지는 담당 서버 IP"
+      ]
+    },
+    {
+      "msg": [
+        "lb",
+        "server"
+      ],
+      "label": "2. GRE 패킷 전달"
+    },
+    {
+      "note": [
+        "server"
+      ],
+      "lines": [
+        "바깥 IP와 GRE 제거",
+        "원래 출발지와 목적지 확인"
+      ]
+    },
+    {
+      "msg": [
+        "server",
+        "user"
+      ],
+      "label": "3. 큰 HTTP 응답 직접 전송",
+      "dashed": true
+    }
+  ]
+}

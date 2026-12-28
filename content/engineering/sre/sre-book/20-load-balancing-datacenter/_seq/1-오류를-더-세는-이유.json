@@ -1,0 +1,100 @@
+{
+  "caption": "응답을 기다리는 요청만 세면 오류를 즉시 돌려주는 백엔드에 요청이 몰리지만, 최근 오류까지 세면 다른 백엔드로 요청이 돌아갑니다.",
+  "participants": [
+    {
+      "id": "healthy",
+      "label": "정상 백엔드"
+    },
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "faulty",
+      "label": "고장 난 백엔드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "client",
+        "healthy"
+      ],
+      "label": "요청 전송"
+    },
+    {
+      "msg": [
+        "client",
+        "faulty"
+      ],
+      "label": "요청 전송"
+    },
+    {
+      "msg": [
+        "faulty",
+        "client"
+      ],
+      "label": "즉시 오류 응답",
+      "dashed": true
+    },
+    {
+      "alt": "응답 대기 건수만 집계",
+      "steps": [
+        {
+          "note": [
+            "healthy",
+            "client",
+            "faulty"
+          ],
+          "lines": [
+            "정상 백엔드는 아직 처리 중",
+            "고장 난 백엔드는 대기 요청 0건"
+          ]
+        },
+        {
+          "msg": [
+            "client",
+            "faulty"
+          ],
+          "label": "새 요청 전송"
+        },
+        {
+          "msg": [
+            "faulty",
+            "client"
+          ],
+          "label": "다시 즉시 오류 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "최근 오류도 한동안 집계",
+      "elseSteps": [
+        {
+          "note": [
+            "client",
+            "faulty"
+          ],
+          "lines": [
+            "연이은 오류가 쌓이면",
+            "고장 난 백엔드는 최소 부하 후보에서 제외"
+          ]
+        },
+        {
+          "msg": [
+            "client",
+            "healthy"
+          ],
+          "label": "새 요청 전송"
+        },
+        {
+          "msg": [
+            "healthy",
+            "client"
+          ],
+          "label": "정상 응답",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

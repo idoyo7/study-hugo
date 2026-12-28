@@ -1,0 +1,68 @@
+{
+  "caption": "몇 시간 뒤 응답 시간 목표를 놓칠 전망이면 원인을 조사하고, 목표를 넉넉히 지키고 있다면 기술 부채를 갚는 일을 앞세울 수 있습니다.",
+  "nodes": [
+    {
+      "id": "latency",
+      "col": 0,
+      "row": 0,
+      "label": "응답 시간 추이",
+      "kind": "proc"
+    },
+    {
+      "id": "slo",
+      "col": 1,
+      "row": 0,
+      "label": "SLO 달성 전망",
+      "kind": "query"
+    },
+    {
+      "id": "debt",
+      "col": 2,
+      "row": 0,
+      "label": "기술 부채 해소",
+      "kind": "sink"
+    },
+    {
+      "id": "cpu",
+      "col": 1,
+      "row": 1,
+      "label": "CPU 병목 여부",
+      "kind": "query"
+    },
+    {
+      "id": "servers",
+      "col": 0,
+      "row": 1,
+      "label": "서버 추가",
+      "sub": "부하 분산",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "latency",
+      "to": "slo",
+      "label": "비교"
+    },
+    {
+      "from": "slo",
+      "to": "debt",
+      "label": "여유"
+    },
+    {
+      "from": "slo",
+      "to": "cpu",
+      "label": "몇 시간 뒤 미달 예상"
+    },
+    {
+      "from": "cpu",
+      "to": "servers",
+      "label": "병목 확인"
+    },
+    {
+      "from": "servers",
+      "to": "latency",
+      "label": "다시 측정"
+    }
+  ]
+}

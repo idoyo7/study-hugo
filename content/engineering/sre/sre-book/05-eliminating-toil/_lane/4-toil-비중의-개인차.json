@@ -1,0 +1,60 @@
+{
+  "caption": "Google SRE가 toil에 쓴 시간은 평균 약 33%로 개인별 목표인 50% 미만을 충족했지만, 개인별 응답에는 0%와 80%가 모두 있었습니다.",
+  "font": 1.15,
+  "note": "분기별 설문에서 각자 근무 시간 중 toil에 썼다고 답한 비율입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 100,
+    "unit": "%",
+    "ticks": [
+      0,
+      25,
+      75,
+      100
+    ]
+  },
+  "markers": [
+    {
+      "at": 50,
+      "label": "개인별 목표 50% 미만",
+      "kind": "query"
+    }
+  ],
+  "lanes": [
+    {
+      "label": "개인 응답",
+      "sub": "개발 프로젝트 전담",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "label": "0%",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "설문 평균",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33,
+          "label": "약 33%",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "개인 응답",
+      "sub": "목표 초과 사례",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "label": "80%",
+          "kind": "src"
+        }
+      ]
+    }
+  ]
+}

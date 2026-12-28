@@ -1,0 +1,53 @@
+{
+  "caption": "네트워크 혼잡으로 데이터베이스 복제가 늦어지면 한 팀에는 데이터가 오래됐다는 알림이, 다른 팀에는 응답이 느리다는 알림이 올 수 있습니다.",
+  "nodes": [
+    {
+      "id": "congestion",
+      "col": 0,
+      "row": 0,
+      "label": "네트워크 혼잡",
+      "kind": "src"
+    },
+    {
+      "id": "replication",
+      "col": 1,
+      "row": 0,
+      "label": "복제 지연",
+      "sub": "데이터베이스",
+      "kind": "proc"
+    },
+    {
+      "id": "stale",
+      "col": 2,
+      "row": 0,
+      "label": "오래된 데이터",
+      "sub": "한 팀의 알림",
+      "kind": "sink"
+    },
+    {
+      "id": "latency",
+      "col": 2,
+      "row": 1,
+      "label": "느린 응답",
+      "sub": "다른 팀의 알림",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "congestion",
+      "to": "replication",
+      "label": "유발"
+    },
+    {
+      "from": "replication",
+      "to": "stale",
+      "label": "알림 발생"
+    },
+    {
+      "from": "replication",
+      "to": "latency",
+      "label": "알림 발생"
+    }
+  ]
+}

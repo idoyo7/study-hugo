@@ -1,0 +1,64 @@
+{
+  "caption": "실행 파일에서 읽은 빌드 ID로 변경 보고서를 찾을 수 있고, 패키지 이름까지 알면 어제 설치한 패키지도 정확히 고를 수 있습니다.",
+  "nodes": [
+    {
+      "id": "binary",
+      "col": 0,
+      "row": 1,
+      "label": "어제 실행 파일",
+      "kind": "src"
+    },
+    {
+      "id": "name",
+      "col": 1,
+      "row": 0,
+      "label": "패키지 이름",
+      "kind": "src"
+    },
+    {
+      "id": "build-id",
+      "col": 1,
+      "row": 1,
+      "label": "빌드 ID",
+      "sub": "빌드마다 고유한 값",
+      "kind": "proc"
+    },
+    {
+      "id": "package",
+      "col": 2,
+      "row": 0,
+      "label": "어제 설치한 패키지",
+      "kind": "sink"
+    },
+    {
+      "id": "report",
+      "col": 2,
+      "row": 1,
+      "label": "변경 보고서",
+      "sub": "지난 릴리스 이후 변경",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "binary",
+      "to": "build-id",
+      "label": "확인"
+    },
+    {
+      "from": "name",
+      "to": "package",
+      "label": "이름 지정"
+    },
+    {
+      "from": "build-id",
+      "to": "package",
+      "label": "라벨 지정"
+    },
+    {
+      "from": "build-id",
+      "to": "report",
+      "label": "조회"
+    }
+  ]
+}

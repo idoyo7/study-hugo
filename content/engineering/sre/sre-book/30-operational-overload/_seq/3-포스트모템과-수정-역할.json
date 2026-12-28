@@ -1,0 +1,83 @@
+{
+  "caption": "파견된 SRE는 온콜 담당자와 함께 장애 당시의 판단을 되짚고, 팀원이 직접 코드와 문서를 고치면 그 내용을 검토합니다.",
+  "participants": [
+    {
+      "id": "oncall",
+      "label": "온콜 담당자"
+    },
+    {
+      "id": "sre",
+      "label": "파견된 SRE"
+    },
+    {
+      "id": "member",
+      "label": "팀원"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "sre",
+        "oncall"
+      ],
+      "label": "1. 판단 근거 기록 요청"
+    },
+    {
+      "msg": [
+        "oncall",
+        "sre"
+      ],
+      "label": "2. 당시 판단과 이유 공유",
+      "dashed": true
+    },
+    {
+      "note": [
+        "oncall",
+        "sre"
+      ],
+      "lines": [
+        "비난 없는 포스트모템 공동 작성",
+        "시스템이 판단을 어렵게 한 지점 확인"
+      ]
+    },
+    {
+      "msg": [
+        "sre",
+        "member"
+      ],
+      "label": "3. 혼자 고칠 일 제안"
+    },
+    {
+      "msg": [
+        "sre",
+        "member"
+      ],
+      "label": "4. 재발 방지 효과 설명"
+    },
+    {
+      "msg": [
+        "member",
+        "sre"
+      ],
+      "label": "5. 코드·문서 수정안 전달",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "sre",
+        "member"
+      ],
+      "label": "6. 변경 내용 검토"
+    },
+    {
+      "note": [
+        "sre",
+        "member"
+      ],
+      "lines": [
+        "두세 가지 문제에 3~6단계 반복",
+        "나머지는 판단 근거와 함께 보고서나 문서에 기록"
+      ]
+    }
+  ]
+}

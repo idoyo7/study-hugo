@@ -1,0 +1,70 @@
+{
+  "caption": "시간 초과가 늘수록 디버그 로그를 쓰는 데 CPU 시간을 더 써서 다른 요청까지 늦어지는 악순환 끝에 서비스가 멈췄습니다.",
+  "nodes": [
+    {
+      "id": "timeout",
+      "col": 1,
+      "row": 0,
+      "label": "시간 초과 증가",
+      "sub": "백엔드 응답",
+      "kind": "src"
+    },
+    {
+      "id": "log",
+      "col": 1,
+      "row": 1,
+      "label": "디버그 로그 증가",
+      "kind": "proc"
+    },
+    {
+      "id": "cpu",
+      "col": 0,
+      "row": 1,
+      "label": "CPU 사용 증가",
+      "sub": "정상 응답보다 큰 비용",
+      "kind": "proc"
+    },
+    {
+      "id": "delay",
+      "col": 0,
+      "row": 0,
+      "label": "다른 요청 지연",
+      "kind": "proc"
+    },
+    {
+      "id": "halt",
+      "col": 2,
+      "row": 0,
+      "label": "서비스 중단",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "timeout",
+      "to": "log",
+      "label": "오류마다 기록"
+    },
+    {
+      "from": "log",
+      "to": "cpu",
+      "label": "로그 쓰기"
+    },
+    {
+      "from": "cpu",
+      "to": "delay",
+      "label": "처리 시간 부족"
+    },
+    {
+      "from": "delay",
+      "to": "timeout",
+      "label": "기한 초과"
+    },
+    {
+      "from": "timeout",
+      "to": "halt",
+      "label": "반복 끝에",
+      "dashed": true
+    }
+  ]
+}

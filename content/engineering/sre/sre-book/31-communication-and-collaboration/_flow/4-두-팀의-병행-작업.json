@@ -1,0 +1,145 @@
+{
+  "caption": "두 팀이 변경분을 주고받는 방식을 먼저 정한 덕분에 SRE가 인프라를 만드는 동안 개발팀은 광고 처리 코드를 고치고, 이후 검증과 운영 준비도 나란히 진행할 수 있었습니다.",
+  "groups": [
+    {
+      "id": "sre",
+      "label": "SRE",
+      "members": [
+        "infra",
+        "test",
+        "ready"
+      ]
+    },
+    {
+      "id": "dev",
+      "label": "제품 개발팀",
+      "members": [
+        "logic",
+        "verify",
+        "fix"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "agreement",
+      "col": 1,
+      "row": 0,
+      "label": "입출력 합의",
+      "sub": "변경분만 전달",
+      "kind": "src"
+    },
+    {
+      "id": "infra",
+      "col": 0,
+      "row": 0,
+      "label": "인프라 구현",
+      "sub": "F1에서 변경분 추출",
+      "kind": "proc"
+    },
+    {
+      "id": "logic",
+      "col": 2,
+      "row": 0,
+      "label": "광고 처리 코드",
+      "sub": "변경분으로 색인 생성",
+      "kind": "proc"
+    },
+    {
+      "id": "test",
+      "col": 0,
+      "row": 1,
+      "label": "테스트 환경",
+      "kind": "proc"
+    },
+    {
+      "id": "index",
+      "col": 1,
+      "row": 1,
+      "label": "새 색인 파일",
+      "kind": "store"
+    },
+    {
+      "id": "verify",
+      "col": 2,
+      "row": 1,
+      "label": "기존 색인과 대조",
+      "kind": "query"
+    },
+    {
+      "id": "ready",
+      "col": 0,
+      "row": 2,
+      "label": "운영 준비",
+      "sub": "자원·모니터링·온콜",
+      "kind": "proc"
+    },
+    {
+      "id": "fix",
+      "col": 2,
+      "row": 2,
+      "label": "광고별 코드 수정",
+      "sub": "차이의 원인 해결",
+      "kind": "proc"
+    },
+    {
+      "id": "rollout",
+      "col": 1,
+      "row": 2,
+      "label": "공동 배포 계획",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agreement",
+      "to": "infra",
+      "label": "설계 반영"
+    },
+    {
+      "from": "agreement",
+      "to": "logic",
+      "label": "설계 반영"
+    },
+    {
+      "from": "infra",
+      "to": "test",
+      "label": "배포"
+    },
+    {
+      "from": "logic",
+      "to": "verify",
+      "label": "검증"
+    },
+    {
+      "from": "test",
+      "to": "index",
+      "label": "생성"
+    },
+    {
+      "from": "index",
+      "to": "verify",
+      "label": "비교"
+    },
+    {
+      "from": "test",
+      "to": "ready",
+      "label": "검증과 병행"
+    },
+    {
+      "from": "verify",
+      "to": "fix",
+      "label": "차이 발견"
+    },
+    {
+      "from": "ready",
+      "to": "rollout",
+      "label": "준비 완료"
+    },
+    {
+      "from": "fix",
+      "to": "rollout",
+      "label": "수정 완료"
+    }
+  ]
+}

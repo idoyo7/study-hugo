@@ -1,0 +1,64 @@
+{
+  "caption": "영국의 항공·해운 종사자가 신원을 보호받으며 CHIRP에 신고한 아차 사고는 분석 결과와 함께 정기 소식지를 통해 업계에 공유됐습니다.",
+  "nodes": [
+    {
+      "id": "aviation",
+      "col": 0,
+      "row": 0,
+      "label": "항공 종사자",
+      "kind": "src"
+    },
+    {
+      "id": "maritime",
+      "col": 0,
+      "row": 2,
+      "label": "해운 종사자",
+      "kind": "src"
+    },
+    {
+      "id": "chirp",
+      "col": 1,
+      "row": 1,
+      "label": "CHIRP",
+      "sub": "신고자 신원 보호",
+      "kind": "proc"
+    },
+    {
+      "id": "newsletter",
+      "col": 2,
+      "row": 1,
+      "label": "정기 소식지",
+      "sub": "아차 사고 사례와 분석",
+      "kind": "proc"
+    },
+    {
+      "id": "industry",
+      "col": 2,
+      "row": 2,
+      "label": "항공·해운 업계",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "aviation",
+      "to": "chirp",
+      "label": "신고"
+    },
+    {
+      "from": "maritime",
+      "to": "chirp",
+      "label": "신고"
+    },
+    {
+      "from": "chirp",
+      "to": "newsletter",
+      "label": "게재"
+    },
+    {
+      "from": "newsletter",
+      "to": "industry",
+      "label": "배포"
+    }
+  ]
+}

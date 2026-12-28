@@ -1,0 +1,99 @@
+{
+  "caption": "두 워커가 같은 작업을 서로 다른 파일에 써도 Task Master는 현재 리스를 가진 워커가 최신 설정으로 계산한 결과만 등록합니다.",
+  "participants": [
+    {
+      "id": "old",
+      "label": "이전 워커"
+    },
+    {
+      "id": "master",
+      "label": "Task Master"
+    },
+    {
+      "id": "new",
+      "label": "새 워커"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "master",
+        "old"
+      ],
+      "label": "1. 작업과 리스 전달"
+    },
+    {
+      "msg": [
+        "master",
+        "new"
+      ],
+      "label": "2. 같은 작업과 새 리스 전달"
+    },
+    {
+      "note": [
+        "old",
+        "master",
+        "new"
+      ],
+      "lines": [
+        "두 워커가 같은 작업을 계산해",
+        "서로 다른 이름의 파일에 결과 저장"
+      ]
+    },
+    {
+      "msg": [
+        "old",
+        "master"
+      ],
+      "label": "3. 이전 워커의 결과 등록 요청"
+    },
+    {
+      "msg": [
+        "master",
+        "old"
+      ],
+      "label": "4. 리스 무효로 등록 거절",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "new",
+        "master"
+      ],
+      "label": "5. 결과 위치와 설정 ID 제출"
+    },
+    {
+      "note": [
+        "master",
+        "new"
+      ],
+      "lines": [
+        "새 워커의 리스는 유효"
+      ]
+    },
+    {
+      "alt": "계산에 쓴 설정 ID가 현재 설정 ID와 일치",
+      "steps": [
+        {
+          "msg": [
+            "master",
+            "new"
+          ],
+          "label": "6. 결과 등록 완료",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "계산 도중 설정 변경",
+      "elseSteps": [
+        {
+          "msg": [
+            "master",
+            "new"
+          ],
+          "label": "6. 설정 불일치로 등록 거절",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

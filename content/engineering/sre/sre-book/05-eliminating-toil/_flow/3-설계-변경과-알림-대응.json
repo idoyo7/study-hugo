@@ -1,0 +1,82 @@
+{
+  "caption": "하루에도 몇 번씩 SRE의 판단을 요구하는 서비스라면 설계를 바꿔 장애 조건을 없애거나 스스로 대처하게 만들어야 거듭되는 대응이 사라집니다.",
+  "nodes": [
+    {
+      "id": "design",
+      "col": 0,
+      "row": 1,
+      "label": "서비스 설계",
+      "kind": "src"
+    },
+    {
+      "id": "alerts",
+      "col": 1,
+      "row": 0,
+      "label": "잦은 알림",
+      "sub": "하루에도 몇 번씩",
+      "kind": "proc"
+    },
+    {
+      "id": "prevent",
+      "col": 1,
+      "row": 1,
+      "label": "장애 조건 제거",
+      "kind": "proc"
+    },
+    {
+      "id": "automatic",
+      "col": 1,
+      "row": 2,
+      "label": "서비스 자체 대응",
+      "kind": "proc"
+    },
+    {
+      "id": "manual",
+      "col": 2,
+      "row": 0,
+      "label": "SRE의 반복 대응",
+      "sub": "복잡한 판단도 toil",
+      "kind": "sink"
+    },
+    {
+      "id": "resolved",
+      "col": 2,
+      "row": 1,
+      "label": "반복 대응 해소",
+      "sub": "SRE 개입 불필요",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "design",
+      "to": "alerts",
+      "label": "기존"
+    },
+    {
+      "from": "design",
+      "to": "prevent",
+      "label": "재설계"
+    },
+    {
+      "from": "design",
+      "to": "automatic",
+      "label": "재설계"
+    },
+    {
+      "from": "alerts",
+      "to": "manual",
+      "label": "호출"
+    },
+    {
+      "from": "prevent",
+      "to": "resolved",
+      "label": "장애 예방"
+    },
+    {
+      "from": "automatic",
+      "to": "resolved",
+      "label": "자동 처리"
+    }
+  ]
+}

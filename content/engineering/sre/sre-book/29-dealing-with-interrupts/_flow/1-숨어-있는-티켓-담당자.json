@@ -1,0 +1,58 @@
+{
+  "caption": "당번 한 명과 프로젝트를 하던 동료 두세 명이 함께 티켓을 처리하면 밀린 티켓만 보고는 당번 혼자 감당할 수 있는지 알기 어렵습니다.",
+  "nodes": [
+    {
+      "id": "queue",
+      "col": 0,
+      "row": 1,
+      "label": "티켓 대기열",
+      "kind": "store"
+    },
+    {
+      "id": "assigned",
+      "col": 1,
+      "row": 0,
+      "label": "티켓 당번 1명",
+      "sub": "근무표에 있는 담당자",
+      "kind": "proc"
+    },
+    {
+      "id": "helpers",
+      "col": 1,
+      "row": 2,
+      "label": "동료 2~3명",
+      "sub": "프로젝트를 잠시 중단",
+      "kind": "proc"
+    },
+    {
+      "id": "backlog",
+      "col": 2,
+      "row": 1,
+      "label": "밀린 티켓",
+      "sub": "거의 없음",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "queue",
+      "to": "assigned",
+      "label": "꺼내기"
+    },
+    {
+      "from": "queue",
+      "to": "helpers",
+      "label": "꺼내기"
+    },
+    {
+      "from": "assigned",
+      "to": "backlog",
+      "label": "처리"
+    },
+    {
+      "from": "helpers",
+      "to": "backlog",
+      "label": "처리"
+    }
+  ]
+}

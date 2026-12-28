@@ -1,0 +1,85 @@
+{
+  "caption": "검색 클러스터의 성능을 조금씩 떨어뜨릴 때마다 지표 변화를 먼저 예측하고 실제 결과와 비교하면 예상보다 급격한 성능 저하에서 새 버그를 발견할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "healthy",
+      "col": 0,
+      "row": 0,
+      "label": "정상 클러스터",
+      "kind": "src"
+    },
+    {
+      "id": "prediction",
+      "col": 1,
+      "row": 0,
+      "label": "지표 변화 예측",
+      "sub": "예상과 그 근거",
+      "kind": "query"
+    },
+    {
+      "id": "impairment",
+      "col": 2,
+      "row": 0,
+      "label": "병목 구간",
+      "sub": "단계별 성능 저하",
+      "kind": "proc"
+    },
+    {
+      "id": "observation",
+      "col": 2,
+      "row": 1,
+      "label": "실제 지표 변화",
+      "sub": "앞뒤 서비스 포함",
+      "kind": "proc"
+    },
+    {
+      "id": "comparison",
+      "col": 1,
+      "row": 1,
+      "label": "예상과 결과 비교",
+      "sub": "차이가 난 이유",
+      "kind": "query"
+    },
+    {
+      "id": "bug",
+      "col": 0,
+      "row": 1,
+      "label": "새 버그 발견",
+      "sub": "예상보다 급격한 저하",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "healthy",
+      "to": "prediction",
+      "label": "병목 선택"
+    },
+    {
+      "from": "prediction",
+      "to": "impairment",
+      "label": "성능 저하"
+    },
+    {
+      "from": "impairment",
+      "to": "observation",
+      "label": "모니터링"
+    },
+    {
+      "from": "observation",
+      "to": "comparison",
+      "label": "대조"
+    },
+    {
+      "from": "comparison",
+      "to": "prediction",
+      "label": "다음 단계 예측"
+    },
+    {
+      "from": "comparison",
+      "to": "bug",
+      "label": "원인 발견",
+      "dashed": true
+    }
+  ]
+}

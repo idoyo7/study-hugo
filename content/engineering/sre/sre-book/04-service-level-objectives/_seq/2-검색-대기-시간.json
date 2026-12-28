@@ -1,0 +1,67 @@
+{
+  "caption": "검색 서버가 응답을 보낸 뒤에도 자바스크립트 문제로 결과 페이지를 쓸 수 없다면 사용자의 기다림은 계속됩니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "browser",
+      "label": "브라우저"
+    },
+    {
+      "id": "server",
+      "label": "검색 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "browser"
+      ],
+      "label": "1. 검색 요청"
+    },
+    {
+      "msg": [
+        "browser",
+        "server"
+      ],
+      "label": "2. 검색 요청 전달"
+    },
+    {
+      "msg": [
+        "server",
+        "browser"
+      ],
+      "label": "3. 검색 결과 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "server"
+      ],
+      "lines": [
+        "서버 측 측정 종료"
+      ]
+    },
+    {
+      "note": [
+        "user",
+        "browser"
+      ],
+      "lines": [
+        "자바스크립트 문제로 지연",
+        "사용자는 여전히 대기 중"
+      ]
+    },
+    {
+      "msg": [
+        "browser",
+        "user"
+      ],
+      "label": "4. 결과 페이지 사용 가능",
+      "dashed": true
+    }
+  ]
+}

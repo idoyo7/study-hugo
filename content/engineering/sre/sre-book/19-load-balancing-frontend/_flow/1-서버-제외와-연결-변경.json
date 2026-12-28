@@ -1,0 +1,55 @@
+{
+  "caption": "연결 번호를 서버 수로 나눈 나머지로 서버를 고르면 한 대만 빠져도 거의 모든 연결의 담당 서버가 바뀌어 멀쩡한 서버와 맺은 연결까지 끊길 수 있습니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "packet",
+      "col": 0,
+      "row": 1,
+      "label": "TCP 패킷",
+      "sub": "같은 연결 번호",
+      "kind": "src"
+    },
+    {
+      "id": "lb",
+      "col": 1,
+      "row": 1,
+      "label": "로드 밸런서",
+      "sub": "서버 수로 나눈 나머지",
+      "kind": "query"
+    },
+    {
+      "id": "original",
+      "col": 2,
+      "row": 0,
+      "label": "기존 담당 서버",
+      "sub": "정상 동작·연결 상태 보유",
+      "kind": "store"
+    },
+    {
+      "id": "other",
+      "col": 2,
+      "row": 2,
+      "label": "다른 서버",
+      "sub": "기존 연결 상태 없음",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "packet",
+      "to": "lb",
+      "label": "VIP 접속"
+    },
+    {
+      "from": "lb",
+      "to": "original",
+      "label": "N대일 때"
+    },
+    {
+      "from": "lb",
+      "to": "other",
+      "label": "N-1대일 때"
+    }
+  ]
+}

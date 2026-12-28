@@ -1,0 +1,76 @@
+{
+  "caption": "사브리나가 경영진에게 상황을 알리고 사용자 공지 준비를 맡기는 동안, 시스템 변경 권한을 가진 운영팀에서는 메리가 복구 작업을 나눕니다.",
+  "groups": [
+    {
+      "id": "ops",
+      "label": "운영팀 · 시스템 변경 권한",
+      "members": [
+        "mary",
+        "helpers"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "executives",
+      "col": 0,
+      "row": 0,
+      "label": "경영진",
+      "kind": "sink"
+    },
+    {
+      "id": "communications",
+      "col": 0,
+      "row": 2,
+      "label": "대외 소통 담당자",
+      "sub": "사용자 공지 초안",
+      "kind": "sink"
+    },
+    {
+      "id": "sabrina",
+      "col": 1,
+      "row": 1,
+      "label": "사브리나",
+      "sub": "장애 대응 지휘",
+      "kind": "src"
+    },
+    {
+      "id": "mary",
+      "col": 2,
+      "row": 1,
+      "label": "메리",
+      "sub": "복구 작업 지휘",
+      "kind": "proc"
+    },
+    {
+      "id": "helpers",
+      "col": 2,
+      "row": 2,
+      "label": "조세핀과 로빈",
+      "sub": "복구 작업 지원",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sabrina",
+      "to": "executives",
+      "label": "상황 전달"
+    },
+    {
+      "from": "sabrina",
+      "to": "communications",
+      "label": "초안 요청"
+    },
+    {
+      "from": "sabrina",
+      "to": "mary",
+      "label": "방안 조율"
+    },
+    {
+      "from": "mary",
+      "to": "helpers",
+      "label": "작업 배정"
+    }
+  ]
+}

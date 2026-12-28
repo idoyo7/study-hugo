@@ -1,0 +1,100 @@
+{
+  "caption": "브라우저 요청과 서버의 호출 기록을 추적하고 안팎에서 관찰한 동작을 대조해야 처음 요청이 지나지 않은 경로까지 찾을 수 있습니다.",
+  "nodes": [
+    {
+      "id": "browser",
+      "col": 0,
+      "row": 0,
+      "label": "브라우저 요청",
+      "kind": "src"
+    },
+    {
+      "id": "rpc",
+      "col": 0,
+      "row": 1,
+      "label": "원격 호출 내역",
+      "kind": "src"
+    },
+    {
+      "id": "internal",
+      "col": 0,
+      "row": 2,
+      "label": "서버 내부 지표",
+      "kind": "src"
+    },
+    {
+      "id": "external",
+      "col": 0,
+      "row": 3,
+      "label": "외부 관찰 결과",
+      "kind": "src"
+    },
+    {
+      "id": "connections",
+      "col": 1,
+      "row": 0,
+      "label": "서버 간 연결",
+      "kind": "proc"
+    },
+    {
+      "id": "entry",
+      "col": 1,
+      "row": 1,
+      "label": "또 다른 입구",
+      "sub": "같은 서비스의 진입점",
+      "kind": "src"
+    },
+    {
+      "id": "comparison",
+      "col": 1,
+      "row": 2,
+      "label": "안팎의 동작 비교",
+      "kind": "query"
+    },
+    {
+      "id": "diagram",
+      "col": 2,
+      "row": 1,
+      "label": "Google News",
+      "sub": "요청 경로 구성도",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "browser",
+      "to": "connections",
+      "label": "추적"
+    },
+    {
+      "from": "rpc",
+      "to": "connections",
+      "label": "확인"
+    },
+    {
+      "from": "internal",
+      "to": "comparison",
+      "label": "대조"
+    },
+    {
+      "from": "external",
+      "to": "comparison",
+      "label": "대조"
+    },
+    {
+      "from": "connections",
+      "to": "diagram",
+      "label": "연결 표시"
+    },
+    {
+      "from": "entry",
+      "to": "diagram",
+      "label": "경로 추가"
+    },
+    {
+      "from": "comparison",
+      "to": "diagram",
+      "label": "경로 검증"
+    }
+  ]
+}

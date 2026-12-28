@@ -1,0 +1,79 @@
+{
+  "caption": "운영 회의에서는 불필요한 호출을 없애고, 호출이 빠진 장애는 모니터링을 고치며, 급하지 않아도 손봐야 할 문제는 따로 기록해 추적합니다.",
+  "nodes": [
+    {
+      "id": "meeting",
+      "col": 0,
+      "row": 1,
+      "label": "운영 회의",
+      "sub": "SRE와 제품 개발팀",
+      "kind": "src"
+    },
+    {
+      "id": "pages",
+      "col": 1,
+      "row": 0,
+      "label": "호출 기록 검토",
+      "sub": "호출 대상과 조치 내역",
+      "kind": "query"
+    },
+    {
+      "id": "unpaged",
+      "col": 1,
+      "row": 2,
+      "label": "긴급성 판단",
+      "sub": "호출이 없었던 문제",
+      "kind": "query"
+    },
+    {
+      "id": "remove",
+      "col": 2,
+      "row": 0,
+      "label": "호출 제거",
+      "kind": "sink"
+    },
+    {
+      "id": "monitor",
+      "col": 2,
+      "row": 1,
+      "label": "모니터링 수정",
+      "sub": "다음 장애 때 호출",
+      "kind": "sink"
+    },
+    {
+      "id": "track",
+      "col": 2,
+      "row": 2,
+      "label": "기록과 추적",
+      "sub": "영향이 작은 데이터 손상",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "meeting",
+      "to": "pages",
+      "label": "호출 있음"
+    },
+    {
+      "from": "meeting",
+      "to": "unpaged",
+      "label": "호출 없음"
+    },
+    {
+      "from": "pages",
+      "to": "remove",
+      "label": "불필요"
+    },
+    {
+      "from": "unpaged",
+      "to": "monitor",
+      "label": "호출 필요"
+    },
+    {
+      "from": "unpaged",
+      "to": "track",
+      "label": "덜 긴급"
+    }
+  ]
+}

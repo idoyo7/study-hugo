@@ -1,0 +1,68 @@
+{
+  "caption": "소프트 삭제로 표시한 데이터는 파기 전까지 권한이 있는 관리자가 되살릴 수 있지만, 파기가 끝나면 백업에서 복원해야 합니다.",
+  "nodes": [
+    {
+      "id": "batch",
+      "col": 0,
+      "row": 0,
+      "label": "일괄 작업",
+      "kind": "src"
+    },
+    {
+      "id": "soft",
+      "col": 1,
+      "row": 0,
+      "label": "소프트 삭제",
+      "sub": "일반 사용자 접근 차단",
+      "kind": "store"
+    },
+    {
+      "id": "undo",
+      "col": 2,
+      "row": 0,
+      "label": "삭제 취소",
+      "sub": "관리자 권한 필요",
+      "kind": "sink"
+    },
+    {
+      "id": "purged",
+      "col": 1,
+      "row": 1,
+      "label": "데이터 파기",
+      "sub": "삭제 취소 불가",
+      "kind": "proc"
+    },
+    {
+      "id": "restore",
+      "col": 2,
+      "row": 1,
+      "label": "백업 복원",
+      "sub": "파기 전 사본 필요",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "batch",
+      "to": "soft",
+      "label": "삭제 표시"
+    },
+    {
+      "from": "soft",
+      "to": "undo",
+      "label": "파기 전",
+      "dashed": true
+    },
+    {
+      "from": "soft",
+      "to": "purged",
+      "label": "유예 기간 만료"
+    },
+    {
+      "from": "purged",
+      "to": "restore",
+      "label": "복구 시",
+      "dashed": true
+    }
+  ]
+}

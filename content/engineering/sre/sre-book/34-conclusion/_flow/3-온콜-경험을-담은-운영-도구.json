@@ -1,0 +1,106 @@
+{
+  "caption": "온콜을 맡은 엔지니어가 고장 양상과 규모를 키울 때 겪는 어려움을 운영 도구에 반영하면 다른 팀도 그 경험을 활용하고 도구를 개선할 수 있습니다.",
+  "font": 1.2,
+  "groups": [
+    {
+      "id": "builders",
+      "label": "운영 도구를 만든 SRE 팀",
+      "members": [
+        "oncall",
+        "failure",
+        "scale",
+        "tool"
+      ]
+    },
+    {
+      "id": "users",
+      "label": "다른 SRE 팀",
+      "members": [
+        "use",
+        "improve"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "oncall",
+      "col": 0,
+      "row": 1,
+      "label": "온콜 근무",
+      "sub": "직접 운영과 장애 대응",
+      "kind": "src"
+    },
+    {
+      "id": "failure",
+      "col": 1,
+      "row": 0,
+      "label": "고장 양상",
+      "sub": "고장 난 곳과 방식",
+      "kind": "proc"
+    },
+    {
+      "id": "scale",
+      "col": 1,
+      "row": 2,
+      "label": "확장의 어려움",
+      "sub": "규모를 키울 때의 문제",
+      "kind": "proc"
+    },
+    {
+      "id": "tool",
+      "col": 2,
+      "row": 1,
+      "label": "운영 도구",
+      "sub": "온콜 담당자가 개발",
+      "kind": "proc"
+    },
+    {
+      "id": "use",
+      "col": 3,
+      "row": 1,
+      "label": "제품 활용",
+      "sub": "다른 팀의 경험 활용",
+      "kind": "proc"
+    },
+    {
+      "id": "improve",
+      "col": 3,
+      "row": 2,
+      "label": "제품 개선",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "oncall",
+      "to": "failure",
+      "label": "관찰"
+    },
+    {
+      "from": "oncall",
+      "to": "scale",
+      "label": "파악"
+    },
+    {
+      "from": "failure",
+      "to": "tool",
+      "label": "반영"
+    },
+    {
+      "from": "scale",
+      "to": "tool",
+      "label": "반영"
+    },
+    {
+      "from": "tool",
+      "to": "use",
+      "label": "공유"
+    },
+    {
+      "from": "use",
+      "to": "improve",
+      "label": "개선점 발견",
+      "dashed": true
+    }
+  ]
+}

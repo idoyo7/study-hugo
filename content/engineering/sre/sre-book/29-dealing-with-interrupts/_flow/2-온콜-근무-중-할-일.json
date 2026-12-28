@@ -1,0 +1,79 @@
+{
+  "caption": "주 온콜 담당자는 긴급 호출에 먼저 대응하고, 호출이 뜸할 때는 언제든 멈출 수 있는 티켓 처리나 문서·설정 정리를 맡습니다.",
+  "nodes": [
+    {
+      "id": "primary",
+      "col": 0,
+      "row": 1,
+      "label": "주 온콜 담당자",
+      "sub": "한 주 동안 온콜 전담",
+      "kind": "src"
+    },
+    {
+      "id": "incident",
+      "col": 1,
+      "row": 0,
+      "label": "긴급 호출 대응",
+      "sub": "주 담당자 한 명이 먼저",
+      "kind": "proc"
+    },
+    {
+      "id": "help",
+      "col": 2,
+      "row": 0,
+      "label": "동료와 공동 대응",
+      "sub": "혼자 파악하기 어려울 때",
+      "kind": "sink"
+    },
+    {
+      "id": "queue",
+      "col": 1,
+      "row": 2,
+      "label": "대기 티켓 확인",
+      "kind": "query"
+    },
+    {
+      "id": "tickets",
+      "col": 2,
+      "row": 1,
+      "label": "티켓 처리",
+      "sub": "중단하기 쉬운 일",
+      "kind": "sink"
+    },
+    {
+      "id": "cleanup",
+      "col": 2,
+      "row": 2,
+      "label": "문서·설정 정리",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "primary",
+      "to": "incident",
+      "label": "호출 발생"
+    },
+    {
+      "from": "incident",
+      "to": "help",
+      "label": "도움 요청",
+      "dashed": true
+    },
+    {
+      "from": "primary",
+      "to": "queue",
+      "label": "호출 뜸"
+    },
+    {
+      "from": "queue",
+      "to": "tickets",
+      "label": "있음"
+    },
+    {
+      "from": "queue",
+      "to": "cleanup",
+      "label": "없음"
+    }
+  ]
+}

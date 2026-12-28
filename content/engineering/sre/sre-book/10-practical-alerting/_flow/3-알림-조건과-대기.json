@@ -1,0 +1,75 @@
+{
+  "caption": "오류율이 15%여도 초당 오류가 0.6건이면 알림 대기에 들어가지 않으며, 두 기준을 모두 넘긴 상태가 2분간 이어져야 알림을 보냅니다.",
+  "nodes": [
+    {
+      "id": "ratio",
+      "col": 0,
+      "row": 0,
+      "label": "최근 10분 오류율",
+      "sub": "예시 15%",
+      "kind": "query"
+    },
+    {
+      "id": "errors",
+      "col": 1,
+      "row": 0,
+      "label": "초당 오류 건수",
+      "sub": "예시 0.6건",
+      "kind": "query"
+    },
+    {
+      "id": "quiet",
+      "col": 1,
+      "row": 1,
+      "label": "알림 없음",
+      "kind": "sink"
+    },
+    {
+      "id": "pending",
+      "col": 2,
+      "row": 1,
+      "label": "알림 대기",
+      "sub": "두 조건 재확인",
+      "kind": "query"
+    },
+    {
+      "id": "fire",
+      "col": 2,
+      "row": 2,
+      "label": "알림 발송",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ratio",
+      "to": "errors",
+      "label": "1% 초과"
+    },
+    {
+      "from": "ratio",
+      "to": "quiet",
+      "label": "1% 이하"
+    },
+    {
+      "from": "errors",
+      "to": "quiet",
+      "label": "초당 1건 이하"
+    },
+    {
+      "from": "errors",
+      "to": "pending",
+      "label": "1건 초과"
+    },
+    {
+      "from": "pending",
+      "to": "quiet",
+      "label": "조건 이탈"
+    },
+    {
+      "from": "pending",
+      "to": "fire",
+      "label": "두 조건 2분 유지"
+    }
+  ]
+}

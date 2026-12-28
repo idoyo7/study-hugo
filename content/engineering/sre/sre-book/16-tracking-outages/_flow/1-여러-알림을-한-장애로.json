@@ -1,0 +1,71 @@
+{
+  "caption": "네트워크 장애 한 번으로 여러 서비스 팀에 서로 다른 알림이 울려도 담당자는 Outalator에서 이 알림들을 장애 한 건으로 묶을 수 있습니다.",
+  "nodes": [
+    {
+      "id": "network",
+      "col": 0,
+      "row": 1,
+      "label": "네트워크 장애",
+      "kind": "src"
+    },
+    {
+      "id": "timeout",
+      "col": 1,
+      "row": 0,
+      "label": "요청 시간 초과",
+      "sub": "서비스 팀 알림",
+      "kind": "proc"
+    },
+    {
+      "id": "unreachable",
+      "col": 1,
+      "row": 1,
+      "label": "백엔드 연결 실패",
+      "sub": "다른 서비스 팀 알림",
+      "kind": "proc"
+    },
+    {
+      "id": "alarm",
+      "col": 1,
+      "row": 2,
+      "label": "자체 경보",
+      "sub": "네트워크 운영실에서 별도로 울림",
+      "kind": "proc"
+    },
+    {
+      "id": "incident",
+      "col": 2,
+      "row": 1,
+      "label": "장애 기록 한 건",
+      "sub": "Outalator",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "network",
+      "to": "timeout",
+      "label": "발생"
+    },
+    {
+      "from": "network",
+      "to": "unreachable",
+      "label": "발생"
+    },
+    {
+      "from": "network",
+      "to": "alarm",
+      "label": "발생"
+    },
+    {
+      "from": "timeout",
+      "to": "incident",
+      "label": "묶기"
+    },
+    {
+      "from": "unreachable",
+      "to": "incident",
+      "label": "묶기"
+    }
+  ]
+}

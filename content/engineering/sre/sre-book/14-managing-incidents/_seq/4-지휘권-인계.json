@@ -1,0 +1,78 @@
+{
+  "caption": "사브리나의 교대에 저자가 권하는 절차를 적용하면, 후임자에게서 지휘를 맡겠다는 답을 받고 동료들에게 새 지휘자를 알려야 인계가 끝납니다.",
+  "participants": [
+    {
+      "id": "sabrina",
+      "label": "사브리나"
+    },
+    {
+      "id": "successor",
+      "label": "후임 지휘자"
+    },
+    {
+      "id": "team",
+      "label": "대응 중인 동료들"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "sabrina"
+      ],
+      "lines": [
+        "오후 5시 교대 인력 수배",
+        "장애 대응 문서 갱신"
+      ]
+    },
+    {
+      "note": [
+        "sabrina",
+        "successor",
+        "team"
+      ],
+      "lines": [
+        "오후 5시 45분 전화 회의",
+        "모두가 현재 상황 공유"
+      ]
+    },
+    {
+      "msg": [
+        "sabrina",
+        "successor"
+      ],
+      "label": "오후 6시 상황 설명"
+    },
+    {
+      "msg": [
+        "sabrina",
+        "successor"
+      ],
+      "label": "지휘권 인계 의사 전달"
+    },
+    {
+      "note": [
+        "sabrina",
+        "successor"
+      ],
+      "lines": [
+        "후임자가 지휘를 맡겠다고",
+        "답할 때까지 통화 유지"
+      ]
+    },
+    {
+      "msg": [
+        "successor",
+        "sabrina"
+      ],
+      "label": "지휘권 인수 확인",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "sabrina",
+        "team"
+      ],
+      "label": "새 지휘자 안내"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "caption": "마지막 쓰기에 동의한 세 대와 모두 연락이 끊기면 남은 두 대의 기록이 서로 일치해도 이미 확정한 쓰기가 빠져 있을 수 있습니다.",
+  "nodes": [
+    {
+      "id": "commit",
+      "col": 0,
+      "row": 1,
+      "label": "쓰기 확정 시점",
+      "sub": "복제본 5대",
+      "kind": "src"
+    },
+    {
+      "id": "majority",
+      "col": 1,
+      "row": 0,
+      "label": "복제본 3대",
+      "sub": "마지막 쓰기 기록",
+      "kind": "store"
+    },
+    {
+      "id": "minority",
+      "col": 1,
+      "row": 2,
+      "label": "복제본 2대",
+      "sub": "이전 기록만 보유",
+      "kind": "store"
+    },
+    {
+      "id": "unreachable",
+      "col": 2,
+      "row": 0,
+      "label": "기록 확인 불가",
+      "sub": "확정한 쓰기 보유",
+      "kind": "query"
+    },
+    {
+      "id": "matching",
+      "col": 2,
+      "row": 2,
+      "label": "두 기록 일치",
+      "sub": "마지막 쓰기 누락",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "commit",
+      "to": "majority",
+      "label": "동의"
+    },
+    {
+      "from": "commit",
+      "to": "minority",
+      "label": "전달 전",
+      "dashed": true
+    },
+    {
+      "from": "majority",
+      "to": "unreachable",
+      "label": "연락 두절",
+      "dashed": true
+    },
+    {
+      "from": "minority",
+      "to": "matching",
+      "label": "기록 대조"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "caption": "요청 수는 평소 수준으로 돌아왔는데도 응답 시간은 평소의 10배 가까이, CPU 사용 시간과 프로세스 수는 각각 4배 가까이 늘었습니다.",
+  "font": 1.15,
+  "note": "각 지표의 평소 값을 1배로 놓고 비교했습니다. 막대 끝은 본문에 나온 대략적인 배수입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 10,
+    "unit": "배",
+    "ticks": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "lanes": [
+    {
+      "label": "요청 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "평소 수준",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "응답 시간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "약 10배",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "CPU 사용 시간",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4배",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "프로세스 수",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "약 4배",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

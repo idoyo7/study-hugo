@@ -1,0 +1,54 @@
+{
+  "caption": "프런트엔드가 모든 백엔드의 응답을 기다리면 다른 곳에서 먼저 응답해도 가장 늦은 한 곳이 페이지 표시를 늦춥니다.",
+  "nodes": [
+    {
+      "id": "others",
+      "col": 0,
+      "row": 0,
+      "label": "나머지 백엔드",
+      "kind": "src"
+    },
+    {
+      "id": "slow",
+      "col": 0,
+      "row": 2,
+      "label": "느린 백엔드",
+      "kind": "src"
+    },
+    {
+      "id": "frontend",
+      "col": 1,
+      "row": 1,
+      "label": "프런트엔드",
+      "sub": "모든 응답 대기",
+      "kind": "proc"
+    },
+    {
+      "id": "page",
+      "col": 2,
+      "row": 1,
+      "label": "페이지 표시",
+      "sub": "전체 지연",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "others",
+      "to": "frontend",
+      "label": "먼저 응답",
+      "speed": "fast"
+    },
+    {
+      "from": "slow",
+      "to": "frontend",
+      "label": "늦은 응답",
+      "speed": "slow"
+    },
+    {
+      "from": "frontend",
+      "to": "page",
+      "label": "모두 수신"
+    }
+  ]
+}

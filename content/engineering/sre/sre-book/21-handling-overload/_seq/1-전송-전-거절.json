@@ -1,0 +1,83 @@
+{
+  "caption": "클라이언트는 백엔드에 보내기 전에 거절한 요청까지 시도 횟수에 넣어 다음 요청을 거절할 확률을 조절합니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "애플리케이션"
+    },
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "backend",
+      "label": "백엔드"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "app",
+        "client"
+      ],
+      "label": "새 요청"
+    },
+    {
+      "note": [
+        "client"
+      ],
+      "lines": [
+        "시도 횟수에 포함",
+        "최근 2분간 시도·수락 집계"
+      ]
+    },
+    {
+      "alt": "사전 거절",
+      "steps": [
+        {
+          "msg": [
+            "client",
+            "app"
+          ],
+          "label": "전송 전 실패",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "백엔드로 전송",
+      "elseSteps": [
+        {
+          "msg": [
+            "client",
+            "backend"
+          ],
+          "label": "요청 전달"
+        },
+        {
+          "msg": [
+            "backend",
+            "client"
+          ],
+          "label": "처리 결과 또는 한도 초과",
+          "dashed": true
+        },
+        {
+          "note": [
+            "client"
+          ],
+          "lines": [
+            "백엔드가 받아들인 경우만",
+            "수락 횟수에 포함"
+          ]
+        },
+        {
+          "msg": [
+            "client",
+            "app"
+          ],
+          "label": "결과 전달",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

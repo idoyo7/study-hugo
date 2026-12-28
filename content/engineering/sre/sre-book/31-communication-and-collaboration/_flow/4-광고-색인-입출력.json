@@ -1,0 +1,101 @@
+{
+  "caption": "MySQL에서 F1으로 옮기면서 데이터를 읽는 방식이 바뀌어도 광고를 내보내는 시스템을 그대로 쓰려면 두 색인 파일이 완전히 같아야 했습니다.",
+  "font": 1.2,
+  "nodes": [
+    {
+      "id": "mysql",
+      "col": 0,
+      "row": 0,
+      "label": "MySQL",
+      "kind": "store"
+    },
+    {
+      "id": "f1",
+      "col": 0,
+      "row": 2,
+      "label": "F1",
+      "kind": "store"
+    },
+    {
+      "id": "old-indexer",
+      "col": 1,
+      "row": 0,
+      "label": "기존 색인 시스템",
+      "kind": "proc"
+    },
+    {
+      "id": "new-indexer",
+      "col": 1,
+      "row": 2,
+      "label": "새 색인 시스템",
+      "kind": "proc"
+    },
+    {
+      "id": "old-files",
+      "col": 2,
+      "row": 0,
+      "label": "기존 색인 파일",
+      "kind": "store"
+    },
+    {
+      "id": "new-files",
+      "col": 2,
+      "row": 2,
+      "label": "새 색인 파일",
+      "kind": "store"
+    },
+    {
+      "id": "serving",
+      "col": 3,
+      "row": 0,
+      "label": "광고 제공 시스템",
+      "sub": "변경 없이 유지",
+      "kind": "sink"
+    },
+    {
+      "id": "compare",
+      "col": 3,
+      "row": 1,
+      "label": "광고별 대조",
+      "sub": "목표는 완전 일치",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mysql",
+      "to": "old-indexer",
+      "label": "전체 읽기"
+    },
+    {
+      "from": "f1",
+      "to": "new-indexer",
+      "label": "변경분"
+    },
+    {
+      "from": "old-indexer",
+      "to": "old-files",
+      "label": "생성"
+    },
+    {
+      "from": "new-indexer",
+      "to": "new-files",
+      "label": "생성"
+    },
+    {
+      "from": "old-files",
+      "to": "serving",
+      "label": "로드"
+    },
+    {
+      "from": "old-files",
+      "to": "compare",
+      "label": "기준"
+    },
+    {
+      "from": "new-files",
+      "to": "compare",
+      "label": "검증"
+    }
+  ]
+}

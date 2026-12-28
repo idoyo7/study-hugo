@@ -1,0 +1,85 @@
+{
+  "caption": "지난달 코드에 오늘의 버그 수정만 가져오면 메인 브랜치에서 테스트를 통과한 코드와 조합이 달라지므로 릴리스 브랜치에서 단위 테스트를 다시 돌립니다.",
+  "nodes": [
+    {
+      "id": "base",
+      "col": 0,
+      "row": 0,
+      "label": "메인 브랜치",
+      "sub": "지난달 배포 기준 버전",
+      "kind": "src"
+    },
+    {
+      "id": "main",
+      "col": 1,
+      "row": 0,
+      "label": "오늘의 메인 브랜치",
+      "sub": "다른 변경과 버그 수정",
+      "kind": "proc"
+    },
+    {
+      "id": "main-test",
+      "col": 2,
+      "row": 0,
+      "label": "단위 테스트",
+      "sub": "메인 브랜치에서 통과",
+      "kind": "sink"
+    },
+    {
+      "id": "branch",
+      "col": 0,
+      "row": 1,
+      "label": "릴리스 브랜치",
+      "sub": "지난달 코드",
+      "kind": "proc"
+    },
+    {
+      "id": "release",
+      "col": 1,
+      "row": 1,
+      "label": "배포할 코드",
+      "sub": "지난달 코드와 버그 수정",
+      "kind": "proc"
+    },
+    {
+      "id": "release-test",
+      "col": 2,
+      "row": 1,
+      "label": "단위 테스트",
+      "sub": "전체 통과 기록",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "base",
+      "to": "main",
+      "label": "변경 누적"
+    },
+    {
+      "from": "base",
+      "to": "branch",
+      "label": "분기"
+    },
+    {
+      "from": "main",
+      "to": "main-test",
+      "label": "실행"
+    },
+    {
+      "from": "branch",
+      "to": "release",
+      "label": "기준 유지"
+    },
+    {
+      "from": "main",
+      "to": "release",
+      "label": "버그 수정만 체리픽"
+    },
+    {
+      "from": "release",
+      "to": "release-test",
+      "label": "재실행"
+    }
+  ]
+}

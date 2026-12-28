@@ -1,0 +1,80 @@
+{
+  "caption": "Google Music은 테이프에 남은 436,223곡을 백업에서 복원했고, 백업 전에 사라진 약 16만 1천 곡은 스토어 원본이나 사용자 기기에서 되찾았습니다.",
+  "nodes": [
+    {
+      "id": "lookup",
+      "col": 0,
+      "row": 1,
+      "label": "테이프 백업 조회",
+      "sub": "사라진 음원",
+      "kind": "query"
+    },
+    {
+      "id": "tape",
+      "col": 1,
+      "row": 0,
+      "label": "테이프 사본",
+      "sub": "436,223곡",
+      "kind": "store"
+    },
+    {
+      "id": "available",
+      "col": 2,
+      "row": 0,
+      "label": "재생 가능",
+      "sub": "3월 13일",
+      "kind": "sink"
+    },
+    {
+      "id": "missing",
+      "col": 1,
+      "row": 1,
+      "label": "백업 전 삭제",
+      "sub": "약 16만 1천 곡",
+      "kind": "query"
+    },
+    {
+      "id": "store",
+      "col": 2,
+      "row": 1,
+      "label": "스토어 원본 복구",
+      "sub": "구매·프로모션 음원",
+      "kind": "sink"
+    },
+    {
+      "id": "upload",
+      "col": 2,
+      "row": 2,
+      "label": "기기에서 재업로드",
+      "sub": "일주일 넘게 소요",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lookup",
+      "to": "tape",
+      "label": "사본 있음"
+    },
+    {
+      "from": "tape",
+      "to": "available",
+      "label": "복원·처리"
+    },
+    {
+      "from": "lookup",
+      "to": "missing",
+      "label": "사본 없음"
+    },
+    {
+      "from": "missing",
+      "to": "store",
+      "label": "구매·증정"
+    },
+    {
+      "from": "missing",
+      "to": "upload",
+      "label": "직접 올림"
+    }
+  ]
+}

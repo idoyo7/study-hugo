@@ -1,0 +1,66 @@
+{
+  "caption": "cron 복제본 세 개는 Paxos로 일정과 실행 기록을 공유하고, 그중 리더만 데이터센터 스케줄러에 작업 실행을 요청합니다.",
+  "groups": [
+    {
+      "id": "cron",
+      "label": "분산 cron",
+      "members": [
+        "follower1",
+        "leader",
+        "follower2"
+      ],
+      "pad": 8
+    }
+  ],
+  "nodes": [
+    {
+      "id": "follower1",
+      "col": 0,
+      "row": 0,
+      "label": "복제본",
+      "sub": "일정·실행 기록 유지",
+      "kind": "store"
+    },
+    {
+      "id": "leader",
+      "col": 1,
+      "row": 1,
+      "label": "리더",
+      "sub": "일정·실행 기록 유지",
+      "kind": "src"
+    },
+    {
+      "id": "follower2",
+      "col": 0,
+      "row": 2,
+      "label": "복제본",
+      "sub": "일정·실행 기록 유지",
+      "kind": "store"
+    },
+    {
+      "id": "scheduler",
+      "col": 2,
+      "row": 1,
+      "label": "데이터센터 스케줄러",
+      "sub": "작업을 배치할 서버 결정",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "leader",
+      "to": "follower1",
+      "label": "Paxos"
+    },
+    {
+      "from": "leader",
+      "to": "follower2",
+      "label": "Paxos"
+    },
+    {
+      "from": "leader",
+      "to": "scheduler",
+      "label": "실행 요청"
+    }
+  ]
+}

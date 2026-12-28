@@ -1,0 +1,66 @@
+{
+  "caption": "여러 시점에 걸쳐 행이 사라졌다면 각 행을 삭제 직전의 백업에서 찾아 현재 데이터와 합쳐야 그동안 쌓인 정상 기록도 지킬 수 있습니다.",
+  "nodes": [
+    {
+      "id": "backups",
+      "col": 0,
+      "row": 0,
+      "label": "과거 백업",
+      "sub": "여러 시점의 사본",
+      "kind": "store"
+    },
+    {
+      "id": "copies",
+      "col": 1,
+      "row": 0,
+      "label": "사라진 행의 사본",
+      "sub": "각 행의 삭제 직전",
+      "kind": "proc"
+    },
+    {
+      "id": "current",
+      "col": 0,
+      "row": 1,
+      "label": "현재 데이터",
+      "sub": "새로 쌓인 기록 포함",
+      "kind": "store"
+    },
+    {
+      "id": "merge",
+      "col": 1,
+      "row": 1,
+      "label": "데이터 병합",
+      "kind": "proc"
+    },
+    {
+      "id": "recovered",
+      "col": 2,
+      "row": 1,
+      "label": "복구된 데이터",
+      "sub": "정상 기록과 복원한 행",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "backups",
+      "to": "copies",
+      "label": "행별 선택"
+    },
+    {
+      "from": "copies",
+      "to": "merge",
+      "label": "사라진 행 복원"
+    },
+    {
+      "from": "current",
+      "to": "merge",
+      "label": "기록 유지"
+    },
+    {
+      "from": "merge",
+      "to": "recovered",
+      "label": "합치기"
+    }
+  ]
+}

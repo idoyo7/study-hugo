@@ -1,0 +1,59 @@
+{
+  "caption": "이미지 요청을 받은 앱이 첫 RPC를 보내기까지 약 250밀리초 동안 무슨 일을 했는지 Dapper로는 알 수 없었습니다.",
+  "participants": [
+    {
+      "id": "user",
+      "label": "사용자"
+    },
+    {
+      "id": "app",
+      "label": "문서 관리 앱"
+    },
+    {
+      "id": "cache",
+      "label": "memcache"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "user",
+        "app"
+      ],
+      "label": "1. 이미지 요청"
+    },
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "약 250밀리초",
+        "RPC 호출 없음",
+        "Dapper로 추적 불가"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "cache"
+      ],
+      "label": "2. 캐시 조회 RPC"
+    },
+    {
+      "msg": [
+        "cache",
+        "app"
+      ],
+      "label": "3. 몇 밀리초 뒤 응답",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "app",
+        "user"
+      ],
+      "label": "4. 이미지 응답",
+      "dashed": true
+    }
+  ]
+}

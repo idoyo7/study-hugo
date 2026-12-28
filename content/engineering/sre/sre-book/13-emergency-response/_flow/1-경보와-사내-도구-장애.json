@@ -1,0 +1,68 @@
+{
+  "caption": "서버가 재시작을 거듭하면서 반복 경보가 평소 대화 채널과 비상 연락 채널을 가득 채웠고, 같은 서버에 의존하던 사내 도구까지 멈췄습니다.",
+  "nodes": [
+    {
+      "id": "servers",
+      "col": 0,
+      "row": 1,
+      "label": "세계 각지의 서버",
+      "sub": "비정상 종료와 재시작 반복",
+      "kind": "src"
+    },
+    {
+      "id": "monitoring",
+      "col": 1,
+      "row": 0,
+      "label": "모니터링",
+      "sub": "몇 초 만에 이상 감지",
+      "kind": "proc"
+    },
+    {
+      "id": "tools",
+      "col": 1,
+      "row": 2,
+      "label": "사내 도구",
+      "sub": "동료 찾기·원인 조사 중단",
+      "kind": "sink"
+    },
+    {
+      "id": "regular",
+      "col": 2,
+      "row": 0,
+      "label": "평소 대화 채널",
+      "sub": "경보로 가득 참",
+      "kind": "sink"
+    },
+    {
+      "id": "emergency",
+      "col": 2,
+      "row": 1,
+      "label": "비상 연락 채널",
+      "sub": "경보로 가득 참",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "servers",
+      "to": "monitoring",
+      "label": "이상 감지"
+    },
+    {
+      "from": "monitoring",
+      "to": "regular",
+      "label": "반복 경보"
+    },
+    {
+      "from": "monitoring",
+      "to": "emergency",
+      "label": "반복 경보"
+    },
+    {
+      "from": "servers",
+      "to": "tools",
+      "label": "장애 전파",
+      "dashed": true
+    }
+  ]
+}

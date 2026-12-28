@@ -1,0 +1,79 @@
+{
+  "caption": "새 리더는 완료 기록의 예약 시각을 대조해 이번 회차가 이미 끝났으면 다시 요청하지 않고, 직전 회차만 끝났다면 이번 회차가 빠졌는지 확인한 뒤 요청합니다.",
+  "participants": [
+    {
+      "id": "leader",
+      "label": "새 리더"
+    },
+    {
+      "id": "scheduler",
+      "label": "데이터센터 스케줄러"
+    }
+  ],
+  "steps": [
+    {
+      "note": [
+        "leader",
+        "scheduler"
+      ],
+      "lines": [
+        "매분 실행하는 작업",
+        "cron에는 이번 회차의 시작 기록만 남은 상태"
+      ]
+    },
+    {
+      "msg": [
+        "leader",
+        "scheduler"
+      ],
+      "label": "작업 이름으로 조회"
+    },
+    {
+      "msg": [
+        "scheduler",
+        "leader"
+      ],
+      "label": "완료 기록과 예약 시각",
+      "dashed": true
+    },
+    {
+      "alt": "이번 회차의 완료 기록",
+      "steps": [
+        {
+          "note": [
+            "leader"
+          ],
+          "lines": [
+            "이미 완료된 회차",
+            "재요청 없음"
+          ]
+        }
+      ],
+      "elseLabel": "직전 회차만",
+      "elseSteps": [
+        {
+          "msg": [
+            "leader",
+            "scheduler"
+          ],
+          "label": "이번 예약 시각으로 조회"
+        },
+        {
+          "msg": [
+            "scheduler",
+            "leader"
+          ],
+          "label": "이번 회차 미등록",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "leader",
+            "scheduler"
+          ],
+          "label": "이번 회차 실행 요청"
+        }
+      ]
+    }
+  ]
+}

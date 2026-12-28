@@ -1,0 +1,104 @@
+{
+  "caption": "DB Frontend가 세 번 모두 요청을 거절하면 Backend B는 품질을 낮춘 응답이나 재시도 금지 오류를 돌려줘 Backend A가 같은 요청을 다시 보내지 않도록 합니다.",
+  "participants": [
+    {
+      "id": "a",
+      "label": "Backend A"
+    },
+    {
+      "id": "b",
+      "label": "Backend B"
+    },
+    {
+      "id": "db",
+      "label": "DB Frontend"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "a",
+        "b"
+      ],
+      "label": "요청"
+    },
+    {
+      "msg": [
+        "b",
+        "db"
+      ],
+      "label": "최초 요청"
+    },
+    {
+      "msg": [
+        "db",
+        "b"
+      ],
+      "label": "과부하로 거절",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "b",
+        "db"
+      ],
+      "label": "첫 재시도"
+    },
+    {
+      "msg": [
+        "db",
+        "b"
+      ],
+      "label": "과부하로 거절",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "b",
+        "db"
+      ],
+      "label": "두 번째 재시도"
+    },
+    {
+      "msg": [
+        "db",
+        "b"
+      ],
+      "label": "과부하로 거절",
+      "dashed": true
+    },
+    {
+      "note": [
+        "b"
+      ],
+      "lines": [
+        "총 3회 시도",
+        "재시도 중단"
+      ]
+    },
+    {
+      "alt": "답변 가능",
+      "steps": [
+        {
+          "msg": [
+            "b",
+            "a"
+          ],
+          "label": "품질을 낮춘 응답",
+          "dashed": true
+        }
+      ],
+      "elseLabel": "답변 불가",
+      "elseSteps": [
+        {
+          "msg": [
+            "b",
+            "a"
+          ],
+          "label": "과부하·재시도 금지",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "caption": "응답 내용만 검사하면 같은 요청의 응답 시간이 10ms에서 100ms로 열 배나 늘어도 모든 테스트를 통과합니다.",
+  "font": 1.15,
+  "axis": {
+    "kind": "linear",
+    "max": 103,
+    "unit": "ms",
+    "ticks": [
+      0,
+      10,
+      50,
+      100
+    ]
+  },
+  "lanes": [
+    {
+      "label": "처음",
+      "sub": "응답 내용 일치",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "10ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "변경 후",
+      "sub": "응답 내용 일치",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "label": "50ms",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "추가 변경 후",
+      "sub": "응답 내용 일치",
+      "segments": [
+        {
+          "start": 0,
+          "end": 100,
+          "label": "100ms",
+          "kind": "proc"
+        }
+      ]
+    }
+  ],
+  "note": "같은 요청에 같은 답을 돌려주는 프로그램의 응답 시간 예시입니다."
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "Bigtable에서 사용자 요청을 처리할 때는 대기열을 거의 비워 즉시 응답하고, 데이터를 분석할 때는 대기열이 비지 않게 해 서버가 쉬는 시간을 줄입니다.",
+  "nodes": [
+    {
+      "id": "bigtable",
+      "col": 0,
+      "row": 1,
+      "label": "Bigtable",
+      "sub": "클러스터 용도",
+      "kind": "query"
+    },
+    {
+      "id": "latency",
+      "col": 1,
+      "row": 0,
+      "label": "응답 속도 우선",
+      "sub": "넉넉한 여유 용량",
+      "kind": "proc"
+    },
+    {
+      "id": "throughput",
+      "col": 1,
+      "row": 2,
+      "label": "처리량 우선",
+      "sub": "예비 장비 최소화",
+      "kind": "proc"
+    },
+    {
+      "id": "immediate",
+      "col": 2,
+      "row": 0,
+      "label": "새 요청 즉시 처리",
+      "sub": "거의 늘 빈 대기열",
+      "kind": "sink"
+    },
+    {
+      "id": "busy",
+      "col": 2,
+      "row": 2,
+      "label": "서버 대기 최소화",
+      "sub": "비지 않는 대기열",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bigtable",
+      "to": "latency",
+      "label": "요청 응답"
+    },
+    {
+      "from": "bigtable",
+      "to": "throughput",
+      "label": "정기 분석"
+    },
+    {
+      "from": "latency",
+      "to": "immediate",
+      "label": "경합 완화"
+    },
+    {
+      "from": "throughput",
+      "to": "busy",
+      "label": "연속 처리"
+    }
+  ]
+}

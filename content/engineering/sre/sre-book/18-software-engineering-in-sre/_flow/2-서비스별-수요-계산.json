@@ -1,0 +1,67 @@
+{
+  "caption": "Foo의 예상 요청량에 부하 테스트나 운영 기록에서 구한 사용 비율을 적용하면 Foo에 필요한 CPU와 저장소 Bar에 보낼 데이터량을 함께 추산할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "forecast",
+      "col": 0,
+      "row": 0,
+      "label": "Foo 수요 예측",
+      "sub": "대륙별 초당 요청 수",
+      "kind": "src"
+    },
+    {
+      "id": "performance",
+      "col": 0,
+      "row": 2,
+      "label": "Foo 성능 자료",
+      "sub": "부하 테스트·운영 기록",
+      "kind": "src"
+    },
+    {
+      "id": "estimate",
+      "col": 1,
+      "row": 1,
+      "label": "자원 수요 계산",
+      "sub": "요청당 사용량 적용",
+      "kind": "proc"
+    },
+    {
+      "id": "cpu",
+      "col": 2,
+      "row": 0,
+      "label": "Foo의 CPU 수요",
+      "sub": "예상 CPU 사용량",
+      "kind": "sink"
+    },
+    {
+      "id": "storage",
+      "col": 2,
+      "row": 2,
+      "label": "Bar의 수요",
+      "sub": "초당 수신 데이터량",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "forecast",
+      "to": "estimate",
+      "label": "요청량"
+    },
+    {
+      "from": "performance",
+      "to": "estimate",
+      "label": "사용 비율"
+    },
+    {
+      "from": "estimate",
+      "to": "cpu",
+      "label": "CPU 환산"
+    },
+    {
+      "from": "estimate",
+      "to": "storage",
+      "label": "전송량 환산"
+    }
+  ]
+}

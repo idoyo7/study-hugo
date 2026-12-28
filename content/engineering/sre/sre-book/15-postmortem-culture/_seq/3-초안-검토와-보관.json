@@ -1,0 +1,61 @@
+{
+  "caption": "선임 엔지니어가 장애 원인과 대책, 버그 수정 우선순위까지 검토하고 참여자들이 문서와 후속 조치에 동의하면 포스트모템을 보관합니다.",
+  "participants": [
+    {
+      "id": "team",
+      "label": "작성 팀"
+    },
+    {
+      "id": "reviewers",
+      "label": "선임 엔지니어들"
+    },
+    {
+      "id": "repository",
+      "label": "장애 기록 저장소"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "team",
+        "reviewers"
+      ],
+      "label": "1. 초안 검토 요청"
+    },
+    {
+      "note": [
+        "reviewers"
+      ],
+      "lines": [
+        "조사 자료와 피해 범위",
+        "원인과 대책의 적절성",
+        "버그 수정 우선순위"
+      ]
+    },
+    {
+      "msg": [
+        "reviewers",
+        "team"
+      ],
+      "label": "2. 검토 의견과 댓글",
+      "dashed": true
+    },
+    {
+      "note": [
+        "team",
+        "reviewers"
+      ],
+      "lines": [
+        "정기 검토 회의에서 남은 쟁점 논의와 새 아이디어 기록",
+        "문서와 후속 조치에 대한 참여자 합의"
+      ]
+    },
+    {
+      "msg": [
+        "team",
+        "repository"
+      ],
+      "label": "3. 합의한 포스트모템 보관"
+    }
+  ]
+}

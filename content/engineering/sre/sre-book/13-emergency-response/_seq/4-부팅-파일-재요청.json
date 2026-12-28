@@ -1,0 +1,82 @@
+{
+  "caption": "부팅 파일을 받지 못한 장비 중 일부는 멈췄고, 나머지는 재부팅할 때마다 같은 파일을 다시 요청해 설치용 서버의 부담을 키웠습니다.",
+  "participants": [
+    {
+      "id": "restart",
+      "label": "재시작 자동화"
+    },
+    {
+      "id": "machine",
+      "label": "재설치 대상 장비"
+    },
+    {
+      "id": "installer",
+      "label": "설치용 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "machine",
+        "installer"
+      ],
+      "label": "1. 부팅 파일 요청"
+    },
+    {
+      "msg": [
+        "installer",
+        "machine"
+      ],
+      "label": "2. 파일 전송 실패",
+      "dashed": true
+    },
+    {
+      "alt": "장비가 멈춘 경우",
+      "steps": [
+        {
+          "note": [
+            "machine"
+          ],
+          "lines": [
+            "부팅 중단"
+          ]
+        },
+        {
+          "msg": [
+            "restart",
+            "machine"
+          ],
+          "label": "복구 조치 · 자동 재시작"
+        }
+      ],
+      "elseLabel": "장비가 재부팅하는 경우",
+      "elseSteps": [
+        {
+          "msg": [
+            "machine",
+            "installer"
+          ],
+          "label": "3. 재부팅 후 같은 파일 요청"
+        },
+        {
+          "msg": [
+            "installer",
+            "machine"
+          ],
+          "label": "4. 파일 전송 재실패",
+          "dashed": true
+        },
+        {
+          "note": [
+            "machine",
+            "installer"
+          ],
+          "lines": [
+            "재부팅과 파일 요청 반복",
+            "설치용 서버의 부담 증가"
+          ]
+        }
+      ]
+    }
+  ]
+}

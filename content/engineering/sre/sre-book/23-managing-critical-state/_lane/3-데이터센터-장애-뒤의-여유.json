@@ -1,0 +1,65 @@
+{
+  "caption": "데이터센터 한 곳이 멈춰 똑같이 네 대가 남아도 다섯 대 구성에서는 한 대를 더 기다리지 않아도 되지만 여섯 대 구성에서는 네 대 모두의 응답이 필요합니다.",
+  "note": "여유는 남은 복제본 수에서 과반수를 뺀 값입니다. 5대 구성은 4−3=1대, 6대 구성은 4−4=0대입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 6,
+    "unit": "대",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "lanes": [
+    {
+      "label": "복제본 5대",
+      "sub": "다섯 곳에 1대씩",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "과반수 3대",
+          "kind": "proc"
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "label": "여유 1대",
+          "kind": "sink"
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "label": "장애 1대",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    },
+    {
+      "label": "복제본 6대",
+      "sub": "한 곳에 2대",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "label": "과반수 4대",
+          "sub": "여유 0대",
+          "kind": "proc"
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "label": "장애 2대",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

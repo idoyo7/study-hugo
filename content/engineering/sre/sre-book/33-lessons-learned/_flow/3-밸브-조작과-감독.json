@@ -1,0 +1,64 @@
+{
+  "caption": "잠수함에서는 세 사람이 밸브 조작과 감독, 전화 연락을 나눠 맡았고 전화 상대인 기관 당직 사관은 밸브 조작에 따른 변화를 지켜봤습니다.",
+  "nodes": [
+    {
+      "id": "operator",
+      "col": 0,
+      "row": 0,
+      "label": "조작 담당자",
+      "kind": "src"
+    },
+    {
+      "id": "supervisor",
+      "col": 0,
+      "row": 1,
+      "label": "감독자",
+      "kind": "src"
+    },
+    {
+      "id": "caller",
+      "col": 0,
+      "row": 2,
+      "label": "연락 담당자",
+      "kind": "src"
+    },
+    {
+      "id": "valve",
+      "col": 1,
+      "row": 1,
+      "label": "밸브 조작",
+      "kind": "sink"
+    },
+    {
+      "id": "officer",
+      "col": 1,
+      "row": 2,
+      "label": "기관 당직 사관",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "operator",
+      "to": "valve",
+      "label": "수행"
+    },
+    {
+      "from": "supervisor",
+      "to": "valve",
+      "label": "감독",
+      "dashed": true
+    },
+    {
+      "from": "caller",
+      "to": "officer",
+      "label": "전화 연락"
+    },
+    {
+      "from": "officer",
+      "to": "valve",
+      "label": "조작 결과 관찰",
+      "dashed": true
+    }
+  ]
+}

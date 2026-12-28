@@ -1,0 +1,54 @@
+{
+  "caption": "메리가 지휘를 맡긴 두 번째 경보 때는 남은 세 곳이 트래픽을 감당했지만, 세 번째 경보가 울리면 남은 두 곳에 과부하가 걸립니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 5,
+    "unit": "곳",
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "lanes": [
+    {
+      "label": "두 번째 경보",
+      "sub": "지휘자 지정",
+      "segments": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "요청 처리 3곳",
+          "kind": "sink"
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "label": "중단 2곳",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "세 번째 경보",
+      "sub": "처리 능력 초과",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "과부하 2곳",
+          "kind": "query"
+        },
+        {
+          "start": 2,
+          "end": 5,
+          "label": "중단 3곳",
+          "kind": "store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "caption": "같은 거점의 폐기 요청을 두 번째로 처리할 때 자동화 시스템이 빈 검색 조건을 그대로 넘기자 전 세계 소규모 거점의 서버가 모두 삭제 대상이 됐습니다.",
+  "participants": [
+    {
+      "id": "test",
+      "label": "정기 테스트"
+    },
+    {
+      "id": "automation",
+      "label": "폐기 자동화"
+    },
+    {
+      "id": "db",
+      "label": "장비 데이터베이스"
+    },
+    {
+      "id": "queue",
+      "label": "디스크 삭제 대기열"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "test",
+        "automation"
+      ],
+      "label": "1. 거점 한 곳 폐기 요청"
+    },
+    {
+      "msg": [
+        "test",
+        "automation"
+      ],
+      "label": "2. 같은 거점 폐기 재요청"
+    },
+    {
+      "note": [
+        "automation"
+      ],
+      "lines": [
+        "랙 조회 결과가 비어 있음",
+        "빈 값을 걸러 내지 않음"
+      ]
+    },
+    {
+      "msg": [
+        "automation",
+        "db"
+      ],
+      "label": "3. 빈 검색 조건 전달"
+    },
+    {
+      "note": [
+        "db"
+      ],
+      "lines": [
+        "검색 범위 제한 없음"
+      ]
+    },
+    {
+      "msg": [
+        "db",
+        "automation"
+      ],
+      "label": "4. 모든 소규모 거점 서버",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "automation",
+        "queue"
+      ],
+      "label": "5. 서버 전부 등록"
+    }
+  ]
+}

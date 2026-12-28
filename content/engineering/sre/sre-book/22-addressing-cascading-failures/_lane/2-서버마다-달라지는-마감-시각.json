@@ -1,0 +1,92 @@
+{
+  "caption": "B가 남은 2초를 C에 넘기면 C는 대기열에서 요청을 꺼낼 때 A의 기한이 이미 지났음을 알지만, 새로 20초를 주면 아직 15초가 남은 것으로 판단합니다.",
+  "font": 1.1,
+  "note": "A의 호출을 0초로 잡았습니다. C가 요청을 꺼내는 시각은 8초 + 5초 = 13초이고, 새 기한은 8초 + 20초 = 28초입니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 28,
+    "unit": "초",
+    "ticks": [
+      0,
+      8,
+      10,
+      13,
+      28
+    ]
+  },
+  "lanes": [
+    {
+      "label": "서버 A",
+      "sub": "최초 호출",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "응답 대기 10초",
+          "kind": "src"
+        }
+      ]
+    },
+    {
+      "label": "서버 B",
+      "sub": "C 호출 전",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "이미 쓴 시간 8초",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "서버 C",
+      "sub": "대기열",
+      "segments": [
+        {
+          "start": 8,
+          "end": 13,
+          "label": "대기 5초",
+          "kind": "store"
+        }
+      ]
+    },
+    {
+      "label": "C의 기한",
+      "sub": "20초 새로 설정",
+      "segments": [
+        {
+          "start": 8,
+          "end": 13,
+          "label": "대기 5초",
+          "kind": "store"
+        },
+        {
+          "start": 13,
+          "end": 28,
+          "label": "남은 시간 15초",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "C의 기한",
+      "sub": "A의 기한 전달",
+      "segments": [
+        {
+          "start": 8,
+          "end": 10,
+          "label": "2초",
+          "kind": "src"
+        },
+        {
+          "start": 10,
+          "end": 13,
+          "label": "기한 3초 초과",
+          "kind": "query",
+          "style": "hatch"
+        }
+      ]
+    }
+  ]
+}

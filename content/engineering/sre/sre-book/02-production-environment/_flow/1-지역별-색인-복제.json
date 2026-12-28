@@ -1,0 +1,72 @@
+{
+  "caption": "예를 들어 미국의 Bigtable에서 색인을 갱신하면 아시아의 백엔드는 변경 내용이 복제될 때까지 가까운 Bigtable에서 이전 색인을 읽을 수 있습니다.",
+  "groups": [
+    {
+      "id": "us",
+      "label": "미국",
+      "members": [
+        "us-backend",
+        "us-table"
+      ]
+    },
+    {
+      "id": "asia",
+      "label": "아시아",
+      "members": [
+        "asia-backend",
+        "asia-table"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "us-backend",
+      "col": 0,
+      "row": 0,
+      "label": "검색 백엔드",
+      "kind": "proc"
+    },
+    {
+      "id": "asia-backend",
+      "col": 1,
+      "row": 0,
+      "label": "검색 백엔드",
+      "kind": "proc"
+    },
+    {
+      "id": "us-table",
+      "col": 0,
+      "row": 1,
+      "label": "Bigtable",
+      "sub": "단어별 색인",
+      "kind": "store"
+    },
+    {
+      "id": "asia-table",
+      "col": 1,
+      "row": 1,
+      "label": "Bigtable",
+      "sub": "단어별 색인",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "us-table",
+      "to": "us-backend",
+      "label": "매번 행 읽기"
+    },
+    {
+      "from": "asia-table",
+      "to": "asia-backend",
+      "label": "매번 행 읽기"
+    },
+    {
+      "from": "us-table",
+      "to": "asia-table",
+      "label": "변경 복제",
+      "dashed": true,
+      "cross": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "Workflow에서는 워커가 큰 입출력 파일을 공유 저장소에 두고 Task Master가 파일 위치와 작업 상태를 관리하므로 워커를 교체해도 작업 기록이 남습니다.",
+  "nodes": [
+    {
+      "id": "input",
+      "col": 0,
+      "row": 0,
+      "label": "입력 파일",
+      "sub": "공유 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "worker",
+      "col": 1,
+      "row": 0,
+      "label": "워커",
+      "sub": "단계별 연속 처리",
+      "kind": "proc"
+    },
+    {
+      "id": "output",
+      "col": 2,
+      "row": 0,
+      "label": "출력 파일",
+      "sub": "공유 저장소",
+      "kind": "store"
+    },
+    {
+      "id": "master",
+      "col": 1,
+      "row": 1,
+      "label": "Task Master",
+      "sub": "메모리의 작업 상태",
+      "kind": "store"
+    },
+    {
+      "id": "disk",
+      "col": 2,
+      "row": 1,
+      "label": "디스크",
+      "sub": "작업 상태 변경 기록",
+      "kind": "store"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "worker",
+      "label": "읽기"
+    },
+    {
+      "from": "worker",
+      "to": "output",
+      "label": "쓰기"
+    },
+    {
+      "from": "worker",
+      "to": "master",
+      "label": "결과 파일 위치 등록"
+    },
+    {
+      "from": "master",
+      "to": "disk",
+      "label": "기록"
+    }
+  ]
+}

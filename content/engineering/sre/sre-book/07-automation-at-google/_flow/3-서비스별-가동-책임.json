@@ -1,0 +1,83 @@
+{
+  "caption": "중앙 구축 시스템이 API로 가동을 요청하면 DNS 팀과 스토리지 팀은 각자 관리하는 서버에서 자기 서비스의 가동 절차를 실행합니다.",
+  "groups": [
+    {
+      "id": "dns-team",
+      "label": "DNS 팀",
+      "members": [
+        "dns-admin",
+        "dns"
+      ]
+    },
+    {
+      "id": "storage-team",
+      "label": "스토리지 팀",
+      "members": [
+        "storage-admin",
+        "storage"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "central",
+      "col": 0,
+      "row": 1,
+      "label": "중앙 구축 시스템",
+      "sub": "네트워크 준비 완료",
+      "kind": "src"
+    },
+    {
+      "id": "dns-admin",
+      "col": 1,
+      "row": 0,
+      "label": "관리용 서버",
+      "sub": "DNS 설정 절차",
+      "kind": "proc"
+    },
+    {
+      "id": "dns",
+      "col": 2,
+      "row": 0,
+      "label": "DNS",
+      "kind": "sink"
+    },
+    {
+      "id": "storage-admin",
+      "col": 1,
+      "row": 2,
+      "label": "관리용 서버",
+      "sub": "패키지 설치 절차",
+      "kind": "proc"
+    },
+    {
+      "id": "storage",
+      "col": 2,
+      "row": 2,
+      "label": "스토리지",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "central",
+      "to": "dns-admin",
+      "label": "API 요청"
+    },
+    {
+      "from": "central",
+      "to": "storage-admin",
+      "label": "API 요청"
+    },
+    {
+      "from": "dns-admin",
+      "to": "dns",
+      "label": "가동"
+    },
+    {
+      "from": "storage-admin",
+      "to": "storage",
+      "label": "가동"
+    }
+  ]
+}

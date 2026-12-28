@@ -1,0 +1,61 @@
+{
+  "caption": "SRE 팀의 운영 업무가 근무 시간의 절반을 계속 넘으면 제품 개발팀이 일부를 맡고, 운영 업무 비중이 50% 이하로 내려올 때까지 다시 측정합니다.",
+  "nodes": [
+    {
+      "id": "measure",
+      "col": 0,
+      "row": 0,
+      "label": "근무 시간 집계",
+      "sub": "티켓·수작업·온콜 포함",
+      "kind": "proc"
+    },
+    {
+      "id": "share",
+      "col": 1,
+      "row": 0,
+      "label": "운영 업무 비중",
+      "sub": "SRE 팀 전체 기준",
+      "kind": "query"
+    },
+    {
+      "id": "engineering",
+      "col": 2,
+      "row": 0,
+      "label": "개발 시간 확보",
+      "sub": "근무 시간의 절반 이상",
+      "kind": "sink"
+    },
+    {
+      "id": "developers",
+      "col": 1,
+      "row": 1,
+      "label": "제품 개발팀",
+      "sub": "버그·티켓 또는 온콜 분담",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "measure",
+      "to": "share",
+      "label": "비중 계산"
+    },
+    {
+      "from": "share",
+      "to": "engineering",
+      "label": "50% 이하"
+    },
+    {
+      "from": "share",
+      "to": "developers",
+      "label": "50% 초과 지속",
+      "dashed": true
+    },
+    {
+      "from": "developers",
+      "to": "measure",
+      "label": "재측정",
+      "dashed": true
+    }
+  ]
+}

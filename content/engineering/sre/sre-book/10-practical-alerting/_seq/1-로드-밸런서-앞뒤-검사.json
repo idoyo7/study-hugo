@@ -1,0 +1,60 @@
+{
+  "caption": "한 데이터센터의 웹 서버가 직접 보낸 검사 요청에 응답하지 않아도 로드 밸런서를 거친 서비스 검사는 성공할 수 있습니다.",
+  "participants": [
+    {
+      "id": "front",
+      "label": "로드 밸런서"
+    },
+    {
+      "id": "prober",
+      "label": "Prober"
+    },
+    {
+      "id": "server",
+      "label": "데이터센터 웹 서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "prober",
+        "front"
+      ],
+      "label": "서비스 주소로 요청"
+    },
+    {
+      "msg": [
+        "front",
+        "prober"
+      ],
+      "label": "기대한 HTML 응답",
+      "dashed": true
+    },
+    {
+      "note": [
+        "front",
+        "prober"
+      ],
+      "lines": [
+        "서비스 검사 성공"
+      ]
+    },
+    {
+      "msg": [
+        "prober",
+        "server"
+      ],
+      "label": "웹 서버에 직접 요청"
+    },
+    {
+      "note": [
+        "prober",
+        "server"
+      ],
+      "lines": [
+        "응답 없음",
+        "해당 데이터센터 검사 실패"
+      ]
+    }
+  ]
+}

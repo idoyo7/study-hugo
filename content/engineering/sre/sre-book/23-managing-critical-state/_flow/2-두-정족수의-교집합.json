@@ -1,0 +1,70 @@
+{
+  "caption": "A와 연락이 끊겨 정족수가 A와 B에서 B와 C로 바뀌어도 두 결정에 모두 참여하는 복제본 B가 남습니다.",
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "label": "복제본 A",
+      "sub": "이후 연락 두절",
+      "kind": "store"
+    },
+    {
+      "id": "b",
+      "col": 0,
+      "row": 1,
+      "label": "복제본 B",
+      "sub": "두 정족수에 모두 참여",
+      "kind": "store"
+    },
+    {
+      "id": "c",
+      "col": 0,
+      "row": 2,
+      "label": "복제본 C",
+      "kind": "store"
+    },
+    {
+      "id": "first",
+      "col": 1,
+      "row": 0,
+      "label": "앞선 정족수",
+      "sub": "A와 B",
+      "kind": "query"
+    },
+    {
+      "id": "next",
+      "col": 1,
+      "row": 2,
+      "label": "새 정족수",
+      "sub": "B와 C",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "first",
+      "label": "참여",
+      "dashed": true
+    },
+    {
+      "from": "b",
+      "to": "first",
+      "label": "참여",
+      "dashed": true
+    },
+    {
+      "from": "b",
+      "to": "next",
+      "label": "참여",
+      "dashed": true
+    },
+    {
+      "from": "c",
+      "to": "next",
+      "label": "참여",
+      "dashed": true
+    }
+  ]
+}

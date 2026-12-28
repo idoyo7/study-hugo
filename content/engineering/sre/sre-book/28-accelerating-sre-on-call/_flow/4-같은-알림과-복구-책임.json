@@ -1,0 +1,72 @@
+{
+  "caption": "근무 시간에 같은 긴급 알림을 받은 두 사람 중 온콜 담당자가 복구를 책임지고, 신입은 직접 조사한 결과를 담당자와 비교하며 조치의 근거를 배웁니다.",
+  "nodes": [
+    {
+      "id": "page",
+      "col": 0,
+      "row": 1,
+      "label": "긴급 알림",
+      "sub": "근무 시간",
+      "kind": "src"
+    },
+    {
+      "id": "primary",
+      "col": 1,
+      "row": 0,
+      "label": "온콜 담당자",
+      "sub": "장애 조사와 복구 책임",
+      "kind": "proc"
+    },
+    {
+      "id": "student",
+      "col": 1,
+      "row": 2,
+      "label": "신입 SRE",
+      "sub": "복구 부담 없이 조사",
+      "kind": "proc"
+    },
+    {
+      "id": "compare",
+      "col": 2,
+      "row": 1,
+      "label": "조사 결과 비교",
+      "sub": "장애 진행 중",
+      "kind": "query"
+    },
+    {
+      "id": "review",
+      "col": 2,
+      "row": 2,
+      "label": "조치 근거 검토",
+      "sub": "두 사람이 함께 복기",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "page",
+      "to": "primary",
+      "label": "전달"
+    },
+    {
+      "from": "page",
+      "to": "student",
+      "label": "동시 전달"
+    },
+    {
+      "from": "primary",
+      "to": "compare",
+      "label": "결과 공유"
+    },
+    {
+      "from": "student",
+      "to": "compare",
+      "label": "결과 공유"
+    },
+    {
+      "from": "compare",
+      "to": "review",
+      "label": "장애 종료 후"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "caption": "Auxon은 사람이 정한 운영 조건과 우선순위에 수요 예측과 성능 자료를 반영하고, 쓸 수 있는 장비 안에서 총비용이 가장 낮은 배치를 찾습니다.",
+  "nodes": [
+    {
+      "id": "forecast",
+      "col": 0,
+      "row": 0,
+      "label": "서비스별 수요 예측",
+      "sub": "대륙별 예상 요청량",
+      "kind": "src"
+    },
+    {
+      "id": "intent",
+      "col": 1,
+      "row": 0,
+      "label": "서비스 설정",
+      "sub": "의존 관계·조건·우선순위",
+      "kind": "src"
+    },
+    {
+      "id": "performance",
+      "col": 2,
+      "row": 0,
+      "label": "성능 자료",
+      "sub": "요청당 자원 사용량",
+      "kind": "src"
+    },
+    {
+      "id": "engine",
+      "col": 1,
+      "row": 1,
+      "label": "Auxon 설정 해석기",
+      "sub": "계산에 쓸 조건 정리",
+      "kind": "proc"
+    },
+    {
+      "id": "supply",
+      "col": 0,
+      "row": 2,
+      "label": "장비 공급량",
+      "sub": "시점별 가용 장비 수",
+      "kind": "src"
+    },
+    {
+      "id": "solver",
+      "col": 1,
+      "row": 2,
+      "label": "Auxon Solver",
+      "sub": "총비용이 가장 낮은 배치",
+      "kind": "proc"
+    },
+    {
+      "id": "pricing",
+      "col": 2,
+      "row": 2,
+      "label": "시설별 장비 비용",
+      "sub": "공간 사용료·전기 요금",
+      "kind": "src"
+    },
+    {
+      "id": "plan",
+      "col": 1,
+      "row": 3,
+      "label": "자원 배분표",
+      "sub": "배정 결과·미충족 조건",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "forecast",
+      "to": "engine",
+      "label": "수요 입력"
+    },
+    {
+      "from": "intent",
+      "to": "engine",
+      "label": "운영 기준 입력"
+    },
+    {
+      "from": "performance",
+      "to": "engine",
+      "label": "비율 입력"
+    },
+    {
+      "from": "engine",
+      "to": "solver",
+      "label": "계산 요청"
+    },
+    {
+      "from": "supply",
+      "to": "solver",
+      "label": "한도 설정"
+    },
+    {
+      "from": "pricing",
+      "to": "solver",
+      "label": "단가 반영"
+    },
+    {
+      "from": "solver",
+      "to": "plan",
+      "label": "배정 결과 기록"
+    }
+  ]
+}

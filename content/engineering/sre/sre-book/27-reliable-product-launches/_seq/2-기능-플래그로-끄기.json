@@ -1,0 +1,63 @@
+{
+  "caption": "서버에서 기능 플래그를 끄면 이미 설치된 앱도 다음번에 설정을 받아 갈 때 수정 버전을 설치할 필요 없이 해당 기능을 끕니다.",
+  "participants": [
+    {
+      "id": "app",
+      "label": "휴대전화 앱"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "app",
+        "server"
+      ],
+      "label": "1. 설정 요청"
+    },
+    {
+      "msg": [
+        "server",
+        "app"
+      ],
+      "label": "2. 새 기능 켜짐",
+      "dashed": true
+    },
+    {
+      "note": [
+        "server"
+      ],
+      "lines": [
+        "문제 발견",
+        "기능 플래그 끄기"
+      ]
+    },
+    {
+      "msg": [
+        "app",
+        "server"
+      ],
+      "label": "3. 다음 설정 요청"
+    },
+    {
+      "msg": [
+        "server",
+        "app"
+      ],
+      "label": "4. 새 기능 꺼짐",
+      "dashed": true
+    },
+    {
+      "note": [
+        "app"
+      ],
+      "lines": [
+        "설치된 앱에서",
+        "해당 기능만 중단"
+      ]
+    }
+  ]
+}

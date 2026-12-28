@@ -1,0 +1,69 @@
+{
+  "caption": "서비스 목표인 SLO를 위협하는 증상이 나타나고 온콜 담당자가 당장 취할 조치도 있을 때만 긴급 호출을 보냅니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "alert",
+      "col": 0,
+      "row": 0,
+      "label": "모니터링 경고",
+      "kind": "src"
+    },
+    {
+      "id": "slo",
+      "col": 0,
+      "row": 1,
+      "label": "SLO 위협 여부",
+      "kind": "query"
+    },
+    {
+      "id": "action",
+      "col": 1,
+      "row": 1,
+      "label": "즉시 조치 가능 여부",
+      "kind": "query"
+    },
+    {
+      "id": "page",
+      "col": 2,
+      "row": 1,
+      "label": "긴급 호출",
+      "sub": "온콜 담당자",
+      "kind": "sink"
+    },
+    {
+      "id": "exclude",
+      "col": 1,
+      "row": 2,
+      "label": "긴급 호출 제외",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "alert",
+      "to": "slo",
+      "label": "증상 확인"
+    },
+    {
+      "from": "slo",
+      "to": "action",
+      "label": "위협함"
+    },
+    {
+      "from": "slo",
+      "to": "exclude",
+      "label": "위협 없음"
+    },
+    {
+      "from": "action",
+      "to": "page",
+      "label": "가능"
+    },
+    {
+      "from": "action",
+      "to": "exclude",
+      "label": "당장 할 일 없음"
+    }
+  ]
+}

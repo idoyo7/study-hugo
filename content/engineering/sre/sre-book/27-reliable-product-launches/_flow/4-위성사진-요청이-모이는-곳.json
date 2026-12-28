@@ -1,0 +1,64 @@
+{
+  "caption": "산타 추적 사이트의 위성사진 요청은 Google Maps와 Google Earth도 쓰는 Keyhole에 몰렸고, 이날 Keyhole의 요청량은 평소 최고치의 25배에 달했습니다.",
+  "nodes": [
+    {
+      "id": "users",
+      "col": 0,
+      "row": 1,
+      "label": "사이트 방문자",
+      "kind": "src"
+    },
+    {
+      "id": "maps",
+      "col": 1,
+      "row": 0,
+      "label": "Google Maps",
+      "kind": "src"
+    },
+    {
+      "id": "santa",
+      "col": 1,
+      "row": 1,
+      "label": "산타 추적 사이트",
+      "sub": "비행 경로 따라 보기",
+      "kind": "proc"
+    },
+    {
+      "id": "earth",
+      "col": 1,
+      "row": 2,
+      "label": "Google Earth",
+      "kind": "src"
+    },
+    {
+      "id": "keyhole",
+      "col": 2,
+      "row": 1,
+      "label": "Keyhole",
+      "sub": "초당 100만 건 초과",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "users",
+      "to": "santa",
+      "label": "접속"
+    },
+    {
+      "from": "maps",
+      "to": "keyhole",
+      "label": "사진 요청"
+    },
+    {
+      "from": "santa",
+      "to": "keyhole",
+      "label": "사진 요청"
+    },
+    {
+      "from": "earth",
+      "to": "keyhole",
+      "label": "사진 요청"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "caption": "MySQL 주 서버를 수동으로 전환하는 데는 30~90분이 걸렸지만 Decider는 전체 전환의 95%를 30초 미만에 마쳤습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 90,
+    "unit": "분",
+    "ticks": [
+      0,
+      30,
+      60,
+      90
+    ]
+  },
+  "lanes": [
+    {
+      "label": "수동 전환",
+      "sub": "소요 시간 하한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "label": "30분",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "수동 전환",
+      "sub": "소요 시간 상한",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "label": "90분",
+          "kind": "query"
+        }
+      ]
+    },
+    {
+      "label": "Decider",
+      "sub": "전체 전환의 95%",
+      "segments": [
+        {
+          "start": 0,
+          "end": 0.5,
+          "label": "30초 미만",
+          "sub": "계획된 전환과 예기치 못한 전환 포함",
+          "kind": "sink"
+        }
+      ]
+    }
+  ],
+  "note": "Decider 막대는 30초 미만의 경계값을 표시합니다. 30초 ÷ 60 = 0.5분입니다."
+}
