@@ -1,0 +1,17 @@
+{
+  "caption": "I/O 비중이 20%인 같은 클러스터라도 온디맨드에서는 Standard가, RI를 쓰면 I/O-Optimized가 쌉니다.",
+  "note": "서울 r8g.2xlarge의 시간당 비용 계산값. RI는 1년 전액 선납, 스토리지 요금은 제외",
+  "axis": { "kind": "linear", "max": 1.8, "unit": "달러", "ticks": [0, 0.5, 1, 1.5] },
+  "lanes": [
+    { "label": "온디맨드", "sub": "Standard", "segments": [
+      { "start": 0, "end": 1.332, "label": "인스턴스 1.332", "kind": "proc" },
+      { "start": 1.332, "end": 1.665, "label": "I/O 0.333", "kind": "sink" } ] },
+    { "label": "온디맨드", "sub": "I/O-Optimized", "segments": [
+      { "start": 0, "end": 1.732, "label": "인스턴스 1.732", "kind": "store" } ] },
+    { "label": "RI", "sub": "Standard", "segments": [
+      { "start": 0, "end": 0.839, "label": "인스턴스 0.839", "kind": "proc" },
+      { "start": 0.839, "end": 1.172, "label": "I/O 0.333", "kind": "sink" } ] },
+    { "label": "RI 30% 추가", "sub": "I/O-Optimized", "segments": [
+      { "start": 0, "end": 1.091, "label": "인스턴스 1.091", "kind": "store" } ] }
+  ]
+}

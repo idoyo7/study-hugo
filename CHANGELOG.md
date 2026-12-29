@@ -9,6 +9,12 @@
 - 도식은 flow 49장, seq 24장, lane 23장으로 모두 96장입니다. 본문이 다루는 개념과 수치로 새로 그렸습니다. headless 브라우저로 렌더링해 글자 겹침과 잘림을 검사했습니다.
 - 원문 전문으로 Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`) 초안 → 초안과 원문을 함께 넘긴 Astra xhigh 전면 재개편(한 편씩) → 도식 생성 → 원문 대조와 보정 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-28-sre-book/`에 있습니다.
 
+## 2026-12-29 — 데이터에 Aurora I/O-Optimized 전환 글 추가
+
+- `content/data/aurora-io-optimized/`(공개 URL `/aurora/02-io-optimized/`)를 Aurora Graviton 글의 2편으로 더하고 데이터·스토리지 색인과 1편 본문에서 잇습니다. AWS의 I/O 비중 25% 기준이 스토리지 비중과 RI에 따라 달라지는 정도, RI를 30% 더 살 때와 유지할 때의 차이, 세대 교체 뒤의 I/O 비중, AWS가 측정한 쓰기 성능, 전환 전 점검 순서와 전환 제약을 다룹니다.
+- 근거는 AWS Database Blog의 2026-12-28 글과 2023-08 비용 추정 글, Aurora 사용자 가이드, FAQ, 서울·버지니아 가격표(RDS 2026-12-18, Database Savings Plans 2026-12-23 발행본)입니다. 손익분기 비중과 초당 I/O 횟수는 이 단가로 계산한 값이고 직접 실험한 결과는 없습니다. AWS는 성능 개선 폭을 수치로 공개하지 않았습니다.
+- 도식은 lane 세 장과 flow 한 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`) 전면 재작성 → 수치·URL·shortcode 대조 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-29-aurora-io-optimized/`에 있습니다.
+
 ## 2026-12-28 — 데이터에 Aurora Graviton 세대 비교 추가
 
 - `content/data/aurora-graviton-generations/`(공개 URL `/aurora/01-graviton-generations/`)를 더하고 데이터·스토리지 색인에서 잇습니다. r6g~r9g의 온디맨드·1년 RI·Database Savings Plans 단가, 메모리 대역폭과 DB 처리량의 관계, 스토리지 대기 비중에 따른 이득, 커밋 지연을 다룹니다.

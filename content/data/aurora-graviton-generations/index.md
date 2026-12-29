@@ -173,7 +173,7 @@ AWS는 CloudWatch의 `NetworkThroughput`(클라이언트 통신)과 `StorageNetw
 
 ### RI 갱신 전에 확인할 대기 이벤트
 
-Aurora에서는 EBS처럼 볼륨 유형이나 초당 입출력 횟수(IOPS)를 지정할 수 없습니다. 스토리지 구성은 Standard와 I/O-Optimized 중에서 고릅니다.
+Aurora에서는 EBS처럼 볼륨 유형이나 초당 입출력 횟수(IOPS)를 지정할 수 없습니다. 스토리지 구성은 Standard와 I/O-Optimized 중에서 고릅니다. 두 구성의 손익분기 계산은 [2편 Aurora I/O-Optimized 전환]({{< relref "/data/aurora-io-optimized/index.md" >}})에 있습니다.
 
 지연을 직접 조절하기 어려울 때는 Aurora PostgreSQL의 Performance Insights에서 DB 부하 중 가장 큰 비중을 차지하는 항목을 찾아 그림의 화살표를 따라가면 됩니다.
 

@@ -1,0 +1,11 @@
+{
+  "caption": "서울 r8g.2xlarge 한 대의 인스턴스 인상분을 I/O 요금으로 메우는 데 필요한 평균 I/O 횟수입니다. RI를 30% 더 사면 손익분기가 가장 낮습니다.",
+  "note": "월 730시간, I/O 100만 건당 0.24달러 기준 계산값. 스토리지 인상분은 따로 더해야 함",
+  "axis": { "kind": "linear", "max": 500, "unit": "", "ticks": [0, 100, 200, 300, 400, 500] },
+  "lanes": [
+    { "label": "온디맨드", "segments": [ { "start": 0, "end": 462, "label": "초당 462회", "kind": "sink" } ] },
+    { "label": "RI 유지", "sub": "추가 구매 없음", "segments": [ { "start": 0, "end": 462, "label": "초당 462회", "kind": "sink" } ] },
+    { "label": "DB SP", "segments": [ { "start": 0, "end": 370, "label": "초당 370회", "kind": "query" } ] },
+    { "label": "RI 30% 추가", "sub": "1년 전액 선납", "segments": [ { "start": 0, "end": 291, "label": "초당 291회", "kind": "store" } ] }
+  ]
+}

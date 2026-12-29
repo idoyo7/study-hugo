@@ -1,0 +1,22 @@
+{
+  "caption": "왼쪽 네 항목을 위에서부터 확인하고, 걸리는 항목이 있으면 오른쪽 조치로 빠집니다. 끝까지 내려온 클러스터가 I/O-Optimized 전환 후보입니다.",
+  "nodes": [
+    { "id": "io", "col": 0, "row": 0, "label": "I/O 비중", "sub": "청구서, 스토리지 비중 반영", "kind": "src" },
+    { "id": "cpu", "col": 0, "row": 1, "label": "라이터 CPU", "sub": "CPUUtilization", "kind": "proc" },
+    { "id": "bin", "col": 0, "row": 2, "label": "바이너리 로그", "sub": "Aurora MySQL", "kind": "proc" },
+    { "id": "commit", "col": 0, "row": 3, "label": "커밋 대기", "sub": "대기 이벤트, CommitLatency", "kind": "query" },
+    { "id": "keep", "col": 1, "row": 0, "label": "Standard 유지", "kind": "sink" },
+    { "id": "size", "col": 1, "row": 1, "label": "크기·세대 조정", "kind": "sink" },
+    { "id": "off", "col": 1, "row": 2, "label": "로그 끄기", "kind": "sink" },
+    { "id": "switch", "col": 1, "row": 3, "label": "I/O-Optimized", "sub": "전환 검토", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "io", "to": "cpu" },
+    { "from": "cpu", "to": "bin" },
+    { "from": "bin", "to": "commit" },
+    { "from": "io", "to": "keep", "label": "낮음", "dashed": true },
+    { "from": "cpu", "to": "size", "label": "포화", "dashed": true },
+    { "from": "bin", "to": "off", "label": "미사용", "dashed": true },
+    { "from": "commit", "to": "switch", "label": "병목" }
+  ]
+}
