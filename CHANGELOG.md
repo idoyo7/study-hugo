@@ -2,6 +2,12 @@
 
 문서 구조와 공통 동작이 바뀐 작업을 기록합니다. 개별 글의 수정 내역은 Git 이력을 확인합니다.
 
+## 2026-12-30 — Kubernetes에 kro와 LeaderWorkerSet 소개 글 추가
+
+- `content/platform/kubernetes/resources/08-kro/`(공개 URL `/k8s-features/08-kro/`)와 `09-leaderworkerset/`(`/k8s-features/09-leaderworkerset/`)를 더하고 기능·리소스 관리 색인에서 잇습니다. GPU 클러스터 05편에서도 LeaderWorkerSet 글로 연결합니다.
+- 근거는 kro v0.10.0과 LeaderWorkerSet v1.1.0의 태그 원문, 2026-12-30에 확인한 EKS 사용자 가이드, 2026-12-15 발행 EKS 가격표(서울)입니다. 직접 실험한 결과는 없습니다. EKS 관리형 kro가 제공하는 버전은 문서에서 확인하지 못했습니다.
+- 도식은 flow 네 장과 seq 두 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`, 원문 첨부) 전면 재작성 → 원문 대조와 Codex 게이트 리뷰 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-30-kro-lws/`에 있습니다.
+
 ## 2026-12-28 — SRE에 Google SRE Book 장별 요약 추가
 
 - `content/engineering/sre/sre-book/`(공개 URL `/sre/sre-book/`)를 새로 만들고 SRE 색인에서 잇습니다. 『Site Reliability Engineering』(O'Reilly, 2016) 34개 장을 장마다 한 편, 부록 A~F를 한 편으로 묶어 모두 35편입니다. 서문과 추천사, 참고 문헌은 뺐습니다.

@@ -2,7 +2,7 @@
 title: "05 노드 간 스케줄링에서 Volcano·KAI·Slurm을 고르는 기준"
 description: "GPU 잡의 배치 요구, 토폴로지 표현 방식, 기존 운영 경험을 기준으로 Volcano·KAI·Slurm을 비교한다. 2026-10-21 기준 공개 도입 자료와 워크로드 API에서 각 조합이 맞는 조건을 정리한다."
 date: 2026-10-21
-lastmod: 2026-10-21
+lastmod: 2026-12-30
 weight: 5
 url: "/kubernetes/gpu/05-scheduling-volcano-kai-slurm/"
 ---
@@ -44,7 +44,7 @@ Kubeflow Trainer v2.3.0 타입 정의에서는 `TrainingRuntime.spec.podGroupPol
 
 추론 서비스에서는 replica 하나가 여러 파드로 구성될 수 있습니다. Kueue 0.20의 Topology Spreading은 이런 묶음을 PodTopologySpread로 표현할 수 없다는 문제에서 출발했습니다. Volcano 1.16의 anti-affinity는 추론 replica가 한 supernode(고속 인터커넥트로 묶인 노드 단위, HyperNode 한 층에 해당)에 몰려 장애 도메인을 공유하는 상황을 다룹니다. Grove(멀티 파드 추론 서비스를 표현하는 API, 4절)는 NVLink 도메인 안에 파드를 배치해야 한다는 점을 주요 동기로 제시합니다. 이 설명들을 종합하면 학습은 파드를 모으는 요구가 중심이고, 추론은 replica 내부를 모으면서 replica 사이를 흩는 요구를 함께 갖는 것으로 해석할 수 있습니다.
 
-LeaderWorkerSet v1.0.0은 `leaderworkerset.sigs.k8s.io/exclusive-topology`와 `subgroup-exclusive-topology` 어노테이션을 지원합니다. Kueue에서는 `podset-group-name`으로 leader와 worker를 같은 도메인에 두며, 0.20부터 그룹과 slice를 함께 쓸 수 있습니다. 그룹과 slice의 조합은 beta, Spreading은 alpha입니다. Volcano는 LWS v0.7부터 PodGroup을 자동으로 생성하고 KAI는 세그먼트를 자동으로 지원합니다. LWS의 코어 native gang 통합(KEP-666)은 alpha이고 opt-in입니다. 이 상태는 LWS v1.0.0과 Kueue·Volcano 릴리스 설명을 기준으로 합니다.
+[LeaderWorkerSet]({{< relref "/platform/kubernetes/resources/09-leaderworkerset/index.md" >}}) v1.0.0은 `leaderworkerset.sigs.k8s.io/exclusive-topology`와 `subgroup-exclusive-topology` 어노테이션을 지원합니다. Kueue에서는 `podset-group-name`으로 leader와 worker를 같은 도메인에 두며, 0.20부터 그룹과 slice를 함께 쓸 수 있습니다. 그룹과 slice의 조합은 beta, Spreading은 alpha입니다. Volcano는 LWS v0.7부터 PodGroup을 자동으로 생성하고 KAI는 세그먼트를 자동으로 지원합니다. LWS의 코어 native gang 통합(KEP-666)은 alpha이고 opt-in입니다. 이 상태는 LWS v1.0.0과 Kueue·Volcano 릴리스 설명을 기준으로 합니다.
 
 llm-d의 DisaggregatedSet 문서는 prefill/decode 슬라이스에 required affinity를 걸어 NVLink 도메인으로 묶는다고 설명합니다. 사용하는 라벨은 GKE subblock, `topology.k8s.aws/network-node-layer-3`, `ultraserver-id`, `ds.coreweave.com/nvlink.domain`, `nvidia.com/gpu.clique`입니다. 라우터에도 topology-affinity 플러그인을 둡니다. 이는 llm-d가 제시한 구성입니다.
 

@@ -1,0 +1,90 @@
+{
+  "caption": "Deployment가 버킷의 ARN을 참조하므로, kro는 ACK가 ARN을 상태에 적을 때까지 Deployment를 만들지 않고 기다립니다.",
+  "participants": [
+    {
+      "id": "D",
+      "label": "개발자"
+    },
+    {
+      "id": "A",
+      "label": "API 서버"
+    },
+    {
+      "id": "K",
+      "label": "kro"
+    },
+    {
+      "id": "C",
+      "label": "ACK"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "D",
+        "A"
+      ],
+      "label": "1. WebApp 적용"
+    },
+    {
+      "msg": [
+        "A",
+        "K"
+      ],
+      "label": "2. 새 인스턴스",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "K",
+        "A"
+      ],
+      "label": "3. ConfigMap, Bucket"
+    },
+    {
+      "note": [
+        "K"
+      ],
+      "lines": [
+        "ARN이 없어 대기"
+      ]
+    },
+    {
+      "msg": [
+        "A",
+        "C"
+      ],
+      "label": "4. 새 Bucket",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "C",
+        "A"
+      ],
+      "label": "5. 상태에 ARN 기록"
+    },
+    {
+      "msg": [
+        "A",
+        "K"
+      ],
+      "label": "6. Bucket 변경",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "K",
+        "A"
+      ],
+      "label": "7. Deployment"
+    },
+    {
+      "msg": [
+        "K",
+        "A"
+      ],
+      "label": "8. Service"
+    }
+  ]
+}

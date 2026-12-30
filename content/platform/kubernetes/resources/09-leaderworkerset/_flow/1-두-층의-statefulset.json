@@ -1,0 +1,25 @@
+{
+  "caption": "replicas 2, size 4인 LWS는 leader용 StatefulSet 하나와 그룹마다 하나씩 있는 worker용 StatefulSet으로 Pod 8개를 두 그룹으로 만듭니다.",
+  "font": 1.2,
+  "groups": [
+    { "id": "g0", "label": "그룹 0", "members": ["l0", "s0", "w0"] },
+    { "id": "g1", "label": "그룹 1", "members": ["l1", "s1", "w1"] }
+  ],
+  "nodes": [
+    { "id": "sts", "col": 0, "row": 1, "label": "lws", "sub": "leader용 StatefulSet", "kind": "proc" },
+    { "id": "l0", "col": 1, "row": 0, "label": "lws-0", "sub": "leader Pod", "kind": "src" },
+    { "id": "l1", "col": 1, "row": 2, "label": "lws-1", "sub": "leader Pod", "kind": "src" },
+    { "id": "s0", "col": 2, "row": 0, "label": "lws-0", "sub": "worker용 StatefulSet", "kind": "proc" },
+    { "id": "s1", "col": 2, "row": 2, "label": "lws-1", "sub": "worker용 StatefulSet", "kind": "proc" },
+    { "id": "w0", "col": 3, "row": 0, "label": "lws-0-1~3", "sub": "worker Pod 3개", "kind": "sink" },
+    { "id": "w1", "col": 3, "row": 2, "label": "lws-1-1~3", "sub": "worker Pod 3개", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "sts", "to": "l0", "label": "생성" },
+    { "from": "sts", "to": "l1", "label": "생성" },
+    { "from": "l0", "to": "s0", "label": "1:1" },
+    { "from": "l1", "to": "s1", "label": "1:1" },
+    { "from": "s0", "to": "w0", "label": "생성" },
+    { "from": "s1", "to": "w1", "label": "생성" }
+  ]
+}

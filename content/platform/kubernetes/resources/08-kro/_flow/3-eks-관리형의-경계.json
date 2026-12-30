@@ -1,0 +1,20 @@
+{
+  "caption": "EKS 관리형 기능을 쓰면 kro와 ACK 컨트롤러는 워커 노드 밖의 AWS 쪽에서 돌고, 내 클러스터에는 리소스만 남습니다. S3를 호출하는 쪽은 kro가 아니라 ACK입니다.",
+  "groups": [
+    { "id": "aws", "label": "AWS가 운영", "members": ["kro", "ack"] },
+    { "id": "me", "label": "내 EKS 클러스터", "members": ["app", "bucket"] }
+  ],
+  "nodes": [
+    { "id": "kro", "col": 0, "row": 0, "label": "kro", "sub": "Kubernetes 권한", "kind": "proc" },
+    { "id": "ack", "col": 0, "row": 1, "label": "ACK", "sub": "IAM 권한", "kind": "proc" },
+    { "id": "app", "col": 1, "row": 0, "label": "Deployment", "sub": "Service 포함", "kind": "store" },
+    { "id": "bucket", "col": 1, "row": 1, "label": "Bucket 리소스", "kind": "store" },
+    { "id": "s3", "col": 0, "row": 3, "label": "S3 버킷", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "kro", "to": "app", "label": "생성" },
+    { "from": "kro", "to": "bucket", "label": "생성" },
+    { "from": "bucket", "to": "ack", "label": "감시" },
+    { "from": "ack", "to": "s3", "label": "S3 API 호출" }
+  ]
+}

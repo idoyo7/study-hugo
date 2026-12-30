@@ -1,0 +1,76 @@
+{
+  "caption": "기본 정책에서는 worker 하나만 재시작돼도 LWS가 그 그룹 전체를 지우고 다시 만들며, 다른 그룹은 계속 요청을 처리합니다.",
+  "participants": [
+    {
+      "id": "W",
+      "label": "그룹 0 worker"
+    },
+    {
+      "id": "C",
+      "label": "LWS 컨트롤러"
+    },
+    {
+      "id": "L",
+      "label": "그룹 0 leader"
+    },
+    {
+      "id": "G",
+      "label": "그룹 1"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "W",
+        "C"
+      ],
+      "label": "1. 컨테이너 재시작",
+      "dashed": true
+    },
+    {
+      "msg": [
+        "C",
+        "L"
+      ],
+      "label": "2. leader 삭제 요청"
+    },
+    {
+      "msg": [
+        "C",
+        "W"
+      ],
+      "label": "3. worker도 함께 종료"
+    },
+    {
+      "note": [
+        "W",
+        "L"
+      ],
+      "lines": [
+        "이전 Pod가 모두 사라질 때까지 대기"
+      ]
+    },
+    {
+      "note": [
+        "G"
+      ],
+      "lines": [
+        "계속 서빙"
+      ]
+    },
+    {
+      "msg": [
+        "C",
+        "L"
+      ],
+      "label": "4. 새 leader"
+    },
+    {
+      "msg": [
+        "C",
+        "W"
+      ],
+      "label": "5. 새 worker"
+    }
+  ]
+}

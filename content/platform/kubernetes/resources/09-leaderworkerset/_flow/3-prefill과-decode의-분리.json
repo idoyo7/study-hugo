@@ -1,0 +1,17 @@
+{
+  "caption": "DisaggregatedSet은 prefill과 decode를 각각 LWS 하나로 만들고, 두 역할의 그룹 수를 따로 조절하면서 업데이트는 함께 진행합니다.",
+  "nodes": [
+    { "id": "ds", "col": 0, "row": 1, "label": "DisaggregatedSet", "kind": "store" },
+    { "id": "p", "col": 1, "row": 0, "label": "prefill LWS", "sub": "입력 처리", "kind": "proc" },
+    { "id": "d", "col": 1, "row": 2, "label": "decode LWS", "sub": "토큰 생성", "kind": "proc" },
+    { "id": "pg", "col": 2, "row": 0, "label": "prefill 그룹", "sub": "연산이 병목", "kind": "sink" },
+    { "id": "dg", "col": 2, "row": 2, "label": "decode 그룹", "sub": "대역폭이 병목", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "ds", "to": "p", "label": "역할 1" },
+    { "from": "ds", "to": "d", "label": "역할 2" },
+    { "from": "p", "to": "pg", "label": "생성" },
+    { "from": "d", "to": "dg", "label": "생성" },
+    { "from": "pg", "to": "dg", "label": "KV 캐시 전달" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "caption": "플랫폼 팀이 RGD 하나를 등록하면 kro가 WebApp이라는 API를 만들고, 개발자가 WebApp 하나를 적용할 때마다 하위 리소스 네 개를 만들어 관리합니다.",
+  "font": 1.2,
+  "nodes": [
+    { "id": "pt", "col": 0, "row": 0, "label": "플랫폼 팀", "kind": "src" },
+    { "id": "dev", "col": 0, "row": 2, "label": "개발자", "kind": "src" },
+    { "id": "rgd", "col": 1, "row": 0, "label": "RGD", "sub": "스키마와 템플릿", "kind": "store" },
+    { "id": "inst", "col": 1, "row": 2, "label": "WebApp", "sub": "이미지, 버킷 이름", "kind": "store" },
+    { "id": "kro", "col": 2, "row": 1, "label": "kro", "sub": "컨트롤러", "kind": "proc" },
+    { "id": "cm", "col": 3, "row": 0, "label": "ConfigMap", "kind": "sink" },
+    { "id": "b", "col": 3, "row": 1, "label": "S3 Bucket", "sub": "ACK 리소스", "kind": "sink" },
+    { "id": "d", "col": 3, "row": 2, "label": "Deployment", "sub": "Service 포함", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "pt", "to": "rgd", "label": "등록" },
+    { "from": "dev", "to": "inst", "label": "적용" },
+    { "from": "rgd", "to": "kro", "label": "정의" },
+    { "from": "inst", "to": "kro", "label": "입력" },
+    { "from": "kro", "to": "cm", "label": "생성" },
+    { "from": "kro", "to": "b", "label": "생성" },
+    { "from": "kro", "to": "d", "label": "생성" }
+  ]
+}
