@@ -19,5 +19,6 @@ cascade:
 - [S3 데이터 이관]({{< relref "/data/s3-transfer.md" >}})
 - [Aurora Graviton 세대 선택]({{< relref "/data/aurora-graviton-generations/index.md" >}})
 - [Aurora I/O-Optimized 전환]({{< relref "/data/aurora-io-optimized/index.md" >}})
+- [MQ·Kafka·Pulsar 비교와 선택]({{< relref "/data/mq-kafka-pulsar/index.md" >}})
 
-분석 데이터베이스와 인메모리 저장소를 선택·운영하고, 블록 스토리지, GPU 클러스터 스토리지, S3 데이터 이동, Aurora 인스턴스 세대별 비용을 살펴봅니다.
+분석 데이터베이스와 인메모리 저장소를 선택·운영하고, 블록 스토리지, GPU 클러스터 스토리지, S3 데이터 이동, Aurora 인스턴스 세대별 비용, 메시징 시스템 선택을 살펴봅니다.

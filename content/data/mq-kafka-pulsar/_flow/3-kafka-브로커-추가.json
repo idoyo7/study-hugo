@@ -1,0 +1,21 @@
+{
+  "caption": "오픈소스 Kafka에서 새 브로커가 기존 파티션을 맡으려면, 그 파티션의 데이터를 새 디스크로 먼저 복사해야 합니다.",
+  "nodes": [
+    { "id": "C", "col": 0, "row": 1, "label": "클라이언트", "kind": "src" },
+    { "id": "B1", "col": 1, "row": 0, "label": "브로커 1", "kind": "proc" },
+    { "id": "B2", "col": 1, "row": 1, "label": "브로커 2", "kind": "proc" },
+    { "id": "B3", "col": 1, "row": 2, "label": "새 브로커 3", "sub": "복사 후 담당", "kind": "proc", "ghost": true },
+    { "id": "D1", "col": 2, "row": 0, "label": "디스크 1", "sub": "파티션 A", "kind": "store" },
+    { "id": "D2", "col": 2, "row": 1, "label": "디스크 2", "sub": "파티션 B · C", "kind": "store" },
+    { "id": "D3", "col": 2, "row": 2, "label": "디스크 3", "sub": "파티션 C 받는 중", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "C", "to": "B1" },
+    { "from": "C", "to": "B2" },
+    { "from": "C", "to": "B3", "dashed": true },
+    { "from": "B1", "to": "D1" },
+    { "from": "B2", "to": "D2" },
+    { "from": "B3", "to": "D3" },
+    { "from": "D2", "to": "D3", "label": "C 복사", "w": 3, "rate": 200 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "caption": "압축된 메시지 1GB를 쓸 때 요금이 붙는 AZ 간 전송량입니다. 직접 운영하면 Kafka와 Pulsar가 같고, MSK는 복제 전송이 빠집니다.",
+  "note": "AZ 3개에 고르게 배치, 사본 3개, 소비 그룹 1개, Pulsar 읽기는 브로커 캐시에서 처리한다고 가정한 계산값",
+  "axis": { "kind": "linear", "max": 4, "unit": "GB", "ticks": [0, 1, 2, 3, 4] },
+  "lanes": [
+    { "label": "Kafka 직접 운영", "segments": [
+      { "start": 0, "end": 0.6667, "label": "쓰기 0.67", "tip": "쓰기 2/3GB, 약 0.67GB", "kind": "src" },
+      { "start": 0.6667, "end": 2.6667, "label": "복제 2", "tip": "복제 2GB", "kind": "store" },
+      { "start": 2.6667, "end": 3.3333, "label": "읽기 0.67", "tip": "읽기 2/3GB, 약 0.67GB", "kind": "sink" } ] },
+    { "label": "Kafka 같은 AZ 읽기", "segments": [
+      { "start": 0, "end": 0.6667, "label": "쓰기 0.67", "tip": "쓰기 2/3GB, 약 0.67GB", "kind": "src" },
+      { "start": 0.6667, "end": 2.6667, "label": "복제 2", "tip": "복제 2GB", "kind": "store" } ] },
+    { "label": "Pulsar 직접 운영", "segments": [
+      { "start": 0, "end": 0.6667, "label": "쓰기 0.67", "tip": "쓰기 2/3GB, 약 0.67GB", "kind": "src" },
+      { "start": 0.6667, "end": 2.6667, "label": "복제 2", "tip": "복제 2GB", "kind": "store" },
+      { "start": 2.6667, "end": 3.3333, "label": "읽기 0.67", "tip": "읽기 2/3GB, 약 0.67GB", "kind": "sink" } ] },
+    { "label": "MSK Provisioned", "segments": [
+      { "start": 0, "end": 0.6667, "label": "쓰기 0.67", "tip": "쓰기 2/3GB, 약 0.67GB", "kind": "src" },
+      { "start": 0.6667, "end": 1.3333, "label": "읽기 0.67", "tip": "읽기 2/3GB, 약 0.67GB", "kind": "sink" } ] }
+  ]
+}

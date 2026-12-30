@@ -1,0 +1,20 @@
+{
+  "caption": "클라이언트가 같은 AZ의 브로커에 붙은 구성에서, 데이터는 리전 단위 저장소인 S3를 거쳐 다른 AZ로 전달됩니다.",
+  "nodes": [
+    { "id": "P", "col": 0, "row": 0, "label": "생산자", "kind": "src" },
+    { "id": "A1", "col": 1, "row": 0, "label": "브로커", "sub": "모아서 업로드", "kind": "proc" },
+    { "id": "S", "col": 2, "row": 2, "label": "S3", "sub": "리전 단위 저장소", "kind": "store" },
+    { "id": "A2", "col": 1, "row": 4, "label": "브로커", "sub": "S3에서 읽음", "kind": "proc" },
+    { "id": "C", "col": 0, "row": 4, "label": "소비자", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "P", "to": "A1", "label": "쓰기" },
+    { "from": "A1", "to": "S", "label": "업로드" },
+    { "from": "S", "to": "A2", "label": "내려받기" },
+    { "from": "A2", "to": "C", "label": "읽기" }
+  ],
+  "groups": [
+    { "id": "a", "label": "AZ a", "members": ["P", "A1"] },
+    { "id": "c", "label": "AZ c", "members": ["A2", "C"] }
+  ]
+}

@@ -2,6 +2,12 @@
 
 문서 구조와 공통 동작이 바뀐 작업을 기록합니다. 개별 글의 수정 내역은 Git 이력을 확인합니다.
 
+## 2026-12-30 — 데이터에 MQ·Kafka·Pulsar 비교 글 추가
+
+- `content/data/mq-kafka-pulsar/`(공개 URL `/messaging/mq-kafka-pulsar/`)를 더하고 데이터·스토리지 색인에서 잇습니다. 작업 큐와 이벤트 로그의 차이, SQS·RabbitMQ·Kafka·Pulsar의 구조와 쓰임, AZ 간 전송비, S3에 직접 쓰는 Kafka 호환 제품, 선택 기준을 다룹니다.
+- 근거는 2026-12-30에 확인한 Kafka 4.4.0, Pulsar 5.0.2, RabbitMQ 4.4.2 문서와 AWS 문서·가격표입니다. AZ 간 전송량과 월 비용은 단가로 계산한 값이고 직접 실험한 결과는 없습니다. 벤치마크는 Confluent(2020)와 StreamNative(2022)의 구버전 측정이며, Kafka 4.x와 Pulsar 5.x를 같은 조건에서 비교한 신뢰할 만한 공개 측정은 찾지 못했습니다.
+- 도식은 flow 다섯 장, seq 한 장, lane 한 장입니다. 조사 네 건과 Fable·Astra의 독립 의견 → Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`, 조사 보고서 첨부) 전면 재작성 → 원문 대조와 Codex 게이트 리뷰 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-30-mq-kafka-pulsar/`에 있습니다.
+
 ## 2026-12-30 — Kubernetes에 kro와 LeaderWorkerSet 소개 글 추가
 
 - `content/platform/kubernetes/resources/08-kro/`(공개 URL `/k8s-features/08-kro/`)와 `09-leaderworkerset/`(`/k8s-features/09-leaderworkerset/`)를 더하고 기능·리소스 관리 색인에서 잇습니다. GPU 클러스터 05편에서도 LeaderWorkerSet 글로 연결합니다.

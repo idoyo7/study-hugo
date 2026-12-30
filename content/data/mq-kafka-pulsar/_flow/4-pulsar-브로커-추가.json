@@ -1,0 +1,21 @@
+{
+  "caption": "새 브로커가 토픽 C를 맡아도 기존 메시지는 bookie에 그대로 있고, 새 브로커는 그 자리에서 읽어 소비자에게 전달합니다.",
+  "nodes": [
+    { "id": "C", "col": 0, "row": 1, "label": "소비자", "kind": "sink" },
+    { "id": "B1", "col": 1, "row": 0, "label": "브로커 1", "sub": "토픽 A 담당", "kind": "proc" },
+    { "id": "B2", "col": 1, "row": 1, "label": "브로커 2", "sub": "토픽 B 담당", "kind": "proc" },
+    { "id": "B3", "col": 1, "row": 2, "label": "새 브로커 3", "sub": "토픽 C를 넘겨받음", "kind": "proc" },
+    { "id": "K1", "col": 2, "row": 0, "label": "bookie 1", "sub": "토픽 A · B", "kind": "store" },
+    { "id": "K2", "col": 2, "row": 1, "label": "bookie 2", "sub": "토픽 B · C", "kind": "store" },
+    { "id": "K3", "col": 2, "row": 2, "label": "bookie 3", "sub": "토픽 A · C", "kind": "store" }
+  ],
+  "edges": [
+    { "from": "K1", "to": "B1", "label": "A" },
+    { "from": "K2", "to": "B2", "label": "B" },
+    { "from": "K2", "to": "B3", "label": "C" },
+    { "from": "K3", "to": "B3", "label": "C" },
+    { "from": "B1", "to": "C" },
+    { "from": "B2", "to": "C" },
+    { "from": "B3", "to": "C" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "caption": "리더가 생산자·소비자와 다른 AZ에 있으면 쓰기, 복제 두 번, 읽기가 모두 AZ 경계를 넘습니다. 주황 화살표가 경계를 넘는 전송입니다.",
+  "nodes": [
+    { "id": "P", "col": 0, "row": 0, "label": "생산자", "kind": "src" },
+    { "id": "F1", "col": 1, "row": 0, "label": "복제본", "kind": "store" },
+    { "id": "L", "col": 1, "row": 2, "label": "리더", "kind": "proc" },
+    { "id": "F2", "col": 1, "row": 4, "label": "복제본", "kind": "store" },
+    { "id": "C", "col": 2, "row": 4, "label": "소비자", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "P", "to": "L", "label": "쓰기", "cross": true, "w": 2 },
+    { "from": "L", "to": "F1", "label": "복제", "cross": true, "w": 2 },
+    { "from": "L", "to": "F2", "label": "복제", "cross": true, "w": 2 },
+    { "from": "L", "to": "C", "label": "읽기", "cross": true, "w": 2 }
+  ],
+  "groups": [
+    { "id": "a", "label": "AZ a", "members": ["P", "F1"] },
+    { "id": "b", "label": "AZ b", "members": ["L"] },
+    { "id": "c", "label": "AZ c", "members": ["F2", "C"] }
+  ]
+}
