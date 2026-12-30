@@ -1,0 +1,20 @@
+{
+  "caption": "MultiKueue는 LWS 하나를 자리가 있는 클러스터 한 곳에 통째로 보내므로, 그룹을 여러 클러스터에 나누려면 클러스터마다 LWS를 따로 둡니다.",
+  "font": 1.2,
+  "groups": [
+    { "id": "m", "label": "관리 클러스터", "members": ["lws", "mk"] },
+    { "id": "a", "label": "작업 클러스터 A", "members": ["ga"] },
+    { "id": "b", "label": "작업 클러스터 B", "members": ["gb"] }
+  ],
+  "nodes": [
+    { "id": "lws", "col": 0, "row": 1, "label": "LWS", "sub": "그룹 2개", "kind": "src" },
+    { "id": "mk", "col": 1, "row": 1, "label": "MultiKueue", "kind": "query" },
+    { "id": "ga", "col": 2, "row": 0, "label": "그룹 0, 그룹 1", "sub": "모두 여기서 실행", "kind": "sink" },
+    { "id": "gb", "col": 2, "row": 2, "label": "배치 없음", "kind": "sink", "ghost": true }
+  ],
+  "edges": [
+    { "from": "lws", "to": "mk", "label": "제출" },
+    { "from": "mk", "to": "ga", "label": "자리 있음" },
+    { "from": "mk", "to": "gb", "label": "탈락", "dashed": true }
+  ]
+}

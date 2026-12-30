@@ -1,0 +1,23 @@
+{
+  "caption": "kro는 자기가 설치된 클러스터에만 리소스를 만들므로, 여러 클러스터에 같은 RGD와 인스턴스를 보내는 일은 Argo CD가 맡습니다.",
+  "font": 1.2,
+  "groups": [
+    { "id": "a", "label": "클러스터 A", "members": ["ka", "ra"] },
+    { "id": "b", "label": "클러스터 B", "members": ["kb", "rb"] }
+  ],
+  "nodes": [
+    { "id": "git", "col": 0, "row": 1, "label": "Git", "sub": "RGD, 인스턴스", "kind": "src" },
+    { "id": "argo", "col": 1, "row": 1, "label": "Argo CD", "kind": "proc" },
+    { "id": "ka", "col": 2, "row": 0, "label": "kro", "kind": "proc" },
+    { "id": "kb", "col": 2, "row": 2, "label": "kro", "kind": "proc" },
+    { "id": "ra", "col": 3, "row": 0, "label": "A의 리소스", "kind": "sink" },
+    { "id": "rb", "col": 3, "row": 2, "label": "B의 리소스", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "git", "to": "argo", "label": "선언" },
+    { "from": "argo", "to": "ka", "label": "동기화" },
+    { "from": "argo", "to": "kb", "label": "동기화" },
+    { "from": "ka", "to": "ra", "label": "생성" },
+    { "from": "kb", "to": "rb", "label": "생성" }
+  ]
+}

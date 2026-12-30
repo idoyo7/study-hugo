@@ -7,6 +7,7 @@
 - `content/platform/kubernetes/resources/08-kro/`(공개 URL `/k8s-features/08-kro/`)와 `09-leaderworkerset/`(`/k8s-features/09-leaderworkerset/`)를 더하고 기능·리소스 관리 색인에서 잇습니다. GPU 클러스터 05편에서도 LeaderWorkerSet 글로 연결합니다.
 - 근거는 kro v0.10.0과 LeaderWorkerSet v1.1.0의 태그 원문, 2026-12-30에 확인한 EKS 사용자 가이드, 2026-12-15 발행 EKS 가격표(서울)입니다. 직접 실험한 결과는 없습니다. EKS 관리형 kro가 제공하는 버전은 문서에서 확인하지 못했습니다.
 - 도식은 flow 네 장과 seq 두 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`, 원문 첨부) 전면 재작성 → 원문 대조와 Codex 게이트 리뷰 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-30-kro-lws/`에 있습니다.
+- 같은 날 두 글의 중심을 "무엇인가"에서 "어디에 쓰나"로 옮겨 Astra(xhigh)로 다시 전면 재작성했습니다. 도입 기준, 노드·GPU 종류별 배치, 요청 분산, 멀티 클러스터 배포를 더했습니다. LeaderWorkerSet 글의 성능 수치는 AWS 블로그(2026-12-17)의 모델 분할 측정이며 LWS의 성능을 잰 값이 아닙니다. Kueue v0.21.2, Gateway API Inference Extension v1.6.2, llm-d v1.1.0 문서를 근거로 더했습니다. 도식은 flow 세 장과 lane 한 장을 더해 모두 열 장입니다.
 
 ## 2026-12-28 — SRE에 Google SRE Book 장별 요약 추가
 

@@ -1,0 +1,80 @@
+{
+  "caption": "게이트웨이가 GPU별 풀 가운데 하나를 고르면, 그 풀의 EPP가 여유 있는 그룹을 골라 leader로 요청을 보냅니다.",
+  "nodes": [
+    {
+      "id": "gw",
+      "col": 0,
+      "row": 1,
+      "label": "게이트웨이",
+      "sub": "HTTPRoute 가중치",
+      "kind": "src"
+    },
+    {
+      "id": "pa",
+      "col": 1,
+      "row": 0,
+      "label": "H200 풀",
+      "sub": "EPP가 그룹 선택",
+      "kind": "query"
+    },
+    {
+      "id": "pb",
+      "col": 1,
+      "row": 2,
+      "label": "H100 풀",
+      "sub": "EPP가 그룹 선택",
+      "kind": "query"
+    },
+    {
+      "id": "a0",
+      "col": 2,
+      "row": 0,
+      "label": "H200 그룹 0",
+      "sub": "leader가 요청 수신",
+      "kind": "sink"
+    },
+    {
+      "id": "a1",
+      "col": 2,
+      "row": 1,
+      "label": "H200 그룹 1",
+      "sub": "leader가 요청 수신",
+      "kind": "sink"
+    },
+    {
+      "id": "b0",
+      "col": 2,
+      "row": 2,
+      "label": "H100 그룹 0",
+      "sub": "leader가 요청 수신",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gw",
+      "to": "pa",
+      "label": "비율"
+    },
+    {
+      "from": "gw",
+      "to": "pb",
+      "label": "비율"
+    },
+    {
+      "from": "pa",
+      "to": "a0",
+      "label": "요청"
+    },
+    {
+      "from": "pa",
+      "to": "a1",
+      "label": "요청"
+    },
+    {
+      "from": "pb",
+      "to": "b0",
+      "label": "요청"
+    }
+  ]
+}
