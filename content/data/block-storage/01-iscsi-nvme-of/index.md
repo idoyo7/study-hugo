@@ -4,7 +4,7 @@ linkTitle: "01 iSCSI와 NVMe-oF"
 description: "iSCSI 대비 NVMe-oF의 호스트 경로·큐 구조·쓰기 데이터 흐름의 차이, 타깃이 내보내는 가상 NVMe controller와 namespace, 타깃 구현과 백엔드가 이점을 바꾸는 조건을 측정 조건과 함께 정리한다."
 weight: 1
 date: 2026-10-04
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 aliases: ["/storage/01-network-block/", "/storage/02-nvme-of/"]
 url: "/storage/01-iscsi-nvme-of/"
 ---

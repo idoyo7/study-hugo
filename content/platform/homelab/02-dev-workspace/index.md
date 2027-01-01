@@ -4,6 +4,9 @@ date: 2026-08-25
 lastmod: 2026-08-25
 weight: 2
 url: "/homelab/02-dev-workspace/"
+blog_posts:
+  - title: "개발환경 — 브라우저와 아이패드"
+    url: "https://makgol.com/blog/homelab-dev-workspace"
 ---
 
 # 개발환경 — 터미널 하나를 어디서든 같은 자리로 연다

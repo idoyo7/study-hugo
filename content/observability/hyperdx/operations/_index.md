@@ -2,7 +2,7 @@
 title: "HyperDX 직접 운영하기"
 description: "우리 클러스터의 배포 형상·런북·의사결정 3장을 담은 트랙입니다. 우리만의 사실·순서는 이 트랙이, 버전·수치·매트릭스는 hyperdx 기준 문서가 소유한다는 경계 규칙 R1~R3를 정합니다."
 date: 2026-07-18
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 20
 aliases: ["/hyperdx/00-operating-hyperdx/", "/hyperdx/operating/"]
 cascade:

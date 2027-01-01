@@ -1,7 +1,7 @@
 ---
 title: "로컬 NVMe 하드 유저들 — 데이터스토어 횡단 벤치마킹"
 date: 2026-07-14
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 7
 url: "/clickhouse/07-local-nvme-datastore-patterns/"
 ---

@@ -3,7 +3,7 @@ title: "판단 — 언제 쓰고 언제 쓰지 않나"
 linkTitle: "06 판단"
 weight: 6
 date: 2026-09-14
-lastmod: 2026-09-14
+lastmod: 2026-09-15
 url: "/isolation/06-decision/"
 ---
 

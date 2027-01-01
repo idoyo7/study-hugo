@@ -1,7 +1,7 @@
 ---
 title: "01 Claude Code 관측 — OTel 내보내기·대시보드·백필"
 date: 2026-09-08
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 weight: 1
 aliases:
   - /homelab/03-claude-code-otel/

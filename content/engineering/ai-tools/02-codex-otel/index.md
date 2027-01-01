@@ -1,7 +1,7 @@
 ---
 title: "02 Codex CLI 관측과 공통 대시보드 — Claude Code와 한 화면에"
 date: 2026-09-22
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 weight: 2
 url: "/ai-tools/02-codex-otel/"
 ---

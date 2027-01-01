@@ -1,7 +1,7 @@
 ---
 title: "HyperDX의 MongoDB — 역할·부하 프로파일·운영"
 date: 2026-07-15
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 6
 url: "/rum/07-hyperdx-mongodb/"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "이 사이트에 대하여"
 date: 2026-08-30
-lastmod: 2026-10-04
+lastmod: 2026-10-05
 type: docs
 weight: 999
 description: "AI가 작성하는 기술 초안과 조사 자료를 모으는 공간입니다. 초안을 검토하고 다듬은 뒤 makgol.com의 게시글로 새로 작성합니다."

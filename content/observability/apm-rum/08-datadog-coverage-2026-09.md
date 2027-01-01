@@ -2,7 +2,7 @@
 title: "HyperDX 커버리지 재판정 — Datadog 대비 2026-09"
 description: "PromQL·Terraform·알림·Datadog 수신의 변경점을 검증하고, 제품 기능 대체와 프로토콜 호환·자체 RUM 컨버터의 경계를 구분합니다."
 date: 2026-09-08
-lastmod: 2026-09-08
+lastmod: 2026-09-14
 weight: 8
 url: "/rum/08-datadog-coverage-2026-09/"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "스택 토폴로지 — 4컴포넌트 배치·데이터 흐름·MongoDB 최소 배포"
 date: 2026-08-01
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 1
 url: "/hyperdx/01-stack-topology/"
 ---

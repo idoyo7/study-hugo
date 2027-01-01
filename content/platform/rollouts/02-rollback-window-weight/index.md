@@ -4,6 +4,9 @@ date: 2026-08-28
 lastmod: 2026-08-28
 weight: 2
 url: "/rollouts/02-rollback-window-weight/"
+blog_posts:
+  - title: "rollbackWindow는 왜 그 안전장치를 깨는가"
+    url: "https://makgol.com/blog/argo-rollouts-rollback-window"
 ---
 
 # 롤백이 스스로를 취소한다

@@ -5,6 +5,7 @@ lastmod: 2026-09-27
 aliases: ["/monitoring/victoriametrics/ours/03-self-monitoring-metrics/"]
 weight: 3
 url: "/monitoring/victoriametrics-operations/03-self-monitoring-metrics/"
+description: "vmagent 전송 상태를 보는 자기감시 메트릭 네 가지(retries, packets_dropped, bytes_sent, pending_data_bytes)의 정상 기준과 PromQL 예제를 정리합니다."
 ---
 
 # 03 · 우리가 보는 자기감시 메트릭

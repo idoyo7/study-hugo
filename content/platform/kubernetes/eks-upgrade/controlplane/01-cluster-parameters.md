@@ -4,6 +4,7 @@ date: 2026-08-15
 lastmod: 2026-08-24
 weight: 1
 url: "/eks-upgrade/controlplane/01-cluster-parameters/"
+description: "EKS 클러스터 최상위 파라미터 29개를 create-only 8, 단방향 불가역 6, day-2 가변 15로 분류합니다. supportType 기본값 EXTENDED의 비용 함정과 버전 롤백 조건도 다룹니다."
 ---
 
 # 레이어 1 — 클러스터 파라미터와 가변성 3분류

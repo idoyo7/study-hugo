@@ -3,7 +3,7 @@ title: "Kata Containers"
 linkTitle: "02 Kata Containers"
 weight: 2
 date: 2026-09-14
-lastmod: 2026-09-14
+lastmod: 2026-09-15
 url: "/isolation/02-kata/"
 ---
 

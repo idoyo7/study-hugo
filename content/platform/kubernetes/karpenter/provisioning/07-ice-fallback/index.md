@@ -5,6 +5,7 @@ lastmod: 2026-08-24
 weight: 7
 aliases: ["/k8s-features/karpenter/04-ice-fallback/"]
 url: "/karpenter/07-ice-fallback/"
+description: "Karpenter에서 8세대 인스턴스가 용량 부족(ICE)을 내면 7세대로 폴백되는 경로를 코드 기준으로 따라갑니다. ICE 캐시는 3분이고 재시도 기대치는 대략 11~30초입니다."
 ---
 
 # 07 · 용량이 없을 때 — ICE와 폴백 지연

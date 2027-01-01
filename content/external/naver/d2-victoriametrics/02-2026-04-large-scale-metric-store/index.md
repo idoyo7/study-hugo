@@ -4,6 +4,7 @@ date: 2026-08-01
 lastmod: 2026-08-24
 weight: 3
 url: "/monitoring/victoriametrics/by-source/02-2026-04-large-scale-metric-store/"
+description: "네이버 검색의 VictoriaMetrics 운영기 1편을 정리한 글입니다. 12.5억 활성 시계열, 180노드 클러스터와 Hot/Warm 2계층, vmstorage 메모리를 128GB에서 512GB로 올린 무중단 전환을 다룹니다."
 ---
 
 # 02 · 네이버 검색의 대규모 메트릭 저장소, VictoriaMetrics 운영기 1편 (2026-04)

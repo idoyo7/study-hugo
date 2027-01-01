@@ -1,7 +1,7 @@
 ---
 title: "복제·멀티마스터·failover — 승격 없는 다중 마스터 복구 모델"
 date: 2026-08-01
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 6
 url: "/hyperdx/06-replication-failover/"
 ---
