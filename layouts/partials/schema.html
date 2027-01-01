@@ -1,0 +1,25 @@
+{{- /* Hugo 내부 schema.html(itemprop microdata)의 프로젝트 오버라이드.
+
+       내부 템플릿과 다른 곳은 둘이다.
+         1) 날짜를 Asia/Seoul 로 맞춘다. front matter lastmod 가 없는 분류 허브 19쪽의
+            dateModified 가 :git 커밋 시각 그대로 UTC(+00:00)로 나가 sitemap·JSON-LD·
+            OG 와 표기가 갈렸다. sitemap.xml 오버라이드, hugo.toml timeZone 과 한 쌍이다.
+         2) description 에 utils/page-description.html 을 쓴다. 내부 템플릿은 .Summary
+            를 쓰기 때문에 허브에서 "플랫폼·인프라이 분류에서 찾기 …" 처럼 제목과 내비
+            목록이 붙은 문장이 나갔다.
+       내부 템플릿이 내던 name·description·datePublished·dateModified·wordCount 다섯만
+       그대로 낸다(이 사이트에는 images·keywords 가 없어 그 분기는 뺐다). */ -}}
+{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
+{{- with or .Title site.Title }}
+<meta itemprop="name" content="{{ . }}">
+{{- end }}
+{{- with partial "utils/page-description.html" . }}
+<meta itemprop="description" content="{{ . }}">
+{{- end }}
+{{- if not .PublishDate.IsZero }}
+<meta itemprop="datePublished" {{ (.PublishDate | time.In "Asia/Seoul").Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
+{{- end }}
+{{- if not .Lastmod.IsZero }}
+<meta itemprop="dateModified" {{ (.Lastmod | time.In "Asia/Seoul").Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
+{{- end }}
+<meta itemprop="wordCount" content="{{ .WordCount }}">

@@ -1,7 +1,7 @@
 ---
 title: "Managed vs Self-hosted — TCO 크로스오버"
 date: 2026-07-13
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 1
 url: "/clickhouse/01-managed-vs-selfhosted/"
 ---

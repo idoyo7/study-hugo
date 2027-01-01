@@ -369,6 +369,19 @@
 - 수집 범위는 2026-10-21에 확인한 당근 Medium 전체 글 목록(2015-06~2026-10, 223편)과 SRE 밋업 1~4회 발표 목록입니다. 발표 요약은 YouTube 자동 자막과 Notion에 공개된 슬라이드를 함께 읽었고, 둘이 어긋나면 슬라이드 값을 썼습니다. 자막에서만 들린 금액은 싣지 않았습니다. SRE 밋업 1회 PrivateLink 발표는 공개 영상과 슬라이드를 찾지 못해 빠졌습니다.
 - 당근 요약은 Claude가 초안을 쓰고 Astra(gpt-6-astra, reasoning effort xhigh)가 전면 퇴고한 뒤, 원문 초안·자막·슬라이드와 대조해 필요한 곳만 한 번 더 보정했습니다.
 
+## 2026-10-09 — SEO 감사 반영
+
+2026-10-08 SEO 감사 중 이 저장소에 해당하는 항목을 반영했습니다. 수치는 빌드된 비-alias 252쪽 기준이며 변경 전은 베이스(acdd384) 빌드입니다.
+
+- 메타 설명(`utils/page-description.html`): 섹션 설명을 `.Summary` 대신 본문에서 "이 분류에서 찾기" 목록과 "참고 자료:" 줄을 걷어낸 도입부로 만듭니다. 근거 배지 코드스팬은 지우고, 인라인 태그는 공백 없이 지워 `( `·` .` 잔재를 막으며, 160자를 넘으면 70자 이후 마지막 문장 끝에서 자릅니다. "이 분류에서 찾기"로 시작하는 설명 42 → 0, 배지 기호 포함 14 → 0, 공백 잔재 20 → 0, 말줄임표로 끝나는 설명 150 → 28, 중복 설명 0입니다. 노출 상위 노트 10편은 `description:`을 직접 적었습니다.
+- 날짜: sitemap, JSON-LD, OG, itemprop microdata의 시각 표기를 모두 `+09:00`으로 맞췄습니다. `layouts/sitemap.xml`은 Hugo v0.166.0 내장 템플릿 사본에서 lastmod 한 줄과 `sitemap.disable` 페이지 제외 조건만 다르고(noindex인 `/apm/`이 sitemap에 들어가지 않습니다, 251쪽), `layouts/partials/schema.html`은 내장 microdata 템플릿 사본입니다. Hugo를 올릴 때 두 파일을 내장판과 다시 대조해야 합니다. `+00:00`은 sitemap 19건, HTML 날짜 메타 19건에서 0건이 되었습니다.
+- lastmod 핀: 본문이 크게 바뀐 뒤에도 옛 날짜에 묶여 있던 49편을 실제 본문 수정일로 올렸습니다. sitemap의 `2026-08-24`는 140 → 115건입니다.
+- 교차 링크: front matter `blog_posts`(title, url)가 있는 노트의 본문 첫 H1 바로 뒤에 "같은 주제를 다룬 makgol.com 게시글" 인용문을 냅니다(`layouts/partials/custom/blog-posts.html`, 문구는 `i18n/ko.yaml`의 `blogPostLead`). 7편에 게시글 8개를 연결했고, 308을 거치던 `/blog/istiod-cpu-throttling` 링크 2건은 `/blog/cpu-throttling`으로 바꿨습니다.
+- 모바일: `.content`에 `word-break: keep-all`을 걸어 한글이 어절 중간에서 끊기지 않게 하고, 768px 미만에서 브레드크럼이 줄바꿈되게 했습니다. 표본 6쪽에서 가로 스크롤은 없었습니다.
+- 메타·robots: `robots.txt`의 `*` 그룹에 `Content-Signal: search=yes, ai-input=yes, ai-train=yes`를 추가했습니다(기존 AI 봇 허용과 같은 정책이며 값만 바꾸면 좁힐 수 있습니다). 구 호스트 설명은 301 상태로 고쳤고, JSON-LD Person에 `url`(makgol.com/about)과 `sameAs`를 `[params.schema]`로 넣었습니다.
+- 발견성: markdown 출력이 있는 쪽에 `rel="alternate" type="text/markdown"` 링크를 추가했고, `llms.txt`의 항목 요약이 같은 메타 설명을 쓰도록 `layouts/llms.txt`를 테마 사본에서 고쳤습니다. 테마를 올릴 때 원본과 대조해야 합니다. 엔티티 잔재 33 → 0이고 항목 수는 196개로 같습니다.
+- nginx: `/monitoring/victoriametrics/ours/*`를 `/monitoring/victoriametrics-operations/*`로 301합니다. front matter `aliases`는 그대로입니다.
+
 ## 2026-10-07 — 도식 "크게 보기" 닫기 버튼·캡션 간격·lane 확대
 
 관련 PR: [#47](https://github.com/idoyo7/study-hugo/pull/47)

@@ -3,7 +3,7 @@ title: "KubeVirt"
 linkTitle: "04 KubeVirt"
 weight: 4
 date: 2026-09-14
-lastmod: 2026-09-14
+lastmod: 2026-09-15
 url: "/isolation/04-kubevirt/"
 ---
 

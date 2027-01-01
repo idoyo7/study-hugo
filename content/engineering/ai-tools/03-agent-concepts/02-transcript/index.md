@@ -3,7 +3,7 @@ title: "부록 · 발표 전사 — 에이전트, 개념부터 같이 정리해�
 linkTitle: "02 발표 전사"
 description: "NAVER Tech Meetup 발표 「에이전트, 개념부터 같이 정리해봐요」의 전사 정리본입니다. 슬라이드 전환 시점을 기준으로 발표자의 말을 구간별로 옮겼습니다."
 date: 2026-10-01
-lastmod: 2026-10-01
+lastmod: 2026-10-05
 weight: 2
 url: "/ai-tools/03-agent-concepts/02-transcript/"
 sidebar:

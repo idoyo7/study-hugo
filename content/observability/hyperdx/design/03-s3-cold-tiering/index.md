@@ -2,7 +2,7 @@
 title: "S3 콜드 티어링 — storage_configuration"
 linkTitle: "S3 콜드 티어링 — storage_configuration·TTL·IRSA worked example"
 date: 2026-08-01
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 3
 aliases: ["/hyperdx-operating/02-tiering/", "/hyperdx/operating/02-tiering/"]
 url: "/hyperdx/03-s3-cold-tiering/"

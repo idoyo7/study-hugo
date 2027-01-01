@@ -3,7 +3,7 @@ title: "성능 실측 — 직관은 절반만 맞다"
 linkTitle: "05 성능 실측"
 weight: 5
 date: 2026-09-14
-lastmod: 2026-09-14
+lastmod: 2026-09-15
 url: "/isolation/05-performance/"
 ---
 

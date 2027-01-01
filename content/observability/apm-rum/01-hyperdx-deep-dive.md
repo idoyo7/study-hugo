@@ -1,7 +1,7 @@
 ---
 title: "HyperDX / ClickStack 심층 분석"
 date: 2026-07-13
-lastmod: 2026-09-08
+lastmod: 2026-09-14
 weight: 1
 url: "/rum/01-hyperdx-deep-dive/"
 ---

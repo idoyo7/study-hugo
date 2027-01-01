@@ -1,7 +1,7 @@
 ---
 title: "프로덕션 운영 사례"
 date: 2026-07-13
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 6
 url: "/clickhouse/06-production-usecases/"
 ---

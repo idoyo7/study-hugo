@@ -1,7 +1,7 @@
 # 절대 baseURL 은 선택이 아니다. '/' 였던 동안 canonical·og:url·sitemap 176건·RSS 가
 # 전부 상대 경로로 나갔고, sitemaps.org 는 <loc> 에 절대 URL을 요구하기 때문에
 # 사이트맵 파일이 통째로 무효 처리됐다. 정식 호스트는 docs.makgol.com 이다
-# (hugo.makgol.com·study-hugo.makgol.com 은 같은 콘텐츠를 서빙하는 구 호스트).
+# (hugo.makgol.com·study-hugo.makgol.com 은 docs.makgol.com 으로 301 하는 구 호스트).
 baseURL = 'https://docs.makgol.com/'
 title = "makgol's note"
 theme = 'hextra'
@@ -153,6 +153,11 @@ enableRobotsTXT = true
 # 되돌아간다. 전용 서브테이블은 다른 테이블에 삼켜지지 않는다.
 [params.seo]
   homeTitle = "makgol's note — 글이 되기 전의 조사와 초안"
+# JSON-LD Person(schema-jsonld.html)이 makgol.com 저자와 같은 사람임을 잇는다.
+# 프로필 정본은 makgol.com /about 이라 jobTitle 등은 여기 두지 않는다.
+[params.schema]
+  authorURL = 'https://makgol.com/about'
+  sameAs = ['https://makgol.com/#author', 'https://github.com/idoyo7']
 # 날짜 해석 순서 — 프런트매터 lastmod 를 :git 보다 우선한다.
 # 메타데이터 일괄 커밋이 GitInfo 의 .Lastmod 를 오염시키므로(전 파일이 같은 날짜가 됨),
 # 실제 본문 수정일을 lastmod 로 핀해 둔다. 본문을 고칠 때 lastmod 를 갱신하거나 지우면

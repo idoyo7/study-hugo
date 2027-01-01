@@ -2,7 +2,7 @@
 title: "04 Computer Use Agent — 어디에 쓰고 어디엔 쓰지 않나"
 description: "CUA의 동작 원리, 제품·API 지형, 실제 쓰이는 곳과 한계, 안전하게 쓰는 법을 2026-10-06 기준으로 정리하고 API·접근성 트리·픽셀 중 무엇을 먼저 쓸지 판단 기준을 제시한다."
 date: 2026-10-06
-lastmod: 2026-10-06
+lastmod: 2026-10-09
 weight: 4
 url: "/ai-tools/04-computer-use-agents/"
 ---

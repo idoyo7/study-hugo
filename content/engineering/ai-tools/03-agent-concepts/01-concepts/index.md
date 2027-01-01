@@ -2,7 +2,7 @@
 title: "01 워크플로우 · 하네스 · Context/Memory · MCP/A2A"
 description: "NAVER D2 발표 '에이전트, 개념부터 같이 정리해봐요'를 장 순서대로 정리합니다. 다음 순서를 누가 정하느냐로 워크플로우와 에이전트를 가르고, 모델 밖의 하네스와 도구 설계를 Claude Code 실물에 대어 봅니다."
 date: 2026-10-01
-lastmod: 2026-10-01
+lastmod: 2026-10-05
 weight: 1
 url: "/ai-tools/03-agent-concepts/01-concepts/"
 ---

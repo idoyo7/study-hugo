@@ -1,6 +1,9 @@
-{{- /* themes/hextra/layouts/llms.txt 의 복사본. 요약의 줄바꿈을 공백으로 접는 것만 다르다.
-Hugo 0.167 부터 자동 요약이 여러 문단에 걸치면서 plainify 뒤에 줄바꿈이 남아
-"- [제목](주소): 요약" 한 항목이 여러 줄로 끊겼다. 테마를 올릴 때 원본과 다시 맞춘다. */ -}}
+{{- /* 테마 llms.txt 의 프로젝트 오버라이드. 다른 곳은 항목 요약 식 둘뿐이다.
+       테마는 `.Summary | plainify | truncate 100` 을 쓴다. 본문 H1 을 되풀이하고
+       `&ldquo;` 같은 엔티티가 18군데 남았다. meta description 과 같은 값을 쓰도록
+       utils/page-description.html 로 바꿨다(문장 단위 절단 포함). partial 결과는 HTML 이스케이프돼 나오므로 htmlUnescape 로
+       되돌린다(안 하면 `+` 가 `&#43;` 로 남는다).
+       항목 순서와 구조는 그대로다. 테마를 올릴 때 원본과 다시 대조할 것. */ -}}
 # {{ .Site.Title }}
 
 > {{ .Site.Params.description | default "" }}
@@ -13,7 +16,7 @@ Hugo 0.167 부터 자동 요약이 여러 문단에 걸치면서 plainify 뒤에
 {{- if $rootPages }}
 ## Root Pages
 {{- range $rootPages }}
-- [{{ .Title }}]({{ .Permalink }}): {{ .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 100 }}{{ if .Date }} - Published {{ .Date.Format "2006-01-02" }}{{ end }}
+- [{{ .Title }}]({{ .Permalink }}): {{ partial "utils/page-description.html" . | htmlUnescape }}{{ if .Date }} - Published {{ .Date.Format "2006-01-02" }}{{ end }}
 {{- end }}
 {{- end }}
 
@@ -29,7 +32,7 @@ Site: {{ .Site.BaseURL }}
 {{ $headerHashes }} {{ $context.Title }}
 
 {{- range where $context.RegularPages "Params.llms" "ne" false }}
-- [{{ .Title }}]({{ .Permalink }}): {{ .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 100 }}{{ if .Date }} - Published {{ .Date.Format "2006-01-02" }}{{ end }}
+- [{{ .Title }}]({{ .Permalink }}): {{ partial "utils/page-description.html" . | htmlUnescape }}{{ if .Date }} - Published {{ .Date.Format "2006-01-02" }}{{ end }}
 {{- end }}
 
 {{- range where $context.Sections "Params.llms" "ne" false }}

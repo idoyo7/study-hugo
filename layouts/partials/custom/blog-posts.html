@@ -1,0 +1,10 @@
+{{- /* 같은 주제를 다룬 makgol.com 게시글 안내. front matter 의 blog_posts 목록
+       (각 항목 title, url)이 있는 노트에만 인용문 한 줄을 낸다.
+
+       이 노트와 블로그 글의 선후는 쌍마다 다르다(cpu-throttling 은 블로그가 먼저).
+       그래서 "바탕으로 쓴 글" 같은 표현 대신 "같은 주제를 다룬 글"이라고만 적는다.
+       외부 링크 마크업은 테마 render-link.html 의 결과(target=_blank, rel=noopener)와
+       같다. 호출하는 쪽은 layouts/docs/single.html 이다. */ -}}
+{{- with .Params.blog_posts -}}
+<blockquote class="blog-posts"><p>{{ T "blogPostLead" }}: {{ range $i, $p := . }}{{ if $i }} · {{ end }}<a href="{{ $p.url | safeURL }}" target="_blank" rel="noopener">{{ $p.title }}</a>{{ end }}</p></blockquote>
+{{- end -}}

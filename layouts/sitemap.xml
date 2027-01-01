@@ -1,0 +1,32 @@
+{{- /* sitemap.xml — Hugo v0.166.0 내장 템플릿(tpl/tplimpl/embedded/templates/sitemap.xml)과
+       다른 곳은 lastmod 한 줄과 sitemap.disable 필터(.Sitemap.Disable)다.
+       hugo.toml 의 timeZone 과 한 쌍이다.
+
+       front matter lastmod 가 없는 분류 허브 20개는 :git 커밋 시각을 쓰고, 그 값이
+       UTC(+00:00)로 나와 사이트맵 251개 중 19개만 오프셋이 달랐다. 나머지 232개는
+       +09:00 이었다. 시점은 그대로 두고 표기만 Asia/Seoul 로 맞춘다.
+       Hugo 를 올릴 때 내장 템플릿과 다시 대조할 것. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{ range .Data.Pages }}
+    {{- if and .Permalink (not .Sitemap.Disable) -}}
+  <url>
+    <loc>{{ .Permalink }}</loc>{{ if not .Lastmod.IsZero }}
+    <lastmod>{{ safeHTML ((.Lastmod | time.In "Asia/Seoul").Format "2006-01-02T15:04:05-07:00") }}</lastmod>{{ end }}{{ with .Sitemap.ChangeFreq }}
+    <changefreq>{{ . }}</changefreq>{{ end }}{{ if ge .Sitemap.Priority 0.0 }}
+    <priority>{{ .Sitemap.Priority }}</priority>{{ end }}{{ if .IsTranslated }}{{ range .Translations }}
+    <xhtml:link
+                rel="alternate"
+                hreflang="{{ .Language.LanguageCode }}"
+                href="{{ .Permalink }}"
+                />{{ end }}
+    <xhtml:link
+                rel="alternate"
+                hreflang="{{ .Language.LanguageCode }}"
+                href="{{ .Permalink }}"
+                />{{ end }}
+  </url>
+    {{- end -}}
+  {{ end }}
+</urlset>

@@ -4,6 +4,7 @@ date: 2026-08-01
 lastmod: 2026-08-24
 weight: 1
 url: "/karpenter/01-changelog-v1-transition/"
+description: "Karpenter 0.36에서 1.6까지 v1 전환이 바꾼 동작을 정리합니다. drift feature gate 삭제, forceful expiration, consolidateAfter 필수화, ODCR 기본 활성화가 주요 변화입니다."
 ---
 
 # 01 · 0.36 → 1.6 — v1이 바꾼 것은 API가 아니라 동작이다

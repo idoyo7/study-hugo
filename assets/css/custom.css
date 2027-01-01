@@ -344,3 +344,19 @@ html.dark .term::after {
     min-width: min(10rem, calc(100vw - 2rem));
   }
 }
+
+/* 한글 어절 중간 줄바꿈 방지. 빌드된 CSS 어디에도 word-break 선언이 없어 브라우저 기본값
+   normal 이 적용됐고, 한글은 음절 사이 어디서나 끊겼다(375px 에서 "경/계", "간/격으로").
+   keep-all 은 어절(공백) 단위로만 끊는다. 본문 영역(.content)에만 걸어 사이드바·목차·
+   브레드크럼은 그대로 둔다. 긴 영문 토큰은 article 의 overflow-wrap: break-word 가
+   계속 줄바꿈한다. overflow-wrap 을 anywhere 로 바꾸면 표 열이 지나치게 좁아져 건드리지 않는다. */
+.content { word-break: keep-all; }
+
+/* 모바일 브레드크럼. 컨테이너가 overflow-hidden flex 이고 조상 항목이 nowrap + min-w-[24px]
+   + text-ellipsis 라서 현재 제목이 길면 조상이 24px 까지 눌려 "관측 > 메트 > Prometl >" 처럼
+   잘렸다. 테마 유틸리티 클래스는 새로 컴파일하지 않으므로 속성 선택자로 건다.
+   768px(md) 이상은 기존대로 한 줄이다. */
+@media (max-width: 47.99rem) {
+  [data-page-breadcrumb] { flex-wrap: wrap; row-gap: 2px; }
+  [data-page-breadcrumb] > div { white-space: normal; overflow: visible; }
+}

@@ -1,7 +1,7 @@
 ---
 title: "ClickHouse vs StarRocks"
 date: 2026-07-12
-lastmod: 2026-08-24
+lastmod: 2026-09-14
 weight: 7
 url: "/logging/07-clickhouse-vs-starrocks/"
 ---

@@ -3,7 +3,7 @@ title: "S3 계정 간 복사 — aws s3 sync · rclone · rsync"
 linkTitle: "S3 데이터 이관"
 description: "aws s3 sync는 서버사이드 복사, rclone은 플래그 하나가 빠지면 클라이언트 경유, rsync는 S3 마운트 위에서 델타 전송을 잃습니다. 계정 간 S3 복사에서 세 도구가 갈리는 지점과 Replication으로 넘어갈 기준."
 date: 2026-09-07
-lastmod: 2026-09-07
+lastmod: 2026-09-08
 weight: 40
 url: "/s3/01-cross-account-copy-tools/"
 ---
