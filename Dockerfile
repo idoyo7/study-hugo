@@ -1,7 +1,7 @@
 # Build stage — pin Hugo extended (hugo-book theme needs >= 0.158)
 # digest 는 2026-12-26 확인: docker.io/library/debian:trixie-20261218-slim(멀티아치 index)
 FROM debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS builder
-ARG HUGO_VERSION=0.173.1
+ARG HUGO_VERSION=0.174.0
 # git 은 enableGitInfo(hugo.toml) 때문에 필요하다. Hugo 가 파일별 마지막 커밋
 # 시각을 읽어 .Lastmod 를 채우는데, 바이너리가 없으면 그 값이 비어버린다.
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git \
