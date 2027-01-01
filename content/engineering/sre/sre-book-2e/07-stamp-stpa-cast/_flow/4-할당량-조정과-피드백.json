@@ -1,0 +1,59 @@
+{
+  "caption": "Quota Service가 잘못된 사용량을 전달하자 할당량 조정기인 Rightsizer는 서비스가 이미 쓰고 있던 자원보다 낮은 한도를 계산했습니다.",
+  "nodes": [
+    {
+      "id": "usage",
+      "col": 0,
+      "row": 0,
+      "label": "사용량 합산값",
+      "sub": "잘못 전달된 사용량",
+      "kind": "src"
+    },
+    {
+      "id": "rightsizer",
+      "col": 1,
+      "row": 0,
+      "label": "Rightsizer",
+      "sub": "할당량 조정기",
+      "kind": "proc"
+    },
+    {
+      "id": "quota",
+      "col": 0,
+      "row": 1,
+      "label": "Quota Service",
+      "sub": "할당량 관리",
+      "kind": "store"
+    },
+    {
+      "id": "limit",
+      "col": 1,
+      "row": 1,
+      "label": "새 한도",
+      "sub": "실제 사용량 미만",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "quota",
+      "to": "usage",
+      "label": "현재 사용량 제공"
+    },
+    {
+      "from": "usage",
+      "to": "rightsizer",
+      "label": "피드백"
+    },
+    {
+      "from": "rightsizer",
+      "to": "limit",
+      "label": "한도 계산"
+    },
+    {
+      "from": "limit",
+      "to": "quota",
+      "label": "인하 요청"
+    }
+  ]
+}

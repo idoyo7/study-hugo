@@ -1,0 +1,65 @@
+{
+  "caption": "Spotify에서는 각 팀이 자기 서비스를 직접 운영하고, 여러 팀이 함께 대응해야 하는 장애가 나면 미리 당번으로 정한 IMOC가 팀들의 대응을 조율합니다.",
+  "nodes": [
+    {
+      "id": "imoc",
+      "col": 0,
+      "row": 1,
+      "label": "IMOC",
+      "sub": "관리자 순환 온콜",
+      "kind": "src"
+    },
+    {
+      "id": "team-a",
+      "col": 1,
+      "row": 0,
+      "label": "서비스 담당 팀 A",
+      "kind": "proc"
+    },
+    {
+      "id": "team-b",
+      "col": 1,
+      "row": 2,
+      "label": "서비스 담당 팀 B",
+      "kind": "proc"
+    },
+    {
+      "id": "service-a",
+      "col": 2,
+      "row": 0,
+      "label": "서비스 A",
+      "kind": "sink"
+    },
+    {
+      "id": "service-b",
+      "col": 2,
+      "row": 2,
+      "label": "서비스 B",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "imoc",
+      "to": "team-a",
+      "label": "대응 조율",
+      "dashed": true
+    },
+    {
+      "from": "imoc",
+      "to": "team-b",
+      "label": "대응 조율",
+      "dashed": true
+    },
+    {
+      "from": "team-a",
+      "to": "service-a",
+      "label": "직접 운영"
+    },
+    {
+      "from": "team-b",
+      "to": "service-b",
+      "label": "직접 운영"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "caption": "SRE 입문자는 1판부터, 경영진에게 투자 이유를 설명하려는 독자는 2판의 ‘신뢰성의 가치’부터, 배포 규칙을 점검하는 팀은 2판의 ‘SLO의 약점’을 거쳐 1판 4장을 읽는 편이 좋습니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "purpose",
+      "col": 0,
+      "row": 1,
+      "label": "책을 읽는 목적",
+      "kind": "query"
+    },
+    {
+      "id": "basics",
+      "col": 1,
+      "row": 0,
+      "label": "1판",
+      "sub": "SRE의 기본 원칙",
+      "kind": "sink"
+    },
+    {
+      "id": "value",
+      "col": 1,
+      "row": 1,
+      "label": "2판",
+      "sub": "신뢰성의 가치",
+      "kind": "sink"
+    },
+    {
+      "id": "weaknesses",
+      "col": 1,
+      "row": 2,
+      "label": "2판",
+      "sub": "SLO의 약점",
+      "kind": "proc"
+    },
+    {
+      "id": "objectives",
+      "col": 2,
+      "row": 2,
+      "label": "1판 4장",
+      "sub": "SLO를 정하는 법",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "purpose",
+      "to": "basics",
+      "label": "SRE 입문"
+    },
+    {
+      "from": "purpose",
+      "to": "value",
+      "label": "투자 설득"
+    },
+    {
+      "from": "purpose",
+      "to": "weaknesses",
+      "label": "규칙 점검"
+    },
+    {
+      "from": "weaknesses",
+      "to": "objectives",
+      "label": "이어서"
+    }
+  ]
+}

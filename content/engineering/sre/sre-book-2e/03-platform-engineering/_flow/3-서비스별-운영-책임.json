@@ -1,0 +1,79 @@
+{
+  "caption": "수평 SRE 팀은 여러 개발팀을 지원하며 공용 도구와 서비스를 운영하고, 개별 서비스의 운영은 보통 해당 개발팀이 일차로 책임집니다.",
+  "nodes": [
+    {
+      "id": "sre",
+      "col": 0,
+      "row": 1,
+      "label": "수평 SRE 팀",
+      "kind": "src"
+    },
+    {
+      "id": "team-a",
+      "col": 1,
+      "row": 0,
+      "label": "개발팀 A",
+      "kind": "proc"
+    },
+    {
+      "id": "shared",
+      "col": 1,
+      "row": 1,
+      "label": "공용 도구와 서비스",
+      "kind": "sink"
+    },
+    {
+      "id": "team-b",
+      "col": 1,
+      "row": 2,
+      "label": "개발팀 B",
+      "kind": "proc"
+    },
+    {
+      "id": "service-a",
+      "col": 2,
+      "row": 0,
+      "label": "서비스 A",
+      "kind": "sink"
+    },
+    {
+      "id": "service-b",
+      "col": 2,
+      "row": 2,
+      "label": "서비스 B",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sre",
+      "to": "team-a",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "sre",
+      "to": "shared",
+      "label": "운영",
+      "dashed": true
+    },
+    {
+      "from": "sre",
+      "to": "team-b",
+      "label": "지원",
+      "dashed": true
+    },
+    {
+      "from": "team-a",
+      "to": "service-a",
+      "label": "일차 책임",
+      "dashed": true
+    },
+    {
+      "from": "team-b",
+      "to": "service-b",
+      "label": "일차 책임",
+      "dashed": true
+    }
+  ]
+}

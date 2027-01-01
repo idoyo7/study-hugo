@@ -1,0 +1,66 @@
+{
+  "caption": "팀은 SLO로 확인한 서비스 상태와 조직이 감수할 수 있는 위험을 함께 고려해 새 기능 배포를 언제 멈추고 재개할지 정합니다.",
+  "nodes": [
+    {
+      "id": "status",
+      "col": 0,
+      "row": 0,
+      "label": "서비스 상태",
+      "sub": "SLO에 비춘 측정 결과",
+      "kind": "src"
+    },
+    {
+      "id": "risk",
+      "col": 0,
+      "row": 2,
+      "label": "감수할 위험",
+      "sub": "조직이 받아들일 범위",
+      "kind": "src"
+    },
+    {
+      "id": "policy",
+      "col": 1,
+      "row": 1,
+      "label": "팀의 배포 기준",
+      "sub": "개발팀과 운영팀의 합의",
+      "kind": "query"
+    },
+    {
+      "id": "freeze",
+      "col": 2,
+      "row": 0,
+      "label": "새 기능 배포 중단",
+      "sub": "신뢰성 개선에 집중",
+      "kind": "sink"
+    },
+    {
+      "id": "resume",
+      "col": 2,
+      "row": 2,
+      "label": "새 기능 배포 재개",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "status",
+      "to": "policy",
+      "label": "반영"
+    },
+    {
+      "from": "risk",
+      "to": "policy",
+      "label": "반영"
+    },
+    {
+      "from": "policy",
+      "to": "freeze",
+      "label": "중단 조건"
+    },
+    {
+      "from": "policy",
+      "to": "resume",
+      "label": "재개 조건"
+    }
+  ]
+}

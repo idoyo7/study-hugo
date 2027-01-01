@@ -1,0 +1,56 @@
+{
+  "caption": "서비스가 정상으로 돌아가던 몇 주 동안 한도 인하를 멈출 수 있었지만, 아무도 변경 알림을 받지 못한 채 새 한도가 적용되면서 장애가 났습니다.",
+  "nodes": [
+    {
+      "id": "normal",
+      "col": 0,
+      "row": 0,
+      "label": "정상 운영",
+      "sub": "기존 한도 적용 중",
+      "kind": "src"
+    },
+    {
+      "id": "hazard",
+      "col": 1,
+      "row": 0,
+      "label": "위험 상태",
+      "sub": "몇 주간 변경 알림 없음",
+      "kind": "query"
+    },
+    {
+      "id": "loss",
+      "col": 2,
+      "row": 0,
+      "label": "서비스 장애",
+      "sub": "필요한 자원 부족",
+      "kind": "sink"
+    },
+    {
+      "id": "prevented",
+      "col": 1,
+      "row": 1,
+      "label": "장애 예방",
+      "sub": "기존 한도 유지",
+      "kind": "sink",
+      "ghost": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "normal",
+      "to": "hazard",
+      "label": "인하 대기"
+    },
+    {
+      "from": "hazard",
+      "to": "loss",
+      "label": "한도 적용"
+    },
+    {
+      "from": "hazard",
+      "to": "prevented",
+      "label": "사람이 인하를 멈추면",
+      "dashed": true
+    }
+  ]
+}

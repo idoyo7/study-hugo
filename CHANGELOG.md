@@ -21,6 +21,13 @@
 - 도식은 flow 네 장과 seq 두 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`, 원문 첨부) 전면 재작성 → 원문 대조와 Codex 게이트 리뷰 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2026-12-30-kro-lws/`에 있습니다.
 - 같은 날 두 글의 중심을 "무엇인가"에서 "어디에 쓰나"로 옮겨 Astra(xhigh)로 다시 전면 재작성했습니다. 도입 기준, 노드·GPU 종류별 배치, 요청 분산, 멀티 클러스터 배포를 더했습니다. LeaderWorkerSet 글의 성능 수치는 AWS 블로그(2026-12-17)의 모델 분할 측정이며 LWS의 성능을 잰 값이 아닙니다. Kueue v0.21.2, Gateway API Inference Extension v1.6.2, llm-d v1.1.0 문서를 근거로 더했습니다. 도식은 flow 세 장과 lane 한 장을 더해 모두 열 장입니다.
 
+## 2027-01-01 — SRE에 Google SRE Book 2판 분류 추가
+
+- `content/engineering/sre/sre-book-2e/`(공개 URL `/sre/sre-book-2e/`)를 새로 만들고 SRE 색인과 1판 색인에서 잇습니다. 2026년에 나온 2판의 새 주제를 아홉 편으로 다룹니다. 1판과의 관계, 신뢰성의 가치, 플랫폼 엔지니어링, 조직 구조, 사용자 여정 SLO, 장애 대응과 MTTR, STAMP·STPA·CAST, SRE를 돕는 AI, AI 시대의 toil입니다.
+- 2판 본문은 유료라 장별 요약이 아닙니다. 편집자 대담 두 편(Google SRE Prodcast 시즌 7), Google이 공개한 글과 보고서, 2판 서평(blog.outsider.ne.kr/1824)을 근거로 썼고 글마다 자료를 머리에 적었습니다. 서평은 사실 확인에만 쓰고 저자의 소감과 문장은 옮기지 않았습니다.
+- 색인에 2판 23개 장과 2판 글·1판 글의 대응표를 두었습니다. 5장과 14~16장, 20장은 공개된 내용이 적어 다루지 않았고, 비슷한 주제의 1판 글이 있으면 그쪽으로 연결했습니다. 장 제목과 번호는 서평을 따랐습니다.
+- 도식 23장을 새로 그렸습니다. Astra(`gpt-6.3-astra`, xhigh) 초안 → 전면 재개편 → 도식 → 자료 대조와 보정 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2027-01-01-sre-book-2e/`에 있습니다.
+
 ## 2026-12-28 — SRE에 Google SRE Book 장별 요약 추가
 
 - `content/engineering/sre/sre-book/`(공개 URL `/sre/sre-book/`)를 새로 만들고 SRE 색인에서 잇습니다. 『Site Reliability Engineering』(O'Reilly, 2016) 34개 장을 장마다 한 편, 부록 A~F를 한 편으로 묶어 모두 35편입니다. 서문과 추천사, 참고 문헌은 뺐습니다.

@@ -1,0 +1,58 @@
+{
+  "caption": "같은 장애 기록에서 도입 전후의 장애를 따로 뽑기 때문에 도입 후 복구 시간을 매번 10%씩 줄여도 양쪽 평균은 어떤 장애가 뽑혔는지에 따라 달라집니다.",
+  "nodes": [
+    {
+      "id": "records",
+      "col": 0,
+      "row": 1,
+      "label": "공개 장애 기록",
+      "kind": "src"
+    },
+    {
+      "id": "before",
+      "col": 1,
+      "row": 0,
+      "label": "도입 전 장애",
+      "sub": "기존 복구 시간",
+      "kind": "proc"
+    },
+    {
+      "id": "after",
+      "col": 1,
+      "row": 2,
+      "label": "도입 후 장애",
+      "sub": "각 복구 시간 10% 단축",
+      "kind": "proc"
+    },
+    {
+      "id": "compare",
+      "col": 2,
+      "row": 1,
+      "label": "MTTR 비교",
+      "sub": "모의실험 10만 번",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "records",
+      "to": "before",
+      "label": "무작위 추출"
+    },
+    {
+      "from": "records",
+      "to": "after",
+      "label": "무작위 추출"
+    },
+    {
+      "from": "before",
+      "to": "compare",
+      "label": "평균 계산"
+    },
+    {
+      "from": "after",
+      "to": "compare",
+      "label": "평균 계산"
+    }
+  ]
+}

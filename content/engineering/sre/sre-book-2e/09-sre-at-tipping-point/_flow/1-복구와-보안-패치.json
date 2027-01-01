@@ -1,0 +1,85 @@
+{
+  "caption": "이전 버전으로 롤백하면 그사이 들어온 보안 패치까지 빠지지만, 기능 플래그로 새 기능만 끄거나 문제 부분만 고쳐 배포하면 보안 패치를 유지할 수 있습니다.",
+  "token": true,
+  "nodes": [
+    {
+      "id": "current",
+      "col": 0,
+      "row": 1,
+      "label": "현재 버전",
+      "sub": "새 기능과 보안 패치",
+      "kind": "src"
+    },
+    {
+      "id": "rollback",
+      "col": 1,
+      "row": 0,
+      "label": "롤백",
+      "sub": "이전 실행 파일로 교체",
+      "kind": "proc"
+    },
+    {
+      "id": "flag",
+      "col": 1,
+      "row": 1,
+      "label": "기능 플래그",
+      "sub": "새 기능만 끄기",
+      "kind": "proc"
+    },
+    {
+      "id": "forward",
+      "col": 1,
+      "row": 2,
+      "label": "픽스 포워드",
+      "sub": "문제 부분만 수정",
+      "kind": "proc"
+    },
+    {
+      "id": "removed",
+      "col": 2,
+      "row": 0,
+      "label": "보안 패치 제거",
+      "sub": "변경 수십 건과 함께",
+      "kind": "sink"
+    },
+    {
+      "id": "retained",
+      "col": 2,
+      "row": 1,
+      "label": "보안 패치 유지",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "current",
+      "to": "rollback",
+      "label": "버전 복원"
+    },
+    {
+      "from": "current",
+      "to": "flag",
+      "label": "설정 변경"
+    },
+    {
+      "from": "current",
+      "to": "forward",
+      "label": "코드 수정"
+    },
+    {
+      "from": "rollback",
+      "to": "removed",
+      "label": "일괄 취소"
+    },
+    {
+      "from": "flag",
+      "to": "retained",
+      "label": "파일 유지"
+    },
+    {
+      "from": "forward",
+      "to": "retained",
+      "label": "새로 배포"
+    }
+  ]
+}

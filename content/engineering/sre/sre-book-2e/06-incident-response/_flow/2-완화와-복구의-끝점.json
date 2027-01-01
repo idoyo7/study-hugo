@@ -1,0 +1,59 @@
+{
+  "caption": "MTTM과 MTTR은 모두 심각한 사용자 피해가 시작된 순간부터 재지만, 피해가 사라진 뒤에도 복구 작업이 남으면 그 시간은 MTTR에만 포함됩니다.",
+  "nodes": [
+    {
+      "id": "impact",
+      "col": 0,
+      "row": 0,
+      "label": "심각한 피해 발생",
+      "sub": "두 지표의 시작점",
+      "kind": "src"
+    },
+    {
+      "id": "mitigation",
+      "col": 1,
+      "row": 0,
+      "label": "장애 완화",
+      "sub": "완화 시간의 끝",
+      "kind": "query"
+    },
+    {
+      "id": "remaining",
+      "col": 1,
+      "row": 1,
+      "label": "남은 복구 작업",
+      "sub": "롤백 안정화·임시 조치 정리",
+      "kind": "proc"
+    },
+    {
+      "id": "recovery",
+      "col": 2,
+      "row": 0,
+      "label": "정상 운영 복귀",
+      "sub": "복구 시간의 끝",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "impact",
+      "to": "mitigation",
+      "label": "피해 해소"
+    },
+    {
+      "from": "mitigation",
+      "to": "recovery",
+      "label": "동시 복구"
+    },
+    {
+      "from": "mitigation",
+      "to": "remaining",
+      "label": "추가 작업 필요"
+    },
+    {
+      "from": "remaining",
+      "to": "recovery",
+      "label": "작업 완료"
+    }
+  ]
+}

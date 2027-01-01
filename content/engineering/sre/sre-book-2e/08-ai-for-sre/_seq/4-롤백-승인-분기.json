@@ -1,0 +1,84 @@
+{
+  "caption": "AI Operator가 L3로 롤백을 요청해도 Actus는 실행 직전에 위험을 다시 따져 위험도가 높거나 시스템 상태가 평소와 다르면 사람의 승인을 기다립니다.",
+  "participants": [
+    {
+      "id": "operator",
+      "label": "AI Operator"
+    },
+    {
+      "id": "actus",
+      "label": "Actus"
+    },
+    {
+      "id": "target",
+      "label": "롤백 대상"
+    },
+    {
+      "id": "oncall",
+      "label": "온콜 담당자"
+    }
+  ],
+  "steps": [
+    {
+      "msg": [
+        "operator",
+        "actus"
+      ],
+      "label": "L3 롤백 요청"
+    },
+    {
+      "note": [
+        "actus"
+      ],
+      "lines": [
+        "계획 수립과 모의 실행",
+        "장애 지속 여부와 동시 조치 확인"
+      ]
+    },
+    {
+      "alt": "검증 통과",
+      "steps": [
+        {
+          "msg": [
+            "actus",
+            "target"
+          ],
+          "label": "L3 롤백 실행"
+        }
+      ],
+      "elseLabel": "위험 감지",
+      "elseSteps": [
+        {
+          "note": [
+            "actus"
+          ],
+          "lines": [
+            "L2 전환과 실행 보류"
+          ]
+        },
+        {
+          "msg": [
+            "actus",
+            "oncall"
+          ],
+          "label": "롤백 계획 승인 요청"
+        },
+        {
+          "msg": [
+            "oncall",
+            "actus"
+          ],
+          "label": "계획 승인",
+          "dashed": true
+        },
+        {
+          "msg": [
+            "actus",
+            "target"
+          ],
+          "label": "승인 후 롤백 실행"
+        }
+      ]
+    }
+  ]
+}

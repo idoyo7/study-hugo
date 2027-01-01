@@ -1,0 +1,101 @@
+{
+  "caption": "여러 제품이 같은 Kubernetes 클러스터를 쓰면 인프라 SRE 팀이 클러스터와 공통 배포·모니터링 시스템을 맡고 각 개발 팀은 자기 제품을 직접 운영할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "deploy",
+      "col": 0,
+      "row": 0,
+      "label": "공통 배포 시스템",
+      "kind": "sink"
+    },
+    {
+      "id": "infra",
+      "col": 1,
+      "row": 0,
+      "label": "인프라 SRE 팀",
+      "kind": "src"
+    },
+    {
+      "id": "monitor",
+      "col": 2,
+      "row": 0,
+      "label": "공통 모니터링 시스템",
+      "kind": "sink"
+    },
+    {
+      "id": "dev-a",
+      "col": 0,
+      "row": 1,
+      "label": "개발 팀 A",
+      "kind": "src"
+    },
+    {
+      "id": "dev-b",
+      "col": 2,
+      "row": 1,
+      "label": "개발 팀 B",
+      "kind": "src"
+    },
+    {
+      "id": "app-a",
+      "col": 0,
+      "row": 2,
+      "label": "제품 A",
+      "kind": "proc"
+    },
+    {
+      "id": "cluster",
+      "col": 1,
+      "row": 2,
+      "label": "Kubernetes 클러스터",
+      "sub": "여러 제품이 함께 사용",
+      "kind": "sink"
+    },
+    {
+      "id": "app-b",
+      "col": 2,
+      "row": 2,
+      "label": "제품 B",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "infra",
+      "to": "deploy",
+      "label": "운영"
+    },
+    {
+      "from": "infra",
+      "to": "monitor",
+      "label": "운영"
+    },
+    {
+      "from": "infra",
+      "to": "cluster",
+      "label": "운영"
+    },
+    {
+      "from": "dev-a",
+      "to": "app-a",
+      "label": "직접 운영"
+    },
+    {
+      "from": "dev-b",
+      "to": "app-b",
+      "label": "직접 운영"
+    },
+    {
+      "from": "app-a",
+      "to": "cluster",
+      "label": "사용",
+      "dashed": true
+    },
+    {
+      "from": "app-b",
+      "to": "cluster",
+      "label": "사용",
+      "dashed": true
+    }
+  ]
+}

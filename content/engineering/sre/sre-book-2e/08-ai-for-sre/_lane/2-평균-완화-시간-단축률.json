@@ -1,0 +1,44 @@
+{
+  "caption": "Google에서 평균 완화 시간은 Incident Hypothesis의 A/B 테스트에서 10%, Investigation Dashboards가 지원하는 장애에서 약 44% 줄었습니다.",
+  "font": 1.1,
+  "note": "두 도구의 측정 대상이 달라 효과를 직접 비교할 수 없습니다.",
+  "axis": {
+    "kind": "linear",
+    "max": 52,
+    "unit": "%",
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "lanes": [
+    {
+      "label": "A/B 테스트",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "label": "Incident Hypothesis",
+          "sub": "평균 완화 시간 10% 단축",
+          "kind": "proc"
+        }
+      ]
+    },
+    {
+      "label": "지원 대상 장애",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "label": "Investigation Dashboards",
+          "sub": "평균 완화 시간 약 44% 단축",
+          "kind": "proc"
+        }
+      ]
+    }
+  ]
+}

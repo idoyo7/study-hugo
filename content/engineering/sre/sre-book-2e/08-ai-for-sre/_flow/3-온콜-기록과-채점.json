@@ -1,0 +1,106 @@
+{
+  "caption": "사람이 검증한 Gold를 기준으로 언어 모델은 AI가 살핀 근거와 도구를 평가하고, 프로그램은 롤백할 바이너리와 버전이 정답과 일치하는지 확인합니다.",
+  "nodes": [
+    {
+      "id": "analyzer",
+      "col": 0,
+      "row": 0,
+      "label": "IRM Analyzer",
+      "sub": "채팅·메모·명령줄 기록",
+      "kind": "proc"
+    },
+    {
+      "id": "expert",
+      "col": 0,
+      "row": 1,
+      "label": "전문가",
+      "sub": "다양한 장애 유형 검토",
+      "kind": "query"
+    },
+    {
+      "id": "oncall",
+      "col": 0,
+      "row": 2,
+      "label": "온콜 담당자",
+      "sub": "완화 직후 조치 확인",
+      "kind": "src"
+    },
+    {
+      "id": "investigation",
+      "col": 1,
+      "row": 0,
+      "label": "AI의 조사 기록",
+      "sub": "확인한 근거와 도구",
+      "kind": "src"
+    },
+    {
+      "id": "gold",
+      "col": 1,
+      "row": 1,
+      "label": "Gold",
+      "sub": "사람이 검증한 정답",
+      "kind": "store"
+    },
+    {
+      "id": "rollback",
+      "col": 1,
+      "row": 2,
+      "label": "AI의 롤백 계획",
+      "sub": "바이너리와 버전",
+      "kind": "src"
+    },
+    {
+      "id": "llm",
+      "col": 2,
+      "row": 0,
+      "label": "언어 모델",
+      "sub": "조사 과정 채점",
+      "kind": "query"
+    },
+    {
+      "id": "scorer",
+      "col": 2,
+      "row": 2,
+      "label": "채점 프로그램",
+      "sub": "정답과 일치 여부",
+      "kind": "query"
+    }
+  ],
+  "edges": [
+    {
+      "from": "analyzer",
+      "to": "expert",
+      "label": "대응 과정 복원"
+    },
+    {
+      "from": "expert",
+      "to": "gold",
+      "label": "검증 결과"
+    },
+    {
+      "from": "oncall",
+      "to": "gold",
+      "label": "검토 결과"
+    },
+    {
+      "from": "investigation",
+      "to": "llm",
+      "label": "근거·도구"
+    },
+    {
+      "from": "gold",
+      "to": "llm",
+      "label": "대응 기록"
+    },
+    {
+      "from": "gold",
+      "to": "scorer",
+      "label": "실제 조치"
+    },
+    {
+      "from": "rollback",
+      "to": "scorer",
+      "label": "대상·버전"
+    }
+  ]
+}

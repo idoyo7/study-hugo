@@ -1,0 +1,72 @@
+{
+  "caption": "실수를 안심하고 말할 수 있으면 동료들이 피해를 파악할 단서를 얻고, 포스트모템에서 배운 내용을 설계에 반영하면 다음 장애의 원인을 찾기도 쉬워집니다.",
+  "nodes": [
+    {
+      "id": "culture",
+      "col": 0,
+      "row": 0,
+      "label": "심리적 안전",
+      "sub": "실수를 말할 수 있는 문화",
+      "kind": "src"
+    },
+    {
+      "id": "awareness",
+      "col": 1,
+      "row": 0,
+      "label": "상황 인식",
+      "sub": "연결 끊김의 피해 파악",
+      "kind": "proc"
+    },
+    {
+      "id": "readiness",
+      "col": 2,
+      "row": 0,
+      "label": "상시 대비",
+      "sub": "피해 완화와 재발 방지",
+      "kind": "sink"
+    },
+    {
+      "id": "postmortem",
+      "col": 0,
+      "row": 1,
+      "label": "포스트모템",
+      "sub": "실수를 부른 절차 파악",
+      "kind": "proc"
+    },
+    {
+      "id": "design",
+      "col": 1,
+      "row": 1,
+      "label": "설계 개선",
+      "sub": "서비스 구조 단순화",
+      "kind": "proc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "culture",
+      "to": "awareness",
+      "label": "단서 공유"
+    },
+    {
+      "from": "culture",
+      "to": "postmortem",
+      "label": "장애 당시 경험 공유"
+    },
+    {
+      "from": "awareness",
+      "to": "readiness",
+      "label": "피해 확인"
+    },
+    {
+      "from": "postmortem",
+      "to": "design",
+      "label": "교훈 반영"
+    },
+    {
+      "from": "design",
+      "to": "awareness",
+      "label": "다음 장애 분석 지원"
+    }
+  ]
+}

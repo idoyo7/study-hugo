@@ -1,0 +1,59 @@
+{
+  "caption": "코드와 테스트를 만드는 에이전트가 같은 가정에서 출발하면 양쪽 모두 같은 요구사항을 빠뜨려도 테스트를 전부 통과할 수 있습니다.",
+  "nodes": [
+    {
+      "id": "assumption",
+      "col": 0,
+      "row": 1,
+      "label": "같은 가정",
+      "sub": "요구사항 하나 누락",
+      "kind": "src"
+    },
+    {
+      "id": "author",
+      "col": 1,
+      "row": 0,
+      "label": "코드 작성 에이전트",
+      "sub": "해당 동작 누락",
+      "kind": "proc"
+    },
+    {
+      "id": "tester",
+      "col": 1,
+      "row": 2,
+      "label": "테스트 에이전트",
+      "sub": "해당 검사 항목 누락",
+      "kind": "proc"
+    },
+    {
+      "id": "result",
+      "col": 2,
+      "row": 1,
+      "label": "테스트 전부 통과",
+      "sub": "요구사항은 여전히 누락",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "assumption",
+      "to": "author",
+      "label": "구현"
+    },
+    {
+      "from": "assumption",
+      "to": "tester",
+      "label": "항목 선정"
+    },
+    {
+      "from": "author",
+      "to": "result",
+      "label": "작성 코드"
+    },
+    {
+      "from": "tester",
+      "to": "result",
+      "label": "검사 항목"
+    }
+  ]
+}
