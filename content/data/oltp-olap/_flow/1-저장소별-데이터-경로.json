@@ -1,0 +1,20 @@
+{
+  "font": 1.2,
+  "caption": "주문은 OLTP에 먼저 쓰고 분석용 사본을 OLAP으로 보내며, 메트릭은 알림 규칙을 평가할 메트릭 시스템에 따로 모읍니다.",
+  "nodes": [
+    { "id": "S", "col": 0, "row": 1, "label": "주문 서비스", "kind": "src" },
+    { "id": "T", "col": 1, "row": 0, "label": "OLTP DB", "sub": "주문 · 재고", "kind": "store" },
+    { "id": "M", "col": 1, "row": 2, "label": "메트릭 시스템", "sub": "저장 · 규칙 평가", "kind": "store" },
+    { "id": "A", "col": 2, "row": 1, "label": "OLAP DB", "sub": "주문 사본 · 이벤트", "kind": "store" },
+    { "id": "B", "col": 3, "row": 1, "label": "매출 · 행동 분석", "kind": "sink" },
+    { "id": "L", "col": 3, "row": 2, "label": "장애 알림", "kind": "sink" }
+  ],
+  "edges": [
+    { "from": "S", "to": "T", "label": "주문" },
+    { "from": "S", "to": "A", "label": "이벤트" },
+    { "from": "S", "to": "M", "label": "메트릭" },
+    { "from": "T", "to": "A", "label": "CDC·배치" },
+    { "from": "A", "to": "B" },
+    { "from": "M", "to": "L" }
+  ]
+}

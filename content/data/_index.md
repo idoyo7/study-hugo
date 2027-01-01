@@ -11,6 +11,7 @@ cascade:
 
 ## 이 분류에서 찾기 {#section-navigation}
 
+- [OLTP·OLAP 개념과 저장소 선택]({{< relref "/data/oltp-olap/index.md" >}})
 - [ClickHouse]({{< relref "/data/clickhouse/_index.md" >}})
 - [Redis·Valkey·Memcached]({{< relref "/data/cache/_index.md" >}})
 - [블록 스토리지]({{< relref "/data/block-storage/_index.md" >}})

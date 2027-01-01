@@ -2,6 +2,12 @@
 
 문서 구조와 공통 동작이 바뀐 작업을 기록합니다. 개별 글의 수정 내역은 Git 이력을 확인합니다.
 
+## 2027-01-01 — 데이터에 OLTP·OLAP 입문 글 추가
+
+- `content/data/oltp-olap/`(공개 URL `/database/oltp-olap/`)를 더하고 데이터·스토리지 색인 맨 앞에서 잇습니다. OLTP와 OLAP의 차이, 행 저장과 컬럼 저장의 관계, OLAP 데이터베이스를 메트릭·로그 저장소로 쓸 수 있는 조건을 다룹니다.
+- 근거는 2027-01-01에 확인한 ClickHouse, Prometheus, VictoriaMetrics, OpenSearch, Loki, TiDB, SQL Server 공식 문서입니다. 로그 수집 수치는 VictoriaMetrics의 2026년 10월 벤치마크이며 직접 실험한 결과는 없습니다. ClickHouse의 TimeSeries 엔진과 ClickHouse Cloud의 PromQL 연동은 확인 시점에 비공개 프리뷰였으므로 정식 출시되면 메트릭 절을 고쳐야 합니다.
+- 도식은 flow 한 장입니다. Claude 초안 → Astra(`gpt-6.3-astra`, xhigh, `--sandbox read-only`) 전면 재작성 → 원문 대조와 Codex 게이트 리뷰 순으로 만들었습니다. 실행 기록은 로컬 `_workspace/structure-2027-01-01-oltp-olap/`에 있습니다.
+
 ## 2026-12-30 — 데이터에 MQ·Kafka·Pulsar 비교 글 추가
 
 - `content/data/mq-kafka-pulsar/`(공개 URL `/messaging/mq-kafka-pulsar/`)를 더하고 데이터·스토리지 색인에서 잇습니다. 작업 큐와 이벤트 로그의 차이, SQS·RabbitMQ·Kafka·Pulsar의 구조와 쓰임, AZ 간 전송비, S3에 직접 쓰는 Kafka 호환 제품, 선택 기준을 다룹니다.
